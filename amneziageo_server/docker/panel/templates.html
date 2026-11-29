@@ -141,17 +141,22 @@
             <a href="/amneziageo_server/docker/panel/routing.html">Routing</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/rules.html">Rules</a></li>
-              <li><a href="/amneziageo_server/docker/panel/basic.html">Basic</a></li>
               <li><a href="/amneziageo_server/docker/panel/test.html">Test</a></li>
-              <li><a href="/amneziageo_server/docker/panel/channels.html">Channels</a></li>
-              <li><a href="/amneziageo_server/docker/panel/geo.html">Geo lists</a></li>
-              <li><a href="/amneziageo_server/docker/panel/dns.html">DNS</a></li>
+              <li><a href="/amneziageo_server/docker/panel/channels.html">Linked servers</a></li>
+              <li><a href="/amneziageo_server/docker/panel/balancers.html">Balancers</a></li>
+              <li><a href="/amneziageo_server/docker/panel/dns.html">DNS service</a></li>
             </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.html">Proxies</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.html">Server</a></li>
+              <li><a href="/amneziageo_server/docker/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/docker/panel/geo.html">Geo data</a></li>
+              <li><a href="/amneziageo_server/docker/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.html">Certificates</a></li>
               <li><a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a></li>
               <li><a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a></li>
@@ -235,6 +240,12 @@
 <p>The “Clients” part names the clients of the template, a name leads to the settings of the client. The field adds a client: the offer names its present template in grey beside it, and the client leaves that template for this one. The cross takes a client off the template, and the client stays on “Default”. The changes are kept with the template by “Save”.</p>
 
 <p>The “Default” page names the clients without a template. The field adds a client and takes its template off; a client is not taken off here: it gets another template in the settings of that template.</p>
+
+<h2 id="proxies">Proxies</h2>
+
+<p>In Proxies, select multiple entries from the <a href="proxies.html">server catalog</a>, using the same membership control as interface clients. Remove entries from that selection as needed and save the template. Each template client receives enabled selected proxies as an array in hello, including destination restrictions and access parameters. No selected proxies produces an empty catalog from this server.</p>
+
+<p>Publication does not automatically select a proxy for a VPN configuration. The user chooses a compatible proxy on their device. Hello settings, including proxy publication and routing restrictions, are applied after adding the configuration and receiving the server data; a VPN connection is not required first.</p>
 
 <h2 id="routing">Routing</h2>
 
@@ -385,6 +396,12 @@
     </tr>
   </tbody>
 </table>
+
+<h2 id="default-configuration">Default configuration</h2>
+
+<p>Open the default entry in Templates. Its settings apply to clients without an assigned template. You can edit the entry, refresh its calculated addresses, or restore its defaults.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/default-template.png" alt="Default client configuration settings" width="1440" height="900" loading="lazy" /></figure>
 
 
         <footer class="article-footer">

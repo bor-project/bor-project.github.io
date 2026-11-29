@@ -132,17 +132,22 @@
             <a href="/amneziageo_server/service/panel/routing.ru.html">Маршрутизация</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/rules.ru.html">Правила</a></li>
-              <li><a href="/amneziageo_server/service/panel/basic.ru.html">Базовые</a></li>
               <li><a href="/amneziageo_server/service/panel/test.ru.html">Проверка</a></li>
-              <li><a href="/amneziageo_server/service/panel/channels.ru.html">Каналы</a></li>
-              <li><a href="/amneziageo_server/service/panel/geo.ru.html">Списки Geo</a></li>
-              <li><a href="/amneziageo_server/service/panel/dns.ru.html">DNS</a></li>
+              <li><a href="/amneziageo_server/service/panel/channels.ru.html">Связанные серверы</a></li>
+              <li><a href="/amneziageo_server/service/panel/balancers.ru.html">Балансировщики</a></li>
+              <li><a href="/amneziageo_server/service/panel/dns.ru.html">DNS-сервис</a></li>
             </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.ru.html">Прокси</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.ru.html">Настройки</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.ru.html">Сервер</a></li>
+              <li><a href="/amneziageo_server/service/panel/services.ru.html">Службы</a></li>
+              <li><a href="/amneziageo_server/service/panel/geo.ru.html">Геоданные</a></li>
+              <li><a href="/amneziageo_server/service/panel/names.ru.html">Шаблоны имён</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.ru.html" aria-current="page">Сертификаты</a></li>
               <li><a href="/amneziageo_server/service/panel/subscriptions.ru.html">Подписки</a></li>
               <li><a href="/amneziageo_server/service/panel/client-updates.ru.html">Обновления клиентов</a></li>
@@ -213,7 +218,7 @@
 
 <p>Вкладка «Сертификаты» задаёт сертификат, под которым панель отвечает по HTTPS. С ним отвечают по TLS и TCP-порты сервисов интерфейсов и подписки на порту панели. Без сертификата панель отвечает открытым HTTP, а порты сервисов - под сертификатом, который панель делает себе при старте.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/ru/certificates.png" alt="Вкладка «Сертификаты»: домен сертификата и пути к сертификату и ключу" width="1440" height="900" loading="lazy" /><figcaption>Панель без своего сертификата.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/certificates.png" alt="Параметры и сведения текущего сертификата" width="1440" height="900" loading="lazy" /></figure>
 
 <table>
   <thead>
@@ -291,6 +296,10 @@
     </tr>
   </tbody>
 </table>
+
+<h2 id="текущий-сертификат">Текущий сертификат</h2>
+
+<p>Карточка показывает имя, издателя, SAN, срок действия, тип ключа, отпечаток и состояние цепочки. Доступен экспорт публичного сертификата и цепочки в PEM. Экспорт приватного ключа доступен из панели с подтверждением и соответствующими правами. Храните его отдельно от публичных файлов.</p>
 
 
         <footer class="article-footer">

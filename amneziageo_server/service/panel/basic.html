@@ -141,17 +141,22 @@
             <a href="/amneziageo_server/service/panel/routing.html">Routing</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/rules.html">Rules</a></li>
-              <li><a href="/amneziageo_server/service/panel/basic.html" aria-current="page">Basic</a></li>
               <li><a href="/amneziageo_server/service/panel/test.html">Test</a></li>
-              <li><a href="/amneziageo_server/service/panel/channels.html">Channels</a></li>
-              <li><a href="/amneziageo_server/service/panel/geo.html">Geo lists</a></li>
-              <li><a href="/amneziageo_server/service/panel/dns.html">DNS</a></li>
+              <li><a href="/amneziageo_server/service/panel/channels.html">Linked servers</a></li>
+              <li><a href="/amneziageo_server/service/panel/balancers.html">Balancers</a></li>
+              <li><a href="/amneziageo_server/service/panel/dns.html">DNS service</a></li>
             </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.html">Proxies</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.html">Server</a></li>
+              <li><a href="/amneziageo_server/service/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/service/panel/geo.html">Geo data</a></li>
+              <li><a href="/amneziageo_server/service/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.html">Certificates</a></li>
               <li><a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a></li>
               <li><a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a></li>
@@ -220,15 +225,7 @@
 
         <h1 id="basic">Basic</h1>
 
-<p>Two lists stand ahead of all the rules: “Block” drops what fits, “Direct” lets it out through the host without a mark, and no rule after them is read. The block is read before the direct list.</p>
-
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/basic.png" alt="Basic page: the lists Block and Direct" width="1440" height="900" loading="lazy" /><figcaption>Advertising into the block, the home network and a domain directly.</figcaption></figure>
-
-<p>Each list takes up to 1024 targets, written the same way as the targets of a rule: <code class="language-plaintext highlighter-rouge">geoip:ru</code>, <code class="language-plaintext highlighter-rouge">geosite:category-ads-all</code>, <code class="language-plaintext highlighter-rouge">203.0.113.0/24</code>, <code class="language-plaintext highlighter-rouge">example.com</code>, <code class="language-plaintext highlighter-rouge">keyword:ads</code>. An empty list gives no line in the set. The lists live in the rule set under the numbers -1 (block) and -2 (direct), and the DNS server fills their name sets the same way as the sets of the rules, see <a href="dns.html">DNS</a>.</p>
-
-<p>Like rules, the lists decide on the first packet of a connection: a connection opened before its address got into the block lives until it ends. “Save” puts the lists on the host at once; the status line shows what the host carries for each.</p>
-
-<p>Typical uses: the advertising domains <code class="language-plaintext highlighter-rouge">geosite:category-ads-all</code> into the block, the home network of the server or local services into “Direct”, so that no rule by country takes them into a channel.</p>
+<p>Legacy basic lists have moved into the <a href="rules.html">rules table</a> as Basic exceptions rows. View, edit and place them in priority order there. Their Block and Direct actions are preserved, but there is no separate configuration page ahead of the rules. The old panel address redirects to Rules.</p>
 
 
         <footer class="article-footer">

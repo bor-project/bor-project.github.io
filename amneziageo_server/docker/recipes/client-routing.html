@@ -141,17 +141,22 @@
             <a href="/amneziageo_server/docker/panel/routing.html">Routing</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/rules.html">Rules</a></li>
-              <li><a href="/amneziageo_server/docker/panel/basic.html">Basic</a></li>
               <li><a href="/amneziageo_server/docker/panel/test.html">Test</a></li>
-              <li><a href="/amneziageo_server/docker/panel/channels.html">Channels</a></li>
-              <li><a href="/amneziageo_server/docker/panel/geo.html">Geo lists</a></li>
-              <li><a href="/amneziageo_server/docker/panel/dns.html">DNS</a></li>
+              <li><a href="/amneziageo_server/docker/panel/channels.html">Linked servers</a></li>
+              <li><a href="/amneziageo_server/docker/panel/balancers.html">Balancers</a></li>
+              <li><a href="/amneziageo_server/docker/panel/dns.html">DNS service</a></li>
             </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.html">Proxies</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.html">Server</a></li>
+              <li><a href="/amneziageo_server/docker/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/docker/panel/geo.html">Geo data</a></li>
+              <li><a href="/amneziageo_server/docker/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.html">Certificates</a></li>
               <li><a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a></li>
               <li><a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a></li>
@@ -234,7 +239,7 @@
 <p>The AmneziaGeo app watches the DNS answers itself and puts the addresses from its lists into the tunnel on the fly. The list for it is kept on the server as a preset.</p>
 
 <ol>
-  <li>“Clients” &gt; “Routing presets” &gt; “Add”: the name <code class="language-plaintext highlighter-rouge">Blocked sites</code>, and under “Through the VPN” the same entries, <code class="language-plaintext highlighter-rouge">geosite:youtube</code>, <code class="language-plaintext highlighter-rouge">geoip:ag-youtube</code>, <code class="language-plaintext highlighter-rouge">geosite:telegram</code>; under “Block” you can put <code class="language-plaintext highlighter-rouge">geosite:category-ads-all</code>. “On by default”, so that the app puts the list in use when it adds it. “All UDP through the tunnel” for calls and games that learn their addresses not through DNS. “Save”.</li>
+  <li>“Clients” &gt; “Routing presets” &gt; “Add”: the name <code class="language-plaintext highlighter-rouge">Selected services</code>, and under “Through the VPN” the same entries, <code class="language-plaintext highlighter-rouge">geosite:youtube</code>, <code class="language-plaintext highlighter-rouge">geoip:ag-youtube</code>, <code class="language-plaintext highlighter-rouge">geosite:telegram</code>; under “Block” you can put <code class="language-plaintext highlighter-rouge">geosite:category-ads-all</code>. “On by default”, so that the app puts the list in use when it adds it. “All UDP through the tunnel” for calls and games that learn their addresses not through DNS. “Save”.</li>
   <li>“Clients” &gt; “Templates” &gt; the template of the clients &gt; “Routing presets”: check the preset, “Save”. Leave the entries of the template under “Routing” empty: <code class="language-plaintext highlighter-rouge">AllowedIPs</code> stays <code class="language-plaintext highlighter-rouge">0.0.0.0/0</code>, and the app decides by the list what goes into the tunnel.</li>
   <li>At the next hello the app adds the list and puts it in use. Together with the preset it gets the geo sources of the panel from the <a href="../panel/geo.html">Geo lists</a> page, so it has the <code class="language-plaintext highlighter-rouge">ag-</code> keys of the own database too.</li>
 </ol>

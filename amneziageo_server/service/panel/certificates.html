@@ -141,17 +141,22 @@
             <a href="/amneziageo_server/service/panel/routing.html">Routing</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/rules.html">Rules</a></li>
-              <li><a href="/amneziageo_server/service/panel/basic.html">Basic</a></li>
               <li><a href="/amneziageo_server/service/panel/test.html">Test</a></li>
-              <li><a href="/amneziageo_server/service/panel/channels.html">Channels</a></li>
-              <li><a href="/amneziageo_server/service/panel/geo.html">Geo lists</a></li>
-              <li><a href="/amneziageo_server/service/panel/dns.html">DNS</a></li>
+              <li><a href="/amneziageo_server/service/panel/channels.html">Linked servers</a></li>
+              <li><a href="/amneziageo_server/service/panel/balancers.html">Balancers</a></li>
+              <li><a href="/amneziageo_server/service/panel/dns.html">DNS service</a></li>
             </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.html">Proxies</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.html">Server</a></li>
+              <li><a href="/amneziageo_server/service/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/service/panel/geo.html">Geo data</a></li>
+              <li><a href="/amneziageo_server/service/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.html" aria-current="page">Certificates</a></li>
               <li><a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a></li>
               <li><a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a></li>
@@ -222,7 +227,7 @@
 
 <p>The “Certificates” tab sets the certificate under which the panel answers over HTTPS. With it the TCP services ports of the interfaces and the subscriptions on the port of the panel answer over TLS too. Without a certificate the panel answers in plain HTTP, and the services ports under a certificate the panel makes itself at the start.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/certificates.png" alt="Certificates tab: the domain of the certificate and the paths of the certificate and its key" width="1440" height="900" loading="lazy" /><figcaption>The panel without a certificate of its own.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/certificates.png" alt="Certificate settings and details" width="1440" height="900" loading="lazy" /></figure>
 
 <table>
   <thead>
@@ -300,6 +305,10 @@
     </tr>
   </tbody>
 </table>
+
+<h2 id="current-certificate">Current certificate</h2>
+
+<p>The card shows the subject, issuer, SAN entries, validity, key type, fingerprint and chain status. Public certificate and chain PEM exports are available. Private key export requires the appropriate permission and confirmation. Keep the key separate from public files.</p>
 
 
         <footer class="article-footer">

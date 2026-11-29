@@ -141,17 +141,22 @@
             <a href="/amneziageo_server/docker/panel/routing.html">Routing</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/rules.html">Rules</a></li>
-              <li><a href="/amneziageo_server/docker/panel/basic.html">Basic</a></li>
               <li><a href="/amneziageo_server/docker/panel/test.html">Test</a></li>
-              <li><a href="/amneziageo_server/docker/panel/channels.html">Channels</a></li>
-              <li><a href="/amneziageo_server/docker/panel/geo.html">Geo lists</a></li>
-              <li><a href="/amneziageo_server/docker/panel/dns.html">DNS</a></li>
+              <li><a href="/amneziageo_server/docker/panel/channels.html">Linked servers</a></li>
+              <li><a href="/amneziageo_server/docker/panel/balancers.html">Balancers</a></li>
+              <li><a href="/amneziageo_server/docker/panel/dns.html">DNS service</a></li>
             </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.html">Proxies</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.html">Server</a></li>
+              <li><a href="/amneziageo_server/docker/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/docker/panel/geo.html">Geo data</a></li>
+              <li><a href="/amneziageo_server/docker/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.html">Certificates</a></li>
               <li><a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a></li>
               <li><a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a></li>
@@ -221,7 +226,7 @@
 
 <p>“Overview” is the first page of the panel. It reads the host every two seconds and shows its state, the services of the server, the update of the panel and the backup.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/overview.png" alt="Overview page: the AmneziaWG module, services with their ports and Change links, CPU, memory, swap and disk cards, speed and connections" width="1440" height="900" loading="lazy" /><figcaption>The overview of a working server.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/overview.png" alt="Overview with reported service problems" width="1440" height="900" loading="lazy" /><figcaption>Service problems link to their settings.</figcaption></figure>
 
 <h2 id="page-header">Page header</h2>
 
@@ -280,77 +285,7 @@
 
 <h2 id="services">Services</h2>
 
-<p>The “Services” card lists what the server keeps for the clients and the ports of each service, with the mark “checked &lt;time&gt;”:</p>
-
-<ul>
-  <li>“Panel”: the TCP port the panel answers on;</li>
-  <li>“Subscriptions”: on their own port or “on the ports of the interfaces”, while subscriptions are on;</li>
-  <li>“Interface &lt;name&gt;” for each enabled interface, with the parts its TCP port serves: hello, speed, WebSocket, subscription;</li>
-  <li>“DNS”: the DNS server, while it runs;</li>
-  <li>“Certificate &lt;name&gt;” for each certificate file the panel and subscriptions answer under, with “until &lt;date&gt;”;</li>
-  <li>“Client updates”, while the serving of the client releases is on: a port of its own, the port of the panel or a service apart by its address.</li>
-</ul>
-
-<p>The “Change” link in a row leads to where the port and the settings of the service change: the panel - <a href="server.html">Server</a>, the subscriptions - <a href="subscriptions.html">Subscriptions</a>, an interface - <a href="interfaces.html">its page</a>, DNS - <a href="dns.html">DNS</a>, a certificate - <a href="certificates.html">Certificates</a>, the client updates - <a href="client-updates.html">Client updates</a>. A user who may change those settings sees it.</p>
-
-<p>A service that is down carries “Down since &lt;time&gt;: &lt;reason&gt;”:</p>
-
-<table>
-  <thead>
-    <tr>
-      <th>Reason</th>
-      <th>What it means</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>no host is set</td>
-      <td>the interface has no host, and the files of its clients carry no <code class="language-plaintext highlighter-rouge">Endpoint</code></td>
-    </tr>
-    <tr>
-      <td>the interface is not on the host</td>
-      <td>the interface is not up; with “the AmneziaWG module is not loaded” when the module is the reason, and the hint that item 18 <code class="language-plaintext highlighter-rouge">Check Status</code> of the <a href="../menu.html">menu</a> builds it</td>
-    </tr>
-    <tr>
-      <td>the host did not give the port</td>
-      <td>the TCP services port did not open, another program holds it</td>
-    </tr>
-    <tr>
-      <td>the firewall of the host keeps <code class="language-plaintext highlighter-rouge">&lt;port&gt;</code> closed</td>
-      <td>the firewall does not let in the UDP or TCP port, see <a href="interfaces.html#ports-in-the-firewall">Ports in the firewall</a></td>
-    </tr>
-    <tr>
-      <td>the WebSocket front does not run, fell over, does not listen</td>
-      <td>the WebSocket proxy of the interface does not work, fell over since the last check or does not listen on its port on the loopback</td>
-    </tr>
-    <tr>
-      <td>no interface hands them out</td>
-      <td>subscriptions are on the ports of the interfaces, and no port answers</td>
-    </tr>
-    <tr>
-      <td>no certificate is set, the file of the certificate does not read, the certificate ran out on &lt;date&gt;, is not issued for &lt;name&gt;, is signed by itself, the file lacks the certificate of &lt;name&gt; that issued it, the chain ends at a root the host does not trust, the chain ends at ISRG Root X2</td>
-      <td>in the “Subscriptions” line: the subscriptions are off, see <a href="certificates.html#a-certificate-not-every-client-takes">A certificate not every client takes</a>; in the line of a certificate: the same about its chain</td>
-    </tr>
-    <tr>
-      <td>the DNS server does not run, the way out of the DNS server is broken</td>
-      <td>the DNS server did not come up or no upstream server answers</td>
-    </tr>
-    <tr>
-      <td>The file does not read, Ran out on &lt;date&gt;</td>
-      <td>the certificate file does not read or the certificate has run out</td>
-    </tr>
-    <tr>
-      <td>the directory of the releases does not read or write, the update service does not answer</td>
-      <td>the panel cannot reach the directory of the releases of “Own”, or the service apart did not answer the latest check, see <a href="client-updates.html">Client updates</a></td>
-    </tr>
-    <tr>
-      <td>Runs out in N d.</td>
-      <td>the certificate runs out in less than 14 days; the service works, this is a warning</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>The check runs five seconds after the server starts and every 30 seconds after that; the firewall is read no more often than once in five minutes, and at once for a new port. A firewall outside the host, at the hoster, is not visible to the panel. While at least one service is down, the header of every page says “Services down: N” and leads here. The log of the panel gets the lines <code class="language-plaintext highlighter-rouge">the service &lt;name&gt; is down: &lt;reasons&gt;</code> and <code class="language-plaintext highlighter-rouge">the service &lt;name&gt; works again</code>, and a line for the console menu, like <code class="language-plaintext highlighter-rouge">all 3 work</code>, lies in the <code class="language-plaintext highlighter-rouge">services</code> file next to the database and shows in the status under the <a href="../menu.html">menu</a>.</p>
+<p><strong>Overview</strong> shows reported service problems with their reason and a link to the relevant settings. The full list of ports, check times and status is under <a href="services.html">Settings → Server and services → Services</a>.</p>
 
 <h2 id="updates">Updates</h2>
 

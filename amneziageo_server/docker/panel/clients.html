@@ -141,17 +141,22 @@
             <a href="/amneziageo_server/docker/panel/routing.html">Routing</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/rules.html">Rules</a></li>
-              <li><a href="/amneziageo_server/docker/panel/basic.html">Basic</a></li>
               <li><a href="/amneziageo_server/docker/panel/test.html">Test</a></li>
-              <li><a href="/amneziageo_server/docker/panel/channels.html">Channels</a></li>
-              <li><a href="/amneziageo_server/docker/panel/geo.html">Geo lists</a></li>
-              <li><a href="/amneziageo_server/docker/panel/dns.html">DNS</a></li>
+              <li><a href="/amneziageo_server/docker/panel/channels.html">Linked servers</a></li>
+              <li><a href="/amneziageo_server/docker/panel/balancers.html">Balancers</a></li>
+              <li><a href="/amneziageo_server/docker/panel/dns.html">DNS service</a></li>
             </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.html">Proxies</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.html">Server</a></li>
+              <li><a href="/amneziageo_server/docker/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/docker/panel/geo.html">Geo data</a></li>
+              <li><a href="/amneziageo_server/docker/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.html">Certificates</a></li>
               <li><a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a></li>
               <li><a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a></li>
@@ -261,7 +266,7 @@
     </tr>
     <tr>
       <td>Traffic</td>
-      <td>of today; with a limit, how much of the limit is used</td>
+      <td>cumulative traffic, or quota usage when a quota applies. Click to switch</td>
     </tr>
     <tr>
       <td>Last online</td>
@@ -269,7 +274,7 @@
     </tr>
     <tr>
       <td>Actions</td>
-      <td>the row menu: “Export”, “Settings”</td>
+      <td>the row menu: “Info”, “Export”, “Settings”</td>
     </tr>
   </tbody>
 </table>
@@ -280,7 +285,13 @@
 
 <h2 id="client">Client</h2>
 
-<p>The page of a client carries two tabs: “Export” and “Settings” (the second one for a role with the “Manage clients” permission).</p>
+<p>The client page offers <strong>Info</strong>, <strong>Export</strong> and <strong>Settings</strong>, depending on the role.</p>
+
+<h3 id="client-information">Client information</h3>
+
+<p><strong>Info</strong> shows the latest handshake and observed activity, traffic, limits, effective configuration and statistics when the connection log is enabled. The panel does not track session start. Resetting cumulative traffic requires confirmation and preserves quota usage and daily history.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/client-info.png" alt="Client connection, traffic and limits" width="1440" height="900" loading="lazy" /></figure>
 
 <h3 id="export">Export</h3>
 
@@ -290,7 +301,7 @@
 
 <p>The file carries the private key of the client, its addresses, name servers, the packet size and the obfuscation of the interface, and under <code class="language-plaintext highlighter-rouge">[Peer]</code> the public key of the interface, the preshared key, <code class="language-plaintext highlighter-rouge">AllowedIPs</code>, <code class="language-plaintext highlighter-rouge">Endpoint</code> with the host of the interface and keepalive. A client with a template takes <code class="language-plaintext highlighter-rouge">AllowedIPs</code>, name servers, the packet size and keepalive from the template. An interface without a host gives a file without the <code class="language-plaintext highlighter-rouge">Endpoint</code> line, and such a client has nowhere to connect. Which name servers the <code class="language-plaintext highlighter-rouge">DNS</code> line names is picked by the “DNS” field; when it is the DNS server of the panel, the line carries the address of the interface of the client, and <code class="language-plaintext highlighter-rouge">AllowedIPs</code> carries this address too when the ranges leave it out, see <a href="dns.html#name-servers-in-the-file">Name servers in the file</a>. A client of a template with <a href="templates.html#route-by-name">Route by name</a> gets the DNS server of the panel as its only name server and <code class="language-plaintext highlighter-rouge">198.19.0.0/16</code> in <code class="language-plaintext highlighter-rouge">AllowedIPs</code>.</p>
 
-<p>The name of the configuration in the file, the link and the subscription is built from the name template on the <a href="server.html#config-name-template">Server</a> tab, <code class="language-plaintext highlighter-rouge">{HOST}-{INTERFACE}-{CLIENT}</code> by default.</p>
+<p>The name of the configuration in the file, the link and the subscription is built from the name template under <a href="names.html">Name templates</a>, <code class="language-plaintext highlighter-rouge">{HOST}-{INTERFACE}-{CLIENT}</code> by default.</p>
 
 <h3 id="settings">Settings</h3>
 
@@ -351,13 +362,15 @@
       <td>whether to send the app the signal to take the tunnel down when the client is disabled, yes by default</td>
     </tr>
     <tr>
-      <td>Daily limit, GB</td>
-      <td>how much the client may move in a day both ways; empty means no limit</td>
+      <td>Limits</td>
+      <td>Inherited from the template. Set per-direction rates or a quota with a period and an action when used up.</td>
     </tr>
   </tbody>
 </table>
 
 <figure class="shot"><img src="/amneziageo_server/assets/img/en/client-settings.png" alt="Settings tab of a client: enabled, interface, name, preshared key, address, note, template, DNS and the line on the name servers of the file" width="1440" height="900" loading="lazy" /><figcaption>A client with a template.</figcaption></figure>
+
+<p>To move a client, open Settings and select another interface. Review the allocated addresses and save. The client ID and subscription URL stay the same. The connection uses the destination interface settings after the client receives its updated configuration.</p>
 
 <h3 id="routing">Routing</h3>
 
@@ -375,7 +388,7 @@
 
 <p>The panel reads the counters of each peer every two seconds: the growth of a counter is the traffic of the client, the growth in two seconds is its speed. The traffic of the day is written to the database every 30 seconds and when the panel stops, together with the last readings, so what the peers moved while the panel was not running is counted when it comes back. A day is a day by the clock of the host: at midnight of its time zone the traffic of every client starts from zero.</p>
 
-<p>“Daily limit” is the most a client moves in a day both ways together. When the traffic of the day reaches it, the panel takes the peer off the interface and out of the interface file, and the list writes “today’s limit is used up”. At midnight, and also when the limit is raised or removed, the peer comes back. The counters are read every two seconds, so a client at full speed goes over the limit by what it managed in that time.</p>
+<p>Clients inherit limits from the template and can override them. Set separate rates per direction, a combined upload and download quota, and a daily, weekly or monthly UTC period. The selected action blocks traffic or reduces its rate when the quota is reached. Quota usage and cumulative traffic have separate reset actions.</p>
 
 <p>A client is “online” when its peer sent something, keepalive included, within the “Client online for” time of its interface (60 seconds by default), or, if the panel cannot read the interfaces, when its handshake is younger than three minutes.</p>
 

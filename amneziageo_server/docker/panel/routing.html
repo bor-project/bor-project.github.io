@@ -141,17 +141,22 @@
             <a href="/amneziageo_server/docker/panel/routing.html" aria-current="page">Routing</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/rules.html">Rules</a></li>
-              <li><a href="/amneziageo_server/docker/panel/basic.html">Basic</a></li>
               <li><a href="/amneziageo_server/docker/panel/test.html">Test</a></li>
-              <li><a href="/amneziageo_server/docker/panel/channels.html">Channels</a></li>
-              <li><a href="/amneziageo_server/docker/panel/geo.html">Geo lists</a></li>
-              <li><a href="/amneziageo_server/docker/panel/dns.html">DNS</a></li>
+              <li><a href="/amneziageo_server/docker/panel/channels.html">Linked servers</a></li>
+              <li><a href="/amneziageo_server/docker/panel/balancers.html">Balancers</a></li>
+              <li><a href="/amneziageo_server/docker/panel/dns.html">DNS service</a></li>
             </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.html">Proxies</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.html">Server</a></li>
+              <li><a href="/amneziageo_server/docker/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/docker/panel/geo.html">Geo data</a></li>
+              <li><a href="/amneziageo_server/docker/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.html">Certificates</a></li>
               <li><a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a></li>
               <li><a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a></li>
@@ -219,7 +224,7 @@
 
         <h1 id="routing">Routing</h1>
 
-<p>Routing decides where the traffic of the clients goes after the server: through a channel (a tunnel to another server), directly through the host, or into a block. The kernel decides, by nftables rules the panel assembles from its settings; the DNS server of the panel turns domain names into addresses.</p>
+<p>Server routing determines how the server handles VPN client traffic. <a href="presets.html">Client routing presets</a> configure routing on the device.</p>
 
 <ul class="topic-list">
   <li>
@@ -227,41 +232,33 @@
     <span>Conditions and directions of traffic: through a channel, direct or blocked.</span>
   </li>
   <li>
-    <a href="/amneziageo_server/docker/panel/basic.html">Basic</a>
-    <span>Block and direct lists ahead of the rules.</span>
-  </li>
-  <li>
     <a href="/amneziageo_server/docker/panel/test.html">Test</a>
     <span>Checking the route of a connection by name, port and client.</span>
   </li>
   <li>
-    <a href="/amneziageo_server/docker/panel/channels.html">Channels</a>
+    <a href="/amneziageo_server/docker/panel/channels.html">Linked servers</a>
     <span>Outbound connections through the host or a tunnel to another server, and their groups.</span>
   </li>
   <li>
-    <a href="/amneziageo_server/docker/panel/geo.html">Geo lists</a>
-    <span>Geo databases of countries and site categories for rules and templates.</span>
+    <a href="/amneziageo_server/docker/panel/balancers.html">Balancers</a>
+    <span>Balancers</span>
   </li>
   <li>
-    <a href="/amneziageo_server/docker/panel/dns.html">DNS</a>
+    <a href="/amneziageo_server/docker/panel/dns.html">DNS service</a>
     <span>The DNS server for the clients: upstream servers, query channel, cache, interception, stand-in addresses.</span>
   </li>
 </ul>
 
-<h2 id="how-it-works">How it works</h2>
+<ol>
+  <li>To use another VPN server, add its configuration under <a href="channels.html">Linked servers</a>.</li>
+  <li>To choose among multiple exits, create a <a href="balancers.html">balancer</a>.</li>
+  <li>In the first tab, add a <a href="rules.html">rule</a>. Select its destinations, filters, route and DNS. Put specific conditions above broader ones.</li>
+  <li>Use the <a href="test.html">route tester</a> to check the result for a new connection.</li>
+</ol>
 
-<ul>
-  <li><strong>Rules</strong> are read top down, and the first that fits applies. A rule compares the first packet of a new connection: where it goes (geo keys, domains, addresses), where it comes from (clients, interfaces), ports and protocol. A “Through a channel” rule puts the mark of the channel on the connection, and the connection keeps this path while it lives, even if the rules change later.</li>
-  <li><strong>Basic lists</strong> stand before the rules: “Block” drops, “Direct” lets out through the host without a mark.</li>
-  <li><strong>Channels</strong> are the ways out: the host itself, an AmneziaWG tunnel to another server or the same tunnel inside WebSocket; each channel carries its own mark and routing table. A group of channels under one name hands out the traffic by priority, round robin or per client, and a rule names a group the same way as a channel.</li>
-  <li><strong>Geo lists</strong> are the <code class="language-plaintext highlighter-rouge">geoip.dat</code> and <code class="language-plaintext highlighter-rouge">geosite.dat</code> databases from which rules and templates take the ranges of countries and the domains of categories.</li>
-  <li><strong>DNS</strong>: the DNS server of the panel answers the clients for names, asks upstream servers over HTTPS and puts the addresses it sees into the sets of the rules that compare by name; without it a rule by domain works only by the addresses the DNS server asked for itself.</li>
-  <li><strong>Test</strong> tells what the rules will do with a connection to a name or an address from a given client.</li>
-</ul>
+<p>The first enabled matching row sets the route. The pinned <strong>Default</strong> rule handles the remaining traffic. A fresh installation uses the host route and host DNS for this rule.</p>
 
-<p>Traffic that fits no rule goes the way the host itself would send it. An answer that comes back through a channel carries no mark, and the host finds the client in its own tables. Rules need interfaces: without an interface the traffic comes to, there is nothing to mark.</p>
-
-<p>Routing rules, channels, groups, geo sources and the DNS server are changed by a role with the “Manage routing” permission; any role reads them. The rule set as the host holds it is printed by item 23 of the console menu, sub-item 12.</p>
+<p>The <a href="dns.html">DNS service</a> configures client queries and caching. DNS for particular domains is configured in the rules. Open <a href="proxies.html">Proxies</a> from the sidebar. Geo data for rules and client presets is under <strong>Settings → Data and templates → Geo data</strong>.</p>
 
 
         <footer class="article-footer">

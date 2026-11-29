@@ -132,17 +132,22 @@
             <a href="/amneziageo_server/docker/panel/routing.ru.html">Маршрутизация</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/rules.ru.html">Правила</a></li>
-              <li><a href="/amneziageo_server/docker/panel/basic.ru.html">Базовые</a></li>
               <li><a href="/amneziageo_server/docker/panel/test.ru.html">Проверка</a></li>
-              <li><a href="/amneziageo_server/docker/panel/channels.ru.html">Каналы</a></li>
-              <li><a href="/amneziageo_server/docker/panel/geo.ru.html">Списки Geo</a></li>
-              <li><a href="/amneziageo_server/docker/panel/dns.ru.html">DNS</a></li>
+              <li><a href="/amneziageo_server/docker/panel/channels.ru.html">Связанные серверы</a></li>
+              <li><a href="/amneziageo_server/docker/panel/balancers.ru.html">Балансировщики</a></li>
+              <li><a href="/amneziageo_server/docker/panel/dns.ru.html">DNS-сервис</a></li>
             </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.ru.html">Прокси</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.ru.html" aria-current="page">Настройки</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.ru.html">Сервер</a></li>
+              <li><a href="/amneziageo_server/docker/panel/services.ru.html">Службы</a></li>
+              <li><a href="/amneziageo_server/docker/panel/geo.ru.html">Геоданные</a></li>
+              <li><a href="/amneziageo_server/docker/panel/names.ru.html">Шаблоны имён</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.ru.html">Сертификаты</a></li>
               <li><a href="/amneziageo_server/docker/panel/subscriptions.ru.html">Подписки</a></li>
               <li><a href="/amneziageo_server/docker/panel/client-updates.ru.html">Обновления клиентов</a></li>
@@ -210,12 +215,31 @@
 
         <h1 id="настройки">Настройки</h1>
 
-<p>Раздел «Настройки» виден роли с правом «Управление доступом». Он собирает то, что относится к самой панели и к доступу в неё.</p>
+<p>Откройте «Настройки» в боковом меню. Разделы доступны по правам роли. Хлебные крошки возвращают на уровень выше.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/settings.png" alt="Четыре группы настроек панели" width="1440" height="900" loading="lazy" /><figcaption>Каталог настроек.</figcaption></figure>
+
+<ul>
+  <li>«Сервер и службы» содержит параметры сервера, службы, сертификаты и диагностику.</li>
+  <li>«Доступ к панели» содержит пользователей и роли. Действие «Изменить пароль» находится в карточке пользователя.</li>
+  <li>«Данные и шаблоны» содержит геоданные и шаблоны имён конфигураций и прокси.</li>
+  <li>«Подписки и обновления» содержит подписки, период обновления сведений о связанных серверах и обновления приложений.</li>
+</ul>
 
 <ul class="topic-list">
   <li>
     <a href="/amneziageo_server/docker/panel/server.ru.html">Сервер</a>
     <span>Адрес, порт, путь и язык панели, шаблон имени конфигурации, предварительные версии.</span>
+  </li>
+  <li>
+    <a href="/amneziageo_server/docker/panel/services.ru.html">Службы</a>
+  </li>
+  <li>
+    <a href="/amneziageo_server/docker/panel/geo.ru.html">Геоданные</a>
+    <span>Гео-базы стран и категорий сайтов для правил и шаблонов.</span>
+  </li>
+  <li>
+    <a href="/amneziageo_server/docker/panel/names.ru.html">Шаблоны имён</a>
   </li>
   <li>
     <a href="/amneziageo_server/docker/panel/certificates.ru.html">Сертификаты</a>
@@ -239,9 +263,7 @@
   </li>
 </ul>
 
-<p>Вкладки «Сервер» и «Сертификаты» записывают настройки по «Сохранить», а в силу они вступают после «Перезапустить» - кнопки в шапке, которая появляется, пока сохранённые настройки ждут; язык, шаблон имени конфигурации и предварительные версии действуют сразу. «Подписки» и «Обновления клиентов» вступают в силу без перезапуска; вкладку «Обновления клиентов» видит роль, у которой есть и право «Обновления клиентов». «Отмена» сбрасывает несохранённое, а правка, которую не сохранили, остаётся, пока открываются другие страницы.</p>
-
-<p>То же из консоли делают пункты 10-14 <a href="../menu.ru.html">меню</a> и команды <code class="language-plaintext highlighter-rouge">panel</code>, <code class="language-plaintext highlighter-rouge">subscriptions</code>, <code class="language-plaintext highlighter-rouge">user</code>, <code class="language-plaintext highlighter-rouge">role</code> и <code class="language-plaintext highlighter-rouge">token</code> <a href="../cli.ru.html">утилиты</a>.</p>
+<p>Изменение адреса, порта или пути панели и загружаемого сертификата требует перезапуска. «Сохранить» применяет подписки и клиентские обновления без перезапуска.</p>
 
 
         <footer class="article-footer">

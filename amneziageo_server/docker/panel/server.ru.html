@@ -132,17 +132,22 @@
             <a href="/amneziageo_server/docker/panel/routing.ru.html">Маршрутизация</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/rules.ru.html">Правила</a></li>
-              <li><a href="/amneziageo_server/docker/panel/basic.ru.html">Базовые</a></li>
               <li><a href="/amneziageo_server/docker/panel/test.ru.html">Проверка</a></li>
-              <li><a href="/amneziageo_server/docker/panel/channels.ru.html">Каналы</a></li>
-              <li><a href="/amneziageo_server/docker/panel/geo.ru.html">Списки Geo</a></li>
-              <li><a href="/amneziageo_server/docker/panel/dns.ru.html">DNS</a></li>
+              <li><a href="/amneziageo_server/docker/panel/channels.ru.html">Связанные серверы</a></li>
+              <li><a href="/amneziageo_server/docker/panel/balancers.ru.html">Балансировщики</a></li>
+              <li><a href="/amneziageo_server/docker/panel/dns.ru.html">DNS-сервис</a></li>
             </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.ru.html">Прокси</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.ru.html">Настройки</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.ru.html" aria-current="page">Сервер</a></li>
+              <li><a href="/amneziageo_server/docker/panel/services.ru.html">Службы</a></li>
+              <li><a href="/amneziageo_server/docker/panel/geo.ru.html">Геоданные</a></li>
+              <li><a href="/amneziageo_server/docker/panel/names.ru.html">Шаблоны имён</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.ru.html">Сертификаты</a></li>
               <li><a href="/amneziageo_server/docker/panel/subscriptions.ru.html">Подписки</a></li>
               <li><a href="/amneziageo_server/docker/panel/client-updates.ru.html">Обновления клиентов</a></li>
@@ -211,7 +216,7 @@
 
         <h1 id="сервер">Сервер</h1>
 
-<p>Вкладка «Сервер» задаёт, где отвечает панель, и несколько настроек панели целиком. Адрес, порт и путь вступают в силу после «Перезапустить», язык, шаблон имени и предварительные версии - сразу.</p>
+<p>Вкладка «Сервер» задаёт, где отвечает панель, и несколько настроек панели целиком. Адрес, порт и путь вступают в силу после «Перезапустить», язык и предварительные версии действуют сразу.</p>
 
 <h2 id="панель">Панель</h2>
 
@@ -244,17 +249,13 @@
       <td>язык, на котором открывается панель, пока браузер не выбрал свой</td>
     </tr>
     <tr>
-      <td>Шаблон имени конфигурации</td>
-      <td>имя, под которым конфигурация клиента идёт в файле, ссылке и подписке, см. ниже</td>
-    </tr>
-    <tr>
       <td>Получать предварительные версии</td>
       <td>предлагать ли предварительные выпуски панели; панель пересматривает релизы сразу после сохранения, см. <a href="overview.ru.html#обновление">Обновление</a></td>
     </tr>
   </tbody>
 </table>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/ru/server.png" alt="Вкладка «Сервер»: адреса и домены, порт, путь, язык, шаблон имени конфигурации с примером, предварительные версии" width="1440" height="900" loading="lazy" /><figcaption>Вкладка «Сервер» настроек.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/server.png" alt="Адрес и порт панели, путь и язык" width="1440" height="900" loading="lazy" /></figure>
 
 <p>После перезапуска, который перевёз панель, страница сама переходит на новый адрес: на новый путь на том же адресе, а на новый порт и схему тоже, если страница открыта на порту, который слушает панель.</p>
 
@@ -269,6 +270,8 @@
 <p>За обратным прокси панель читает <code class="language-plaintext highlighter-rouge">X-Forwarded-Host</code>, <code class="language-plaintext highlighter-rouge">X-Forwarded-Proto</code> и <code class="language-plaintext highlighter-rouge">X-Forwarded-For</code> только от адресов из <code class="language-plaintext highlighter-rouge">Web__Proxies__&lt;n&gt;</code>; так подписка клиента несёт имя, по которому клиенты достают сервер, а не внутренний адрес. Имя, названное в панели, сильнее: подписка берёт свой домен, потом домен панели и только потом хост запроса.</p>
 
 <h2 id="шаблон-имени-конфигурации">Шаблон имени конфигурации</h2>
+
+<p>Шаблоны редактируются в <a href="names.ru.html">Настройки → Данные и шаблоны → Шаблоны имён</a>.</p>
 
 <p>Имя конфигурации в файле, ссылке <code class="language-plaintext highlighter-rouge">vpn://</code> и подписке собирается по шаблону, <code class="language-plaintext highlighter-rouge">{HOST}-{INTERFACE}-{CLIENT}</code>, пока не задан другой. Шаблон - текст с подстановками в фигурных скобках, в любом регистре:</p>
 

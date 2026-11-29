@@ -118,6 +118,9 @@
           </li>
           <li>
             <a href="/amneziageo/android/menu/configurations.ru.html">Конфигурации</a>
+            <ul>
+              <li><a href="/amneziageo/android/menu/proxies.ru.html">Прокси</a></li>
+            </ul>
           </li>
           <li>
             <a href="/amneziageo/android/menu/routing.ru.html">Маршрутизация</a>
@@ -143,7 +146,7 @@
             <a href="/amneziageo/android/recipes/browser.ru.html">Браузер через VPN</a>
           </li>
           <li>
-            <a href="/amneziageo/android/recipes/discord-udp.ru.html">Discord там, где режут UDP</a>
+            <a href="/amneziageo/android/recipes/discord-udp.ru.html">Текст и голос Discord через VPN</a>
           </li>
           <li>
             <a href="/amneziageo/android/recipes/remote-network.ru.html">Доступ в удалённую сеть</a>
@@ -179,7 +182,7 @@
 
 <p>Нужен Android 7.0 или новее.</p>
 
-<p>Скачайте <code class="language-plaintext highlighter-rouge">AmneziaGeo-&lt;версия&gt;-android.apk</code> со страницы <a href="https://github.com/bor-project/amneziageo/releases">Releases</a> или втрое меньший APK под свой процессор (большинству телефонов подходит <code class="language-plaintext highlighter-rouge">-android-arm64.apk</code>) и разрешите установку из этого источника, когда система спросит.</p>
+<p>Скачайте APK под поддерживаемую архитектуру со страницы <a href="https://github.com/bor-project/amneziageo/releases">Releases</a>: <code class="language-plaintext highlighter-rouge">AmneziaGeo-&lt;версия&gt;-android-arm64.apk</code> для ARM64 либо <code class="language-plaintext highlighter-rouge">AmneziaGeo-&lt;версия&gt;-android-arm.apk</code> для 32-битного ARM. Универсальный APK и release-сборки x86/x86_64 больше не публикуются. Разрешите установку из этого источника, когда система спросит.</p>
 
 <p>Дальше - <a href="/amneziageo/android/first-config.ru.html">первая конфигурация</a>.</p>
 
@@ -188,6 +191,8 @@
 <p>На телевизоре ставится тот же APK; разница в том, как его туда доставить. Скопируйте файл на флешку и откройте файловым менеджером телевизора, либо поставьте с компьютера: включите на телевизоре отладку по сети в настройках для разработчиков и выполните <code class="language-plaintext highlighter-rouge">adb install AmneziaGeo-&lt;версия&gt;-android-arm64.apk</code>. Разрешение на установку из этого источника телевизор спросит так же, как телефон. Приложение появляется среди остальных на главном экране Android TV; по нему ходит пульт: стрелки переводят выделение, «OK» нажимает.</p>
 
 <h2 id="обновление">Обновление</h2>
+
+<p>Устанавливайте новую версию поверх существующей с той же подписью: конфигурации сохраняются. При установке через adb используйте <code class="language-plaintext highlighter-rouge">adb install -r &lt;APK&gt;</code>. Если Android сообщает о несовместимой подписи, выберите APK того же канала подписи; удаление приложения стирает его данные.</p>
 
 <p>Обновления приложение проверяет само, скачивает APK под свой процессор и ставит его с вашего согласия. Кнопки - в разделе <a href="/amneziageo/android/menu/general.ru.html#обновление">Общие</a>. Новые версии приходят с GitHub или с сервера обновлений, который выбран в <a href="/amneziageo/android/menu/connections.ru.html#сервер-обновлений">«Подключениях»</a>.</p>
 

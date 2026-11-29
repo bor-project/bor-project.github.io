@@ -132,17 +132,22 @@
             <a href="/amneziageo_server/service/panel/routing.ru.html">Маршрутизация</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/rules.ru.html">Правила</a></li>
-              <li><a href="/amneziageo_server/service/panel/basic.ru.html">Базовые</a></li>
               <li><a href="/amneziageo_server/service/panel/test.ru.html">Проверка</a></li>
-              <li><a href="/amneziageo_server/service/panel/channels.ru.html">Каналы</a></li>
-              <li><a href="/amneziageo_server/service/panel/geo.ru.html">Списки Geo</a></li>
-              <li><a href="/amneziageo_server/service/panel/dns.ru.html">DNS</a></li>
+              <li><a href="/amneziageo_server/service/panel/channels.ru.html">Связанные серверы</a></li>
+              <li><a href="/amneziageo_server/service/panel/balancers.ru.html">Балансировщики</a></li>
+              <li><a href="/amneziageo_server/service/panel/dns.ru.html">DNS-сервис</a></li>
             </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.ru.html">Прокси</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.ru.html">Настройки</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.ru.html">Сервер</a></li>
+              <li><a href="/amneziageo_server/service/panel/services.ru.html">Службы</a></li>
+              <li><a href="/amneziageo_server/service/panel/geo.ru.html">Геоданные</a></li>
+              <li><a href="/amneziageo_server/service/panel/names.ru.html">Шаблоны имён</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.ru.html">Сертификаты</a></li>
               <li><a href="/amneziageo_server/service/panel/subscriptions.ru.html">Подписки</a></li>
               <li><a href="/amneziageo_server/service/panel/client-updates.ru.html">Обновления клиентов</a></li>
@@ -212,7 +217,7 @@
 
 <p>«Обзор» - первая страница панели. Она читает хост каждые две секунды и показывает его состояние, службы сервера, обновление панели и резервную копию.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/ru/overview.png" alt="Страница «Обзор»: модуль AmneziaWG, службы с портами и ссылками «Изменить», карточки процессора, памяти, подкачки и диска, скорость и соединения" width="1440" height="900" loading="lazy" /><figcaption>Обзор работающего сервера.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/overview.png" alt="Обзор со списком проблем служб" width="1440" height="900" loading="lazy" /><figcaption>Проблемы служб ведут к настройкам.</figcaption></figure>
 
 <h2 id="шапка-страницы">Шапка страницы</h2>
 
@@ -271,77 +276,7 @@
 
 <h2 id="службы">Службы</h2>
 
-<p>Карточка «Службы» перечисляет, что сервер держит для клиентов, и порты каждой службы, с отметкой «проверено &lt;время&gt;»:</p>
-
-<ul>
-  <li>«Панель» - TCP-порт, на котором отвечает панель;</li>
-  <li>«Подписки» - на своём порту или «на портах интерфейсов», пока подписки включены;</li>
-  <li>«Интерфейс &lt;имя&gt;» для каждого включённого интерфейса, с частями, которые отдаёт его TCP-порт: hello, скорость, WebSocket, подписка;</li>
-  <li>«DNS» - DNS-сервер, пока он работает;</li>
-  <li>«Сертификат &lt;имя&gt;» для каждого файла сертификата, под которым отвечают панель и подписки, с «до &lt;дата&gt;»;</li>
-  <li>«Обновления клиентов» - пока раздача выпусков клиента включена: свой порт, порт панели или отдельный сервис по адресу.</li>
-</ul>
-
-<p>Ссылка «Изменить» в строке ведёт туда, где меняются порт и настройки службы: панель - <a href="server.ru.html">Сервер</a>, подписки - <a href="subscriptions.ru.html">Подписки</a>, интерфейс - <a href="interfaces.ru.html">его страница</a>, DNS - <a href="dns.ru.html">DNS</a>, сертификат - <a href="certificates.ru.html">Сертификаты</a>, обновления клиентов - <a href="client-updates.ru.html">Обновления клиентов</a>. Её видит пользователь, которому эти настройки можно менять.</p>
-
-<p>У неработающей службы стоит «Не работает с &lt;время&gt;: &lt;причина&gt;»:</p>
-
-<table>
-  <thead>
-    <tr>
-      <th>Причина</th>
-      <th>Что значит</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>не задан хост</td>
-      <td>у интерфейса нет хоста, и файлы его клиентов не несут <code class="language-plaintext highlighter-rouge">Endpoint</code></td>
-    </tr>
-    <tr>
-      <td>интерфейса нет на хосте</td>
-      <td>интерфейс не поднят; с «модуль AmneziaWG не загружен», когда причина в модуле, и подсказкой, что его соберёт пункт 18 <code class="language-plaintext highlighter-rouge">Check Status</code> <a href="../menu.ru.html">меню</a></td>
-    </tr>
-    <tr>
-      <td>хост не дал порт</td>
-      <td>TCP-порт сервисов не открылся, его держит другая программа</td>
-    </tr>
-    <tr>
-      <td>файрвол хоста держит <code class="language-plaintext highlighter-rouge">&lt;порт&gt;</code> закрытым</td>
-      <td>брандмауэр не пускает UDP- или TCP-порт, см. <a href="interfaces.ru.html#порты-в-брандмауэре">Порты в брандмауэре</a></td>
-    </tr>
-    <tr>
-      <td>фронт WebSocket не запущен, падал, не слушает</td>
-      <td>WebSocket-прокси интерфейса не работает, падал с прошлой проверки или не слушает свой порт на петле</td>
-    </tr>
-    <tr>
-      <td>их не отдаёт ни один интерфейс</td>
-      <td>подписки на портах интерфейсов, а ни один порт не отвечает</td>
-    </tr>
-    <tr>
-      <td>сертификат не задан, файл сертификата не читается, сертификат истёк &lt;дата&gt;, выдан не на &lt;имя&gt;, подписан сам собой, в файле нет сертификата &lt;имя&gt;, который его выдал, цепочка идёт к корню, которому хост не доверяет, цепочка до ISRG Root X2</td>
-      <td>в строке «Подписки»: подписки выключены, см. <a href="certificates.ru.html#сертификат-который-берут-не-все-клиенты">Сертификат, который берут не все клиенты</a>; в строке сертификата - то же о его цепочке</td>
-    </tr>
-    <tr>
-      <td>DNS-сервер не запущен, выход DNS-сервера не работает</td>
-      <td>DNS-сервер не поднялся или ни один внешний сервер не отвечает</td>
-    </tr>
-    <tr>
-      <td>Файл не читается, Истёк &lt;дата&gt;</td>
-      <td>файл сертификата не читается или сертификат кончился</td>
-    </tr>
-    <tr>
-      <td>директория выпусков не читается или не пишется, сервис обновлений не отвечает</td>
-      <td>директория выпусков «Своего» недоступна панели или отдельный сервис по адресу не ответил на последнюю проверку, см. <a href="client-updates.ru.html">Обновления клиентов</a></td>
-    </tr>
-    <tr>
-      <td>Истекает через N дн.</td>
-      <td>сертификат кончается раньше чем через 14 дней; служба работает, это предупреждение</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>Проверка идёт через пять секунд после старта сервера и дальше каждые 30 секунд; брандмауэр читается не чаще раза в пять минут и сразу для нового порта. Брандмауэр вне хоста, у хостера, панели не виден. Пока хоть одна служба не работает, шапка каждой страницы пишет «Не работают службы: N» и ведёт сюда. Журнал панели получает строки <code class="language-plaintext highlighter-rouge">the service &lt;имя&gt; is down: &lt;причины&gt;</code> и <code class="language-plaintext highlighter-rouge">the service &lt;имя&gt; works again</code>, а строка для консольного меню, вроде <code class="language-plaintext highlighter-rouge">all 3 work</code>, лежит в файле <code class="language-plaintext highlighter-rouge">services</code> рядом с базой и видна в состоянии под <a href="../menu.ru.html">меню</a>.</p>
+<p>В «Обзоре» отображаются проблемы служб с указанием причины и переходом к настройкам. Полный список с портами, временем проверки и состоянием находится в <a href="services.ru.html">Настройки → Сервер и службы → Службы</a>.</p>
 
 <h2 id="обновление">Обновление</h2>
 

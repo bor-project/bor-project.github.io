@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Discord where UDP is blocked · Linux · AmneziaGeo</title>
+    <title>Discord text and voice through VPN · Linux · AmneziaGeo</title>
     <meta name="description" content="Discord text and voice through the tunnel, everything else direct">
     <link rel="canonical" href="https://bor-project.github.io/amneziageo/linux/recipes/discord-udp.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AmneziaGeo">
-    <meta property="og:title" content="Discord where UDP is blocked · Linux · AmneziaGeo">
+    <meta property="og:title" content="Discord text and voice through VPN · Linux · AmneziaGeo">
     <meta property="og:description" content="Discord text and voice through the tunnel, everything else direct">
     <meta property="og:url" content="https://bor-project.github.io/amneziageo/linux/recipes/discord-udp.html">
     <meta property="og:locale" content="en_US">
@@ -127,6 +127,9 @@
           </li>
           <li>
             <a href="/amneziageo/linux/menu/configurations.html">Configurations</a>
+            <ul>
+              <li><a href="/amneziageo/linux/menu/proxies.html">Proxies</a></li>
+            </ul>
           </li>
           <li>
             <a href="/amneziageo/linux/menu/routing.html">Routing</a>
@@ -152,7 +155,7 @@
             <a href="/amneziageo/linux/recipes/browser.html">Browser through the VPN</a>
           </li>
           <li>
-            <a href="/amneziageo/linux/recipes/discord-udp.html" aria-current="page">Discord where UDP is blocked</a>
+            <a href="/amneziageo/linux/recipes/discord-udp.html" aria-current="page">Discord text and voice through VPN</a>
           </li>
           <li>
             <a href="/amneziageo/linux/recipes/remote-network.html">Access to a remote network</a>
@@ -188,7 +191,9 @@
   </ol>
 </nav>
 
-        <h1 id="discord-where-udp-is-blocked">Discord where UDP is blocked</h1>
+        <p><a id="discord-where-udp-is-blocked"></a></p>
+
+<h1 id="discord-text-and-voice-through-vpn">Discord text and voice through VPN</h1>
 
 <p>The simplest way is the ready template: a new list, the “Unavailable sites” template. It already holds <code class="language-plaintext highlighter-rouge">geosite:discord</code> - the domains of Discord - and <code class="language-plaintext highlighter-rouge">geoip:ag-discord-voice</code> - the networks of its voice servers from the project’s own database. For voice whose addresses are not in the database to go into the tunnel too, turn “All UDP through the tunnel” on in the list, as in step 3 below.</p>
 
@@ -201,7 +206,7 @@
   </li>
   <li>Turn “All UDP through the tunnel” on: the voice servers of Discord arrive without DNS, and this way voice whose addresses are not in the databases goes into the tunnel too.</li>
   <li>
-    <p>Since the network cuts UDP, turn WebSocket on in the transport settings: an AmneziaGeo server offers its front itself, for another server set its address, port and authentication if the server requires it.</p>
+    <p>If needed, use WebSocket instead of direct UDP: open the gear in the Proxies section in the configuration, select an available catalog entry and enable the proxy. For a manual entry, provide the host, port, path, TLS server name and issued token; anonymous access requires server permission. WebSocket carries VPN traffic over TCP with TLS. Select the transport explicitly; connection failure does not switch transports automatically.</p>
   </li>
   <li>Select the <code class="language-plaintext highlighter-rouge">discord</code> list and connect.</li>
 </ol>

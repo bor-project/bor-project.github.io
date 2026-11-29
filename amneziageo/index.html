@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>AmneziaGeo - AmneziaWG VPN client for Windows, Linux and Android</title>
-    <meta name="description" content="AmneziaWG VPN client for Windows, Linux and Android on the Amnezia VPN protocol, a WireGuard fork that resists blocking. Split tunneling by geosite and geoip databases, domains, address ranges and apps; multiple VPN connections at once on Windows.">
+    <meta name="description" content="AmneziaWG VPN client for Windows, Linux and Android: encrypted remote network access and split tunneling by geosite, geoip, domain, address and application. Multiple simultaneous VPN connections on Windows.">
     <link rel="canonical" href="https://bor-project.github.io/amneziageo/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AmneziaGeo">
     <meta property="og:title" content="AmneziaGeo - AmneziaWG VPN client for Windows, Linux and Android">
-    <meta property="og:description" content="AmneziaWG VPN client for Windows, Linux and Android on the Amnezia VPN protocol, a WireGuard fork that resists blocking. Split tunneling by geosite and geoip databases, domains, address ranges and apps; multiple VPN connections at once on Windows.">
+    <meta property="og:description" content="AmneziaWG VPN client for Windows, Linux and Android: encrypted remote network access and split tunneling by geosite, geoip, domain, address and application. Multiple simultaneous VPN connections on Windows.">
     <meta property="og:url" content="https://bor-project.github.io/amneziageo/">
     <meta property="og:locale" content="en_US">
     <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo/">
@@ -117,7 +117,7 @@
       <main id="content" class="article" tabindex="-1">
         <h1 id="amneziageo">AmneziaGeo</h1>
 
-<p>A cross-platform VPN client for Windows, Linux and Android on the AmneziaWG engine - a WireGuard fork that resists blocking. It connects to your own server, brings up a network interface, installs routes and applies the DNS from the configuration: everything behind the server is reachable as if you were on its network.</p>
+<p>A cross-platform VPN client for Windows, Linux and Android on the WireGuard-based AmneziaWG engine. It connects to your own server, brings up a network interface, installs routes and applies the DNS from the configuration: everything behind the server is reachable as if you were on its network.</p>
 
 <p>Split tunneling decides what goes through the VPN: site categories and countries from the geo databases, individual domains, address ranges or applications. The rest keeps going direct. On Windows, you can connect to multiple VPN servers simultaneously and send different routing rules through different servers.</p>
 
@@ -171,8 +171,8 @@
 <p>A list does not have to be built from scratch: creating one starts from a template.</p>
 
 <ul>
-  <li><strong>Unavailable apps</strong> - YouTube, Instagram, WhatsApp, Telegram and the other applications of a ready-made list take the VPN entirely.</li>
-  <li><strong>Unavailable sites</strong> - the sites of a ready-made list take the VPN, the rest goes direct.</li>
+  <li><strong>Ready application set</strong> - all traffic from the applications in the set goes through the VPN; the rest goes direct.</li>
+  <li><strong>Ready site set</strong> - the sites in the set go through the VPN; the rest goes direct.</li>
   <li><strong>Everything except the chosen region</strong> - everything takes the VPN except the sites and addresses of the countries you mark.</li>
   <li><strong>Everything through VPN</strong> - all traffic through the tunnel except the home network.</li>
   <li><strong>Block ads</strong> - adds to any template and blocks the ad domains of <code class="language-plaintext highlighter-rouge">geosite:category-ads-all</code>.</li>
@@ -188,7 +188,7 @@
   <li><strong>Holding traffic when the tunnel drops</strong> - while the tunnel reconnects, what the rules send to the VPN waits instead of going direct. See <a href="/amneziageo/windows/menu/home.html#holding-traffic-when-the-tunnel-drops">Windows</a>, <a href="/amneziageo/linux/menu/home.html#holding-traffic-when-the-tunnel-drops">Linux</a>, <a href="/amneziageo/android/menu/home.html#holding-traffic-when-the-tunnel-drops">Android</a>.</li>
   <li><strong>Rules without reconnecting</strong> - domain and country list edits take effect on the fly.</li>
   <li><strong>All UDP through the tunnel</strong> - for calls, voice chats and games that may learn server addresses without DNS.</li>
-  <li><strong>WebSocket over TCP</strong> - connects on networks where UDP does not get through.</li>
+  <li><strong>VPN transports</strong> - direct UDP or a selected WebSocket, HTTP GET/POST or QUIC proxy. Proxies require TLS; see <a href="windows/menu/proxies.html">Proxies</a> for compatibility and limitations.</li>
   <li><strong>Subscriptions and import</strong> - a configuration is added as a <code class="language-plaintext highlighter-rouge">.conf</code> file, pasted text, a <code class="language-plaintext highlighter-rouge">vpn://</code> link, a subscription address or a QR code, and subscriptions refresh themselves. Configurations and routing lists move between devices in one file.</li>
   <li><strong>AmneziaGeo server</strong> - the client works with any AmneziaWG server, and from an AmneziaGeo server it also gets geo databases, routing lists and a WebSocket entry; a client switched off in the panel is disconnected by the server. See <a href="/amneziageo/windows/menu/configurations.html#what-the-server-offers">What the server offers</a>.</li>
   <li><strong>Access to a remote network</strong> - the office network, a home NAS, cameras and a printer behind the server are reachable through the full tunnel or through an address-range rule, and the DNS from the configuration resolves internal names.</li>

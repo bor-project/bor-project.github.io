@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Geo lists · Service · AmneziaGeo Server</title>
+    <title>Geo data · Service · AmneziaGeo Server</title>
     <meta name="description" content="Geo databases of countries and site categories for rules and templates.">
     <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/service/panel/geo.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AmneziaGeo Server">
-    <meta property="og:title" content="Geo lists · Service · AmneziaGeo Server">
+    <meta property="og:title" content="Geo data · Service · AmneziaGeo Server">
     <meta property="og:description" content="Geo databases of countries and site categories for rules and templates.">
     <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/service/panel/geo.html">
     <meta property="og:locale" content="en_US">
@@ -141,17 +141,22 @@
             <a href="/amneziageo_server/service/panel/routing.html">Routing</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/rules.html">Rules</a></li>
-              <li><a href="/amneziageo_server/service/panel/basic.html">Basic</a></li>
               <li><a href="/amneziageo_server/service/panel/test.html">Test</a></li>
-              <li><a href="/amneziageo_server/service/panel/channels.html">Channels</a></li>
-              <li><a href="/amneziageo_server/service/panel/geo.html" aria-current="page">Geo lists</a></li>
-              <li><a href="/amneziageo_server/service/panel/dns.html">DNS</a></li>
+              <li><a href="/amneziageo_server/service/panel/channels.html">Linked servers</a></li>
+              <li><a href="/amneziageo_server/service/panel/balancers.html">Balancers</a></li>
+              <li><a href="/amneziageo_server/service/panel/dns.html">DNS service</a></li>
             </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.html">Proxies</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.html">Server</a></li>
+              <li><a href="/amneziageo_server/service/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/service/panel/geo.html" aria-current="page">Geo data</a></li>
+              <li><a href="/amneziageo_server/service/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.html">Certificates</a></li>
               <li><a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a></li>
               <li><a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a></li>
@@ -214,11 +219,11 @@
     <li><a href="/amneziageo_server/">AmneziaGeo Server</a></li>
     <li><a href="/amneziageo_server/service/">Service</a></li>
     <li><a href="/amneziageo_server/service/panel/">Panel</a></li>
-    <li><a href="/amneziageo_server/service/panel/routing.html">Routing</a></li>
+    <li><a href="/amneziageo_server/service/panel/settings.html">Settings</a></li>
   </ol>
 </nav>
 
-        <h1 id="geo-lists">Geo lists <span class="ag-mark ag-mark-large"><button class="ag-mark-sign" type="button" aria-label="Only in the AmneziaGeo app" aria-expanded="false"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB" /><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z" /></svg></button><span class="ag-mark-card" role="dialog" aria-label="Only in the AmneziaGeo app" hidden=""><span class="ag-mark-title"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB" /><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z" /></svg>Only in the AmneziaGeo app</span><span>The AmneziaGeo app takes the enabled sources itself and routes by them on the device.</span><span class="ag-mark-others">Other AmneziaWG clients get only the ranges of the template in AllowedIPs of the configuration file.</span><a href="/amneziageo_server/service/panel/#amneziageo-mark">Learn more</a></span></span></h1>
+        <h1 id="geo-data">Geo data <span class="ag-mark ag-mark-large"><button class="ag-mark-sign" type="button" aria-label="Only in the AmneziaGeo app" aria-expanded="false"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB" /><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z" /></svg></button><span class="ag-mark-card" role="dialog" aria-label="Only in the AmneziaGeo app" hidden=""><span class="ag-mark-title"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB" /><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z" /></svg>Only in the AmneziaGeo app</span><span>The AmneziaGeo app takes the enabled sources itself and routes by them on the device.</span><span class="ag-mark-others">Other AmneziaWG clients get only the ranges of the template in AllowedIPs of the configuration file.</span><a href="/amneziageo_server/service/panel/#amneziageo-mark">Learn more</a></span></span></h1>
 
 <p>Geo lists are the geo databases rules and templates compare against: <code class="language-plaintext highlighter-rouge">geoip.dat</code> files with the ranges of countries and networks and <code class="language-plaintext highlighter-rouge">geosite.dat</code> files with the domains of categories, in the v2ray and Xray format, the same the AmneziaGeo client reads. A source is the address the panel downloads the file from, its type and its place in the order. The files lie in <code class="language-plaintext highlighter-rouge">geo</code> next to the database of the panel (<code class="language-plaintext highlighter-rouge">Geo__Path</code> sets the directory).</p>
 
@@ -259,7 +264,7 @@
   </tbody>
 </table>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/geo.png" alt="Geo lists: the number of countries and categories and the sources with address, entries, size and time of update" width="1440" height="900" loading="lazy" /><figcaption>The sources of a fresh panel, downloaded.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/geo.png" alt="Geo data and source status" width="1440" height="900" loading="lazy" /></figure>
 
 <p>“Update” on a source downloads it, “Update all” all the enabled ones. Sources are moved with the “Up” and “Down” arrows.</p>
 

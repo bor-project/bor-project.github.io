@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>AmneziaGeo - VPN-клиент AmneziaWG для Windows, Linux и Android</title>
-    <meta name="description" content="VPN-клиент (ВПН) AmneziaWG для Windows, Linux и Android на протоколе Amnezia VPN - доработанном WireGuard, устойчивом к блокировкам. Раздельное туннелирование по гео-базам geosite и geoip, доменам, диапазонам адресов и приложениям; несколько VPN одновременно на Windows.">
+    <meta name="description" content="VPN-клиент AmneziaWG для Windows, Linux и Android: защищённый доступ к удалённым сетям и раздельное туннелирование по geosite, geoip, доменам, адресам и приложениям. Несколько VPN одновременно на Windows.">
     <link rel="canonical" href="https://bor-project.github.io/amneziageo/index.ru.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AmneziaGeo">
     <meta property="og:title" content="AmneziaGeo - VPN-клиент AmneziaWG для Windows, Linux и Android">
-    <meta property="og:description" content="VPN-клиент (ВПН) AmneziaWG для Windows, Linux и Android на протоколе Amnezia VPN - доработанном WireGuard, устойчивом к блокировкам. Раздельное туннелирование по гео-базам geosite и geoip, доменам, диапазонам адресов и приложениям; несколько VPN одновременно на Windows.">
+    <meta property="og:description" content="VPN-клиент AmneziaWG для Windows, Linux и Android: защищённый доступ к удалённым сетям и раздельное туннелирование по geosite, geoip, доменам, адресам и приложениям. Несколько VPN одновременно на Windows.">
     <meta property="og:url" content="https://bor-project.github.io/amneziageo/index.ru.html">
     <meta property="og:locale" content="ru_RU">
     <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo/index.ru.html">
@@ -108,7 +108,7 @@
       <main id="content" class="article" tabindex="-1">
         <h1 id="amneziageo">AmneziaGeo</h1>
 
-<p>Кроссплатформенный VPN-клиент для Windows, Linux и Android на движке AmneziaWG - доработанном WireGuard, устойчивом к блокировкам. Подключается к вашему серверу, поднимает сетевой интерфейс, ставит маршруты и применяет DNS из конфигурации: всё, что находится за сервером, доступно как из локальной сети.</p>
+<p>Кроссплатформенный VPN-клиент для Windows, Linux и Android на движке AmneziaWG, основанном на WireGuard. Подключается к вашему серверу, поднимает сетевой интерфейс, ставит маршруты и применяет DNS из конфигурации: всё, что находится за сервером, доступно как из локальной сети.</p>
 
 <p>Раздельное туннелирование (split tunneling) выбирает, что идёт через VPN: категории сайтов и страны из гео-баз, отдельные домены, диапазоны адресов или приложения. Остальное идёт напрямую. На Windows можно подключить несколько VPN одновременно и направлять разные правила через разные серверы.</p>
 
@@ -162,8 +162,8 @@
 <p>Список не нужно собирать с нуля: при создании выбирается шаблон.</p>
 
 <ul>
-  <li><strong>Недоступные приложения</strong> - через VPN целиком идут YouTube, Instagram, WhatsApp, Telegram и другие приложения из готового списка.</li>
-  <li><strong>Недоступные сайты</strong> - через VPN идут сайты из готового списка, остальное идёт напрямую.</li>
+  <li><strong>Готовый набор приложений</strong> - весь трафик приложений из набора идёт через VPN, остальное напрямую.</li>
+  <li><strong>Готовый набор сайтов</strong> - сайты из набора идут через VPN, остальное напрямую.</li>
   <li><strong>Всё, кроме выбранного региона</strong> - через VPN идёт всё, кроме сайтов и адресов отмеченных стран.</li>
   <li><strong>Всё через VPN</strong> - весь трафик через туннель, кроме домашней сети.</li>
   <li><strong>Блокировать рекламу</strong> - добавляется к любому шаблону и закрывает рекламные домены <code class="language-plaintext highlighter-rouge">geosite:category-ads-all</code>.</li>
@@ -179,7 +179,7 @@
   <li><strong>Удержание трафика при обрыве туннеля</strong> - пока туннель переподключается, выбранное правилами для VPN ждёт и не уходит напрямую. Подробнее: <a href="/amneziageo/windows/menu/home.ru.html#удержание-трафика-при-обрыве-туннеля">Windows</a>, <a href="/amneziageo/linux/menu/home.ru.html#удержание-трафика-при-обрыве-туннеля">Linux</a>, <a href="/amneziageo/android/menu/home.ru.html#удержание-трафика-при-обрыве-туннеля">Android</a>.</li>
   <li><strong>Правила без переподключения</strong> - изменения доменов и списков стран вступают в силу на лету.</li>
   <li><strong>Весь UDP через туннель</strong> - для звонков, голосовых чатов и игр, которые узнают адреса серверов не через DNS.</li>
-  <li><strong>WebSocket поверх TCP</strong> - подключение в сетях, где не проходит UDP.</li>
+  <li><strong>Транспорты VPN</strong> - прямой UDP или выбранный прокси WebSocket, HTTP GET/POST либо QUIC. Для прокси обязателен TLS; совместимость и ограничения описаны в разделе <a href="windows/menu/proxies.ru.html">Прокси</a>.</li>
   <li><strong>Подписки и импорт</strong> - конфигурация добавляется файлом <code class="language-plaintext highlighter-rouge">.conf</code>, текстом, ссылкой <code class="language-plaintext highlighter-rouge">vpn://</code>, адресом подписки или QR-кодом, подписки обновляются сами. Конфигурации и списки маршрутизации переносятся между устройствами одним файлом.</li>
   <li><strong>Сервер AmneziaGeo</strong> - клиент работает с любым сервером AmneziaWG, а от сервера AmneziaGeo ещё получает гео-базы, списки маршрутизации и вход WebSocket; клиента, выключенного в панели, сервер отключает сам. Подробнее: <a href="/amneziageo/windows/menu/configurations.ru.html#что-предлагает-сервер">Что предлагает сервер</a>; сам сервер - <a href="https://github.com/bor-project/amneziageo_server">amneziageo_server</a>.</li>
   <li><strong>Доступ в удалённую сеть</strong> - рабочая сеть, домашний NAS, камеры и принтер за сервером доступны через полный туннель или правилом по диапазону адресов, а DNS из конфигурации резолвит внутренние имена.</li>

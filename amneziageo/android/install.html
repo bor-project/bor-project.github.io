@@ -127,6 +127,9 @@
           </li>
           <li>
             <a href="/amneziageo/android/menu/configurations.html">Configurations</a>
+            <ul>
+              <li><a href="/amneziageo/android/menu/proxies.html">Proxies</a></li>
+            </ul>
           </li>
           <li>
             <a href="/amneziageo/android/menu/routing.html">Routing</a>
@@ -152,7 +155,7 @@
             <a href="/amneziageo/android/recipes/browser.html">Browser through the VPN</a>
           </li>
           <li>
-            <a href="/amneziageo/android/recipes/discord-udp.html">Discord where UDP is blocked</a>
+            <a href="/amneziageo/android/recipes/discord-udp.html">Discord text and voice through VPN</a>
           </li>
           <li>
             <a href="/amneziageo/android/recipes/remote-network.html">Access to a remote network</a>
@@ -188,22 +191,23 @@
 
 <p>Android 7.0 or newer.</p>
 
-<p>Download <code class="language-plaintext highlighter-rouge">AmneziaGeo-&lt;version&gt;-android.apk</code> from the <a href="https://github.com/bor-project/amneziageo/releases">Releases</a> page, or the three times smaller APK of your processor type (<code class="language-plaintext highlighter-rouge">-android-arm64.apk</code> suits most phones), and allow installation from that source when the system asks.</p>
+<p>Download an architecture-specific APK from <a href="https://github.com/bor-project/amneziageo/releases">Releases</a>: <code class="language-plaintext highlighter-rouge">AmneziaGeo-&lt;version&gt;-android-arm64.apk</code> for ARM64 or <code class="language-plaintext highlighter-rouge">AmneziaGeo-&lt;version&gt;-android-arm.apk</code> for 32-bit ARM. Universal APKs and x86/x86_64 release packages are no longer published. Allow installation from that source when Android asks.</p>
 
 <p>Next: <a href="/amneziageo/android/first-config.html">first configuration</a>.</p>
 
 <h2 id="android-tv">Android TV</h2>
 
-<p class="todo"><span>Coming soon</span> installing the APK on a TV</p>
+<p>Use the APK for the TV’s supported ARM architecture. Copy it over USB and open it in a file manager, or enable developer network debugging and run <code class="language-plaintext highlighter-rouge">adb install -r &lt;APK&gt;</code> from a computer. The remote’s arrows move focus and OK activates the selected control.</p>
 
 <h2 id="update">Update</h2>
+
+<p>Install over the existing application with the same signing identity to retain configurations. With adb, use <code class="language-plaintext highlighter-rouge">adb install -r &lt;APK&gt;</code>. If Android reports an incompatible signature, obtain the package with the matching signature. Uninstalling deletes application data.</p>
 
 <p>The app checks for updates itself, downloads the APK of its processor type and installs it once you agree. New versions come from GitHub or from the update server picked in <a href="/amneziageo/android/menu/connections.html#update-server">“Connections”</a>.</p>
 
 <h2 id="uninstalling">Uninstalling</h2>
 
-<p class="todo"><span>Coming soon</span></p>
-
+<p>Uninstall through Android’s application settings. Configurations, lists and databases are removed with the app; export them under <a href="menu/general.html">General</a> before moving to another device.</p>
 
         <footer class="article-footer">
           <a href="https://github.com/bor-project/amneziageo/issues">Report an issue</a>

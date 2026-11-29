@@ -141,17 +141,22 @@
             <a href="/amneziageo_server/docker/panel/routing.html">Routing</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/rules.html">Rules</a></li>
-              <li><a href="/amneziageo_server/docker/panel/basic.html">Basic</a></li>
               <li><a href="/amneziageo_server/docker/panel/test.html">Test</a></li>
-              <li><a href="/amneziageo_server/docker/panel/channels.html">Channels</a></li>
-              <li><a href="/amneziageo_server/docker/panel/geo.html">Geo lists</a></li>
-              <li><a href="/amneziageo_server/docker/panel/dns.html">DNS</a></li>
+              <li><a href="/amneziageo_server/docker/panel/channels.html">Linked servers</a></li>
+              <li><a href="/amneziageo_server/docker/panel/balancers.html">Balancers</a></li>
+              <li><a href="/amneziageo_server/docker/panel/dns.html">DNS service</a></li>
             </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.html">Proxies</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.html">Server</a></li>
+              <li><a href="/amneziageo_server/docker/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/docker/panel/geo.html">Geo data</a></li>
+              <li><a href="/amneziageo_server/docker/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.html">Certificates</a></li>
               <li><a href="/amneziageo_server/docker/panel/subscriptions.html" aria-current="page">Subscriptions</a></li>
               <li><a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a></li>
@@ -269,6 +274,10 @@
       <td>how often the client reads the subscription again, 12 by default, 1 to 720</td>
     </tr>
     <tr>
+      <td>Linked server check interval, min</td>
+      <td>The panel refreshes connection offers through hello. Defaults to 15 minutes. Use 0 to disable periodic refresh. The range is 0-1440.</td>
+    </tr>
+    <tr>
       <td>Profile title</td>
       <td>the name the client gives the subscription; empty means the host of the address</td>
     </tr>
@@ -282,7 +291,7 @@
 
 <h2 id="what-a-subscription-answers">What a subscription answers</h2>
 
-<p><code class="language-plaintext highlighter-rouge">GET /&lt;path&gt;/&lt;subscription&gt;</code> returns base64 of <code class="language-plaintext highlighter-rouge">vpn://</code> links, one per line: a link for each enabled client with a private key on an enabled interface; the name of the configuration in the link is given by the name template on the “Server” tab. A subscription with no client at all answers 404; a subscription all of whose clients are disabled answers with an empty body, and the app marks their configurations as gone. The subscription name is a secret: whoever reads the subscription gets the private keys of its clients.</p>
+<p><code class="language-plaintext highlighter-rouge">GET /&lt;path&gt;/&lt;subscription&gt;</code> returns base64 of <code class="language-plaintext highlighter-rouge">vpn://</code> links, one per line: a link for each enabled client with a private key on an enabled interface; the name of the configuration in the link is given by the <a href="names.html">name template</a>. A subscription with no client at all answers 404; a subscription all of whose clients are disabled answers with an empty body, and the app marks their configurations as gone. The subscription name is a secret: whoever reads the subscription gets the private keys of its clients.</p>
 
 <table>
   <thead>

@@ -132,17 +132,22 @@
             <a href="/amneziageo_server/service/panel/routing.ru.html">Маршрутизация</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/rules.ru.html">Правила</a></li>
-              <li><a href="/amneziageo_server/service/panel/basic.ru.html">Базовые</a></li>
               <li><a href="/amneziageo_server/service/panel/test.ru.html">Проверка</a></li>
-              <li><a href="/amneziageo_server/service/panel/channels.ru.html">Каналы</a></li>
-              <li><a href="/amneziageo_server/service/panel/geo.ru.html">Списки Geo</a></li>
-              <li><a href="/amneziageo_server/service/panel/dns.ru.html">DNS</a></li>
+              <li><a href="/amneziageo_server/service/panel/channels.ru.html">Связанные серверы</a></li>
+              <li><a href="/amneziageo_server/service/panel/balancers.ru.html">Балансировщики</a></li>
+              <li><a href="/amneziageo_server/service/panel/dns.ru.html">DNS-сервис</a></li>
             </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.ru.html">Прокси</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.ru.html">Настройки</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.ru.html">Сервер</a></li>
+              <li><a href="/amneziageo_server/service/panel/services.ru.html">Службы</a></li>
+              <li><a href="/amneziageo_server/service/panel/geo.ru.html">Геоданные</a></li>
+              <li><a href="/amneziageo_server/service/panel/names.ru.html">Шаблоны имён</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.ru.html">Сертификаты</a></li>
               <li><a href="/amneziageo_server/service/panel/subscriptions.ru.html">Подписки</a></li>
               <li><a href="/amneziageo_server/service/panel/client-updates.ru.html">Обновления клиентов</a></li>
@@ -210,44 +215,17 @@
 
         <h1 id="группа-каналов-с-резервом">Группа каналов с резервом</h1>
 
-<p>Задача: трафик правила уходит через один из нескольких серверов, и когда один падает, правило само переходит на другой. Несколько каналов собираются в группу, а правило называет группу.</p>
-
-<h2 id="1-каналы">1. Каналы</h2>
-
-<p>Заведите два и больше каналов, как в рецепте <a href="another-server.ru.html">Выход через другой сервер</a>, например <code class="language-plaintext highlighter-rouge">awg-de</code> и <code class="language-plaintext highlighter-rouge">awg-nl</code>, каждый со своей проверкой доступности: сервер имён и период. Без проверки канал считается живым по возрасту рукопожатия, с ней - по ответу на вопрос через туннель, и два промаха подряд снимают канал с группы, один ответ возвращает.</p>
-
-<h2 id="2-группа">2. Группа</h2>
-
-<p>«Маршрутизация» &gt; «Каналы» &gt; «Группы» &gt; «Добавить»:</p>
+<p>Балансировщик выбирает доступный выход для трафика правила. В этом примере основной и резервный серверы работают в стратегии «Приоритет».</p>
 
 <ol>
-  <li>«Название» <code class="language-plaintext highlighter-rouge">europe</code>; имя не может совпасть с именем канала.</li>
-  <li>«Стратегия»:
-    <ul>
-      <li>«Приоритет» - первый живой канал списка, при его молчании следующий; основной и резервный;</li>
-      <li>«По кругу» - новые соединения по живым каналам по очереди; распределение нагрузки;</li>
-      <li>«По клиенту» - канал по адресу клиента: один клиент держится одного канала, пока набор живых не изменился; для сервисов, которым важно, чтобы сессии одного человека шли с одного адреса.</li>
-    </ul>
-  </li>
-  <li>«Каналы»: <code class="language-plaintext highlighter-rouge">awg-de</code>, <code class="language-plaintext highlighter-rouge">awg-nl</code> в порядке выбора.</li>
-  <li>«Включено», «Сохранить».</li>
+  <li>Создайте два <a href="another-server.ru.html">связанных сервера</a>, например <code class="language-plaintext highlighter-rouge">office-vpn</code> и <code class="language-plaintext highlighter-rouge">branch-vpn</code>. Для каждого проверьте адрес, DNS и состояние подключения.</li>
+  <li>В «Маршрутизация → Балансировщики» нажмите «Добавить». Назовите балансировщик <code class="language-plaintext highlighter-rouge">office-exit</code>, выберите «Приоритет» и добавьте серверы в нужном порядке. Выберите подключение для каждого участника.</li>
+  <li>Оставьте DNS балансировщика пустым для DNS выбранного сервера или укажите общий резолвер, доступный через участников. Сохраните.</li>
+  <li>Откройте правило и в «Куда направлять трафик» выберите <code class="language-plaintext highlighter-rouge">office-exit</code>. Для наследования используйте DNS «По умолчанию». Сохраните.</li>
+  <li>Проверьте правило в <a href="../panel/test.ru.html">Проверке</a>. На тестовой конфигурации можно выключить первый выход и проверить, что для новых соединений выбирается второй.</li>
 </ol>
 
-<p>В списке группы живые члены отмечены «на хосте».</p>
-
-<h2 id="3-правило">3. Правило</h2>
-
-<p>В правиле «Через канал» выберите в поле «Канал» группу <code class="language-plaintext highlighter-rouge">europe</code>; в списке правил такой канал отмечен «группа». Когда ни один член не несёт, трафик правила отбрасывается.</p>
-
-<h2 id="что-происходит-при-отказе">Что происходит при отказе</h2>
-
-<p>Группа читает живых членов каждые пятнадцать секунд, и когда набор меняется, набор правил ложится на хост заново: трафик правила переходит на следующий канал без участия человека. Соединение, открытое через упавший канал, не переезжает: решение принято на его первом пакете, клиент открывает новое. Когда ни один член не несёт, правило показывает «трафик заперт» с «Ни один канал не отвечает». Изменение в панели круга не ждёт: выключенный или убранный из группы канал уходит из набора сразу.</p>
-
-<p>DNS-сервер тоже может спрашивать через группу: на странице DNS «Запросы к ним» - «Через канал», в поле «Канал» - группа; группа «Приоритет» отдаёт вопросы первому живому члену, «По кругу» раздаёт их по очереди.</p>
-
-<h2 id="проверка">Проверка</h2>
-
-<p>«Маршрутизация» &gt; «Проверка» с именем из правила показывает «Через канал europe» и члены группы с отметками «несёт», «в резерве», «недоступен», «выключен» и тем, какой выбран. Опустите один канал (выключите его переключателем) и повторите: выбран другой член.</p>
+<p>Установленное соединение сохраняет прежний путь. Пока нет доступных участников, трафик удерживается. См. также <a href="../panel/balancers.ru.html">другие стратегии</a>.</p>
 
 
         <footer class="article-footer">

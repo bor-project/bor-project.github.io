@@ -132,17 +132,22 @@
             <a href="/amneziageo_server/docker/panel/routing.ru.html">Маршрутизация</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/rules.ru.html">Правила</a></li>
-              <li><a href="/amneziageo_server/docker/panel/basic.ru.html">Базовые</a></li>
               <li><a href="/amneziageo_server/docker/panel/test.ru.html">Проверка</a></li>
-              <li><a href="/amneziageo_server/docker/panel/channels.ru.html">Каналы</a></li>
-              <li><a href="/amneziageo_server/docker/panel/geo.ru.html">Списки Geo</a></li>
-              <li><a href="/amneziageo_server/docker/panel/dns.ru.html">DNS</a></li>
+              <li><a href="/amneziageo_server/docker/panel/channels.ru.html">Связанные серверы</a></li>
+              <li><a href="/amneziageo_server/docker/panel/balancers.ru.html">Балансировщики</a></li>
+              <li><a href="/amneziageo_server/docker/panel/dns.ru.html">DNS-сервис</a></li>
             </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.ru.html">Прокси</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.ru.html">Настройки</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.ru.html">Сервер</a></li>
+              <li><a href="/amneziageo_server/docker/panel/services.ru.html">Службы</a></li>
+              <li><a href="/amneziageo_server/docker/panel/geo.ru.html">Геоданные</a></li>
+              <li><a href="/amneziageo_server/docker/panel/names.ru.html">Шаблоны имён</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.ru.html">Сертификаты</a></li>
               <li><a href="/amneziageo_server/docker/panel/subscriptions.ru.html">Подписки</a></li>
               <li><a href="/amneziageo_server/docker/panel/client-updates.ru.html">Обновления клиентов</a></li>
@@ -210,58 +215,29 @@
 
         <h1 id="выход-через-другой-сервер">Выход через другой сервер</h1>
 
-<p>Задача: клиенты подключаются к этому серверу, а сайты из списка открываются через другой сервер, например за границей. Этот сервер становится клиентом того и отправляет в туннель только то, что подошло под правило; остальное идёт через хост как раньше.</p>
+<p>Этот пример отправляет выбранные домены и сети VPN-клиентов через другой сервер. Остальной трафик идёт по строке «По умолчанию».</p>
 
-<h2 id="1-конфигурация-клиента-на-другом-сервере">1. Конфигурация клиента на другом сервере</h2>
+<h2 id="1-подготовьте-конфигурацию">1. Подготовьте конфигурацию</h2>
 
-<p>На другом сервере нужна конфигурация клиента для этого хоста. На сервере AmneziaGeo это «Клиенты» &gt; «Добавить», имя вроде <code class="language-plaintext highlighter-rouge">relay-home</code>, и файл <code class="language-plaintext highlighter-rouge">.conf</code> с вкладки «Экспорт». Подойдёт любой сервер AmneziaWG или WireGuard, который выдаёт файл клиента.</p>
+<p>На удалённом сервере создайте отдельного клиента <code class="language-plaintext highlighter-rouge">relay-office</code> и скачайте его файл в «Экспорт». Храните файл как приватный ключ.</p>
 
-<h2 id="2-канал">2. Канал</h2>
+<h2 id="2-добавьте-связанный-сервер">2. Добавьте связанный сервер</h2>
 
-<p>«Маршрутизация» &gt; «Каналы» &gt; «Добавить»:</p>
+<p>В «Маршрутизация → Связанные серверы» нажмите «Добавить». Вставьте файл и нажмите «Прочитать». Проверьте адрес, порт, VPN-адрес и DNS. Назовите сервер <code class="language-plaintext highlighter-rouge">office-vpn</code>, сохраните и нажмите «Проверить» в «Подключениях». Для доменных правил включите автоматический режим в <a href="../panel/dns.ru.html">DNS-сервисе</a>.</p>
 
-<ol>
-  <li>Тип «AmneziaWG».</li>
-  <li>Внизу формы вставьте файл клиента в поле «Конфигурация клиента» и нажмите «Прочитать»: ключи, адрес интерфейса, сервер с портом и обфускация заполнятся из него.</li>
-  <li>«Имя» - до 15 знаков, например <code class="language-plaintext highlighter-rouge">awg-de</code>.</li>
-  <li>«Проверка доступности»: «Сервер имён» <code class="language-plaintext highlighter-rouge">1.1.1.1</code>, «Период, с» 30. Вопрос уходит через туннель, и ответ значит, что туннель жив.</li>
-  <li>«Закрыть частные сети» оставьте включённым: клиенты не попадут в сеть за тем сервером.</li>
-  <li>«Сохранить».</li>
-</ol>
-
-<p>Через несколько секунд в списке у канала стоит «готов», рукопожатие и трафик. «Отказ» с причиной значит, что хост не поднял интерфейс; «рукопожатия не было» - сервер не ответил: проверьте адрес, порт и обфускацию, они должны совпадать с сервером точно.</p>
-
-<p>Если сеть до того сервера пропускает только веб-трафик, тип «WebSocket» и поле «Прокси websocket»: для сервера AmneziaGeo это <code class="language-plaintext highlighter-rouge">wss://&lt;его хост&gt;:&lt;порт сервисов&gt;/&lt;путь WebSocket интерфейса&gt;</code>, путь виден в форме его интерфейса.</p>
-
-<h2 id="3-dns-сервер">3. DNS-сервер</h2>
-
-<p>Правило по доменам работает через DNS-сервер панели: «Маршрутизация» &gt; «DNS», «Режим» - «Автоматически» (DNS-сервер заработает сам, когда появится правило по доменам), «Запросы к ним» - «Через канал», канал <code class="language-plaintext highlighter-rouge">awg-de</code>, чтобы адреса приходили оттуда, куда пойдёт трафик, «Сохранить» и «Перезапустить» в шапке.</p>
-
-<h2 id="4-правило">4. Правило</h2>
-
-<p>«Маршрутизация» &gt; «Правила» &gt; «Добавить»:</p>
+<h2 id="3-добавьте-правило">3. Добавьте правило</h2>
 
 <ol>
-  <li>«Имя» <code class="language-plaintext highlighter-rouge">abroad</code>, «Действие» «Через канал», «Канал» <code class="language-plaintext highlighter-rouge">awg-de</code>.</li>
-  <li>«Куда»: ключи и домены, которые должны идти через тот сервер, например <code class="language-plaintext highlighter-rouge">geosite:youtube</code>, <code class="language-plaintext highlighter-rouge">geoip:ag-youtube</code>, <code class="language-plaintext highlighter-rouge">geosite:netflix</code>, <code class="language-plaintext highlighter-rouge">example.com</code>. Что несёт ключ, подсказывает «Показать содержимое» в шаблонах и справка по <a href="../panel/geo.ru.html">Спискам Geo</a>.</li>
-  <li>«Включено», «Сохранить».</li>
+  <li>В первой вкладке «Маршрутизация» нажмите «Добавить → Добавить».</li>
+  <li>В «Указанные адреса» добавьте <code class="language-plaintext highlighter-rouge">example.org</code> или нужную категорию из <a href="../panel/geo.ru.html">геоданных</a>.</li>
+  <li>В «Куда направлять трафик» выберите «Через связанный сервер», затем <code class="language-plaintext highlighter-rouge">office-vpn</code>. Оставьте прямое подключение или выберите один из доступных прокси.</li>
+  <li>В «DNS для доменов» оставьте «По умолчанию», чтобы использовать DNS из удалённой конфигурации. Если он не указан, задайте адрес резолвера, доступного через этот маршрут.</li>
+  <li>Сохраните. Поместите правило выше строк, которые уже совпадают с тем же трафиком.</li>
 </ol>
 
-<p>Пока туннель до того сервера лежит, трафик правила отбрасывается, а не уходит через хост под адресом этого сервера.</p>
+<h2 id="4-проверьте">4. Проверьте</h2>
 
-<p>В списке у правила «на хосте» и число диапазонов и имён. Правило стоит в порядке чтения: если выше есть правило, которое берёт тот же трафик, переставьте стрелками.</p>
-
-<h2 id="5-проверка">5. Проверка</h2>
-
-<p>«Маршрутизация» &gt; «Проверка»: «Имя или адрес» <code class="language-plaintext highlighter-rouge">youtube.com</code>, «Порт» 443, «Клиент» любой клиент панели, «Проверить». Итог «Через канал awg-de» и правило <code class="language-plaintext highlighter-rouge">abroad</code> со «сработало» по имени или диапазону. С устройства клиента откройте сайт из списка и любой другой: первый видит адрес того сервера, второй - этого.</p>
-
-<h2 id="если-не-работает">Если не работает</h2>
-
-<ul>
-  <li>Правило «трафик заперт»: канал ничего не несёт, см. его состояние. Пока проверка доступности не проходит, группа и правила считают канал мёртвым.</li>
-  <li>Сайт открывается через хост: правило выше по списку взяло трафик раньше, или имя не попало в наборы. «Проверка» называет правило и то, по чему оно сработало; «Адресов в наборах» на странице DNS растёт с ответами DNS-сервера.</li>
-  <li>Другой сервер AmneziaGeo с собственными правилами по именам сбрасывает DNS через HTTPS от этого, пока не отпустит его после трёх попыток: чтобы вопросы шли сразу, назовите внешний сервер здесь открытым DNS (<code class="language-plaintext highlighter-rouge">1.1.1.1</code>) и спрашивайте через канал, тот сервер примет вопрос своим DNS-сервером, см. <a href="../panel/dns.ru.html#вопросы-клиентов">DNS</a>.</li>
-</ul>
+<p>Откройте <a href="../panel/test.ru.html">Проверку</a> и укажите адрес из правила и клиента. Затем создайте новое соединение с устройства клиента. При недоступном связанном сервере трафик правила удерживается. Если срабатывает другая строка, посмотрите совпадения, порядок и выбранный DNS.</p>
 
 
         <footer class="article-footer">

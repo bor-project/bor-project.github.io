@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Туннель внутри WebSocket · Служба · AmneziaGeo Server</title>
-    <meta name="description" content="Для сетей, где проходит только веб-трафик.">
+    <meta name="description" content="Настройка VPN-транспорта WebSocket с TLS, доступом и выбором на клиенте.">
     <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/service/recipes/websocket.ru.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AmneziaGeo Server">
     <meta property="og:title" content="Туннель внутри WebSocket · Служба · AmneziaGeo Server">
-    <meta property="og:description" content="Для сетей, где проходит только веб-трафик.">
+    <meta property="og:description" content="Настройка VPN-транспорта WebSocket с TLS, доступом и выбором на клиенте.">
     <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/service/recipes/websocket.ru.html">
     <meta property="og:locale" content="ru_RU">
     <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/service/recipes/websocket.ru.html">
@@ -132,17 +132,22 @@
             <a href="/amneziageo_server/service/panel/routing.ru.html">Маршрутизация</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/rules.ru.html">Правила</a></li>
-              <li><a href="/amneziageo_server/service/panel/basic.ru.html">Базовые</a></li>
               <li><a href="/amneziageo_server/service/panel/test.ru.html">Проверка</a></li>
-              <li><a href="/amneziageo_server/service/panel/channels.ru.html">Каналы</a></li>
-              <li><a href="/amneziageo_server/service/panel/geo.ru.html">Списки Geo</a></li>
-              <li><a href="/amneziageo_server/service/panel/dns.ru.html">DNS</a></li>
+              <li><a href="/amneziageo_server/service/panel/channels.ru.html">Связанные серверы</a></li>
+              <li><a href="/amneziageo_server/service/panel/balancers.ru.html">Балансировщики</a></li>
+              <li><a href="/amneziageo_server/service/panel/dns.ru.html">DNS-сервис</a></li>
             </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.ru.html">Прокси</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.ru.html">Настройки</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.ru.html">Сервер</a></li>
+              <li><a href="/amneziageo_server/service/panel/services.ru.html">Службы</a></li>
+              <li><a href="/amneziageo_server/service/panel/geo.ru.html">Геоданные</a></li>
+              <li><a href="/amneziageo_server/service/panel/names.ru.html">Шаблоны имён</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.ru.html">Сертификаты</a></li>
               <li><a href="/amneziageo_server/service/panel/subscriptions.ru.html">Подписки</a></li>
               <li><a href="/amneziageo_server/service/panel/client-updates.ru.html">Обновления клиентов</a></li>
@@ -210,32 +215,19 @@
 
         <h1 id="туннель-внутри-websocket">Туннель внутри WebSocket</h1>
 
-<p>Задача: клиент сидит в сети, где UDP не проходит или проходит только веб-трафик. Интерфейс несёт туннель и внутри WebSocket на своём TCP-порту; приложение AmneziaGeo узнаёт этот вход от сервера, а включить WebSocket на устройстве решает его хозяин.</p>
+<h2 id="1-сервер">1. Сервер</h2>
 
-<h2 id="1-интерфейс">1. Интерфейс</h2>
+<p>Откройте «Прокси» в боковом меню и нажмите «Добавить». Выберите WebSocket, публичный хост, порт 443 и свободный путь. Укажите действующий сертификат этого хоста. Выберите разрешённые назначения: локальные интерфейсы, точные Host + UDP-порт или любые. Сохраните и убедитесь, что у прокси нет ошибки запуска. Подробно - <a href="../panel/proxies.ru.html">Прокси</a>.</p>
 
-<p>«Интерфейсы» &gt; интерфейс &gt; «Настройки»:</p>
+<h2 id="2-доступ-и-публикация">2. Доступ и публикация</h2>
 
-<ol>
-  <li>«WebSocket прокси» включено.</li>
-  <li>«Порт сервисов» - TCP-порт, на котором отвечают WebSocket, hello и замер скорости. Пусто - номер UDP-порта интерфейса. Чтобы туннель выглядел как обычный сайт, поставьте 443; несколько интерфейсов могут делить один порт сервисов, и панель может отвечать на нём же, если назвать тот же порт на вкладке <a href="../panel/server.ru.html">Сервер</a>.</li>
-  <li>«Путь WebSocket» - часть адреса, под которой приходит WebSocket; новому интерфейсу он придуман, и подбирать его не стоит. Путь не должен совпадать с путём панели, подписок или WebSocket другого интерфейса на том же порту.</li>
-  <li>«Сохранить». Если фронт не поднялся или порт держит другая программа, панель снимет отметку и назовёт причину под ней.</li>
-</ol>
+<p>Включите прокси в список выдачи <a href="../panel/templates.ru.html#прокси">шаблона</a>, назначенного клиенту. Для ручной регистрации создайте отдельный токен прокси и скопируйте его на одноразовом экране. Анонимный доступ включается отдельно и по умолчанию закрыт.</p>
 
-<p>Фронт - служба <code class="language-plaintext highlighter-rouge">amneziageo-proxy@&lt;интерфейс&gt;</code>, пункт 26 консольного меню показывает фронты, перезапускает их и читает журналы. TCP-порт сервисов должен быть открыт в брандмауэре: кнопка «Открыть» под полем или пункт 23 меню, подпункт 6.</p>
+<h2 id="3-клиент">3. Клиент</h2>
 
-<h2 id="2-клиент">2. Клиент</h2>
+<p>Обновите конфигурацию/каталог сервера. В настройках конфигурации нажмите «Настройки» у «Использовать прокси» и выберите опубликованный прокси. Включите его для этой конфигурации и переподключитесь. При ручной записи укажите публичный хост, порт, путь, TLS-имя и токен. Адрес назначения остаётся Endpoint VPN-конфигурации.</p>
 
-<p>Клиенту ничего менять не нужно: приложение AmneziaGeo спрашивает hello интерфейса и узнаёт порт и путь WebSocket из него. Если порт сервисов перенесён, файл клиента несёт строку <code class="language-plaintext highlighter-rouge"># AmneziaGeo Services = &lt;порт&gt;</code>, а новый файл клиент получает с вкладки «Экспорт» или через подписку. На устройстве WebSocket включается переключателем «Прокси» в настройках транспорта конфигурации, как описано на <a href="https://bor-project.github.io/amneziageo/index.ru.html">сайте клиента</a>.</p>
-
-<p>Другое приложение AmneziaWG WebSocket само не откроет: ему нужен свой <code class="language-plaintext highlighter-rouge">wstunnel</code> на устройстве, который дозванивается до <code class="language-plaintext highlighter-rouge">wss://&lt;хост&gt;:&lt;порт сервисов&gt;/&lt;путь&gt;</code> и подставляет локальный UDP-порт вместо сервера. Клиент, которому фронт написали руками, проходит так же: WebSocket пускает путь, а не файл панели.</p>
-
-<h2 id="3-проверка">3. Проверка</h2>
-
-<p>Карточка «Службы» на <a href="../panel/overview.ru.html#службы">Обзоре</a> у интерфейса показывает часть «WebSocket»; «фронт WebSocket не запущен», «падал» или «не слушает» называют беду с фронтом, «файрвол хоста держит &lt;порт&gt; закрытым» - с брандмауэром. На устройстве в сети без UDP туннель поднимается по TCP.</p>
-
-<p>Этот же порт и путь принимают канал WebSocket другого сервера AmneziaGeo: там канал типа «WebSocket» с прокси <code class="language-plaintext highlighter-rouge">wss://&lt;хост&gt;:&lt;порт сервисов&gt;/&lt;путь&gt;</code>, см. <a href="another-server.ru.html">Выход через другой сервер</a>.</p>
+<p>Проверяйте фактический транспорт работающего подключения. Транспорт выбирается явно: при недоступности прямого UDP автоматического переключения на прокси нет. TLS защищает соединение, но не гарантирует неотличимость VPN-трафика от браузера. При ошибке TLS или токена подключение через выбранный прокси завершается ошибкой, без перехода на прямой UDP. Прежние интерфейсные WebSocket-маршруты сохраняются для старых клиентов, но новые настройки делаются через каталог.</p>
 
 
         <footer class="article-footer">

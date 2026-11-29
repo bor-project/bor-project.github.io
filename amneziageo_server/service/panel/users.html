@@ -141,17 +141,22 @@
             <a href="/amneziageo_server/service/panel/routing.html">Routing</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/rules.html">Rules</a></li>
-              <li><a href="/amneziageo_server/service/panel/basic.html">Basic</a></li>
               <li><a href="/amneziageo_server/service/panel/test.html">Test</a></li>
-              <li><a href="/amneziageo_server/service/panel/channels.html">Channels</a></li>
-              <li><a href="/amneziageo_server/service/panel/geo.html">Geo lists</a></li>
-              <li><a href="/amneziageo_server/service/panel/dns.html">DNS</a></li>
+              <li><a href="/amneziageo_server/service/panel/channels.html">Linked servers</a></li>
+              <li><a href="/amneziageo_server/service/panel/balancers.html">Balancers</a></li>
+              <li><a href="/amneziageo_server/service/panel/dns.html">DNS service</a></li>
             </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.html">Proxies</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.html">Server</a></li>
+              <li><a href="/amneziageo_server/service/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/service/panel/geo.html">Geo data</a></li>
+              <li><a href="/amneziageo_server/service/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.html">Certificates</a></li>
               <li><a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a></li>
               <li><a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a></li>
@@ -257,7 +262,7 @@
   </tbody>
 </table>
 
-<p>“Add” opens a new account: the name (lower case letters, digits, dot, dash and underscore, starting with a letter), the display name, the role, the password with the “Generate” button, “Require a password change” (the new user changes the issued password at the first sign-in), “User of the system” with the “Public ssh key” field, see below. The page of an account changes the role and the state, “Password” in the row menu sets a new password, “Remove” removes the account with its sessions. Everyone changes their own password in the account menu in the header. A password shorter than eight characters is not accepted (<code class="language-plaintext highlighter-rouge">AMNEZIAGEO_MIN_PASSWORD</code> in the environment sets another threshold); ten misses lock the account for fifteen minutes. The last enabled account with the “Manage access” permission cannot be demoted, disabled or removed, and none of this can be done to your own account.</p>
+<p>“Add” opens a new account: the name (lower case letters, digits, dot, dash and underscore, starting with a letter), the display name, the role, the password with the “Generate” button, “Require a password change” (the new user changes the issued password at the first sign-in), “User of the system” with the “Public ssh key” field, see below. The page of an account changes the role and the state, <strong>Change password</strong> in the account editor opens the password change page, “Remove” removes the account with its sessions. Everyone changes their own password in the account menu in the header. A password shorter than eight characters is not accepted (<code class="language-plaintext highlighter-rouge">AMNEZIAGEO_MIN_PASSWORD</code> in the environment sets another threshold); ten misses lock the account for fifteen minutes. The last enabled account with the “Manage access” permission cannot be demoted, disabled or removed, and none of this can be done to your own account.</p>
 
 <p>A name a user of the host carries is not given to an account of the panel: “The host carries a user with this name, that name is left to it”.</p>
 
@@ -389,6 +394,8 @@
     </tr>
   </tbody>
 </table>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/user-form.png" alt="User editor with the password change action" width="1440" height="900" loading="lazy" /></figure>
 
 
         <footer class="article-footer">

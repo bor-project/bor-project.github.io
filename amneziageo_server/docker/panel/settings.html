@@ -141,17 +141,22 @@
             <a href="/amneziageo_server/docker/panel/routing.html">Routing</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/rules.html">Rules</a></li>
-              <li><a href="/amneziageo_server/docker/panel/basic.html">Basic</a></li>
               <li><a href="/amneziageo_server/docker/panel/test.html">Test</a></li>
-              <li><a href="/amneziageo_server/docker/panel/channels.html">Channels</a></li>
-              <li><a href="/amneziageo_server/docker/panel/geo.html">Geo lists</a></li>
-              <li><a href="/amneziageo_server/docker/panel/dns.html">DNS</a></li>
+              <li><a href="/amneziageo_server/docker/panel/channels.html">Linked servers</a></li>
+              <li><a href="/amneziageo_server/docker/panel/balancers.html">Balancers</a></li>
+              <li><a href="/amneziageo_server/docker/panel/dns.html">DNS service</a></li>
             </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.html">Proxies</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.html" aria-current="page">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.html">Server</a></li>
+              <li><a href="/amneziageo_server/docker/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/docker/panel/geo.html">Geo data</a></li>
+              <li><a href="/amneziageo_server/docker/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.html">Certificates</a></li>
               <li><a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a></li>
               <li><a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a></li>
@@ -219,12 +224,31 @@
 
         <h1 id="settings">Settings</h1>
 
-<p>The “Settings” section is seen by a role with the “Manage access” permission. It gathers what belongs to the panel itself and to the access into it.</p>
+<p>Open <strong>Settings</strong> from the sidebar. Available pages depend on your role. Use the breadcrumbs to go up one level.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/settings.png" alt="The four groups in panel settings" width="1440" height="900" loading="lazy" /><figcaption>Settings catalogue.</figcaption></figure>
+
+<ul>
+  <li><strong>Server and services</strong> contains server settings, services, certificates and diagnostics.</li>
+  <li><strong>Panel access</strong> contains users and roles. Use <strong>Change password</strong> in the user’s editor.</li>
+  <li><strong>Data and templates</strong> contains Geo data and the name templates for configurations and proxies.</li>
+  <li><strong>Subscriptions and updates</strong> contains subscriptions, linked-server refresh and application updates.</li>
+</ul>
 
 <ul class="topic-list">
   <li>
     <a href="/amneziageo_server/docker/panel/server.html">Server</a>
     <span>Address, port, path and language of the panel, configuration name template, pre-releases.</span>
+  </li>
+  <li>
+    <a href="/amneziageo_server/docker/panel/services.html">Services</a>
+  </li>
+  <li>
+    <a href="/amneziageo_server/docker/panel/geo.html">Geo data</a>
+    <span>Geo databases of countries and site categories for rules and templates.</span>
+  </li>
+  <li>
+    <a href="/amneziageo_server/docker/panel/names.html">Name templates</a>
   </li>
   <li>
     <a href="/amneziageo_server/docker/panel/certificates.html">Certificates</a>
@@ -248,9 +272,7 @@
   </li>
 </ul>
 
-<p>The “Server” and “Certificates” tabs write their settings with “Save”, and they take effect after “Restart”, the button in the header that appears while saved settings wait; the language, the config name template and pre-releases take effect at once. “Subscriptions” and “Client updates” take effect without a restart; the “Client updates” tab is seen by a role that also has the “Client updates” permission. “Cancel” drops what is not saved, and an unsaved edit stays while other pages are opened.</p>
-
-<p>From the console the same is done by items 10 to 14 of the <a href="../menu.html">menu</a> and the <code class="language-plaintext highlighter-rouge">panel</code>, <code class="language-plaintext highlighter-rouge">subscriptions</code>, <code class="language-plaintext highlighter-rouge">user</code>, <code class="language-plaintext highlighter-rouge">role</code> and <code class="language-plaintext highlighter-rouge">token</code> commands of the <a href="../cli.html">utility</a>.</p>
+<p>Changes to the panel bind address, port, base path or loaded certificate require a restart. Saving subscriptions or client updates applies the changes immediately.</p>
 
 
         <footer class="article-footer">

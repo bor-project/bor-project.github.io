@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Discord там, где режут UDP · Linux · AmneziaGeo</title>
+    <title>Текст и голос Discord через VPN · Linux · AmneziaGeo</title>
     <meta name="description" content="Текст и голос Discord через туннель, остальное напрямую">
     <link rel="canonical" href="https://bor-project.github.io/amneziageo/linux/recipes/discord-udp.ru.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AmneziaGeo">
-    <meta property="og:title" content="Discord там, где режут UDP · Linux · AmneziaGeo">
+    <meta property="og:title" content="Текст и голос Discord через VPN · Linux · AmneziaGeo">
     <meta property="og:description" content="Текст и голос Discord через туннель, остальное напрямую">
     <meta property="og:url" content="https://bor-project.github.io/amneziageo/linux/recipes/discord-udp.ru.html">
     <meta property="og:locale" content="ru_RU">
@@ -118,6 +118,9 @@
           </li>
           <li>
             <a href="/amneziageo/linux/menu/configurations.ru.html">Конфигурации</a>
+            <ul>
+              <li><a href="/amneziageo/linux/menu/proxies.ru.html">Прокси</a></li>
+            </ul>
           </li>
           <li>
             <a href="/amneziageo/linux/menu/routing.ru.html">Маршрутизация</a>
@@ -143,7 +146,7 @@
             <a href="/amneziageo/linux/recipes/browser.ru.html">Браузер через VPN</a>
           </li>
           <li>
-            <a href="/amneziageo/linux/recipes/discord-udp.ru.html" aria-current="page">Discord там, где режут UDP</a>
+            <a href="/amneziageo/linux/recipes/discord-udp.ru.html" aria-current="page">Текст и голос Discord через VPN</a>
           </li>
           <li>
             <a href="/amneziageo/linux/recipes/remote-network.ru.html">Доступ в удалённую сеть</a>
@@ -179,7 +182,9 @@
   </ol>
 </nav>
 
-        <h1 id="discord-там-где-режут-udp">Discord там, где режут UDP</h1>
+        <p><a id="discord-там-где-режут-udp"></a></p>
+
+<h1 id="текст-и-голос-discord-через-vpn">Текст и голос Discord через VPN</h1>
 
 <p>Проще всего готовым шаблоном: новый список, шаблон «Недоступные сайты». В нём уже есть <code class="language-plaintext highlighter-rouge">geosite:discord</code> - домены Discord - и <code class="language-plaintext highlighter-rouge">geoip:ag-discord-voice</code> - сети его голосовых серверов из собственной базы проекта. Чтобы в туннель ушёл и голос, адресов которого в базе нет, включите в списке «Весь UDP через туннель», как в шаге 3 ниже.</p>
 
@@ -194,7 +199,7 @@
   </li>
   <li>Включите «Весь UDP через туннель»: голосовые серверы Discord приходят не через DNS, и так в туннель уйдёт и голос, адреса которого в базах нет.</li>
   <li>
-    <p>Раз в сети режут UDP, в настройках транспорта включите WebSocket: сервер AmneziaGeo предлагает вход сам, для другого сервера укажите его адрес, порт и авторизацию, если сервер её требует.</p>
+    <p>При необходимости используйте WebSocket вместо прямого UDP: в настройках конфигурации нажмите шестерёнку в секции «Прокси», выберите доступную запись каталога и включите прокси. Для ручной записи укажите хост, порт, путь, TLS-имя и выданный токен; анонимный доступ возможен только с разрешения сервера. WebSocket передаёт VPN-трафик поверх TCP с TLS. Транспорт выбирается явно; автоматического переключения при неудаче подключения нет.</p>
 
     <figure class="shot"><img src="/amneziageo/assets/img/linux/ru/config-websocket.png" alt="Страница конфигурации: «Прокси» (WebSocket) включён, изменение ещё не сохранено" width="984" height="752" loading="lazy" /><figcaption>WebSocket в настройках транспорта.</figcaption></figure>
   </li>

@@ -141,17 +141,22 @@
             <a href="/amneziageo_server/docker/panel/routing.html">Routing</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/rules.html">Rules</a></li>
-              <li><a href="/amneziageo_server/docker/panel/basic.html">Basic</a></li>
               <li><a href="/amneziageo_server/docker/panel/test.html">Test</a></li>
-              <li><a href="/amneziageo_server/docker/panel/channels.html">Channels</a></li>
-              <li><a href="/amneziageo_server/docker/panel/geo.html">Geo lists</a></li>
-              <li><a href="/amneziageo_server/docker/panel/dns.html">DNS</a></li>
+              <li><a href="/amneziageo_server/docker/panel/channels.html">Linked servers</a></li>
+              <li><a href="/amneziageo_server/docker/panel/balancers.html">Balancers</a></li>
+              <li><a href="/amneziageo_server/docker/panel/dns.html">DNS service</a></li>
             </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.html">Proxies</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.html">Server</a></li>
+              <li><a href="/amneziageo_server/docker/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/docker/panel/geo.html">Geo data</a></li>
+              <li><a href="/amneziageo_server/docker/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.html">Certificates</a></li>
               <li><a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a></li>
               <li><a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a></li>
@@ -231,7 +236,7 @@
 
 <p>A new interface comes as a draft that already fits together: port 51820 or the first free one above it, the network <code class="language-plaintext highlighter-rouge">10.8.0.1/24</code>, MTU 1420, keepalive 25, DNS “Automatic” with the servers <code class="language-plaintext highlighter-rouge">1.1.1.1</code> and <code class="language-plaintext highlighter-rouge">1.0.0.1</code>, AllowedIPs <code class="language-plaintext highlighter-rouge">0.0.0.0/0</code> and <code class="language-plaintext highlighter-rouge">::/0</code>, a fresh key pair and random obfuscation. The name is the first free one like <code class="language-plaintext highlighter-rouge">awgN</code>; the host is the one another interface names, otherwise the domain of the certificate of the panel, otherwise the address the request came to if the clients reach it from outside, otherwise the public IPv4 of the host. The draft is not written until the form is saved.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/interface-form.png" alt="Form of an interface: enabled, default, name, host, port, interface address, NAT, access to the clients, WebSocket proxy" width="1440" height="900" loading="lazy" /><figcaption>An interface on port 443 with WebSocket.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/interface-form.png" alt="Interface, network and obfuscation settings" width="1440" height="900" loading="lazy" /></figure>
 
 <h3 id="general">General</h3>
 
@@ -245,7 +250,7 @@
   <tbody>
     <tr>
       <td>Name</td>
-      <td>the name of the interface in the kernel, up to 15 characters: lower case letters, digits, dash and underscore, starting with a letter</td>
+      <td>Linux interface name, up to 15 UTF-8 bytes. Import suggests a name from the first address and preserves a name you have set.</td>
     </tr>
     <tr>
       <td>Host</td>
@@ -258,14 +263,6 @@
     <tr>
       <td>Services port <span class="ag-mark"><button class="ag-mark-sign" type="button" aria-label="Only in the AmneziaGeo app" aria-expanded="false"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB"></circle><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"></path></svg></button><span class="ag-mark-card" role="dialog" aria-label="Only in the AmneziaGeo app" hidden=""><span class="ag-mark-title"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB"></circle><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"></path></svg>Only in the AmneziaGeo app</span><span>On this port the AmneziaGeo app asks what the server offers it, measures the speed, reads its subscription and connects over WebSocket.</span><span class="ag-mark-others">Other AmneziaWG clients do not get this: they get only the configuration file.</span><a href="/amneziageo_server/docker/panel/#amneziageo-mark">Learn more</a></span></span></td>
       <td>the TCP port on which hello, the speed test and WebSocket answer, see <a href="#services-on-the-tcp-port">Services on the TCP port</a>; empty means the number of the UDP port. Several interfaces share one services port</td>
-    </tr>
-    <tr>
-      <td>WebSocket proxy <span class="ag-mark"><button class="ag-mark-sign" type="button" aria-label="Only in the AmneziaGeo app" aria-expanded="false"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB"></circle><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"></path></svg></button><span class="ag-mark-card" role="dialog" aria-label="Only in the AmneziaGeo app" hidden=""><span class="ag-mark-title"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB"></circle><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"></path></svg>Only in the AmneziaGeo app</span><span>The AmneziaGeo app learns the WebSocket port and path from the server and carries the tunnel over WebSocket itself where UDP is blocked.</span><span class="ag-mark-others">Other AmneziaWG clients do not get this: they get only the configuration file.</span><a href="/amneziageo_server/docker/panel/#amneziageo-mark">Learn more</a></span></span></td>
-      <td>whether to carry the tunnel inside WebSocket on the services port. If it did not start, the panel clears the box and writes the reason</td>
-    </tr>
-    <tr>
-      <td>WebSocket path</td>
-      <td>the part of the address under which WebSocket comes: letters, digits, <code class="language-plaintext highlighter-rouge">-</code> and <code class="language-plaintext highlighter-rouge">_</code>, up to 64 characters; a new interface gets 16 made-up characters, interfaces of earlier releases carry <code class="language-plaintext highlighter-rouge">v1</code></td>
     </tr>
     <tr>
       <td>MTU</td>
@@ -304,7 +301,7 @@
 
 <h3 id="network">Network</h3>
 
-<p>The “Clients” part of the form starts with the clients of the interface, a name leads to the settings of the client; “New client” opens the form of a new client on this interface. Clients are not added or taken off here: the interface of a client does not change after it is added.</p>
+<p>The “Clients” part of the form starts with the clients of the interface, a name leads to the settings of the client; “New client” opens the form of a new client on this interface. To move an existing client to another interface, open the client editor and select the destination interface.</p>
 
 <p>The “Routing” part names the rules ruled to this interface and, under “For any interface”, the rules without interfaces; a rule is added and taken off the way the settings of a client do it, see <a href="clients.html#routing">Clients</a>.</p>
 
@@ -337,9 +334,15 @@
 
 <h3 id="obfuscation">Obfuscation</h3>
 
-<p>The fields of the AmneziaWG 3.1 profile: Jc (the number of junk packets), Jmin and Jmax (their size), S1 to S4 (junk before the initiation, the response, the cookie and the data packet), H1 to H4 (magic headers: one number or a range <code class="language-plaintext highlighter-rouge">194488238-194553774</code>; empty means the classic 1/2/3/4), I1 to I5 (signature packets, up to 1024 characters). Under “Advanced”: the header protection key (32 bytes in base64; with it S1 to S4 are no less than 12 bytes), “ContentPaddingAddition”, “RekeyAfterTime”, “RekeyTimeout”, “RejectAfterTime”, “KeepaliveTimeout”, “MaxHandshakeAttempts” (a number or a range; empty means the WireGuard default), “RandomTrailers” and “DisableCookies” (both ends on AmneziaWG 3.1 or newer). A range is written as two numbers with a dash, and the kernel takes a random value from it. The panel refuses <code class="language-plaintext highlighter-rouge">S1 + 56 = S2</code>: the initiation and the response would be of one size.</p>
+<p>Enabling AmneziaWG in a new draft fills recommended settings and generates a header-protection key. New profiles default to Jc = 1. I2-I5 can be empty. Editing or importing a saved profile preserves its settings.</p>
+
+<p>The fields of the AmneziaWG 3.1 profile: Jc (the number of junk packets), Jmin and Jmax (their size), S1 to S4 (junk before the initiation, the response, the cookie and the data packet), H1 to H4 (magic headers: one number or a range <code class="language-plaintext highlighter-rouge">194488238-194553774</code>; empty means the classic 1/2/3/4), I1 to I5 (signature packets). The same section includes the header protection key (32 bytes in base64; with it S1 to S4 are no less than 12 bytes), “ContentPaddingAddition”, “RekeyAfterTime”, “RekeyTimeout”, “RejectAfterTime”, “KeepaliveTimeout”, “MaxHandshakeAttempts” (a number or a range; empty means the WireGuard default), “RandomTrailers” and “DisableCookies” (both ends on AmneziaWG 3.1 or newer). A range is written as two numbers with a dash, and the kernel takes a random value from it. The panel refuses <code class="language-plaintext highlighter-rouge">S1 + 56 = S2</code>: the initiation and the response would be of one size.</p>
 
 <p>The clients carry the same lines as the interface, so changing the obfuscation of a working interface leaves them without a connection until they get a new configuration: the form warns “Clients stop connecting until they get a new configuration.” An interface with other obfuscation is put into the kernel anew: the module does not clear the obfuscation fields and takes some of the changes not in place; the clients go on top and shake hands again.</p>
+
+<h3 id="client-configuration-changes">Client configuration changes</h3>
+
+<p>Adding IPv6 allocates an unused IPv6 address to each client within the interface network while preserving IPv4, keys and subscription URLs. If the addresses are exhausted, the whole change is rejected. The preview lists clients and fields affected by an interface edit. Apply it immediately or retain a pending change. Subscriptions serve the active configuration until you apply the change, then offer the updated file.</p>
 
 <h3 id="interface-file">Interface file</h3>
 
@@ -357,40 +360,11 @@
 
 <h2 id="services-on-the-tcp-port">Services on the TCP port</h2>
 
-<p>Besides the UDP port, an enabled interface has a TCP port: the services port. On it the panel answers the AmneziaGeo client app that proves the keys of its file:</p>
+<p>The services port answers hello and speed measurements and retains compatible legacy routes. Several interfaces, the panel, subscriptions and HTTP proxies can share a supported TCP listener by distinct paths. External services use TLS. Hello publishes proxy catalogs, access restrictions, subscriptions, geo sources and template presets.</p>
 
-<table>
-  <thead>
-    <tr>
-      <th>Service</th>
-      <th>What it does</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>hello</td>
-      <td>tells the app what the server offers it: WebSocket with its port and path, access from the tunnel, the disconnect signal, the speed test, where the hello answers inside the tunnel, the subscription address, the geo sources of the panel and the routing presets of the template</td>
-    </tr>
-    <tr>
-      <td>speed</td>
-      <td>sends and takes up to 100 MiB on a ticket from hello, so that the app measures the speed to the server inside and outside the tunnel</td>
-    </tr>
-    <tr>
-      <td>WebSocket</td>
-      <td>carries the tunnel inside WebSocket under the path of the interface, while “WebSocket proxy” is on</td>
-    </tr>
-    <tr>
-      <td>subscription</td>
-      <td>the subscription address of the client, see <a href="subscriptions.html">Subscriptions</a></td>
-    </tr>
-  </tbody>
-</table>
+<p>Create transport proxies under <a href="proxies.html">Proxies</a>, not in the interface form. Select several published proxies in the <a href="templates.html#proxies">template</a>. The VPN UDP port, public proxy port and proxy listening port may differ.</p>
 
-<p>The port answers over TLS: under the certificate of the panel when there is one, otherwise under a certificate the panel makes itself at the start; the app does not check it, the client is proven by the signature of its keys. Inside the tunnel, at the address of the interface, hello and the speed test go over plain HTTP as well: the hello answer is sealed by the keys of the client, the speed test is let in by its ticket, so a certificate has nothing to prove there. The app learns this address from hello and asks the server there while the tunnel is up. WebSocket, the subscription and everything that comes from outside the tunnel go over TLS only; if the services port is the panel port, there is no plain HTTP inside the tunnel either. If the services port is moved, the file of the client carries the line <code class="language-plaintext highlighter-rouge"># AmneziaGeo Services = &lt;port&gt;</code>, which other apps read as a comment. The panel can answer on this same port itself: it is enough to name it on the <a href="server.html">Server</a> tab, and the server opens one TCP port to the world.</p>
-
-<p>For WebSocket the panel runs one <code class="language-plaintext highlighter-rouge">wstunnel</code> per interface on the loopback, with port <code class="language-plaintext highlighter-rouge">61000 + id % 4000</code>, and the target list of the front lets it only to the UDP port of its interface. The panel starts the front itself and restarts it three seconds after a crash. The WebSocket path cannot be the same as the path of the panel, of subscriptions or of the WebSocket of another interface on the same port: such a save answers “The path is taken on this port”. If the front did not come up or another program holds the services port, the panel clears the “WebSocket proxy” box and names the reason; a front that fell over later and a closed port show in <a href="overview.html#services">Services</a>.</p>
-
-<p>The disconnect signal: disabling a client tells its app to take the tunnel down, see <a href="clients.html#disabling-a-client">Disabling a client</a>.</p>
+<p>Upgrades retain existing keys, service paths and legacy WebSocket routes. The new catalog does not require recreating VPN configurations. Settings for services inside an already protected tunnel do not permit an unencrypted external proxy.</p>
 
 <h2 id="ports-in-the-firewall">Ports in the firewall</h2>
 

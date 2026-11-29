@@ -118,6 +118,9 @@
           </li>
           <li>
             <a href="/amneziageo/linux/menu/configurations.ru.html">Конфигурации</a>
+            <ul>
+              <li><a href="/amneziageo/linux/menu/proxies.ru.html">Прокси</a></li>
+            </ul>
           </li>
           <li>
             <a href="/amneziageo/linux/menu/routing.ru.html">Маршрутизация</a>
@@ -143,7 +146,7 @@
             <a href="/amneziageo/linux/recipes/browser.ru.html">Браузер через VPN</a>
           </li>
           <li>
-            <a href="/amneziageo/linux/recipes/discord-udp.ru.html">Discord там, где режут UDP</a>
+            <a href="/amneziageo/linux/recipes/discord-udp.ru.html">Текст и голос Discord через VPN</a>
           </li>
           <li>
             <a href="/amneziageo/linux/recipes/remote-network.ru.html">Доступ в удалённую сеть</a>
@@ -731,6 +734,17 @@ amneziageo ipc &lt;операция&gt; <span class="o">[</span>арг...]  <spa
     </tr>
   </tbody>
 </table>
+
+<h2 id="транспортные-прокси">Транспортные прокси</h2>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>amneziageo transport-proxy list
+amneziageo transport-proxy probe &lt;source/id&gt;
+amneziageo transport-proxy save &lt;local-id&gt; --file proxy.json
+amneziageo config proxy Frankfurt &lt;source/id&gt;
+amneziageo config proxy Frankfurt none
+</code></pre></div></div>
+
+<p>Каталог, ограничения назначений, обязательный TLS и известные ограничения beta описаны в <a href="menu/proxies.ru.html">«Прокси»</a>. <code class="language-plaintext highlighter-rouge">showlocal</code> выводит секрет доступа; его результат храните как приватный файл.</p>
 
 
         <footer class="article-footer">

@@ -127,6 +127,9 @@
           </li>
           <li>
             <a href="/amneziageo/linux/menu/configurations.html">Configurations</a>
+            <ul>
+              <li><a href="/amneziageo/linux/menu/proxies.html">Proxies</a></li>
+            </ul>
           </li>
           <li>
             <a href="/amneziageo/linux/menu/routing.html">Routing</a>
@@ -152,7 +155,7 @@
             <a href="/amneziageo/linux/recipes/browser.html">Browser through the VPN</a>
           </li>
           <li>
-            <a href="/amneziageo/linux/recipes/discord-udp.html">Discord where UDP is blocked</a>
+            <a href="/amneziageo/linux/recipes/discord-udp.html">Discord text and voice through VPN</a>
           </li>
           <li>
             <a href="/amneziageo/linux/recipes/remote-network.html">Access to a remote network</a>
@@ -207,6 +210,10 @@
 <h2 id="update">Update</h2>
 
 <p>“Check for updates” asks the update server picked in <a href="connections.html#update-server">“Connections”</a>; a version found is written beside it, “Download” fetches it, “Install” starts the installation, “Cancel” stops the download. “Update channel” is “Stable”, “Beta” or “Test”: “Beta” adds beta builds to the stable releases, “Test” adds test builds as well; “Test” is in the list only on a test build or when it is already picked. A build starts out on the channel of its kind - a stable release on “Stable”, a beta on “Beta”, a test build on “Test” - and a channel picked by hand stays through the updates. A beta updated to a stable release starts out on “Stable” and offers no more betas, unless “Beta” was picked by hand. In the console the channel is <code class="language-plaintext highlighter-rouge">settings set update-channel stable|beta|test</code>. The check also runs by itself: a new version is announced by the “Update available” bar at the top of the window. The downloaded file is checked against the published checksum.</p>
+
+<p>Use the same button to check again after the previous check finishes. On Windows, the tray menu also provides the command while the window is closed.</p>
+
+<figure class="shot"><img src="/amneziageo/assets/img/linux/en/general-update.png" alt="Update channel and the Check for updates button." width="984" height="752" loading="lazy" /></figure>
 
 <p>How the app updates itself: <a href="../install.html#update">Update</a> in the installation.</p>
 

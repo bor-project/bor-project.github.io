@@ -141,17 +141,22 @@
             <a href="/amneziageo_server/docker/panel/routing.html">Routing</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/rules.html">Rules</a></li>
-              <li><a href="/amneziageo_server/docker/panel/basic.html">Basic</a></li>
               <li><a href="/amneziageo_server/docker/panel/test.html">Test</a></li>
-              <li><a href="/amneziageo_server/docker/panel/channels.html">Channels</a></li>
-              <li><a href="/amneziageo_server/docker/panel/geo.html">Geo lists</a></li>
-              <li><a href="/amneziageo_server/docker/panel/dns.html">DNS</a></li>
+              <li><a href="/amneziageo_server/docker/panel/channels.html">Linked servers</a></li>
+              <li><a href="/amneziageo_server/docker/panel/balancers.html">Balancers</a></li>
+              <li><a href="/amneziageo_server/docker/panel/dns.html">DNS service</a></li>
             </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.html">Proxies</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.html">Server</a></li>
+              <li><a href="/amneziageo_server/docker/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/docker/panel/geo.html">Geo data</a></li>
+              <li><a href="/amneziageo_server/docker/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.html">Certificates</a></li>
               <li><a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a></li>
               <li><a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a></li>
@@ -354,7 +359,7 @@ docker compose up -d
 
 <h2 id="rollback">Rollback</h2>
 
-<p><code class="language-plaintext highlighter-rouge">amneziageo-server rollback</code> (menu item 4, from the host) brings the container up on the nearest older image of the same name left on the host and offers to bring back a copy of the database from <code class="language-plaintext highlighter-rouge">/var/lib/amneziageo-server/backup</code>. By hand it is the same move with the previous tag in <code class="language-plaintext highlighter-rouge">.env</code> and <code class="language-plaintext highlighter-rouge">docker compose up -d</code>; the images of earlier versions stay on the host (<code class="language-plaintext highlighter-rouge">docker images | grep amneziageo</code>). The database stays as the new panel left it; a copy brings it back while the container is stopped.</p>
+<p>Rollback restores the previous build together with its matching database snapshot. If the snapshot is missing, the running release stays in place. The tool saves the current database before switching. For manual recovery, restore a database backup made for the target release.</p>
 
 <h2 id="what-lies-on-the-host">What lies on the host</h2>
 

@@ -127,6 +127,9 @@
           </li>
           <li>
             <a href="/amneziageo/windows/menu/configurations.html">Configurations</a>
+            <ul>
+              <li><a href="/amneziageo/windows/menu/proxies.html">Proxies</a></li>
+            </ul>
           </li>
           <li>
             <a href="/amneziageo/windows/menu/routing.html" aria-current="page">Routing</a>
@@ -152,7 +155,7 @@
             <a href="/amneziageo/windows/recipes/browser.html">Browser through the VPN</a>
           </li>
           <li>
-            <a href="/amneziageo/windows/recipes/discord-udp.html">Discord where UDP is blocked</a>
+            <a href="/amneziageo/windows/recipes/discord-udp.html">Discord text and voice through VPN</a>
           </li>
           <li>
             <a href="/amneziageo/windows/recipes/remote-network.html">Access to a remote network</a>
@@ -294,7 +297,7 @@
 
 <p>“Add” opens “VPN mode for apps” and “Choose a template”. “Choose a template” holds the ready templates of the mode, and with them “By hand” - your own rules from scratch - and “Import” - a ready list from a file, the clipboard or a QR code.</p>
 
-<p>For the “Only selected” mode there are two ready templates. In “Unavailable apps” the applications YouTube, Instagram, Facebook, WhatsApp, X, Discord, ChatGPT and Telegram go through the VPN entirely: a rule names an application by name (<code class="language-plaintext highlighter-rouge">app:YouTube</code>) and the device finds it itself; the rule of an application the device does not have does nothing. In “Unavailable sites” the sites of a ready list go through the VPN, the rest directly. For the “Everything except selected” mode there are two as well: “Everything but the selected region”, where “Pick a region” ticks one or more countries whose addresses and sites go directly, and “Everything through VPN”, where only the home network stays direct. The default region is the country of the device. “All UDP through the tunnel” is off in every template. The “Block ads” switch adds to any template and closes the domains of the <code class="language-plaintext highlighter-rouge">geosite:category-ads-all</code> category. After “Add” the list opens in the editor, where the rules can be adjusted.</p>
+<p>For the “Only selected” mode there are two ready templates. In “Unavailable apps” the applications YouTube, Instagram, Facebook, WhatsApp, X, Discord, ChatGPT and Telegram go through the VPN entirely: a rule names an application by name (<code class="language-plaintext highlighter-rouge">app:YouTube</code>) and the device finds it itself; the rule of an application the device does not have does nothing. In “Unavailable sites” the sites of a ready list go through the VPN, the rest directly. For the “Everything except selected” mode there are two as well: “Everything but the selected region”, where “Pick a region” ticks one or more countries whose addresses and sites go directly, and “Everything through VPN”, where only the home network stays direct. The default region is the country of the device. “All UDP through the tunnel” is off in every template. After “Add” the list opens in the editor, where the rules can be adjusted.</p>
 
 <p>Import: “Load file”, “Paste” from the clipboard or “Scan QR code”. A list without a name asks for one before it is saved; a list whose name is taken is saved under a new one. A list comes in the mode it was exported in, and “All UDP through the tunnel” is off for a list without that flag.</p>
 

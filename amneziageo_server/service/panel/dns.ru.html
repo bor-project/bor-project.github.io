@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>DNS · Служба · AmneziaGeo Server</title>
+    <title>DNS-сервис · Служба · AmneziaGeo Server</title>
     <meta name="description" content="DNS-сервер для клиентов: внешние серверы, канал запросов, кэш, перехват, подставные адреса.">
     <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/service/panel/dns.ru.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AmneziaGeo Server">
-    <meta property="og:title" content="DNS · Служба · AmneziaGeo Server">
+    <meta property="og:title" content="DNS-сервис · Служба · AmneziaGeo Server">
     <meta property="og:description" content="DNS-сервер для клиентов: внешние серверы, канал запросов, кэш, перехват, подставные адреса.">
     <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/service/panel/dns.ru.html">
     <meta property="og:locale" content="ru_RU">
@@ -132,17 +132,22 @@
             <a href="/amneziageo_server/service/panel/routing.ru.html">Маршрутизация</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/rules.ru.html">Правила</a></li>
-              <li><a href="/amneziageo_server/service/panel/basic.ru.html">Базовые</a></li>
               <li><a href="/amneziageo_server/service/panel/test.ru.html">Проверка</a></li>
-              <li><a href="/amneziageo_server/service/panel/channels.ru.html">Каналы</a></li>
-              <li><a href="/amneziageo_server/service/panel/geo.ru.html">Списки Geo</a></li>
-              <li><a href="/amneziageo_server/service/panel/dns.ru.html" aria-current="page">DNS</a></li>
+              <li><a href="/amneziageo_server/service/panel/channels.ru.html">Связанные серверы</a></li>
+              <li><a href="/amneziageo_server/service/panel/balancers.ru.html">Балансировщики</a></li>
+              <li><a href="/amneziageo_server/service/panel/dns.ru.html" aria-current="page">DNS-сервис</a></li>
             </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.ru.html">Прокси</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.ru.html">Настройки</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.ru.html">Сервер</a></li>
+              <li><a href="/amneziageo_server/service/panel/services.ru.html">Службы</a></li>
+              <li><a href="/amneziageo_server/service/panel/geo.ru.html">Геоданные</a></li>
+              <li><a href="/amneziageo_server/service/panel/names.ru.html">Шаблоны имён</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.ru.html">Сертификаты</a></li>
               <li><a href="/amneziageo_server/service/panel/subscriptions.ru.html">Подписки</a></li>
               <li><a href="/amneziageo_server/service/panel/client-updates.ru.html">Обновления клиентов</a></li>
@@ -209,11 +214,11 @@
   </ol>
 </nav>
 
-        <h1 id="dns">DNS</h1>
+        <h1 id="dns-сервис">DNS-сервис</h1>
 
-<p>DNS-сервер панели отвечает клиентам туннеля на вопросы об именах сам: передаёт вопрос внешнему серверу, по HTTPS, пока не сказано иначе, отдаёт ответ клиенту и кладёт увиденные адреса в наборы правил, которые сравнивают по этому имени. Так работает правило по домену: ядро решает по адресу, а адреса приносит DNS-сервер. Заодно вопросы клиентов не уходят с сервера открытым DNS.</p>
+<p>«Маршрутизация → DNS-сервис» показывает состояние резолвера, управляет приёмом запросов, кэшем и DNS, который получают клиенты. Резолвер добавляет полученные IPv4/IPv6-адреса в наборы соответствующих правил по доменам.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/ru/dns.png" alt="Страница DNS: состояние, адреса, запросы, кэш, без ответа, настройки DNS-сервера" width="1440" height="900" loading="lazy" /><figcaption>DNS-сервер отвечает клиентам двух интерфейсов.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/dns.png" alt="Страница DNS: состояние, адреса, запросы, кэш, без ответа, настройки DNS-сервера" width="1440" height="900" loading="lazy" /><figcaption>Выбор DNS, внешних серверов и пути запросов.</figcaption></figure>
 
 <p>DNS-сервер работает сам, пока он нужен маршрутизации: есть правило или базовый список, который сравнивает по сайтам, или шаблон с <a href="templates.ru.html#маршрутизация-по-именам">маршрутизацией по именам</a>. Ещё он работает, пока он нужен клиентам: клиенту выбран DNS-сервер панели (<a href="#серверы-имён-в-файле">Серверы имён в файле</a>) или клиент держит файл, выданный с его адресом (<a href="#выданные-файлы">Выданные файлы</a>). Пока он никому не нужен, он не работает, и клиенты получают в конфигурации серверы имён, выбранные на этой странице, у шаблона или у клиента. Так работает режим «Автоматически», с которого начинает свежая панель; при обновлении на него переходят и панели, где DNS-сервер был выключен. Режим «Выключен» держит DNS-сервер выключенным при любых правилах, например когда на хосте работает свой сервер имён: поле «Режим» здесь, пункт 29 консольного меню <code class="language-plaintext highlighter-rouge">DNS for Clients</code> или команда <code class="language-plaintext highlighter-rouge">amneziageo-server dns off</code>. Выключенный DNS-сервер не держит порт и не держит соединений с внешними серверами.</p>
 
@@ -243,51 +248,18 @@
       <td>Слушать на адресах</td>
       <td>адреса, на которых принимаются вопросы; пусто - адреса интерфейсов панели. Адреса, которого нет на хосте, пропускается</td>
     </tr>
-    <tr>
-      <td>Внешние серверы</td>
-      <td>серверы имён, которым передаются вопросы, и как каждый спрашивается, см. ниже</td>
-    </tr>
-    <tr>
-      <td>Запросы к ним</td>
-      <td>«Напрямую» - с самого хоста; «Через канал» - через канал или группу из поля «Канал»</td>
-    </tr>
   </tbody>
 </table>
 
-<p>Внешний сервер называется адресом, а не именем, чтобы ничего не разрешать заранее:</p>
+<h2 id="dns-в-правилах">DNS в правилах</h2>
 
-<table>
-  <thead>
-    <tr>
-      <th>Запись</th>
-      <th>Как спрашивается</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">https://1.1.1.1/dns-query</code>, <code class="language-plaintext highlighter-rouge">https://9.9.9.9:5053/dns-query</code></td>
-      <td>DNS через HTTPS, порт 443 и путь <code class="language-plaintext highlighter-rouge">/dns-query</code>, если не написаны другие</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">tls://1.1.1.1</code>, <code class="language-plaintext highlighter-rouge">tls://1.1.1.1:853</code></td>
-      <td>DNS через TLS, порт 853</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">1.1.1.1</code>, <code class="language-plaintext highlighter-rouge">8.8.8.8:5300</code>, <code class="language-plaintext highlighter-rouge">[2606:4700:4700::1111]:53</code></td>
-      <td>открытым DNS: UDP, и TCP для клиента, который пришёл по TCP</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>Свежая панель спрашивает <code class="language-plaintext highlighter-rouge">https://1.1.1.1/dns-query</code> и <code class="language-plaintext highlighter-rouge">https://8.8.4.4/dns-query</code>; <code class="language-plaintext highlighter-rouge">amneziageo-server dns set --upstreams default</code> возвращает к ним. Сертификат сервера проверяется по адресу под доверенными корнями хоста; Cloudflare, Google и Quad9 несут адреса в сертификатах. Серверы спрашиваются по порядку; тот, что не ответил, на тридцать секунд уходит в конец и спрашивается в стороне, чтобы клиенты его не ждали. На открытый DNS ничего не падает само: он спрашивается, только где записан. Когда три вопроса подряд не нашли сервера, сбой встаёт в состояние и в журнал, и службы считают DNS-сервер неработающим, пока сервер не ответит.</p>
-
-<p>«Через канал» ставит на вопросы метку канала, так что ответы приходят оттуда, куда уйдёт трафик; без этого там, где локальная сеть отвечает о сервисе иначе, чем сеть за каналом, правило по имени наполняется чужими адресами. Канал выбирается на каждый вопрос: группа «Приоритет» отдаёт вопросы первому живому члену, «По кругу» раздаёт по очереди, «По клиенту» ведёт себя как «Приоритет», потому что все вопросы идут от хоста. Пока выбранный канал выключен или ничего не несёт, DNS-сервер не спрашивает и отвечает клиентам <code class="language-plaintext highlighter-rouge">SERVFAIL</code>, а состояние называет причину; через хост вопросы при выбранном канале не уходят никогда. Так же разрешаются записи шаблонов клиентов и имена в проверке маршрута.</p>
+<p>Выберите резолвер в строке <a href="rules.ru.html#dns">маршрутизации</a>. «По умолчанию» использует DNS выбранного маршрута. Собственные адреса можно задать как обычный DNS (например, <code class="language-plaintext highlighter-rouge">1.1.1.1</code>), DNS через TLS (<code class="language-plaintext highlighter-rouge">tls://1.1.1.1</code>) или DNS через HTTPS (<code class="language-plaintext highlighter-rouge">https://1.1.1.1/dns-query</code>). Если маршрут недоступен, запрос не отправляется напрямую через хост.</p>
 
 <h2 id="dns-в-конфигурациях-клиентов">DNS в конфигурациях клиентов</h2>
 
 <p>Поле «Предпочтительный DNS» выбирает серверы имён строки <code class="language-plaintext highlighter-rouge">DNS</code> файлов всего сервера: «Автоматически», «DNS-сервер панели», «DNS сети», «Свои серверы» или «DNS интерфейса», что каждый значит, см. <a href="#серверы-имён-в-файле">Серверы имён в файле</a>. Знак вопроса рядом раскрывает, что с выбором делают сторонние клиенты. У «Своих серверов» рядом поле «Серверы», и сохранить нельзя, пока оно пустое; у «DNS интерфейса» рядом стоят серверы имён интерфейсов. Ниже страница пишет для каждого интерфейса, что сейчас в конфигурации его клиентов («Сейчас в конфигурации клиентов: DNS = 10.0.0.1» или «нет строки DNS»), и предупреждает, когда выбор уводит вопросы мимо туннеля, см. <a href="#противоречия">Противоречия</a>. Шаблон и клиент со своим выбором этот выбор не берут.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/ru/dns-files.png" alt="Часть «DNS в конфигурациях клиентов»: поле «Предпочтительный DNS» со знаком вопроса и строка о серверах имён в конфигурациях клиентов каждого интерфейса" width="1200" height="190" loading="lazy" /><figcaption>«Автоматически»: пока DNS-сервер панели нужен маршрутизации, файлы получают его адреса.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/dns-files.png" alt="Выбор DNS для конфигураций клиентов" width="1440" height="900" loading="lazy" /></figure>
 
 <h2 id="кэш">Кэш</h2>
 
@@ -508,7 +480,7 @@
     </tr>
     <tr>
       <td>Такого канала нет</td>
-      <td>поле «Канал»</td>
+      <td>поле «Направление»</td>
     </tr>
   </tbody>
 </table>

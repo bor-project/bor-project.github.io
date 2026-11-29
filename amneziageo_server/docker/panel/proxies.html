@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Proxies · Docker · AmneziaGeo Server</title>
+    <meta name="description" content="Transport, TLS, access tokens and allowed UDP destinations.">
+    <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/docker/panel/proxies.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AmneziaGeo Server">
+    <meta property="og:title" content="Proxies · Docker · AmneziaGeo Server">
+    <meta property="og:description" content="Transport, TLS, access tokens and allowed UDP destinations.">
+    <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/docker/panel/proxies.html">
+    <meta property="og:locale" content="en_US">
+    <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo_server/docker/panel/proxies.html">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/docker/panel/proxies.ru.html">
+    <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo_server/docker/panel/proxies.html">
+    <script>
+      (function () {
+        var key = 'amneziageo-language';
+        // An English page opens in Russian for a reader who chose Russian or whose browser asks for it first.
+        try {
+          var chosen = localStorage.getItem(key);
+          var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+          if (chosen === 'ru' || (!chosen && /^ru(-|$)/i.test(browser))) {
+            location.replace("/amneziageo_server/docker/panel/proxies.ru.html");
+            return;
+          }
+        } catch (e) {}
+        document.addEventListener('click', function (event) {
+          var link = event.target.closest && event.target.closest('a.language');
+          if (link) {
+            try { localStorage.setItem(key, link.lang); } catch (e) {}
+          }
+        });
+      })();
+    </script>
+    <script>
+      try {
+        var theme = localStorage.getItem('amneziageo-theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      } catch (e) {}
+    </script>
+
+    <link rel="stylesheet" href="/amneziageo_server/assets/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="/amneziageo_server/">AmneziaGeo Server <span>Documentation</span></a>
+      <nav class="header-links" aria-label="Project links">
+        <a href="https://github.com/bor-project/amneziageo_server/releases">Releases</a>
+        <a href="https://github.com/bor-project/amneziageo_server">GitHub</a>
+        <a href="/amneziageo/">Client</a>
+        <button class="theme" type="button" hidden data-auto="Theme: system" data-light="Theme: light" data-dark="Theme: dark">
+          <svg class="theme-auto" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          <svg class="theme-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="theme-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <script>
+          (function () {
+            var key = 'amneziageo-theme';
+            var order = ['auto', 'light', 'dark'];
+            var root = document.documentElement;
+            var button = document.currentScript.previousElementSibling;
+            function current() {
+              return root.getAttribute('data-theme') || 'auto';
+            }
+            function label() {
+              var text = button.getAttribute('data-' + current());
+              button.title = text;
+              button.setAttribute('aria-label', text);
+            }
+            button.addEventListener('click', function () {
+              var next = order[(order.indexOf(current()) + 1) % order.length];
+              if (next === 'auto') {
+                root.removeAttribute('data-theme');
+              } else {
+                root.setAttribute('data-theme', next);
+              }
+              try {
+                if (next === 'auto') {
+                  localStorage.removeItem(key);
+                } else {
+                  localStorage.setItem(key, next);
+                }
+              } catch (e) {}
+              label();
+            });
+            label();
+            button.hidden = false;
+          })();
+        </script>
+
+        <a class="language" lang="ru" hreflang="ru" href="/amneziageo_server/docker/panel/proxies.ru.html">Русский</a>
+
+      </nav>
+    </header>
+    <div class="page-grid">
+      <aside class="sidebar">
+        <nav class="kind-switch" aria-label="Installation">
+  <a href="/amneziageo_server/service/panel/proxies.html">Service</a>
+  <a href="/amneziageo_server/docker/panel/proxies.html" aria-current="page">Docker</a>
+</nav>
+
+        <details class="toc-details" open>
+  <summary>Contents</summary>
+  <nav class="toc" aria-label="Contents">
+    <ul>
+      <li>
+        <a href="/amneziageo_server/docker/">Start</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/install.html">Installation</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/first-run.html">First run</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/menu.html">Console menu</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/panel/">Panel</a>
+        <ul>
+          <li>
+            <a href="/amneziageo_server/docker/panel/overview.html">Overview</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/interfaces.html">Interfaces</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/clients.html">Clients</a>
+            <ul>
+              <li><a href="/amneziageo_server/docker/panel/templates.html">Templates</a></li>
+              <li><a href="/amneziageo_server/docker/panel/presets.html">Routing presets</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/routing.html">Routing</a>
+            <ul>
+              <li><a href="/amneziageo_server/docker/panel/rules.html">Rules</a></li>
+              <li><a href="/amneziageo_server/docker/panel/test.html">Test</a></li>
+              <li><a href="/amneziageo_server/docker/panel/channels.html">Linked servers</a></li>
+              <li><a href="/amneziageo_server/docker/panel/balancers.html">Balancers</a></li>
+              <li><a href="/amneziageo_server/docker/panel/dns.html">DNS service</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.html" aria-current="page">Proxies</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/settings.html">Settings</a>
+            <ul>
+              <li><a href="/amneziageo_server/docker/panel/server.html">Server</a></li>
+              <li><a href="/amneziageo_server/docker/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/docker/panel/geo.html">Geo data</a></li>
+              <li><a href="/amneziageo_server/docker/panel/names.html">Name templates</a></li>
+              <li><a href="/amneziageo_server/docker/panel/certificates.html">Certificates</a></li>
+              <li><a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a></li>
+              <li><a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a></li>
+              <li><a href="/amneziageo_server/docker/panel/users.html">Users and roles</a></li>
+              <li><a href="/amneziageo_server/docker/panel/diagnostics.html">Diagnostics</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/recipes/">Recipes</a>
+        <ul>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/another-server.html">Exit through another server</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/channel-group.html">Channel group with a fallback</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/websocket.html">Tunnel inside WebSocket</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/family.html">One subscription for several devices</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/reach-client.html">Reaching a device behind a client</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/client-routing.html">Routing on the client device</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/move.html">Moving to another server</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/updates-service.html">An update server apart</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/android-certificate.html">A certificate older Android trusts</a>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/cli.html">Utility</a>
+      </li>
+    </ul>
+  </nav>
+</details>
+
+        <div class="policy-links">
+          <a href="/amneziageo_server/api.html">HTTP API</a>
+          <a href="/amneziageo_server/build.html">For developers</a>
+          <a href="/amneziageo_server/TERMS.html">Terms of use</a>
+          <a href="/amneziageo_server/PRIVACY.html">Privacy</a>
+          <a href="/amneziageo_server/THIRD-PARTY.html">Third-party components</a>
+        </div>
+      </aside>
+      <main id="content" class="article" tabindex="-1">
+        <nav class="breadcrumbs" aria-label="Breadcrumbs">
+  <ol>
+    <li><a href="/amneziageo_server/">AmneziaGeo Server</a></li>
+    <li><a href="/amneziageo_server/docker/">Docker</a></li>
+    <li><a href="/amneziageo_server/docker/panel/">Panel</a></li>
+    <li><a href="/amneziageo_server/docker/panel/">Panel</a></li>
+  </ol>
+</nav>
+
+        <h1 id="proxies">Proxies</h1>
+
+<p>The sidebar item <strong>Proxies</strong> holds independent transport proxies. A proxy accepts a protected client connection and forwards UDP to its selected VPN destination. One proxy can serve several local interfaces and external servers within its destination policy. It does not belong to a single interface.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/proxies.png" alt="Server proxy catalog with transport, public address and state" width="1440" height="900" loading="lazy" /><figcaption>Independent server proxies.</figcaption></figure>
+
+<h2 id="creating-a-proxy">Creating a proxy</h2>
+
+<p>Add opens the editor:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Name, Enabled</td>
+      <td>Catalog name and state. New entries start with <code class="language-plaintext highlighter-rouge">proxy</code>. Use a non-empty name unique within the transport.</td>
+    </tr>
+    <tr>
+      <td>Transport</td>
+      <td>WebSocket, HTTP or QUIC; HTTP separately selects GET or POST</td>
+    </tr>
+    <tr>
+      <td>Host, Port, Path</td>
+      <td>Public address delivered to clients; the host may belong to a CDN</td>
+    </tr>
+    <tr>
+      <td>Server port</td>
+      <td>TCP or UDP port the panel listens on when hosted here. Empty uses the public port. Set a different port when a reverse proxy, such as Nginx, accepts the public connection and forwards it to the panel.</td>
+    </tr>
+    <tr>
+      <td>Hosted on this server</td>
+      <td>Run the proxy here; an external instance is deployed separately</td>
+    </tr>
+    <tr>
+      <td>Certificate</td>
+      <td>Panel certificate, a selected domain, or explicit certificate/key paths</td>
+    </tr>
+    <tr>
+      <td>TLS server name, Fingerprint</td>
+      <td>Identity expected by the client; the SHA-256 fingerprint applies to the certificate the client sees</td>
+    </tr>
+    <tr>
+      <td>Open port</td>
+      <td>Manage the firewall rule where the server has permission</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/proxy-form.png" alt="Proxy editor with public and listening ports, destinations and certificate" width="1440" height="900" loading="lazy" /><figcaption>The public address and listening port are separate settings.</figcaption></figure>
+
+<p>A proxy can share a port with the panel and other services where shared listening is supported. HTTP services share TCP by path. A conflicting path/listener combination is rejected with its owning entity. QUIC uses UDP, and supported WG/AWG interfaces can share their public UDP port with QUIC. An unrelated process already bound to that UDP port cannot join this listener and produces a field-specific error.</p>
+
+<p>TLS is required for every transport. The UI does not offer creation of plain WS/HTTP or an HTTP origin. Invalid certificate, key, identity or TLS settings cannot establish a working proxy. Repair an invalid legacy entry rather than disabling certificate validation on the client.</p>
+
+<h2 id="allowed-destinations">Allowed destinations</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Choice</th>
+      <th>UDP forwarding</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Local interfaces only</td>
+      <td>Enabled VPN interfaces on this server; the default for a new proxy</td>
+    </tr>
+    <tr>
+      <td>Specified addresses and domains</td>
+      <td>Exact Host + UDP-port pairs; local interfaces are not implicitly included</td>
+    </tr>
+    <tr>
+      <td>Any destination</td>
+      <td>Any UDP destination</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The server checks the policy before forwarding and publishes it to clients so they can offer compatible choices for each configuration. The combined catalog is not limited to the configuration used to obtain hello.</p>
+
+<h2 id="tokens-and-anonymous-access">Tokens and anonymous access</h2>
+
+<p>Save the proxy, then create a named token in its token list. Its secret is shown once on the standard creation screen. Copy it before leaving. Later, only its name, creation date and revocation action remain. Replace a lost secret with a new token. Tokens are independent and their names are unique within the proxy; revoking one does not require replacing the others.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/proxy-tokens.png" alt="Named proxy tokens without their secret values" width="1440" height="900" loading="lazy" /><figcaption>After creation only token metadata and revocation are available.</figcaption></figure>
+
+<p>The header is <code class="language-plaintext highlighter-rouge">Authorization: Bearer &lt;token&gt;</code>. Its value is an opaque credential, not a JWT to construct. HTTP GET/POST v2 additionally signs requests; the header does not replace signing. A reverse proxy or CDN must forward Authorization to the origin. Do not log this header or share-cache authenticated responses.</p>
+
+<p>Allow anonymous access is off by default. Enabling it allows access without a private token, while preserving TLS and destination checks. A revoked token’s former holder can still use anonymous access while it is enabled. Credentials delivered by authenticated hello are separate from manually created tokens.</p>
+
+<h2 id="publishing-and-cdn">Publishing and CDN</h2>
+
+<p>Select multiple proxies in the <a href="templates.html#proxies">client template</a>. They arrive as an array in hello and the client keeps its choice per VPN configuration. The VPN configuration determines which published proxy is used.</p>
+
+<p>A CDN is tied to its configured origin. It delivers the request there, then the origin’s proxy selects an allowed UDP destination. The CDN address is therefore separate from the VPN destination and grants no forwarding permission by itself. Configure public TLS, HTTPS to the origin, matching Host/SNI, Authorization forwarding and no shared caching. GET uploads use headers without a body; POST, WebSocket Upgrade and QUIC are not substituted automatically. An HTTP-only origin is unsupported.</p>
+
+<h2 id="separate-process-and-docker">Separate process and Docker</h2>
+
+<p>For a separate proxy host, the repository installer accepts <code class="language-plaintext highlighter-rouge">deploy/publish.sh --proxy</code>, and a complete package accepts <code class="language-plaintext highlighter-rouge">install.sh --proxy-only</code>. A VPN installation with <code class="language-plaintext highlighter-rouge">--with-proxy</code> adds the proxy service; a fresh installation without a selection omits it, and upgrades preserve the existing choice.</p>
+
+<p>The service is <code class="language-plaintext highlighter-rouge">amneziageo-proxy.service</code>, its catalog is <code class="language-plaintext highlighter-rouge">/etc/amneziageo-proxy/proxies.json</code>, its state is <code class="language-plaintext highlighter-rouge">/var/lib/amneziageo-proxy/status.json</code>, and releases are under <code class="language-plaintext highlighter-rouge">/opt/amneziageo-proxy</code>. <code class="language-plaintext highlighter-rouge">amneziageo-proxy credential</code> creates a separate credential. <code class="language-plaintext highlighter-rouge">GET /api/proxies/{id}/export</code> exports the selected entry under the proxy-management scope. Keep secrets out of URLs and public files.</p>
+
+<p><code class="language-plaintext highlighter-rouge">proxy-install.sh --rollback</code> restores the previous release; <code class="language-plaintext highlighter-rouge">--disable</code> stops the service while retaining its configuration. Read logs with <code class="language-plaintext highlighter-rouge">journalctl -u amneziageo-proxy.service</code>.</p>
+
+<p>Deploy an external instance from the standard catalog export as a separate service. A public hello entry alone is not a deployable configuration. The export contains runtime secrets and must be kept private. Export again after changing relevant interfaces, tokens or destinations.</p>
+
+<p>The current beta’s official Docker image includes WebSocket/HTTP runtimes, QUIC and the isolated proxy host for amd64 and arm64. Executable bind mounts are unnecessary. The host still supplies the AmneziaWG kernel module. Remove an interim external helper only after confirming that the replacement image includes it.</p>
+
+<h2 id="known-http-get-limitation">Known HTTP GET limitation</h2>
+
+<p>HTTP GET with a private token may receive HTTP 404 at the challenge (<code class="language-plaintext highlighter-rouge">proxy-bad-answer</code>, AG-787) with server v1.0.3.3-beta.1 and client v1.11.4.1-beta.1. The fix is not in these releases. Docker image validation does not verify this mode; keep TLS and access restrictions enabled.</p>
+
+
+        <footer class="article-footer">
+          <a href="https://github.com/bor-project/amneziageo_server/issues">Report an issue</a>
+        </footer>
+      </main>
+    </div>
+    <script>
+      if (window.matchMedia('(max-width: 800px)').matches) {
+        document.querySelectorAll('.toc-details').forEach(function (toc) { toc.removeAttribute('open'); });
+      }
+      // The window of the AmneziaGeo sign: the mouse resting on the sign opens it, a press holds it.
+      (function () {
+        var marks = document.querySelectorAll('.ag-mark');
+        var open = null;
+        var held = false;
+        var timer = null;
+        function stay() {
+          if (timer !== null) {
+            clearTimeout(timer);
+            timer = null;
+          }
+        }
+        function close() {
+          stay();
+          if (open === null) {
+            return;
+          }
+          open.querySelector('.ag-mark-card').hidden = true;
+          open.querySelector('.ag-mark-sign').setAttribute('aria-expanded', 'false');
+          open = null;
+          held = false;
+        }
+        function show(mark) {
+          if (open === mark) {
+            return;
+          }
+          close();
+          var sign = mark.querySelector('.ag-mark-sign');
+          var card = mark.querySelector('.ag-mark-card');
+          var box = sign.getBoundingClientRect();
+          var room = Math.min(400, window.innerWidth - 16);
+          card.hidden = false;
+          card.style.left = Math.max(8, Math.min(box.left - 8, window.innerWidth - room - 8)) + 'px';
+          card.style.top = (box.bottom + 4) + 'px';
+          var height = card.getBoundingClientRect().height;
+          if (box.bottom + 4 + height > window.innerHeight - 8 && box.top - 4 - height >= 8) {
+            card.style.top = (box.top - 4 - height) + 'px';
+          }
+          sign.setAttribute('aria-expanded', 'true');
+          open = mark;
+        }
+        if (marks.length === 0) {
+          return;
+        }
+        marks.forEach(function (mark) {
+          var sign = mark.querySelector('.ag-mark-sign');
+          mark.addEventListener('pointerenter', function (event) {
+            stay();
+            if (event.pointerType === 'mouse') {
+              show(mark);
+            }
+          });
+          mark.addEventListener('pointerleave', function (event) {
+            if (event.pointerType === 'mouse' && !held && open === mark) {
+              timer = setTimeout(close, 200);
+            }
+          });
+          sign.addEventListener('click', function () {
+            if (held && open === mark) {
+              close();
+              return;
+            }
+            show(mark);
+            held = true;
+          });
+        });
+        document.addEventListener('pointerdown', function (event) {
+          if (open !== null && held && !open.contains(event.target)) {
+            close();
+          }
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key !== 'Escape' || open === null) {
+            return;
+          }
+          var mark = open;
+          close();
+          if (mark.contains(document.activeElement)) {
+            mark.querySelector('.ag-mark-sign').focus();
+          }
+        });
+        document.addEventListener('scroll', close, true);
+        window.addEventListener('resize', close);
+      })();
+    </script>
+  </body>
+</html>

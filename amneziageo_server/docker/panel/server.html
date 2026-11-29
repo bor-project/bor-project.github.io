@@ -141,17 +141,22 @@
             <a href="/amneziageo_server/docker/panel/routing.html">Routing</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/rules.html">Rules</a></li>
-              <li><a href="/amneziageo_server/docker/panel/basic.html">Basic</a></li>
               <li><a href="/amneziageo_server/docker/panel/test.html">Test</a></li>
-              <li><a href="/amneziageo_server/docker/panel/channels.html">Channels</a></li>
-              <li><a href="/amneziageo_server/docker/panel/geo.html">Geo lists</a></li>
-              <li><a href="/amneziageo_server/docker/panel/dns.html">DNS</a></li>
+              <li><a href="/amneziageo_server/docker/panel/channels.html">Linked servers</a></li>
+              <li><a href="/amneziageo_server/docker/panel/balancers.html">Balancers</a></li>
+              <li><a href="/amneziageo_server/docker/panel/dns.html">DNS service</a></li>
             </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.html">Proxies</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.html" aria-current="page">Server</a></li>
+              <li><a href="/amneziageo_server/docker/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/docker/panel/geo.html">Geo data</a></li>
+              <li><a href="/amneziageo_server/docker/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.html">Certificates</a></li>
               <li><a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a></li>
               <li><a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a></li>
@@ -220,7 +225,7 @@
 
         <h1 id="server">Server</h1>
 
-<p>The “Server” tab sets where the panel answers and a few settings of the panel as a whole. The address, port and path take effect after “Restart”, the language, the name template and pre-releases at once.</p>
+<p>The “Server” tab sets where the panel answers and a few settings of the panel as a whole. The address, port and path take effect after “Restart”, the language and pre-releases immediately.</p>
 
 <h2 id="panel">Panel</h2>
 
@@ -253,17 +258,13 @@
       <td>the language the panel opens in until the browser picks its own</td>
     </tr>
     <tr>
-      <td>Config name template</td>
-      <td>the name under which the configuration of a client goes in the file, the link and the subscription, see below</td>
-    </tr>
-    <tr>
       <td>Receive prerelease versions</td>
       <td>whether to offer pre-releases of the panel; the panel looks at the releases again right after saving, see <a href="overview.html#updates">Updates</a></td>
     </tr>
   </tbody>
 </table>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/server.png" alt="Server tab: listen addresses and domains, port, path, language, configuration name template with an example, pre-releases" width="1440" height="900" loading="lazy" /><figcaption>The Server tab of the settings.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/server.png" alt="Panel bind address, port, path and language" width="1440" height="900" loading="lazy" /></figure>
 
 <p>After a restart that moved the panel, the page moves to the new address by itself: to the new path at the same address, and to the new port and scheme as well, if the page is open on a port the panel listens on.</p>
 
@@ -278,6 +279,8 @@
 <p>Behind a reverse proxy the panel reads <code class="language-plaintext highlighter-rouge">X-Forwarded-Host</code>, <code class="language-plaintext highlighter-rouge">X-Forwarded-Proto</code> and <code class="language-plaintext highlighter-rouge">X-Forwarded-For</code> only from the addresses in <code class="language-plaintext highlighter-rouge">Web__Proxies__&lt;n&gt;</code>; this way the subscription of a client carries the name by which the clients reach the server, not an internal address. A name set in the panel is stronger: a subscription takes its own domain, then the domain of the panel, and only then the host of the request.</p>
 
 <h2 id="config-name-template">Config name template</h2>
+
+<p>Edit name templates under <a href="names.html">Settings → Data and templates → Name templates</a>.</p>
 
 <p>The name of a configuration in the file, the <code class="language-plaintext highlighter-rouge">vpn://</code> link and the subscription is built from a template, <code class="language-plaintext highlighter-rouge">{HOST}-{INTERFACE}-{CLIENT}</code> until another is set. The template is text with substitutions in curly braces, in any case:</p>
 

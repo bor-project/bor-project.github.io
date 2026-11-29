@@ -127,6 +127,9 @@
           </li>
           <li>
             <a href="/amneziageo/android/menu/configurations.html">Configurations</a>
+            <ul>
+              <li><a href="/amneziageo/android/menu/proxies.html">Proxies</a></li>
+            </ul>
           </li>
           <li>
             <a href="/amneziageo/android/menu/routing.html">Routing</a>
@@ -152,7 +155,7 @@
             <a href="/amneziageo/android/recipes/browser.html">Browser through the VPN</a>
           </li>
           <li>
-            <a href="/amneziageo/android/recipes/discord-udp.html">Discord where UDP is blocked</a>
+            <a href="/amneziageo/android/recipes/discord-udp.html">Discord text and voice through VPN</a>
           </li>
           <li>
             <a href="/amneziageo/android/recipes/remote-network.html">Access to a remote network</a>
@@ -252,7 +255,11 @@
 
 <h2 id="subscription-auto-refresh">Subscription auto-refresh</h2>
 
-<p>Configurations from subscriptions refresh themselves: the agent reads the subscriptions again every 12 hours unless the panel set a term of its own, and a configuration changed in the panel applies at the next connect. There is no separate setting in the window. To refresh every subscription now, use the “Refresh configs” button in the <a href="configurations.html#catalogue">configuration</a> catalogue. From the console: <code class="language-plaintext highlighter-rouge">amneziageo settings set subscription-auto-refresh-enabled on|off</code> turns refreshing on and off, <code class="language-plaintext highlighter-rouge">amneziageo settings set subscription-refresh-interval-hours &lt;1-168&gt;</code> sets the term in hours; subscriptions are managed with <code class="language-plaintext highlighter-rouge">amneziageo sub list</code>, <code class="language-plaintext highlighter-rouge">amneziageo sub add &lt;url&gt; [&lt;name&gt;]</code>, <code class="language-plaintext highlighter-rouge">amneziageo sub refresh [&lt;name&gt;]</code>, <code class="language-plaintext highlighter-rouge">amneziageo sub remove &lt;name&gt; [--configs]</code>.</p>
+<p>Subscription auto-refresh is on by default. The default interval is 12 hours, and a provider’s interval takes precedence. The app checks on launch or return to the foreground, then periodically while open. The VPN may be disconnected. Use the commands below to change the setting or interval.</p>
+
+<p>A matching revision skips the configuration download. For older providers that do not announce per-configuration revisions, the client checks the subscription. See <a href="configurations.html#subscription-updates">Configurations</a> for how changes are applied and how to confirm a pending update.</p>
+
+<p>“Refresh configs” in the catalog refreshes all subscriptions on demand, including when auto-refresh is off. The command line provides <code class="language-plaintext highlighter-rouge">amneziageo settings set subscription-auto-refresh-enabled on|off</code>, <code class="language-plaintext highlighter-rouge">amneziageo settings set subscription-refresh-interval-hours &lt;1-168&gt;</code>, and <code class="language-plaintext highlighter-rouge">amneziageo sub refresh [&lt;name&gt;]</code>.</p>
 
 
         <footer class="article-footer">

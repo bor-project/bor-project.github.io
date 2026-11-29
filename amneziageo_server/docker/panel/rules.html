@@ -141,17 +141,22 @@
             <a href="/amneziageo_server/docker/panel/routing.html">Routing</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/rules.html" aria-current="page">Rules</a></li>
-              <li><a href="/amneziageo_server/docker/panel/basic.html">Basic</a></li>
               <li><a href="/amneziageo_server/docker/panel/test.html">Test</a></li>
-              <li><a href="/amneziageo_server/docker/panel/channels.html">Channels</a></li>
-              <li><a href="/amneziageo_server/docker/panel/geo.html">Geo lists</a></li>
-              <li><a href="/amneziageo_server/docker/panel/dns.html">DNS</a></li>
+              <li><a href="/amneziageo_server/docker/panel/channels.html">Linked servers</a></li>
+              <li><a href="/amneziageo_server/docker/panel/balancers.html">Balancers</a></li>
+              <li><a href="/amneziageo_server/docker/panel/dns.html">DNS service</a></li>
             </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.html">Proxies</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.html">Server</a></li>
+              <li><a href="/amneziageo_server/docker/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/docker/panel/geo.html">Geo data</a></li>
+              <li><a href="/amneziageo_server/docker/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.html">Certificates</a></li>
               <li><a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a></li>
               <li><a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a></li>
@@ -220,173 +225,44 @@
 
         <h1 id="rules">Rules</h1>
 
-<p>A rule says where traffic goes: it compares what the client asks for and either sends it through a channel, lets it out through the host, or drops it. The rules lie in the order of reading, and the whole set turns into one nftables rule set the host takes at once.</p>
+<p>In the first <strong>Routing</strong> tab, rules run from top to bottom. Click the name or gear to open the editor. <strong>Add</strong> opens a menu for creating or restoring rules.</p>
 
-<h2 id="list">List</h2>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/rules.png" alt="Routing rules in order with destinations, filters, routes and DNS" width="1440" height="900" loading="lazy" /><figcaption>The panel checks rules in order.</figcaption></figure>
 
-<p>The list shows the rules in their order with a number, a switch, what the rule compares (“Where to”, “Clients”, “Ports”, “Inbound”), where it sends (“Traffic”: a channel or a “group”), how many ranges and names came out (“Ranges”), and the status: “on the host”, “off”, “traffic held” with the reason, or the reason the rule did not go on the host. A rule is moved with the “Up” and “Down” arrows and by dragging the row, while the list is neither sorted nor filtered. The switch turns a rule on and off; a rule that is off is not in the set. An icon at the name of a rule by sites and a line under the form say that the DNS settings stand in its way: the DNS server is off or clients of the rule ask name servers outside the tunnel, see <a href="dns.html#contradictions">Contradictions</a>.</p>
+<h2 id="conditions-and-route">Conditions and route</h2>
 
-<h2 id="form">Form</h2>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/rule-form.png" alt="Routing rule editor for destinations, filters, route and DNS" width="1440" height="900" loading="lazy" /><figcaption>Each rule holds its route and DNS settings.</figcaption></figure>
 
-<h3 id="general">General</h3>
+<ul>
+  <li><strong>Selected addresses</strong> accepts domains, IP addresses, subnets, <code class="language-plaintext highlighter-rouge">geosite:</code> and <code class="language-plaintext highlighter-rouge">geoip:</code> entries. Type a value or choose a suggestion. Use <strong>Any address</strong> with a filter.</li>
+  <li>Clients, incoming interfaces, ports and protocol narrow the match. An empty filter field is unrestricted. The filters above the table change which rows are shown and are retained on return.</li>
+  <li><strong>Where to send traffic</strong> selects Direct, Block, a linked server or a balancer. If a linked server offers compatible proxies, choose the direct connection or a specific proxy. For a balancer, choose the path for each member in its editor.</li>
+  <li><strong>Save</strong> applies the change and keeps the editor open. Use Close or the breadcrumbs to return. Arrows change priority. Dragging is available on the unfiltered list.</li>
+</ul>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/rule-form.png" alt="Form of a new rule: the name youtube, the action Through a channel and the targets of the recipe" width="1440" height="900" loading="lazy" /><figcaption>A rule being filled in, not saved yet.</figcaption></figure>
+<h2 id="dns">DNS</h2>
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>What it sets</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Enabled</td>
-      <td>whether the rule goes on the host</td>
-    </tr>
-    <tr>
-      <td>Name</td>
-      <td>up to 32 characters</td>
-    </tr>
-    <tr>
-      <td>Action</td>
-      <td>“Through a channel”, “Direct”, “Block”</td>
-    </tr>
-    <tr>
-      <td>Channel</td>
-      <td>the channel or group through which the traffic of a “Through a channel” rule leaves</td>
-    </tr>
-    <tr>
-      <td>Protocol</td>
-      <td>“Any”, TCP, UDP</td>
-    </tr>
-    <tr>
-      <td>Ports</td>
-      <td>destination ports: <code class="language-plaintext highlighter-rouge">443</code>, <code class="language-plaintext highlighter-rouge">1000-2000</code></td>
-    </tr>
-    <tr>
-      <td>Source ports</td>
-      <td>the ports the traffic comes from, the same way</td>
-    </tr>
-  </tbody>
-</table>
+<p><strong>Default</strong> inherits the route’s resolver. Direct uses the host DNS, a linked server uses its stored DNS, and a balancer uses its configured DNS or the selected member’s DNS. You can also choose a resolver preset, enter your own addresses, reject DNS queries, or let the next rule choose DNS.</p>
 
-<p>The form of a new rule opens enabled: the rule goes on the host right after saving.</p>
+<p>DNS selection matches the queried name, client and incoming interface. Ports and protocol apply to application traffic. A custom resolver must be reachable through the selected route. An unavailable route holds matching traffic. <strong>Next rule</strong> passes on DNS selection only.</p>
 
-<h3 id="addresses">Addresses</h3>
+<h2 id="standard-rules">Standard rules</h2>
 
-<table>
-  <thead>
-    <tr>
-      <th>Field</th>
-      <th>What it sets</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Where to</td>
-      <td>geo keys, domains and address ranges the traffic goes to</td>
-    </tr>
-    <tr>
-      <td>Clients</td>
-      <td>clients of the panel by name: the rule compares the traffic from their addresses and is put on the host again at every change of a client, so a new address of the client is picked up by itself; a name leads to the settings of the client</td>
-    </tr>
-    <tr>
-      <td>Interfaces</td>
-      <td>interfaces of the panel by name: the rule compares only traffic that came to one of them; a name leads to the settings of the interface</td>
-    </tr>
-  </tbody>
-</table>
+<p>A fresh installation has <strong>Local networks</strong> (Direct for <code class="language-plaintext highlighter-rouge">10.0.0.0/8</code>, <code class="language-plaintext highlighter-rouge">172.16.0.0/12</code>, <code class="language-plaintext highlighter-rouge">192.168.0.0/16</code> and <code class="language-plaintext highlighter-rouge">fc00::/7</code>), <strong>BitTorrent</strong> (Block for traffic identified as BitTorrent) and the pinned <strong>Default</strong> rule (Direct).</p>
 
-<p>The settings of a client and of an interface name the rule too, in the “Routing” part, and the rule is added and taken off there as well, see <a href="clients.html#routing">Clients</a>. A rule for everyone is not narrowed this way, and the last name of a rule is not taken off: without names the rule would match everyone. Removing a client or an interface takes its name off the rules that name others too and turns off a rule it was the last one of, keeping the name; the removal page names both.</p>
+<ul>
+  <li><strong>Add default rules</strong> adds uncovered local networks and the BitTorrent rule before Default. Existing rows, values and order are kept.</li>
+  <li><strong>Reset to defaults</strong> replaces all rows with the three standard rules after confirmation. You can <a href="#moving-routing-between-servers">export routing</a> before resetting it.</li>
+  <li>Edit or reset the <strong>Default</strong> row in its editor. It stays enabled and last.</li>
+</ul>
 
-<p>A target is read by its look: <code class="language-plaintext highlighter-rouge">geoip:ru</code> is a country, <code class="language-plaintext highlighter-rouge">geosite:youtube</code> a category, <code class="language-plaintext highlighter-rouge">203.0.113.0/24</code> and <code class="language-plaintext highlighter-rouge">198.51.100.7</code> ranges, anything else with a dot a domain. A domain is also taken as <code class="language-plaintext highlighter-rouge">domain:example.com</code> and a range as <code class="language-plaintext highlighter-rouge">cidr:10.0.0.0/8</code>, in the form of the lists of the AmneziaGeo client, so a list moves from one side to the other without edits. <code class="language-plaintext highlighter-rouge">keyword:ads</code> fits every name that has the word in it; a keyword has no addresses of its own, and the addresses of such a rule come only from the answers the DNS server sees. Ranges come from <code class="language-plaintext highlighter-rouge">geoip:</code> and networks in the targets, names from <code class="language-plaintext highlighter-rouge">geosite:</code>, domains and keywords. A rule without targets fits any address, without “Clients” any client, without “Interfaces” any interface.</p>
+<h2 id="testing-and-unavailable-exits">Testing and unavailable exits</h2>
 
-<p>Renaming a client, interface, channel or group writes the new name into every rule that names it.</p>
+<p>In the <a href="test.html">route tester</a>, set a domain or address, a client, and optionally a protocol and ports. The result includes matches, reasons for skipping rows and the selected route. Test changes with a new connection, since established connections keep their path.</p>
 
-<p>The “Where from” field (addresses and ranges of clients) is gone. At the update the panel moves its addresses into “Clients”: the rule names every client whose address fell under them. A rule left without a client is turned off so that it does not become a rule for everyone, and so is a rule whose addresses covered more than 64 clients, more than one rule names; the panel names every rule it touched in a warning of its log. A client added after the update does not get into such a rule by itself: add it to “Clients”.</p>
+<h2 id="moving-routing-between-servers">Moving routing between servers</h2>
 
-<h2 id="order">Order</h2>
-
-<p>The rules are read top down, and the first that fits decides. The decision is made once, on the first packet of the connection: a “Through a channel” rule puts the mark of the channel, and it stays on the connection; a connection without a mark goes where the host would send it. A connection stays on its path both after the rules change and after its address later gets into the set of another rule. A “Block” rule drops a new connection; one opened before the rule lives until it ends. A “Direct” rule returns from the decision without a mark, and the rules below are not read.</p>
-
-<p>The mark goes back only onto what the clients sent: an answer that comes through a channel carries no mark, and the host finds the client in its tables rather than sending the answer back into the channel.</p>
-
-<h2 id="what-does-not-go-on-the-host">What does not go on the host</h2>
-
-<p>A rule enters the set only when everything it names is there. Otherwise the list shows the reason:</p>
-
-<table>
-  <thead>
-    <tr>
-      <th>Reason</th>
-      <th>What it means</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>There is no such channel</td>
-      <td>the rule names a channel the panel does not know</td>
-    </tr>
-    <tr>
-      <td>The channel of the rule is turned off</td>
-      <td>the channel is off</td>
-    </tr>
-    <tr>
-      <td>The channel of the rule carries nothing</td>
-      <td>the check of the channel does not get through, or the interface of the channel is not up</td>
-    </tr>
-    <tr>
-      <td>No channel of the group answers</td>
-      <td>the group has no live channel</td>
-    </tr>
-    <tr>
-      <td>The geo databases carry nothing for this rule</td>
-      <td>the databases have nothing of what the rule compares</td>
-    </tr>
-    <tr>
-      <td>There is no such client</td>
-      <td>the panel knows none of the clients named</td>
-    </tr>
-    <tr>
-      <td>The panel holds none of the interfaces the rule names</td>
-      <td>the panel knows none of the interfaces named</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>The first four reasons say that the rule is fine, but its way out is gone. Then the rule holds its traffic: it goes on the host anyway, but drops its traffic instead of marking it, and the list writes “traffic held” with the reason. The traffic of a “Through a channel” rule never leaves through the host, under the address of the server itself; a rule that had “Hold the traffic while the channel is down” cleared before holds the same way: the form carries this setting no more. An empty target is a fault of the rule itself, and such a rule simply does not go on.</p>
-
-<h2 id="on-the-host">On the host</h2>
-
-<p>The rules live in the nftables table <code class="language-plaintext highlighter-rouge">inet amneziageo_rt</code>, which is written whole and loaded in one step. For each rule and family it has a set of ranges <code class="language-plaintext highlighter-rouge">r&lt;id&gt;v4</code> and <code class="language-plaintext highlighter-rouge">r&lt;id&gt;v6</code> from the geo databases and a set of names <code class="language-plaintext highlighter-rouge">n&lt;id&gt;v4</code> and <code class="language-plaintext highlighter-rouge">n&lt;id&gt;v6</code> with a lifetime, which the DNS server fills with addresses from the answers to the names of the rule, see <a href="dns.html">DNS</a>. The <code class="language-plaintext highlighter-rouge">prerouting</code> chain leaves alone everything that did not come to an interface of the panel, drops a packet of a client without a tracked connection, gives the mark back to a connection that already has one, and passes only a new connection on to the <code class="language-plaintext highlighter-rouge">decide</code> chain; <code class="language-plaintext highlighter-rouge">decide</code> carries the basic lists and the rules after them. The whole set is printed by item 23 of the console menu, sub-item 12. The rules are put at the start of the panel, after every change and when the set of live channels changes.</p>
-
-<h2 id="refusals">Refusals</h2>
-
-<p>| Message | What stands behind it |
-|—|—|
-| The name is empty or too long | the name |
-| The action is a channel, direct or a block; The rule names no channel | the action |
-| One of the targets is not a geo key, a domain or a range | “Where to” |
-| One of the client names is not a name a client takes; One of the interface names is not a name an interface takes | “Clients”, “Interfaces” |
-| The protocol is any, TCP or UDP; A source port is not a port or a range of ports | protocol and ports |
-| The rule carries too many conditions | the rule does not fit into the set |
-| There is no such rule; There is no such channel | a number or name the panel does not know |</p>
-<h2 id="exchange-with-another-server">Exchange with another server</h2>
-
-<p>The routing travels to another server in one file: the rules, the basic lists, the routing presets and the addresses of the geo sources. The channels, the groups and the resolver stay on the server they grew on. The button “Export to a file” of the “Exchange with another server” card under the rules takes the file.</p>
-
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/exchange-card.png" alt="The Exchange with another server card under the rules with the buttons Export to a file and Load a file" width="1440" height="900" loading="lazy" /><figcaption>The exchange card under the rules.</figcaption></figure>
-
-<p>The card takes the file of another server through “Load a file” and shows the plan before anything is written: what will be added, what will be replaced under the same name, whether the basic lists will be laid over the current ones, and which rules stay off the host until the channel or the client they name grows on this server. “Import” lays the plan: what the panel holds none under the name of is added, the ones it does are replaced, everything else stays, the ruleset of the host refreshes on its own, and the table reads itself anew.</p>
-
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/exchange-plan.png" alt="The plan of an import: a rule and a preset will be added, a rule, a preset and the geo sources will be replaced, the rule of a foreign channel is marked" width="1440" height="900" loading="lazy" /><figcaption>The plan before anything is applied: the rule of a channel this server does not hold is named apart.</figcaption></figure>
-
-<p>The answer names what was taken in, what was replaced, and what is missing yet.</p>
-
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/exchange-done.png" alt="The answer of an import: a rule and a preset taken in, a rule, a preset and the geo sources replaced, the rule of a foreign channel waits" width="1440" height="900" loading="lazy" /><figcaption>The answer after the import was applied.</figcaption></figure>
-
-<p>The utility of the server does the same: <code class="language-plaintext highlighter-rouge">amneziageo-server routing export &lt;file&gt;</code> writes the file, <code class="language-plaintext highlighter-rouge">amneziageo-server routing import &lt;file&gt;</code> prints the plan, <code class="language-plaintext highlighter-rouge">--apply</code> lays it over.</p>
+<p>Use export and import below the table. Check the preview, row order, client and interface bindings, and DNS before applying. Register linked servers and balancers on the receiving server separately. During an upgrade, old criteria move to adjacent rows. DNS follows the matching row’s path and keeps previous resolver addresses where possible. A shared set with conflicting DNS policies inherits the matching route’s DNS.</p>
 
 
         <footer class="article-footer">

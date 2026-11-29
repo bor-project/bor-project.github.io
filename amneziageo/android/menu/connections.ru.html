@@ -118,6 +118,9 @@
           </li>
           <li>
             <a href="/amneziageo/android/menu/configurations.ru.html">Конфигурации</a>
+            <ul>
+              <li><a href="/amneziageo/android/menu/proxies.ru.html">Прокси</a></li>
+            </ul>
           </li>
           <li>
             <a href="/amneziageo/android/menu/routing.ru.html">Маршрутизация</a>
@@ -143,7 +146,7 @@
             <a href="/amneziageo/android/recipes/browser.ru.html">Браузер через VPN</a>
           </li>
           <li>
-            <a href="/amneziageo/android/recipes/discord-udp.ru.html">Discord там, где режут UDP</a>
+            <a href="/amneziageo/android/recipes/discord-udp.ru.html">Текст и голос Discord через VPN</a>
           </li>
           <li>
             <a href="/amneziageo/android/recipes/remote-network.ru.html">Доступ в удалённую сеть</a>
@@ -245,7 +248,11 @@
 
 <h2 id="автообновление-подписок">Автообновление подписок</h2>
 
-<p>Конфигурации из подписок обновляются сами: агент перечитывает подписки раз в 12 часов, если панель не задала свой срок, а изменённая в панели конфигурация применяется при следующем подключении. Отдельной настройки в окне нет. Обновить все подписки сейчас - кнопка «Обновить конфиги» в каталоге <a href="configurations.ru.html#каталог">конфигураций</a>. Из консоли: <code class="language-plaintext highlighter-rouge">amneziageo settings set subscription-auto-refresh-enabled on|off</code> включает и выключает обновление, <code class="language-plaintext highlighter-rouge">amneziageo settings set subscription-refresh-interval-hours &lt;1-168&gt;</code> задаёт срок в часах; подписки ведут <code class="language-plaintext highlighter-rouge">amneziageo sub list</code>, <code class="language-plaintext highlighter-rouge">amneziageo sub add &lt;url&gt; [&lt;имя&gt;]</code>, <code class="language-plaintext highlighter-rouge">amneziageo sub refresh [&lt;имя&gt;]</code>, <code class="language-plaintext highlighter-rouge">amneziageo sub remove &lt;имя&gt; [--configs]</code>.</p>
+<p>Автообновление подписок включено по умолчанию. Интервал по умолчанию 12 часов, интервал поставщика имеет приоритет. Приложение проверяет подписки при открытии или возвращении на передний план и периодически, пока открыто. VPN может быть отключён. Переключатель и ручная настройка интервала доступны через команды ниже.</p>
+
+<p>При совпадении ревизии файл не загружается повторно. Для старого поставщика без ревизии отдельной конфигурации клиент проверяет подписку. Как файл применяется и как подтвердить ожидающее обновление описано в <a href="configurations.ru.html#обновление-из-подписки">«Конфигурациях»</a>.</p>
+
+<p>«Обновить конфиги» в каталоге запускает ручное обновление всех подписок, даже когда автообновление выключено. Из консоли доступно <code class="language-plaintext highlighter-rouge">amneziageo settings set subscription-auto-refresh-enabled on|off</code>, <code class="language-plaintext highlighter-rouge">amneziageo settings set subscription-refresh-interval-hours &lt;1-168&gt;</code> и <code class="language-plaintext highlighter-rouge">amneziageo sub refresh [&lt;имя&gt;]</code>.</p>
 
 
         <footer class="article-footer">
