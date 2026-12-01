@@ -246,6 +246,14 @@
 
 <figure class="shot shot-phone"><img src="/amneziageo/assets/img/android/en/config-network.png" alt="VPN settings for MTU, DNS and IPv6." width="360" height="724" loading="lazy" /><figcaption>Automatic MTU and IPv6 modes and their status.</figcaption></figure>
 
+<h3 id="vpn-server-address">VPN server address</h3>
+
+<p>For a direct connection, use a hostname in the profile’s <code class="language-plaintext highlighter-rouge">Endpoint</code>, for example <code class="language-plaintext highlighter-rouge">Endpoint = vpn.example.net:51820</code>. The same hostname is used in the file, QR code and subscription. Publish DNS records <code class="language-plaintext highlighter-rouge">A</code> and <code class="language-plaintext highlighter-rouge">AAAA</code> for that name with the VPN server’s IPv4 and IPv6 addresses. The VPN must listen on the same UDP port over both addresses.</p>
+
+<p>On Windows, Linux and Android (including Android TV), AmneziaGeo normally tries IPv4 first. If the path fails or the VPN handshake receives no reply, it can try the IPv6 address if the current network can reach it. A literal IP selects a single address. To specify IPv6 directly, enclose it in brackets, as in <code class="language-plaintext highlighter-rouge">Endpoint = [2001:db8::10]:51820</code>.</p>
+
+<p>The <strong>IPv6</strong> setting controls addresses, routes and DNS inside the VPN. The connection to the server or the <a href="proxies.html#proxy-addresses">selected proxy</a> can use IPv6 even with this setting off.</p>
+
 <h3 id="proxy">Proxy</h3>
 
 <p>The “Proxy” section shows the address, source and transport. The top-right switch enables or disables the saved proxy. The gear at the bottom right opens the <a href="proxies.html">proxy catalog</a> for this configuration. The application may select a compatible proxy from the configuration’s provider until the user makes a choice. Turning the proxy off persists across catalog refreshes.</p>

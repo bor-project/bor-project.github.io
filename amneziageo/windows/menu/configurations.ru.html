@@ -255,6 +255,14 @@
 
 <figure class="shot"><img src="/amneziageo/assets/img/windows/ru/config-network.png" alt="Параметры VPN в редакторе: MTU, DNS и IPv6." width="984" height="752" loading="lazy" /><figcaption>Автоматические режимы MTU и IPv6 и их состояние.</figcaption></figure>
 
+<h3 id="адрес-vpn-сервера">Адрес VPN-сервера</h3>
+
+<p>Для прямого подключения укажите доменное имя в строке <code class="language-plaintext highlighter-rouge">Endpoint</code>, например <code class="language-plaintext highlighter-rouge">Endpoint = vpn.example.net:51820</code>. Одно и то же имя используется в файле, QR-коде и подписке. У этого имени должны быть записи DNS <code class="language-plaintext highlighter-rouge">A</code> и <code class="language-plaintext highlighter-rouge">AAAA</code> с адресами VPN-сервера по IPv4 и IPv6. VPN должен принимать подключения по одному и тому же UDP-порту на обоих адресах.</p>
+
+<p>На Windows, Linux и Android, включая Android TV, AmneziaGeo обычно сначала пробует IPv4. При сетевой ошибке или отсутствии ответа на рукопожатие приложение может попробовать IPv6, если адрес доступен из текущей сети. Явно указанный IP задаёт один адрес. Если указываете IPv6 напрямую, заключите адрес в квадратные скобки, например <code class="language-plaintext highlighter-rouge">Endpoint = [2001:db8::10]:51820</code>.</p>
+
+<p>Настройка <strong>IPv6</strong> управляет адресами, маршрутами и DNS внутри VPN. Соединение с сервером или <a href="proxies.ru.html#адреса-прокси">выбранным прокси</a> может работать по IPv6 и при значении «Нет».</p>
+
 <h3 id="прокси">Прокси</h3>
 
 <p>В секции «Прокси» показаны адрес, источник и транспорт. Переключатель справа вверху включает или выключает сохранённый прокси. Шестерёнка справа внизу открывает <a href="proxies.ru.html">каталог прокси</a> с выбором для этой конфигурации. Подходящий прокси от её поставщика может выбираться автоматически, пока пользователь сам не сделал выбор. Выключение запоминается и переживает обновление каталога.</p>

@@ -212,6 +212,12 @@
 
 <figure class="shot"><img src="/amneziageo/assets/img/tv/en/config-page.png" alt="Configuration editor on Android TV." width="1920" height="1080" loading="lazy" /><figcaption>The Proxies section on Android TV.</figcaption></figure>
 
+<h2 id="proxy-addresses">Proxy addresses</h2>
+
+<p>For a proxy reachable over both IP versions, use its public hostname and publish DNS records <code class="language-plaintext highlighter-rouge">A</code> and <code class="language-plaintext highlighter-rouge">AAAA</code> for that name. Both addresses must serve the same proxy at the configured port and path. When there is a network failure or the VPN handshake receives no reply, the client can try the other address for the same proxy. A literal IP selects a single address.</p>
+
+<p>The VPN destination, TLS name, certificate checks and authorization stay the same when the proxy IP changes. A certificate error, rejected credentials or a denied VPN destination still prevents the connection.</p>
+
 <h2 id="local-proxy">Local proxy</h2>
 
 <p>Add opens the editor. Enter the public host, port, path, WebSocket, HTTP or QUIC transport, TLS server name and an optional SHA-256 certificate fingerprint. HTTP offers an explicit GET or POST choice. Enter the administrator-issued token, or select anonymous access if the proxy server permits it. The client setting does not enable anonymous access on that server.</p>

@@ -210,6 +210,12 @@
 
 <p>The choice respects the destination restrictions published by the proxy server: its local interfaces only, specific address/domain and UDP-port pairs, or any destination. A proxy published by another server can be selected if it permits this VPN configuration’s destination. A saved incompatible or withdrawn proxy remains visible with an error. An enabled failing proxy is not silently replaced and does not fall back to direct UDP.</p>
 
+<h2 id="proxy-addresses">Proxy addresses</h2>
+
+<p>For a proxy reachable over both IP versions, use its public hostname and publish DNS records <code class="language-plaintext highlighter-rouge">A</code> and <code class="language-plaintext highlighter-rouge">AAAA</code> for that name. Both addresses must serve the same proxy at the configured port and path. When there is a network failure or the VPN handshake receives no reply, the client can try the other address for the same proxy. A literal IP selects a single address.</p>
+
+<p>The VPN destination, TLS name, certificate checks and authorization stay the same when the proxy IP changes. A certificate error, rejected credentials or a denied VPN destination still prevents the connection.</p>
+
 <h2 id="local-proxy">Local proxy</h2>
 
 <p>Add opens the editor. Enter the public host, port, path, WebSocket, HTTP or QUIC transport, TLS server name and an optional SHA-256 certificate fingerprint. HTTP offers an explicit GET or POST choice. Enter the administrator-issued token, or select anonymous access if the proxy server permits it. The client setting does not enable anonymous access on that server.</p>

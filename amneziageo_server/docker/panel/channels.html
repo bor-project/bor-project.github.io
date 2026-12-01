@@ -240,6 +240,20 @@
 
 <figure class="shot"><img src="/amneziageo_server/assets/img/en/channel-form.png" alt="Linked server editor with configuration import and Connections" width="1440" height="900" loading="lazy" /><figcaption>Connections shows the available methods and the check button.</figcaption></figure>
 
+<h2 id="ipv4-and-ipv6-transport">IPv4 and IPv6 transport</h2>
+
+<p>For the direct VPN connection, enter the remote server’s DNS name in <strong>Address</strong>. Publish <code class="language-plaintext highlighter-rouge">A</code> and <code class="language-plaintext highlighter-rouge">AAAA</code>
+records for that name and make the same UDP <strong>Port</strong> reachable at both addresses. The panel tries a routable
+IPv4 address first. If the tunnel fails to answer, it refreshes the records and tries another routable
+address, including IPv6.</p>
+
+<p>For a <strong>WebSocket</strong> connection, publish <code class="language-plaintext highlighter-rouge">A</code> and <code class="language-plaintext highlighter-rouge">AAAA</code> for the public host of the selected proxy. The panel
+can switch to another address of that host with the same proxy port, path and TLS settings.</p>
+
+<p>To select one IPv6 address explicitly, enter it without brackets in <strong>Address</strong> and set <strong>Port</strong> separately.
+In an imported configuration, enclose the IPv6 address in brackets: <code class="language-plaintext highlighter-rouge">Endpoint = [2001:db8::10]:51820</code>.
+<strong>Interface address</strong> and <strong>Server DNS</strong> are settings for traffic inside the VPN.</p>
+
 <h2 id="connections">Connections</h2>
 
 <p>This section shows the primary connection and the proxies advertised by the remote server, with their transport, address and check result. Choose the path in <strong>Where to send traffic</strong> in a rule or for a balancer member. A VPN peer can use one path at a time. Create separate configurations for independent connections.</p>
