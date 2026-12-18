@@ -196,35 +196,40 @@
 
         <h1 id="proxies">Proxies</h1>
 
-<p>Open a VPN configuration and select the gear in the Proxy section. The catalog controls how the client reaches the VPN server. It contains local entries and proxies published by providers. Configure SOCKS5 and HTTP for nearby devices separately in <a href="connections.html#proxy">Connections</a>.</p>
+<p>Open a VPN configuration and select the gear under <strong>Proxies</strong>. This list controls how the app reaches the VPN server. To share SOCKS5 or HTTP with other devices, open <a href="connections.html#proxy">Connections</a>.</p>
 
 <h2 id="catalog-and-selection">Catalog and selection</h2>
 
-<p>A card shows the public host, port and path, its source (Local or a server), transport and, where applicable, CDN. “Refresh proxies” requests the server catalogs again. Check tests the proxy connection and reports a failure reason; a TCP connection alone does not establish that the proxy works.</p>
+<ol>
+  <li>Select <strong>Refresh proxies</strong> to get the latest lists from the servers. Select <strong>Check</strong> to test access for this configuration.</li>
+  <li>Turn on the switches on one or more proxy cards. A new configuration may come with entries already selected. You can also select a proxy from another server if it allows your VPN address and UDP port.</li>
+  <li>To change the order, select the arrows beside the gear. Move the card and confirm with the check mark. The first selected proxy has priority.</li>
+  <li>Return to the configuration and turn on <strong>Proxies</strong>. Selecting entries alone leaves proxy use off on a new device.</li>
+</ol>
 
-<figure class="shot"><img src="/amneziageo/assets/img/windows/en/transport-proxies.png" alt="Transport proxy catalog with addresses, sources, HTTP GET and WebSocket" width="984" height="752" loading="lazy" /><figcaption>The proxy catalog for a configuration.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo/assets/img/windows/en/transport-proxies.png" alt="WebSocket on edge.example.org and QUIC on backup.example.org are both selected" width="1000" height="215" loading="lazy" /><figcaption>The app tries edge.example.org first, then backup.example.org.</figcaption></figure>
 
-<p>Select a compatible card in the catalog. The application can automatically select a compatible proxy published by this configuration’s provider. Proxies from other servers can be selected manually if they allow its VPN destination. The switch in the configuration disables the saved proxy while retaining it. Connecting with the proxy disabled uses direct UDP. Subsequent hello refreshes preserve an explicit choice. Reconnect to apply a transport change.</p>
+<p>If the first proxy does not respond or the VPN cannot connect through it, the app tries the next selected entry. It stops at the first successful VPN connection. A time limit applies to the whole attempt, so a long list may run out of time before the last entry.</p>
 
-<figure class="shot"><img src="/amneziageo/assets/img/windows/en/config-proxy.png" alt="Configuration proxy switch and catalog navigation" width="984" height="752" loading="lazy" /><figcaption>Each configuration selects its own proxy.</figcaption></figure>
-
-<p>The choice respects the destination restrictions published by the proxy server: its local interfaces only, specific address/domain and UDP-port pairs, or any destination. A proxy published by another server can be selected if it permits this VPN configuration’s destination. A saved incompatible or withdrawn proxy remains visible with an error. An enabled failing proxy is not silently replaced and does not fall back to direct UDP.</p>
+<p>If the connection fails, the app does not switch to direct UDP. Select <strong>Check</strong> and open the details. You can deselect an unavailable proxy. To connect directly and keep the list for later, turn off <strong>Proxies</strong> in the configuration settings.</p>
 
 <h2 id="proxy-addresses">Proxy addresses</h2>
 
 <p>For a proxy reachable over both IP versions, use its public hostname and publish DNS records <code class="language-plaintext highlighter-rouge">A</code> and <code class="language-plaintext highlighter-rouge">AAAA</code> for that name. Both addresses must serve the same proxy at the configured port and path. When there is a network failure or the VPN handshake receives no reply, the client can try the other address for the same proxy. A literal IP selects a single address.</p>
 
-<p>The VPN destination, TLS name, certificate checks and authorization stay the same when the proxy IP changes. A certificate error, rejected credentials or a denied VPN destination still prevents the connection.</p>
+<p>Changing the IP of a proxy keeps the VPN destination, TLS name, certificate checks and authorization requirements. The client skips a path if the certificate or token fails validation or the destination is blocked. Other selected proxies remain eligible.</p>
 
 <h2 id="local-proxy">Local proxy</h2>
 
 <p>Add opens the editor. Enter the public host, port, path, WebSocket, HTTP or QUIC transport, TLS server name and an optional SHA-256 certificate fingerprint. HTTP offers an explicit GET or POST choice. Enter the administrator-issued token, or select anonymous access if the proxy server permits it. The client setting does not enable anonymous access on that server.</p>
 
-<figure class="shot"><img src="/amneziageo/assets/img/windows/en/transport-proxy-form.png" alt="Local proxy address, port, path, transport, TLS identity, fingerprint and token" width="984" height="752" loading="lazy" /><figcaption>Local transport proxy settings.</figcaption></figure>
+<p>Select <strong>Check availability</strong>. The progress and result appear beside the button at the bottom of the form. After the check passes, select <strong>Save</strong>. If you change connection settings, run the check again.</p>
 
-<p>New connections require TLS: WSS for WebSocket, HTTPS for HTTP, and certificate validation for QUIC. The application validates the certificate’s trust and name, or its explicitly configured fingerprint. Changing the port does not disable TLS. An invalid certificate produces an error.</p>
+<figure class="shot"><img src="/amneziageo/assets/img/windows/en/transport-proxy-form.png" alt="Successful availability check for a local WebSocket proxy" width="1000" height="540" loading="lazy" /><figcaption>The result stays beside the button as you scroll through the form.</figcaption></figure>
 
-<p>The gear opens settings. Local entries can be edited and removed. Server entries are read-only and are managed by their administrator. Create a local entry from the desired configuration. “Check availability” tests the entered values and enables “Save” after a successful check. Editing connection values requires a new check. Saving and returning follow the routing editor’s behavior.</p>
+<p>TLS is required. The app checks the certificate name and trust or the fingerprint you specified. Changing the port leaves these checks in place.</p>
+
+<p>The gear opens the entry settings. You can edit and delete local entries. Each local proxy belongs to the configuration where you created it. The administrator manages server entries.</p>
 
 <h2 id="transports-and-cdn">Transports and CDN</h2>
 

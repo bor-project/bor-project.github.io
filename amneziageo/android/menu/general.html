@@ -210,9 +210,50 @@
 
 <h2 id="update">Update</h2>
 
-<p>“Check for updates” asks the update server picked in <a href="connections.html#update-server">“Connections”</a>; a version found is written beside it, “Download” fetches it, “Install” starts the installation, “Cancel” stops the download. “Update channel” is “Stable”, “Beta” or “Test”: “Beta” adds beta builds to the stable releases, “Test” adds test builds as well; “Test” is in the list only on a test build or when it is already picked. A build starts out on the channel of its kind - a stable release on “Stable”, a beta on “Beta”, a test build on “Test” - and a channel picked by hand stays through the updates. A beta updated to a stable release starts out on “Stable” and offers no more betas, unless “Beta” was picked by hand. In the console the channel is <code class="language-plaintext highlighter-rouge">settings set update-channel stable|beta|test</code>. The check also runs by itself: a new version is announced by the “Update available” bar at the top of the window and by the notification “Version &lt;version&gt; is available”. The version notification comes once, a tap opens the application, and it stays until that version is installed; it is the only notification that puts a mark on the icon of the application. It is turned off in the notification settings of the application, the “Update available” category. The downloaded file is checked against the published checksum. Installing an APK needs the permission to install apps from this source: the system asks for it, and after the answer “Install” has to be pressed again.</p>
+<p>Choose the <strong>Update channel</strong> and click <strong>Check for updates</strong>. If a new version is available, click <strong>Download</strong>, then <strong>Install</strong>. <strong>Cancel</strong> stops the download.</p>
 
-<p>Use the same button to check again after the previous check finishes. On Windows, the tray menu also provides the command while the window is closed.</p>
+<table>
+  <thead>
+    <tr>
+      <th>Channel</th>
+      <th>What the app checks</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Stable</td>
+      <td>Stable releases</td>
+    </tr>
+    <tr>
+      <td>Beta</td>
+      <td>Stable and beta releases</td>
+    </tr>
+    <tr>
+      <td>Test</td>
+      <td>Only the dedicated test feed. The <a href="connections.html#update-server">Update server</a> setting has no effect on this channel.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>On first launch the channel matches the installed build. An explicit selection persists through updates. If you install a stable release over a beta without selecting a channel manually, the app switches to <strong>Stable</strong>. Once you install a test build, <strong>Test</strong> remains available on that device even after you return to Stable, as long as you keep the app data.</p>
+
+<p>An empty test feed gives the message <strong>No updates.</strong> If the release only contains packages for other devices, the app offers no installation. If the check fails, verify your connection and the feed address. If it fails again, send the log message to your administrator.</p>
+
+<p>Use <code class="language-plaintext highlighter-rouge">settings set update-channel test</code> when Test is available. To switch channels, use <code class="language-plaintext highlighter-rouge">stable</code> or <code class="language-plaintext highlighter-rouge">beta</code>. To change the Test feed, run <code class="language-plaintext highlighter-rouge">settings set test-update-url https://updates.example.org/test/</code>. Enter the HTTPS root without <code class="language-plaintext highlighter-rouge">client/index.json</code>. Run <code class="language-plaintext highlighter-rouge">settings set test-update-url auto</code> to restore the default.</p>
+
+<p>The check also runs by itself: a new version is announced by the “Update available” bar at the top of the window and by the notification “Version &lt;version&gt; is available”. The version notification comes once, a tap opens the application, and it stays until that version is installed; it is the only notification that puts a mark on the icon of the application. It is turned off in the notification settings of the application, the “Update available” category. The downloaded file is checked against the published checksum. Installing an APK needs the permission to install apps from this source: the system asks for it, and after the answer “Install” has to be pressed again.</p>
+
+<p>If you already see “Update available”, select <strong>Download</strong> once. The progress bar appears immediately. If a background check is still running, the download starts as soon as the check finishes.</p>
+
+<p>The top bar shows the download progress and percentage. Select <strong>Cancel</strong> to stop the download, even while the app is waiting. When the file is ready, select <strong>Install</strong>.</p>
+
+<figure class="shot shot-phone"><img src="/amneziageo/assets/img/android/en/update-progress.png" alt="The top bar shows 42 percent downloaded and a Cancel button below the progress bar" width="342" height="80" loading="lazy" /></figure>
+
+<p>On Android TV, highlight the update on the home screen and press <strong>OK</strong>. Select <strong>Download</strong>. To stop the download, open the same row and select <strong>Cancel download</strong>.</p>
+
+<figure class="shot"><img src="/amneziageo/assets/img/tv/en/tv-progress.png" alt="Android TV shows the download percentage next to the version number" width="364" height="55" loading="lazy" /></figure>
+
+<p>Once the check finishes, you can select <strong>Check for updates</strong> again. On Windows, the tray menu also provides the command while the window is closed.</p>
 
 <p>How the app updates itself: <a href="../install.html#update">Update</a> in the installation.</p>
 

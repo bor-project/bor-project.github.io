@@ -139,18 +139,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/docker/panel/proxies.ru.html">Прокси</a>
+            <a href="/amneziageo_server/docker/panel/client-updates.ru.html">Обновления клиентов</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/subscriptions.ru.html">Подписки</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.ru.html">Сервер прокси</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.ru.html">Настройки</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.ru.html">Сервер</a></li>
-              <li><a href="/amneziageo_server/docker/panel/services.ru.html">Службы</a></li>
+              <li><a href="/amneziageo_server/docker/panel/linked-servers.ru.html">Связанные серверы</a></li>
               <li><a href="/amneziageo_server/docker/panel/geo.ru.html">Геоданные</a></li>
               <li><a href="/amneziageo_server/docker/panel/names.ru.html">Шаблоны имён</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.ru.html">Сертификаты</a></li>
-              <li><a href="/amneziageo_server/docker/panel/subscriptions.ru.html">Подписки</a></li>
-              <li><a href="/amneziageo_server/docker/panel/client-updates.ru.html">Обновления клиентов</a></li>
               <li><a href="/amneziageo_server/docker/panel/users.ru.html">Пользователи и роли</a></li>
               <li><a href="/amneziageo_server/docker/panel/diagnostics.ru.html">Диагностика</a></li>
             </ul>
@@ -218,11 +222,11 @@
 
 <p>В первой вкладке «Маршрутизация» строки проверяются сверху вниз. Нажмите имя или шестерёнку, чтобы открыть отдельную страницу. «Добавить» открывает меню создания и восстановления правил.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/ru/rules.png" alt="Таблица с порядком, назначением, фильтрами, маршрутом и DNS" width="1440" height="900" loading="lazy" /><figcaption>Правила проверяются по порядку.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/rules.png" alt="Таблица с порядком, назначением, фильтрами, маршрутом и DNS" width="1440" height="980" loading="lazy" /><figcaption>Правила проверяются по порядку.</figcaption></figure>
 
 <h2 id="условия-и-маршрут">Условия и маршрут</h2>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/ru/rule-form.png" alt="Редактор правила с назначением, фильтрами, маршрутом и DNS" width="1440" height="900" loading="lazy" /><figcaption>Маршрут и DNS задаются в одной строке.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/rule-form.png" alt="Правило video с выходом через relay.example.org и системным DNS текущего сервера" width="1440" height="1164" loading="lazy" /><figcaption>Адреса сайтов определяет сервер с этой панелью. Трафик к ним идёт через relay.example.org.</figcaption></figure>
 
 <ul>
   <li>«Указанные адреса» принимает домены, IP, подсети, <code class="language-plaintext highlighter-rouge">geosite:</code>, <code class="language-plaintext highlighter-rouge">geoip:</code> и готовые подсказки. Можно ввести значение или выбрать подсказку. «Любой адрес» применяют вместе с фильтром.</li>
@@ -233,9 +237,36 @@
 
 <h2 id="dns">DNS</h2>
 
-<p>«По умолчанию» берёт DNS маршрута. Для прямого выхода это DNS хоста, для связанного сервера его сохранённые DNS, для балансировщика собственные DNS или DNS выбранного участника. Можно выбрать готовый резолвер, ввести свой, отклонить запрос или передать выбор DNS следующему правилу.</p>
+<p>В <strong>DNS для доменов</strong> выберите, где определять адреса сайтов. Настройка доступна и в строке <strong>По умолчанию</strong>.</p>
 
-<p>DNS выбирается по домену, клиенту и входному интерфейсу. Порты и протокол применяются к трафику. Пользовательский резолвер также должен быть доступен через указанный маршрут. При недоступности маршрута подходящий трафик удерживается. Строка «Следующее правило» передаёт только выбор DNS.</p>
+<table>
+  <thead>
+    <tr>
+      <th>Вариант</th>
+      <th>Как обрабатывается запрос</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>DNS маршрута</td>
+      <td>Для прямого выхода используется DNS этого сервера. Для связанного сервера берутся DNS из его настроек. У балансировщика используется его DNS, а если поле пустое, DNS выбранного участника.</td>
+    </tr>
+    <tr>
+      <td>Системный DNS текущего сервера</td>
+      <td>Адрес определяет сервер с этой панелью, даже если трафик идёт через связанный сервер или балансировщик.</td>
+    </tr>
+    <tr>
+      <td>Готовый вариант или Свои DNS</td>
+      <td>Запрос идёт по выбранному маршруту к указанному DNS. Убедитесь, что этот DNS доступен по маршруту.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Например, для правила на снимке выберите <strong>Через связанный сервер</strong>, укажите <code class="language-plaintext highlighter-rouge">relay.example.org</code> и выберите <strong>Системный DNS текущего сервера</strong>. Панель сама покажет используемый адрес. Вводить <code class="language-plaintext highlighter-rouge">127.0.0.53</code> в поле <strong>Свои DNS</strong> не нужно.</p>
+
+<p>Чтобы блокировать и трафик, и запросы имён, выберите <strong>Отклонять DNS</strong>. Выбор <strong>Следующее правило</strong> передаёт запрос следующему подходящему правилу и сохраняет блокировку трафика. Для BitTorrent и новых блокировок по порту или протоколу панель сама выбирает <strong>Следующее правило</strong>, поскольку DNS-запрос не содержит этих сведений.</p>
+
+<p>Панель выбирает DNS по домену, клиенту и входному интерфейсу. Фильтры портов и протокола применяются только к трафику. Если связанный сервер недоступен, трафик не пойдёт напрямую, даже когда системный DNS уже вернул адрес.</p>
 
 <h2 id="стандартные-правила">Стандартные правила</h2>
 

@@ -139,18 +139,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/service/panel/proxies.ru.html">Прокси</a>
+            <a href="/amneziageo_server/service/panel/client-updates.ru.html">Обновления клиентов</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/subscriptions.ru.html">Подписки</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.ru.html">Сервер прокси</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.ru.html">Настройки</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.ru.html">Сервер</a></li>
-              <li><a href="/amneziageo_server/service/panel/services.ru.html">Службы</a></li>
+              <li><a href="/amneziageo_server/service/panel/linked-servers.ru.html">Связанные серверы</a></li>
               <li><a href="/amneziageo_server/service/panel/geo.ru.html">Геоданные</a></li>
               <li><a href="/amneziageo_server/service/panel/names.ru.html">Шаблоны имён</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.ru.html">Сертификаты</a></li>
-              <li><a href="/amneziageo_server/service/panel/subscriptions.ru.html">Подписки</a></li>
-              <li><a href="/amneziageo_server/service/panel/client-updates.ru.html">Обновления клиентов</a></li>
               <li><a href="/amneziageo_server/service/panel/users.ru.html">Пользователи и роли</a></li>
               <li><a href="/amneziageo_server/service/panel/diagnostics.ru.html">Диагностика</a></li>
             </ul>
@@ -216,38 +220,93 @@
 
         <h1 id="балансировщики">Балансировщики</h1>
 
-<p>Откройте «Маршрутизация → Балансировщики», нажмите «Добавить», задайте имя и стратегию. В строке «Добавить связанный сервер» выберите участников. У каждого укажите подключение, когда связанный сервер предлагает несколько вариантов.</p>
+<p>Балансировщик выбирает выход для новых соединений. Например, для почты и видеосвязи можно использовать сервер <code class="language-plaintext highlighter-rouge">north</code>, а при его недоступности переключаться на <code class="language-plaintext highlighter-rouge">west</code> через прокси. Оба <a href="rules.ru.html">правила</a> при этом ссылаются на один балансировщик <code class="language-plaintext highlighter-rouge">office</code>.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/ru/balancers.png" alt="Список балансировщиков со связанными серверами, стратегией и состоянием" width="1440" height="900" loading="lazy" /><figcaption>Балансировщик можно выбрать в правиле.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/balancers.png" alt="В списке балансировщиков у office два доступных участника north и west" width="1296" height="514" loading="lazy" /><figcaption>Нажмите на имя балансировщика, чтобы изменить порядок серверов или способ подключения.</figcaption></figure>
+
+<h2 id="как-настроить-основной-и-резервный-выходы">Как настроить основной и резервный выходы</h2>
+
+<ol>
+  <li>Добавьте <a href="channels.ru.html">связанные серверы</a> в разделе «Маршрутизация». В карточке каждого сервера проверьте доступные подключения.</li>
+  <li>Откройте <strong>Маршрутизация → Балансировщики</strong> и нажмите <strong>Добавить</strong>. Введите название и выберите стратегию <strong>Приоритет</strong>.</li>
+  <li>В списке <strong>Добавить участника</strong> под именем <code class="language-plaintext highlighter-rouge">north</code> выберите <strong>Основное</strong>. Откройте список ещё раз и под именем <code class="language-plaintext highlighter-rouge">west</code> выберите <strong>Прокси edge.example.org:443 WebSocket</strong>.</li>
+  <li>Стрелками поставьте <code class="language-plaintext highlighter-rouge">north</code> выше <code class="language-plaintext highlighter-rouge">west</code>. Нажмите <strong>Сохранить</strong>.</li>
+  <li>В разделе <strong>Использование → Правила</strong> добавьте нужные правила и сохраните изменения. Можно также открыть само правило, выбрать <strong>Через балансировщик</strong> и указать <code class="language-plaintext highlighter-rouge">office</code>.</li>
+</ol>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/balancer-form.png" alt="У north выбрано основное подключение, у west выбран прокси WebSocket. Балансировщик используют Почта и Видеосвязь" width="1296" height="1024" loading="lazy" /><figcaption>Чтобы сменить подключение, откройте список в строке участника. Удалять и заново добавлять сервер не нужно.</figcaption></figure>
+
+<h3 id="какой-вариант-выбрать">Какой вариант выбрать</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Вариант</th>
+      <th>Как пойдёт трафик</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Основное</td>
+      <td>Через выбранный VPN-сервер без прокси</td>
+    </tr>
+    <tr>
+      <td>Прокси</td>
+      <td>К тому же VPN-серверу через выбранный прокси. В списке видны адрес, порт и протокол. Путь подключения скрыт</td>
+    </tr>
+    <tr>
+      <td>Напрямую</td>
+      <td>Через интернет текущего сервера в обход связанных VPN-серверов</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Если нужного прокси нет, откройте карточку связанного сервера и нажмите <strong>Проверить</strong> в разделе <strong>Подключения</strong>. В списке можно выбрать только совместимые варианты. Если сохранённый прокси стал недоступен, проверьте его настройки доступа или выберите другое подключение.</p>
+
+<p>Одно VPN-подключение может работать только по одному пути за раз. Если панель сообщает о конфликте, сравните выбор во включённых правилах и балансировщиках. Укажите одинаковый вариант или выберите <strong>Общий путь</strong> в правиле, которое использует этот сервер напрямую. Для двух независимых путей нужны отдельные клиентские конфигурации.</p>
+
+<h2 id="стратегия-и-dns">Стратегия и DNS</h2>
 
 <table>
   <thead>
     <tr>
       <th>Стратегия</th>
-      <th>Как выбирает путь</th>
+      <th>Как выбирается участник</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>Приоритет</td>
-      <td>Первый доступный участник в заданном порядке</td>
+      <td>Первый доступный сверху вниз</td>
     </tr>
     <tr>
       <td>Случайный</td>
-      <td>Случайный доступный участник для нового соединения</td>
+      <td>Случайный доступный участник для каждого нового соединения</td>
     </tr>
     <tr>
       <td>Лучший</td>
-      <td>Участник с наименьшей задержкой при сопоставимых DNS-проверках. При отсутствии сравнимых замеров действует приоритет</td>
+      <td>Участник с наименьшей задержкой, если у всех доступных участников есть замеры до одного DNS-сервера. Иначе действует порядок приоритета</td>
     </tr>
   </tbody>
 </table>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/ru/balancer-form.png" alt="Настройки стратегии, участников, подключений и DNS балансировщика" width="1440" height="900" loading="lazy" /><figcaption>Выбор подключения задаётся у участника.</figcaption></figure>
+<p>Если все участники недоступны, балансировщик блокирует подходящий трафик до восстановления связи. Прямой выход возможен, если вы добавили его в список.</p>
 
-<p>Редактор позволяет добавить варианты подключения одного сервера. Один VPN-пир использует один путь одновременно. Для независимых одновременных путей нужны отдельные клиентские конфигурации.</p>
+<p>Если в правиле выбран <strong>DNS маршрута</strong>, заполните поле <strong>DNS балансировщика</strong>, чтобы задать общие DNS-серверы. Оставьте его пустым, чтобы использовать DNS выбранного участника. В примере первым в списке доступен <code class="language-plaintext highlighter-rouge">north</code>, поэтому под полем показан его адрес DNS <code class="language-plaintext highlighter-rouge">10.11.0.1</code>.</p>
 
-<p>Заполните DNS балансировщика, чтобы использовать эти резолверы для правила с DNS «По умолчанию». Пустое поле использует DNS выбранного сервера. Строка «Использование» показывает связанные правила и позволяет добавить связь. Если все участники недоступны, трафик ожидает восстановления. Новое соединение использует актуальный выбор.</p>
+<h2 id="как-перенести-одно-правило">Как перенести одно правило</h2>
+
+<p>В разделе <strong>Использование → Правила</strong> нажмите <strong>×</strong> рядом с названием правила. В поле <strong>Новый маршрут</strong> выберите другой балансировщик, связанный сервер, <strong>Напрямую</strong> или <strong>Блокировать</strong>. Когда у каждого правила будет новый маршрут, нажмите <strong>Сохранить</strong>.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/balancer-rule.png" alt="Для Почты выбран новый маршрут через south. Видеосвязь остаётся в списке правил" width="1044" height="220" loading="lazy" /><figcaption>После сохранения Почта пойдёт через south, а Видеосвязь останется на office.</figcaption></figure>
+
+<p>Правило сохранит адреса, фильтры, порядок и режим DNS. <strong>DNS маршрута</strong> будет следовать новому выходу. Собственные адреса DNS и выбор <strong>Системный DNS текущего сервера</strong> сохранятся. Если новому подключению нужен конкретный прокси, выберите его в самом правиле.</p>
+
+<h2 id="как-удалить-балансировщик-и-сохранить-правила">Как удалить балансировщик и сохранить правила</h2>
+
+<p>Внизу карточки нажмите <strong>Удалить</strong>. Выберите новый маршрут для каждого связанного правила, включая выключенные и правило по умолчанию, если они используют этот балансировщик. Проверьте назначения и нажмите <strong>Подтвердить</strong>. Панель перенесёт правила и удалит балансировщик за одну операцию.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/balancer-remove.png" alt="Подтверждение удаления office с выбором маршрутов для Почты и Видеосвязи" width="1044" height="190" loading="lazy" /><figcaption>При удалении office можно направить Почту через south, а Видеосвязь через north.</figcaption></figure>
 
 
         <footer class="article-footer">

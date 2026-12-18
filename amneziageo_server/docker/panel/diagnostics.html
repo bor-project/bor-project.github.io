@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Diagnostics · Docker · AmneziaGeo Server</title>
-    <meta name="description" content="Component versions, the event log and the connection log.">
+    <meta name="description" content="Service status, the event log and the connection log.">
     <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/docker/panel/diagnostics.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AmneziaGeo Server">
     <meta property="og:title" content="Diagnostics · Docker · AmneziaGeo Server">
-    <meta property="og:description" content="Component versions, the event log and the connection log.">
+    <meta property="og:description" content="Service status, the event log and the connection log.">
     <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/docker/panel/diagnostics.html">
     <meta property="og:locale" content="en_US">
     <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo_server/docker/panel/diagnostics.html">
@@ -148,18 +148,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/docker/panel/proxies.html">Proxies</a>
+            <a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.html">Proxy server</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.html">Server</a></li>
-              <li><a href="/amneziageo_server/docker/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/docker/panel/linked-servers.html">Linked servers</a></li>
               <li><a href="/amneziageo_server/docker/panel/geo.html">Geo data</a></li>
               <li><a href="/amneziageo_server/docker/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.html">Certificates</a></li>
-              <li><a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a></li>
-              <li><a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a></li>
               <li><a href="/amneziageo_server/docker/panel/users.html">Users and roles</a></li>
               <li><a href="/amneziageo_server/docker/panel/diagnostics.html" aria-current="page">Diagnostics</a></li>
             </ul>
@@ -225,21 +229,78 @@
 
         <h1 id="diagnostics">Diagnostics</h1>
 
-<p>The “Diagnostics” tab shows what the panel runs on, its event log and the connection log of the clients.</p>
+<p>Open <strong>Settings → Diagnostics</strong>. The tabs depend on your permissions and the installed components.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/diagnostics.png" alt="Diagnostics: versions of the components and the event log" width="1440" height="900" loading="lazy" /><figcaption>Versions and the event log.</figcaption></figure>
+<table>
+  <thead>
+    <tr>
+      <th>Tab</th>
+      <th>When it is available</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Services</td>
+      <td>With the <strong>Read the state</strong> permission</td>
+    </tr>
+    <tr>
+      <td>Events</td>
+      <td>With the <strong>Manage access</strong> permission</td>
+    </tr>
+    <tr>
+      <td>Connections</td>
+      <td>With the <strong>Manage access</strong> permission when AmneziaGeo runs as part of this panel</td>
+    </tr>
+    <tr>
+      <td>Server startup</td>
+      <td>With the <strong>Manage access</strong> permission</td>
+    </tr>
+  </tbody>
+</table>
 
-<h2 id="versions">Versions</h2>
+<p>To check component versions, open <strong>Settings → Server and services → About</strong> or select <strong>About</strong> at the bottom of the sidebar. What you see depends on installed components and permissions.</p>
 
-<p>“Panel”, “AmneziaWG” (the version of the module or “none”), “.NET”, “System”, “Kernel” and “wstunnel”, which is what <code class="language-plaintext highlighter-rouge">wstunnel --version</code> prints.</p>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/diagnostics-about.png" alt="About lists panel, AmneziaWG, .NET, operating system and kernel versions" width="1180" height="720" loading="lazy" /><figcaption>Include the relevant versions from About when asking for help.</figcaption></figure>
+
+<h2 id="services">Services</h2>
+
+<p>The top of the tab shows the installed components and their status. Below it, the panel shows listener ports and problems. Installed components that have stopped remain visible. Missing components do not raise alerts.</p>
+
+<p>Select <strong>Check services</strong> to refresh the results, for example after a firewall change. The panel also refreshes the list when services report a change. A problem can link to the relevant settings or to a specific event if your role can open it.</p>
+
+<p>The <strong>Service alerts</strong> heading on the Overview, the header alerts and the old <code class="language-plaintext highlighter-rouge">/settings/services</code> address open this tab.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/services.png" alt="Services tab with component status and the check button" width="1440" height="760" loading="lazy" /><figcaption>Use the Services tab to run another check or open service settings.</figcaption></figure>
+
+<h3 id="check-dns-for-a-route">Check DNS for a route</h3>
+
+<p>If <strong>Local DNS</strong> is running but <strong>Routing DNS</strong> reports an error, check the rule shown there. Clients may be unable to open sites whose names the panel resolves over this route. Select <strong>Open settings</strong> and check DNS and the linked server’s availability. Select <strong>Open log</strong> for the relevant event.</p>
+
+<p>Saving settings starts a check of the affected route. A spinner beside the message shows that the check is running. If you save again, the panel checks the latest settings as well. The page updates automatically.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/dns-route-check.png" alt="DNS check in progress next to the error for the video rule" width="1152" height="136" loading="lazy" /><figcaption>A successful reply over the same route clears the alert. The event stays in the log.</figcaption></figure>
+
+<p>If you changed settings outside the panel, select <strong>Check services</strong>. Open <a href="dns.html#state">DNS service</a> to inspect the local service and its counters.</p>
 
 <h2 id="event-log">Event log</h2>
 
-<p>The last 500 records of the log of the panel, newest on top: the time, the level, the source and the message; “Refresh” reads them again. The records also live in the <code class="language-plaintext highlighter-rouge">journal.db</code> file next to the database of the panel: a line gets into it within a second, and after a restart the panel reads the last 500 back, so the page shows what happened before the restart as well. The file holds up to a hundred thousand records and 32 MB (<code class="language-plaintext highlighter-rouge">Journal__MostRecords</code> and <code class="language-plaintext highlighter-rouge">Journal__MostBytes</code> set other limits, no lower than 1000 records and 1 MB), and the old ones go first. The file is not part of the database backup.</p>
+<p>The <strong>Events</strong> tab shows the time, level, source and message. Levels in increasing order of severity are <code class="language-plaintext highlighter-rouge">Trace</code>, <code class="language-plaintext highlighter-rouge">Debug</code>, <code class="language-plaintext highlighter-rouge">Information</code>, <code class="language-plaintext highlighter-rouge">Warning</code>, <code class="language-plaintext highlighter-rouge">Error</code> and <code class="language-plaintext highlighter-rouge">Critical</code>.</p>
+
+<p><strong>Minimum log level</strong> controls which new events the panel stores. Changes apply immediately and survive restarts. For example, <code class="language-plaintext highlighter-rouge">Information</code> leaves out routine cleanup of old connection records. Select <code class="language-plaintext highlighter-rouge">Trace</code> to see the next cleanup event. Turn on connection recording separately under <strong>Connections</strong>.</p>
+
+<p><strong>Minimum display level</strong> filters stored events. Choose <code class="language-plaintext highlighter-rouge">Warning</code> to see warnings, errors and critical events. Select <strong>All levels</strong> to see events at every recorded level. This filter leaves the recording threshold unchanged.</p>
+
+<p>A direct link opens one event regardless of the filter. Select <strong>All entries</strong> to return to the full list. <strong>Refresh</strong> loads up to 500 matching entries. Events are stored in <code class="language-plaintext highlighter-rouge">journal.db</code> next to the panel database. The oldest entries are deleted when the log exceeds 100,000 records or 32 MB. Set different limits with <code class="language-plaintext highlighter-rouge">Journal__MostRecords</code> and <code class="language-plaintext highlighter-rouge">Journal__MostBytes</code>. The journal file is stored separately from database backups.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/diagnostics.png" alt="Events tab with separate recording and display controls" width="1440" height="470" loading="lazy" /><figcaption>The recording level and display filter are independent.</figcaption></figure>
 
 <p>What the process prints goes where the host keeps its logs: into the log of the container (<code class="language-plaintext highlighter-rouge">json-file</code>, 10 MB in 3 files, as <code class="language-plaintext highlighter-rouge">compose.yaml</code> sets), read with <code class="language-plaintext highlighter-rouge">docker compose logs</code>; item 19 of the console menu shows the same.</p>
 
 <h2 id="connection-log">Connection log</h2>
+
+<p>Open the <strong>Connections</strong> tab. The recording and retention settings sit above the filters.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/diagnostics-connections.png" alt="Connections tab with recording controls, filters and a summary" width="1440" height="810" loading="lazy" /><figcaption>Open the summary or individual records on the Connections tab.</figcaption></figure>
 
 <p>The connection log keeps a record of each new connection of a client: when it was decided, the client and the address it came from, the interface, the protocol, the destination address and port, the name the DNS server of the panel answered for that address, how the connection was carried, whether it left the host by itself or was handed to another server, and what came back. It is off until turned on.</p>
 

@@ -139,18 +139,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/docker/panel/proxies.ru.html">Прокси</a>
+            <a href="/amneziageo_server/docker/panel/client-updates.ru.html">Обновления клиентов</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/subscriptions.ru.html">Подписки</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.ru.html">Сервер прокси</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.ru.html">Настройки</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.ru.html">Сервер</a></li>
-              <li><a href="/amneziageo_server/docker/panel/services.ru.html">Службы</a></li>
+              <li><a href="/amneziageo_server/docker/panel/linked-servers.ru.html">Связанные серверы</a></li>
               <li><a href="/amneziageo_server/docker/panel/geo.ru.html">Геоданные</a></li>
               <li><a href="/amneziageo_server/docker/panel/names.ru.html">Шаблоны имён</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.ru.html">Сертификаты</a></li>
-              <li><a href="/amneziageo_server/docker/panel/subscriptions.ru.html">Подписки</a></li>
-              <li><a href="/amneziageo_server/docker/panel/client-updates.ru.html">Обновления клиентов</a></li>
               <li><a href="/amneziageo_server/docker/panel/users.ru.html">Пользователи и роли</a></li>
               <li><a href="/amneziageo_server/docker/panel/diagnostics.ru.html">Диагностика</a></li>
             </ul>
@@ -222,7 +226,7 @@
 <ul>
   <li>Браузер на Android до 14 пишет, что подключение не защищено, и не открывает панель или страницу подписки.</li>
   <li>Приложения, которые сами скачивают подписку, отвечают ошибкой соединения.</li>
-  <li>Карточка «Службы» на <a href="../panel/overview.ru.html#службы">Обзоре</a> пишет в строке «Подписки» и в строке сертификата «цепочка до ISRG Root X2: Android до 14 не скачает подписку».</li>
+  <li>В разделе <a href="../panel/diagnostics.ru.html#службы">Настройки → Диагностика → Службы</a> панель предупреждает в строке «Подписки» и в строке сертификата «цепочка до ISRG Root X2: Android до 14 не скачает подписку».</li>
 </ul>
 
 <p>Под такой цепочкой подписки выключены для всех клиентов, а приложение AmneziaGeo показывает подписку со значком «!», см. <a href="../panel/certificates.ru.html#сертификат-который-берут-не-все-клиенты">Сертификат, который берут не все клиенты</a>.</p>
@@ -288,7 +292,7 @@
 
 <h2 id="5-проверка">5. Проверка</h2>
 
-<p>Команда из раздела 2 на каждом порту, где сервер отвечает по TLS, последней строкой <code class="language-plaintext highlighter-rouge">i:</code> называет ISRG Root X1. Карточка «Службы» на Обзоре больше не называет причину в строке «Подписки» и в строке сертификата.</p>
+<p>Команда из раздела 2 на каждом порту, где сервер отвечает по TLS, последней строкой <code class="language-plaintext highlighter-rouge">i:</code> называет ISRG Root X1. После следующей проверки на вкладке <a href="../panel/diagnostics.ru.html#службы">Службы</a> исчезает предупреждение о цепочке для подписок и сертификата.</p>
 
 
         <footer class="article-footer">

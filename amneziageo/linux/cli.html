@@ -211,6 +211,10 @@ amneziageo tui                      <span class="c"># full-screen console over S
 
 <p><code class="language-plaintext highlighter-rouge">amneziageo help</code> lists every command.</p>
 
+<h2 id="update-channel">Update channel</h2>
+
+<p>Use <code class="language-plaintext highlighter-rouge">settings set update-channel stable</code> or <code class="language-plaintext highlighter-rouge">settings set update-channel beta</code> to select a channel. Devices with access to Test also accept <code class="language-plaintext highlighter-rouge">settings set update-channel test</code>. To use another Test feed, pass the HTTPS root without <code class="language-plaintext highlighter-rouge">client/index.json</code> to <code class="language-plaintext highlighter-rouge">settings set test-update-url</code>, for example <code class="language-plaintext highlighter-rouge">settings set test-update-url https://updates.example.org/test/</code>. Use <code class="language-plaintext highlighter-rouge">settings set test-update-url auto</code> to restore the default.</p>
+
 <h2 id="full-screen-console">Full-screen console</h2>
 
 <p><code class="language-plaintext highlighter-rouge">amneziageo tui</code> is the full-screen interface of the console client, over SSH too. Its import box takes a wg-quick configuration, a <code class="language-plaintext highlighter-rouge">vpn://</code> link or an <code class="language-plaintext highlighter-rouge">http(s)</code> address.</p>

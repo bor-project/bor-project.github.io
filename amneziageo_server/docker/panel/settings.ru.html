@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Настройки · Docker · AmneziaGeo Server</title>
-    <meta name="description" content="Сервер, сертификаты, подписки, пользователи и роли, диагностика.">
+    <meta name="description" content="Настройки по составу установки и правам, связанные серверы, сертификаты и диагностика.">
     <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/docker/panel/settings.ru.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AmneziaGeo Server">
     <meta property="og:title" content="Настройки · Docker · AmneziaGeo Server">
-    <meta property="og:description" content="Сервер, сертификаты, подписки, пользователи и роли, диагностика.">
+    <meta property="og:description" content="Настройки по составу установки и правам, связанные серверы, сертификаты и диагностика.">
     <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/docker/panel/settings.ru.html">
     <meta property="og:locale" content="ru_RU">
     <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/docker/panel/settings.ru.html">
@@ -139,18 +139,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/docker/panel/proxies.ru.html">Прокси</a>
+            <a href="/amneziageo_server/docker/panel/client-updates.ru.html">Обновления клиентов</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/subscriptions.ru.html">Подписки</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.ru.html">Сервер прокси</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.ru.html" aria-current="page">Настройки</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.ru.html">Сервер</a></li>
-              <li><a href="/amneziageo_server/docker/panel/services.ru.html">Службы</a></li>
+              <li><a href="/amneziageo_server/docker/panel/linked-servers.ru.html">Связанные серверы</a></li>
               <li><a href="/amneziageo_server/docker/panel/geo.ru.html">Геоданные</a></li>
               <li><a href="/amneziageo_server/docker/panel/names.ru.html">Шаблоны имён</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.ru.html">Сертификаты</a></li>
-              <li><a href="/amneziageo_server/docker/panel/subscriptions.ru.html">Подписки</a></li>
-              <li><a href="/amneziageo_server/docker/panel/client-updates.ru.html">Обновления клиентов</a></li>
               <li><a href="/amneziageo_server/docker/panel/users.ru.html">Пользователи и роли</a></li>
               <li><a href="/amneziageo_server/docker/panel/diagnostics.ru.html">Диагностика</a></li>
             </ul>
@@ -215,24 +219,28 @@
 
         <h1 id="настройки">Настройки</h1>
 
-<p>Откройте «Настройки» в боковом меню. Разделы доступны по правам роли. Хлебные крошки возвращают на уровень выше.</p>
+<p>Откройте «Настройки» в боковом меню. Каталог показывает страницы, доступные вашей роли, и параметры, которые относятся к установленным компонентам. Пустые группы скрыты. Хлебные крошки возвращают на уровень выше.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/ru/settings.png" alt="Четыре группы настроек панели" width="1440" height="900" loading="lazy" /><figcaption>Каталог настроек.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/settings.png" alt="Три группы настроек и полное боковое меню панели" width="1360" height="610" loading="lazy" /><figcaption>Настройки полной установки для администратора.</figcaption></figure>
 
 <ul>
-  <li>«Сервер и службы» содержит параметры сервера, службы, сертификаты и диагностику.</li>
+  <li>«Сервер и службы» содержит параметры сервера, <a href="linked-servers.ru.html">связанные серверы</a>, сертификаты, <a href="diagnostics.ru.html">диагностику</a> и сведения о программе. Откройте «Связанные серверы → Этот сервер», чтобы проверить состав установки и состояние компонентов.</li>
   <li>«Доступ к панели» содержит пользователей и роли. Действие «Изменить пароль» находится в карточке пользователя.</li>
-  <li>«Данные и шаблоны» содержит геоданные и шаблоны имён конфигураций и прокси.</li>
-  <li>«Подписки и обновления» содержит подписки, период обновления сведений о связанных серверах и обновления приложений.</li>
+  <li>В группе «Данные и шаблоны» геоданные доступны при установленном AmneziaGeo, а шаблоны имён доступны, когда AmneziaGeo или сервер прокси встроен в панель.</li>
 </ul>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/settings-proxy-only.png" alt="Настройки и боковое меню при установке только отдельного сервера прокси" width="1360" height="610" loading="lazy" /><figcaption>Пункт отдельного сервера прокси виден даже после его остановки. В настройках показаны только применимые группы.</figcaption></figure>
+
+<p><a href="subscriptions.ru.html">Подписки</a>, <a href="client-updates.ru.html">Обновления</a> и <a href="proxies.ru.html">Сервер прокси</a> открываются из бокового меню, когда соответствующий компонент установлен.</p>
 
 <ul class="topic-list">
   <li>
     <a href="/amneziageo_server/docker/panel/server.ru.html">Сервер</a>
-    <span>Адрес, порт, путь и язык панели, шаблон имени конфигурации, предварительные версии.</span>
+    <span>Адрес, порт, путь и язык панели. Как выбрать канал обновлений и настроить источник тестовых сборок.</span>
   </li>
   <li>
-    <a href="/amneziageo_server/docker/panel/services.ru.html">Службы</a>
+    <a href="/amneziageo_server/docker/panel/linked-servers.ru.html">Связанные серверы</a>
+    <span>Проверка состояния связи, остановка обмена и удаление связи.</span>
   </li>
   <li>
     <a href="/amneziageo_server/docker/panel/geo.ru.html">Геоданные</a>
@@ -246,24 +254,16 @@
     <span>Сертификат панели: домен Let&#39;s Encrypt или свои файлы.</span>
   </li>
   <li>
-    <a href="/amneziageo_server/docker/panel/subscriptions.ru.html">Подписки</a>
-    <span>Конфигурации клиентов по ссылке: порт, путь, сертификат, интервал обновления.</span>
-  </li>
-  <li>
-    <a href="/amneziageo_server/docker/panel/client-updates.ru.html">Обновления клиентов</a>
-    <span>Выпуски клиента с этого сервера: свой или отдельный сервис, каналы, загрузка файлами или архивом.</span>
-  </li>
-  <li>
     <a href="/amneziageo_server/docker/panel/users.ru.html">Пользователи и роли</a>
     <span>Учётные записи, роли с правами и токены для скриптов.</span>
   </li>
   <li>
     <a href="/amneziageo_server/docker/panel/diagnostics.ru.html">Диагностика</a>
-    <span>Версии компонентов, журнал событий и журнал подключений.</span>
+    <span>Состояние служб, журнал событий и журнал подключений.</span>
   </li>
 </ul>
 
-<p>Изменение адреса, порта или пути панели и загружаемого сертификата требует перезапуска. «Сохранить» применяет подписки и клиентские обновления без перезапуска.</p>
+<p>Изменение адреса, порта, пути панели или загружаемого сертификата требует перезапуска. «Сохранить» применяет настройки подписок и обновлений клиентов сразу.</p>
 
 
         <footer class="article-footer">

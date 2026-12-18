@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Linked servers · Service · AmneziaGeo Server</title>
+    <meta name="description" content="Check the status of a paired server, pause exchange or remove the link.">
+    <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/service/panel/linked-servers.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AmneziaGeo Server">
+    <meta property="og:title" content="Linked servers · Service · AmneziaGeo Server">
+    <meta property="og:description" content="Check the status of a paired server, pause exchange or remove the link.">
+    <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/service/panel/linked-servers.html">
+    <meta property="og:locale" content="en_US">
+    <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo_server/service/panel/linked-servers.html">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/service/panel/linked-servers.ru.html">
+    <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo_server/service/panel/linked-servers.html">
+    <script>
+      (function () {
+        var key = 'amneziageo-language';
+        // An English page opens in Russian for a reader who chose Russian or whose browser asks for it first.
+        try {
+          var chosen = localStorage.getItem(key);
+          var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+          if (chosen === 'ru' || (!chosen && /^ru(-|$)/i.test(browser))) {
+            location.replace("/amneziageo_server/service/panel/linked-servers.ru.html");
+            return;
+          }
+        } catch (e) {}
+        document.addEventListener('click', function (event) {
+          var link = event.target.closest && event.target.closest('a.language');
+          if (link) {
+            try { localStorage.setItem(key, link.lang); } catch (e) {}
+          }
+        });
+      })();
+    </script>
+    <script>
+      try {
+        var theme = localStorage.getItem('amneziageo-theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      } catch (e) {}
+    </script>
+
+    <link rel="stylesheet" href="/amneziageo_server/assets/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="/amneziageo_server/">AmneziaGeo Server <span>Documentation</span></a>
+      <nav class="header-links" aria-label="Project links">
+        <a href="https://github.com/bor-project/amneziageo_server/releases">Releases</a>
+        <a href="https://github.com/bor-project/amneziageo_server">GitHub</a>
+        <a href="/amneziageo/">Client</a>
+        <button class="theme" type="button" hidden data-auto="Theme: system" data-light="Theme: light" data-dark="Theme: dark">
+          <svg class="theme-auto" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          <svg class="theme-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="theme-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <script>
+          (function () {
+            var key = 'amneziageo-theme';
+            var order = ['auto', 'light', 'dark'];
+            var root = document.documentElement;
+            var button = document.currentScript.previousElementSibling;
+            function current() {
+              return root.getAttribute('data-theme') || 'auto';
+            }
+            function label() {
+              var text = button.getAttribute('data-' + current());
+              button.title = text;
+              button.setAttribute('aria-label', text);
+            }
+            button.addEventListener('click', function () {
+              var next = order[(order.indexOf(current()) + 1) % order.length];
+              if (next === 'auto') {
+                root.removeAttribute('data-theme');
+              } else {
+                root.setAttribute('data-theme', next);
+              }
+              try {
+                if (next === 'auto') {
+                  localStorage.removeItem(key);
+                } else {
+                  localStorage.setItem(key, next);
+                }
+              } catch (e) {}
+              label();
+            });
+            label();
+            button.hidden = false;
+          })();
+        </script>
+
+        <a class="language" lang="ru" hreflang="ru" href="/amneziageo_server/service/panel/linked-servers.ru.html">Русский</a>
+
+      </nav>
+    </header>
+    <div class="page-grid">
+      <aside class="sidebar">
+        <nav class="kind-switch" aria-label="Installation">
+  <a href="/amneziageo_server/service/panel/linked-servers.html" aria-current="page">Service</a>
+  <a href="/amneziageo_server/docker/panel/linked-servers.html">Docker</a>
+</nav>
+
+        <details class="toc-details" open>
+  <summary>Contents</summary>
+  <nav class="toc" aria-label="Contents">
+    <ul>
+      <li>
+        <a href="/amneziageo_server/service/">Start</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/service/install.html">Installation</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/service/first-run.html">First run</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/service/menu.html">Console menu</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/service/panel/">Panel</a>
+        <ul>
+          <li>
+            <a href="/amneziageo_server/service/panel/overview.html">Overview</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/interfaces.html">Interfaces</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/clients.html">Clients</a>
+            <ul>
+              <li><a href="/amneziageo_server/service/panel/templates.html">Templates</a></li>
+              <li><a href="/amneziageo_server/service/panel/presets.html">Routing presets</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/routing.html">Routing</a>
+            <ul>
+              <li><a href="/amneziageo_server/service/panel/rules.html">Rules</a></li>
+              <li><a href="/amneziageo_server/service/panel/test.html">Test</a></li>
+              <li><a href="/amneziageo_server/service/panel/channels.html">Linked servers</a></li>
+              <li><a href="/amneziageo_server/service/panel/balancers.html">Balancers</a></li>
+              <li><a href="/amneziageo_server/service/panel/dns.html">DNS service</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.html">Proxy server</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/settings.html">Settings</a>
+            <ul>
+              <li><a href="/amneziageo_server/service/panel/server.html">Server</a></li>
+              <li><a href="/amneziageo_server/service/panel/linked-servers.html" aria-current="page">Linked servers</a></li>
+              <li><a href="/amneziageo_server/service/panel/geo.html">Geo data</a></li>
+              <li><a href="/amneziageo_server/service/panel/names.html">Name templates</a></li>
+              <li><a href="/amneziageo_server/service/panel/certificates.html">Certificates</a></li>
+              <li><a href="/amneziageo_server/service/panel/users.html">Users and roles</a></li>
+              <li><a href="/amneziageo_server/service/panel/diagnostics.html">Diagnostics</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="/amneziageo_server/service/recipes/">Recipes</a>
+        <ul>
+          <li>
+            <a href="/amneziageo_server/service/recipes/another-server.html">Exit through another server</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/channel-group.html">Channel group with a fallback</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/websocket.html">Tunnel inside WebSocket</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/family.html">One subscription for several devices</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/reach-client.html">Reaching a device behind a client</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/client-routing.html">Routing on the client device</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/move.html">Moving to another server</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/updates-service.html">An update server apart</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/android-certificate.html">A certificate older Android trusts</a>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="/amneziageo_server/service/cli.html">Utility</a>
+      </li>
+    </ul>
+  </nav>
+</details>
+
+        <div class="policy-links">
+          <a href="/amneziageo_server/api.html">HTTP API</a>
+          <a href="/amneziageo_server/build.html">For developers</a>
+          <a href="/amneziageo_server/TERMS.html">Terms of use</a>
+          <a href="/amneziageo_server/PRIVACY.html">Privacy</a>
+          <a href="/amneziageo_server/THIRD-PARTY.html">Third-party components</a>
+        </div>
+      </aside>
+      <main id="content" class="article" tabindex="-1">
+        <nav class="breadcrumbs" aria-label="Breadcrumbs">
+  <ol>
+    <li><a href="/amneziageo_server/">AmneziaGeo Server</a></li>
+    <li><a href="/amneziageo_server/service/">Service</a></li>
+    <li><a href="/amneziageo_server/service/panel/">Panel</a></li>
+    <li><a href="/amneziageo_server/service/panel/settings.html">Settings</a></li>
+  </ol>
+</nav>
+
+        <h1 id="linked-servers">Linked servers</h1>
+
+<p>Open <strong>Settings → Linked servers</strong>. <strong>This server</strong> shows the local components. The list below shows the servers paired by invitation. Depending on the roles you selected, a link can share VPN configurations, subscriptions, updates or proxy details.</p>
+
+<p>The <strong>Subscriptions</strong>, <strong>Updates</strong> and <strong>Proxy server</strong> pages show links for their own service. Use the main list to find a server by address or filter by service, direction and status. To set up a VPN tunnel for a routing rule, see <a href="channels.html">Import a VPN configuration</a>.</p>
+
+<p>Under <strong>This server</strong>, select <strong>Install</strong> to add a built-in component. <strong>Remove</strong> stops the component and keeps its settings and data. Removing the AmneziaGeo server disconnects active VPN sessions. Manage standalone packages and containers outside the panel.</p>
+
+<p>Select an address in the list to edit the link. Select <strong>Open panel</strong> on the details page to visit the other server. When you return to the list, it keeps your filters and sort order.</p>
+
+<h2 id="pair-two-servers">Pair two servers</h2>
+
+<p>Choose an action above the list. <strong>Import a configuration</strong> adds a VPN connection from a file or pasted text. To share services between panels, select <strong>Create invitation</strong> on one side and <strong>Apply invitation</strong> on the other.</p>
+
+<p>If you start from a service page, its role is already selected. For example, starting from Routing selects <strong>AmneziaGeo server</strong>. Check the roles and directions before creating the invitation. <strong>Cancel</strong> returns you to the page you started from.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/linked-create.png" alt="Creating an invitation from Routing with the AmneziaGeo server role selected" width="1440" height="720" loading="lazy" /></figure>
+
+<p>Choose a role for each service you want to share. A server can have all four roles. Each role has its own permissions.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Role</th>
+      <th>What the server shares</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>AmneziaGeo server</td>
+      <td>VPN endpoints and the configurations you select.</td>
+    </tr>
+    <tr>
+      <td>Subscription server</td>
+      <td>Service details and authorized subscription copies.</td>
+    </tr>
+    <tr>
+      <td>Update server</td>
+      <td>A catalog of installers for <a href="client-updates.html#release-synchronization">release synchronization</a>.</td>
+    </tr>
+    <tr>
+      <td>Proxy server</td>
+      <td>Active proxy addresses, protocols and authentication requirements.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>If only one server has the component, create the invitation there and select <strong>From us</strong>. The second server can accept the data with <strong>To us</strong>. Manage the service on the server where it is installed. If neither server has the component, its role is unavailable.</p>
+
+<ol>
+  <li>Select <strong>Create invitation</strong>. Check your panel’s public HTTPS address, including its path. Select the roles and a direction for each. <strong>Both directions</strong> requires the component on both servers.</li>
+  <li>Create the invitation and send it privately to the administrator of the second panel. The panel displays the invitation once. It expires in 15 minutes.</li>
+  <li>On the second panel, select <strong>Apply invitation</strong>, paste the invitation and select <strong>Review invitation</strong>. Check both addresses. Each panel shows directions from its own perspective. For example, <strong>From us</strong> on the first panel appears as <strong>To us</strong> here.</li>
+  <li>Select the roles you need and click <strong>Link servers</strong>. The agreed directions start enabled. Check the link on both panels.</li>
+</ol>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/linked-invitation.png" alt="Reviewing the addresses and directions on the second panel before pairing" width="1440" height="764" loading="lazy" /><figcaption>AmneziaGeo exchanges data both ways. This panel only receives subscriptions and updates.</figcaption></figure>
+
+<p>Stopping a service preserves the agreed permissions. Installing a component on the second server leaves the original directions unchanged. To expand access, agree on the new directions in a fresh invitation. If you only need an update source address, select <strong>Address</strong> in the <a href="client-updates.html#serving">distribution settings</a>. This requires no invitation.</p>
+
+<p>The list requires <strong>Read the state</strong>. Opening a linked server from the list and managing the link also requires <strong>Manage routing</strong> and <strong>Manage access</strong>.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/linked-servers.png" alt="Linked servers list with service roles, directions and different statuses" width="1440" height="940" loading="lazy" /><figcaption>Filter the list by service, direction or status.</figcaption></figure>
+
+<h2 id="which-addresses-reach-the-app">Which addresses reach the app</h2>
+
+<p>When the app checks its server, the <code class="language-plaintext highlighter-rouge">hello</code> response lists the addresses available to that configuration. A linked server can provide several services. The administrator controls publication for each service separately.</p>
+
+<ol>
+  <li>On the server providing the service, check <strong>From us</strong> and enable <strong>Publish to clients</strong>. Check <strong>To us</strong> on the receiving side. If only the provider has the component, configure access there.</li>
+  <li>To let the app refresh a profile from a backup, allow a public copy of that profile on the linked server. For a proxy, check that it can reach the VPN address and port for this configuration.</li>
+  <li>Check the link between servers and refresh the server information in the app while the original server is available.</li>
+</ol>
+
+<p>When you stop publishing an address, the app removes it the next time it receives an updated list. During an outage, entries expire within 24 hours of the last successful exchange between the servers. Revoke any previously issued links to copies separately.</p>
+
+<h2 id="grant-access-to-configurations">Grant access to configurations</h2>
+
+<p>To share copies, install the relevant component on both servers. Open both panels over HTTPS. You need <strong>Manage clients</strong> in addition to the permissions for managing links.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Trust mode</th>
+      <th>What you can share</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Partial</strong></td>
+      <td>Public settings of selected profiles. The app can update an existing configuration if the device still holds its keys. A new device needs a full copy.</td>
+    </tr>
+    <tr>
+      <td><strong>Full</strong></td>
+      <td>You can also authorize sharing private keys. Use this mode only between servers you own. Enable it on both servers for the same role.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>On the source, open the receiving server’s details. For the <strong>AmneziaGeo server</strong> role, select profiles under <strong>Public configuration details</strong> or <strong>Full configuration copies</strong>. For the <strong>Subscription server</strong> role, <a href="subscriptions.html#serve-subscriptions-from-a-linked-server">choose a subscription or individual profiles</a>. Save and confirm access. On the recipient, select <strong>Check</strong> and verify the number of copies received.</p>
+
+<p><strong>Both directions</strong> does not grant access to keys. Even after switching to <strong>Full</strong>, you must authorize the full copy separately for each profile you share. The recipient cannot forward that copy through another link.</p>
+
+<p>Switching the recipient to <strong>Partial</strong> stops access to full copies and recovery immediately. If you change the mode on the source, the recipient applies the revocation at the next successful exchange or when the copy expires. Public settings remain available.</p>
+
+<p><strong>Publish to clients</strong> controls whether apps learn about the service. For example, it lets them discover the backup address for a subscription. To stop sharing a copy, revoke its permission on the source.</p>
+
+<h2 id="recover-a-configuration-on-a-new-device">Recover a configuration on a new device</h2>
+
+<p>If the original server is offline, the administrator of another server you own can provide a full copy. The copy must still be authorized and the last successful sync must be within the past 24 hours.</p>
+
+<h3 id="prepare-the-server">Prepare the server</h3>
+
+<ol>
+  <li>On the server holding the copy, open the link to the source. Check that <strong>To us</strong> is on and trust mode is <strong>Full</strong> for the relevant role. Turn on <strong>Allow recovery</strong> and save.</li>
+  <li>Under <strong>Recover a configuration</strong>, copy the address of the page for the new device and send it to the owner.</li>
+</ol>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/linked-recovery.png" alt="The receiving server allows recovery and has one profile selected from the subscription" width="1440" height="1030" loading="lazy" /><figcaption>Issue code becomes available when you select a profile and paste the device request.</figcaption></figure>
+
+<h3 id="get-and-use-the-code">Get and use the code</h3>
+
+<ol>
+  <li>The owner opens the page on the new device, copies the <strong>Device challenge</strong> and sends it to the administrator. Keep the tab open.</li>
+  <li>The administrator verifies the owner’s identity, selects the profile, pastes the request and clicks <strong>Issue code</strong>. After confirming, the administrator sends the owner the one-time code privately.</li>
+  <li>The owner enters the code in the same tab and clicks <strong>Restore</strong>. Copy the <code class="language-plaintext highlighter-rouge">vpn://</code> link and import it into AmneziaGeo. The link contains the private key. After importing it, click <strong>Clear</strong> on the recovery page.</li>
+</ol>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/recovery-device.png" alt="The device challenge and one-time code field in the owner's browser" width="760" height="580" loading="lazy" /><figcaption>The code expires in 10 minutes and works only for the request from this tab.</figcaption></figure>
+
+<p>If you close the tab or the code expires, reopen the page and send a new request. If the profile is missing from the list, check the full copy permission on the source and the last successful sync time. Recovery preserves the original keys. Disconnect this profile on the old device before connecting on the new one.</p>
+
+<h2 id="check-link-status">Check link status</h2>
+
+<p>The receiving server requests changes automatically. After you save changes on the source, check the sync time and copy count on the receiving server. You can leave <strong>Check</strong> for troubleshooting. If the receiver was offline, it requests the data at the next scheduled sync.</p>
+
+<p>Open the linked server and select <strong>Check</strong> next to its status. The panel verifies the response from the other panel over HTTPS. A server with active incoming exchange repeats the check automatically. A send-only server updates its status when the receiving server checks it.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Status</th>
+      <th>What it means</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Server available</td>
+      <td>The other panel answered. To verify the exchange, look at the last sync time, result and number of received copies for the service.</td>
+    </tr>
+    <tr>
+      <td>Server unreachable</td>
+      <td>The other panel did not answer the check or its response could not be verified. Check its address and HTTPS availability. An active link updates its status when the connection recovers.</td>
+    </tr>
+    <tr>
+      <td>Check pending / No recent check</td>
+      <td>A check has not run yet or the receiving server has not checked in recently. Select <strong>Check</strong>.</td>
+    </tr>
+    <tr>
+      <td>Link disabled on this server / on the other server</td>
+      <td>Exchange is paused. Turn on the required directions on the server that paused it.</td>
+    </tr>
+    <tr>
+      <td>Link removed on the other server</td>
+      <td>The old link was revoked. Use a new invitation to pair the servers again.</td>
+    </tr>
+    <tr>
+      <td>Server does not support link checks</td>
+      <td>Update the other panel and pair again with a fresh invitation if needed.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="pause-or-resume-exchange">Pause or resume exchange</h2>
+
+<p>On either server, open the linked server and turn off <strong>To us</strong> to pause receiving or <strong>From us</strong> to pause sending. In a single service view, use the <strong>Synchronization</strong> row. In the full view, use the row for the relevant service. Select <strong>Save</strong>. Directions outside the invitation stay off and cannot be selected.</p>
+
+<p>When all directions for all services on the link are off, the panel shows <strong>Link disabled on this server</strong>. To resume, turn on the required directions and save. A successful reachability check alone leaves the exchange paused.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/linked-server-paused.png" alt="Subscription server details with a disabled link and direction switches" width="1440" height="680" loading="lazy" /><figcaption>The invitation allows To us, so that direction can be turned on again.</figcaption></figure>
+
+<h2 id="remove-a-link">Remove a link</h2>
+
+<p>On either server, open the linked server, select <strong>Remove link</strong> and confirm at the bottom of the page. This revokes the link for every role in the pair, even while the other server is unreachable. Installed components and original profiles remain on their respective servers.</p>
+
+<p>The other server learns about the removal at its next check. To restart exchange, create and apply a fresh invitation.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/linked-server-remove.png" alt="Confirmation that removes the link for all services in the pair" width="1440" height="860" loading="lazy" /><figcaption>Confirm the removal at the bottom of the linked server page.</figcaption></figure>
+
+
+        <footer class="article-footer">
+          <a href="https://github.com/bor-project/amneziageo_server/issues">Report an issue</a>
+        </footer>
+      </main>
+    </div>
+    <script>
+      if (window.matchMedia('(max-width: 800px)').matches) {
+        document.querySelectorAll('.toc-details').forEach(function (toc) { toc.removeAttribute('open'); });
+      }
+      // The window of the AmneziaGeo sign: the mouse resting on the sign opens it, a press holds it.
+      (function () {
+        var marks = document.querySelectorAll('.ag-mark');
+        var open = null;
+        var held = false;
+        var timer = null;
+        function stay() {
+          if (timer !== null) {
+            clearTimeout(timer);
+            timer = null;
+          }
+        }
+        function close() {
+          stay();
+          if (open === null) {
+            return;
+          }
+          open.querySelector('.ag-mark-card').hidden = true;
+          open.querySelector('.ag-mark-sign').setAttribute('aria-expanded', 'false');
+          open = null;
+          held = false;
+        }
+        function show(mark) {
+          if (open === mark) {
+            return;
+          }
+          close();
+          var sign = mark.querySelector('.ag-mark-sign');
+          var card = mark.querySelector('.ag-mark-card');
+          var box = sign.getBoundingClientRect();
+          var room = Math.min(400, window.innerWidth - 16);
+          card.hidden = false;
+          card.style.left = Math.max(8, Math.min(box.left - 8, window.innerWidth - room - 8)) + 'px';
+          card.style.top = (box.bottom + 4) + 'px';
+          var height = card.getBoundingClientRect().height;
+          if (box.bottom + 4 + height > window.innerHeight - 8 && box.top - 4 - height >= 8) {
+            card.style.top = (box.top - 4 - height) + 'px';
+          }
+          sign.setAttribute('aria-expanded', 'true');
+          open = mark;
+        }
+        if (marks.length === 0) {
+          return;
+        }
+        marks.forEach(function (mark) {
+          var sign = mark.querySelector('.ag-mark-sign');
+          mark.addEventListener('pointerenter', function (event) {
+            stay();
+            if (event.pointerType === 'mouse') {
+              show(mark);
+            }
+          });
+          mark.addEventListener('pointerleave', function (event) {
+            if (event.pointerType === 'mouse' && !held && open === mark) {
+              timer = setTimeout(close, 200);
+            }
+          });
+          sign.addEventListener('click', function () {
+            if (held && open === mark) {
+              close();
+              return;
+            }
+            show(mark);
+            held = true;
+          });
+        });
+        document.addEventListener('pointerdown', function (event) {
+          if (open !== null && held && !open.contains(event.target)) {
+            close();
+          }
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key !== 'Escape' || open === null) {
+            return;
+          }
+          var mark = open;
+          close();
+          if (mark.contains(document.activeElement)) {
+            mark.querySelector('.ag-mark-sign').focus();
+          }
+        });
+        document.addEventListener('scroll', close, true);
+        window.addEventListener('resize', close);
+      })();
+    </script>
+  </body>
+</html>

@@ -139,18 +139,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/docker/panel/proxies.ru.html">Прокси</a>
+            <a href="/amneziageo_server/docker/panel/client-updates.ru.html">Обновления клиентов</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/subscriptions.ru.html">Подписки</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.ru.html">Сервер прокси</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.ru.html">Настройки</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.ru.html">Сервер</a></li>
-              <li><a href="/amneziageo_server/docker/panel/services.ru.html">Службы</a></li>
+              <li><a href="/amneziageo_server/docker/panel/linked-servers.ru.html">Связанные серверы</a></li>
               <li><a href="/amneziageo_server/docker/panel/geo.ru.html">Геоданные</a></li>
               <li><a href="/amneziageo_server/docker/panel/names.ru.html">Шаблоны имён</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.ru.html" aria-current="page">Сертификаты</a></li>
-              <li><a href="/amneziageo_server/docker/panel/subscriptions.ru.html">Подписки</a></li>
-              <li><a href="/amneziageo_server/docker/panel/client-updates.ru.html">Обновления клиентов</a></li>
               <li><a href="/amneziageo_server/docker/panel/users.ru.html">Пользователи и роли</a></li>
               <li><a href="/amneziageo_server/docker/panel/diagnostics.ru.html">Диагностика</a></li>
             </ul>
@@ -216,9 +220,13 @@
 
         <h1 id="сертификаты">Сертификаты</h1>
 
-<p>Вкладка «Сертификаты» задаёт сертификат, под которым панель отвечает по HTTPS. С ним отвечают по TLS и TCP-порты сервисов интерфейсов и подписки на порту панели. Без сертификата панель отвечает открытым HTTP, а порты сервисов - под сертификатом, который панель делает себе при старте.</p>
+<p>Откройте <strong>Настройки → Сертификаты</strong> с правом <strong>Управление доступом</strong>. Здесь можно выбрать основной сертификат панели и назначить другие сертификаты отдельным службам или доменам. Срок действия основного сертификата и возможность его продления видны в <a href="overview.ru.html">Обзоре</a>.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/ru/certificates.png" alt="Параметры и сведения текущего сертификата" width="1440" height="900" loading="lazy" /></figure>
+<p>Основной сертификат используется для HTTPS панели, подписок на её порту и TLS на TCP-портах сервисов интерфейсов. Без него панель принимает запросы по HTTP, а для портов сервисов создаёт сертификат при запуске.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/certificates.png" alt="Основной сертификат панели, каталог и назначения по адресу, порту и имени" width="1440" height="1030" loading="lazy" /><figcaption>В каталоге можно хранить несколько сертификатов и выбрать отдельный для каждого домена.</figcaption></figure>
+
+<h2 id="основной-сертификат-панели">Основной сертификат панели</h2>
 
 <table>
   <thead>
@@ -245,13 +253,38 @@
 
 <p>Сохранение читает оба файла и отказывает тому, который не загружается, с кодом, который называет файл; в силу сертификат вступает после «Перезапустить». Каталог доменов задаёт <code class="language-plaintext highlighter-rouge">Web__CertificateRoot</code>, <code class="language-plaintext highlighter-rouge">/etc/letsencrypt/live</code> по умолчанию. Файл перечитывается всякий раз, когда меняется на диске, так что продлённый сертификат берётся без перезапуска. Сертификат, которого при старте нет на диске, останавливает сервер. Сертификат читается внутри контейнера, поэтому его каталог должен быть в <code class="language-plaintext highlighter-rouge">volumes</code>: <code class="language-plaintext highlighter-rouge">/etc/letsencrypt:/etc/letsencrypt:ro</code>; меню добавляет эту строку само.</p>
 
+<h2 id="как-добавить-сертификат-в-каталог">Как добавить сертификат в каталог</h2>
+
+<p>Если файлы уже есть на сервере, нажмите <strong>Добавить файлы сертификата</strong>. Укажите имя записи и пути к цепочке сертификатов и закрытому ключу в формате PEM. Если ключ находится в том же файле, что и цепочка, оставьте поле пути к ключу пустым.</p>
+
+<p>Для тестового сервера нажмите <strong>Выпустить самоподписанный сертификат</strong>. Укажите имя записи, перечислите через запятую DNS-имена и IP-адреса, по которым клиенты будут подключаться, задайте срок в днях и нажмите <strong>Выпустить</strong>. Доверие к такому сертификату нужно настроить на каждом клиенте отдельно.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/certificate-issue.png" alt="Выпуск сертификата на 90 дней для lab.example.org и 192.168.10.20" width="448" height="342" loading="lazy" /><figcaption>Включите в SAN и домен, и IP, если используете оба варианта подключения.</figcaption></figure>
+
+<h2 id="как-назначить-сертификат-службе">Как назначить сертификат службе</h2>
+
+<ol>
+  <li>В разделе <strong>Назначения TLS-сертификатов</strong> нажмите <strong>Добавить назначение</strong>.</li>
+  <li>Выберите сертификат и службу. Проверьте подставленные транспорт и порт. Укажите адрес прослушивания или оставьте <code class="language-plaintext highlighter-rouge">*</code> для всех адресов.</li>
+  <li>В <strong>SNI</strong> укажите домен, который клиент передаёт при подключении. Оставьте поле пустым, если сертификат должен использоваться по умолчанию, когда клиент не передал имя или для имени нет отдельной записи.</li>
+  <li>Нажмите <strong>Сохранить</strong> и откройте службу по указанному имени.</li>
+</ol>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/certificate-assign.png" alt="Назначение сертификата панели на TCP 443 для lab.example.org" width="448" height="414" loading="lazy" /><figcaption>Значение * охватывает все адреса прослушивания. Имя SNI ограничивает назначение одним доменом.</figcaption></figure>
+
+<p>Панель выбирает сертификат до того, как получит путь HTTP. Если панель и WebSocket используют один адрес и порт TCP, разделяйте их по имени. Для QUIC задайте отдельное назначение. Чтобы заменить сертификат, выберите <strong>Сменить сертификат</strong>. Перед удалением записи из каталога снимите все её назначения кнопкой <strong>Снять назначение</strong>.</p>
+
+<p>Нажмите <strong>Сведения</strong>, чтобы проверить срок действия и имена в сертификате. Чтобы обновить файлы одной записи сразу для всех её назначений, выберите <strong>Заменить файлы</strong>.</p>
+
+<p>При переносе на другой сервер скопируйте отдельно файлы PEM и каталог <code class="language-plaintext highlighter-rouge">tls-certificates</code> рядом с базой. В резервной копии базы хранятся только пути к файлам.</p>
+
 <h2 id="lets-encrypt">Let’s Encrypt</h2>
 
 <p>Сертификат на имя сервера выпускает пункт 22 консольного <a href="../menu.ru.html">меню</a> <code class="language-plaintext highlighter-rouge">SSL Certificate Management</code>: он проверяет, что имя разрешается и TCP 80 свободен, ставит <code class="language-plaintext highlighter-rouge">certbot</code>, открывает 80 в ufw, выпускает сертификат с ключом RSA 2048 проверкой HTTP-01, включает таймер продления <code class="language-plaintext highlighter-rouge">certbot.timer</code>, ставит сертификат панели и предлагает открыть её на всех адресах хоста. То же делает вопрос об имени сервера при установке.</p>
 
 <p>Ключ RSA нужен, чтобы цепочка доходила до корня ISRG Root X1, который есть во всех Android с 7.1; как проверить цепочку и перевести сертификат на RSA, см. рецепт <a href="../recipes/android-certificate.ru.html">Сертификат, которому верят старые Android</a>. Файлы берутся по путям из <code class="language-plaintext highlighter-rouge">live</code>, не копиями: при продлении <code class="language-plaintext highlighter-rouge">certbot</code> обновляет ссылки в <code class="language-plaintext highlighter-rouge">live</code>, а панель перечитывает файл сама. Для продления имя должно указывать на сервер, а TCP 80 оставаться доступным снаружи: <code class="language-plaintext highlighter-rouge">certbot</code> слушает его только во время проверки.</p>
 
-<p>Карточка «Службы» на <a href="overview.ru.html#службы">Обзоре</a> показывает каждый файл сертификата с датой окончания и предупреждает за 14 дней: «Истекает через N дн.».</p>
+<p>В разделе <a href="diagnostics.ru.html#службы">Настройки → Диагностика → Службы</a> панель показывает каждый файл сертификата с датой окончания и предупреждает за 14 дней: «Истекает через N дн.».</p>
 
 <p>Те же настройки в окружении панели: <code class="language-plaintext highlighter-rouge">Web__Certificate</code> и <code class="language-plaintext highlighter-rouge">Web__CertificateKey</code>; они действуют, пока панель не записала свой путь, см. <a href="server.ru.html#первый-старт">Первый старт</a>.</p>
 
@@ -270,7 +303,7 @@
   <li>цепочка идёт к ISRG Root X2, которого нет в Android до 14-й версии, см. <a href="../recipes/android-certificate.ru.html">Сертификат, которому верят старые Android</a>.</li>
 </ul>
 
-<p>С таким сертификатом подписки отвечают 404, а свой порт подписок без сертификата не открывается. Hello работает при любом сертификате и говорит приложению AmneziaGeo, что подписка выключена: приложение показывает её со значком «!» и не читает. На вкладке «Экспорт» клиента лист «QR: подписка» остаётся только для чтения со значком «!» и подсказкой о причине, а карточка «Службы» на <a href="overview.ru.html#службы">Обзоре</a> называет причину в строке «Подписки» и в строке сертификата. Файл <code class="language-plaintext highlighter-rouge">.conf</code> и ссылка <code class="language-plaintext highlighter-rouge">vpn://</code> выдаются и под негодным сертификатом панели, со значком «!»: на сервере без домена другой выдачи нет.</p>
+<p>С таким сертификатом подписки отвечают 404, а свой порт подписок без сертификата не открывается. Hello работает при любом сертификате и говорит приложению AmneziaGeo, что подписка выключена: приложение показывает её со значком «!» и не читает. На вкладке «Экспорт» клиента лист «QR: подписка» остаётся только для чтения со значком «!» и подсказкой о причине, а на вкладке <a href="diagnostics.ru.html#службы">Службы</a> панель указывает причину в строке «Подписки» и в строке сертификата. Файл <code class="language-plaintext highlighter-rouge">.conf</code> и ссылка <code class="language-plaintext highlighter-rouge">vpn://</code> выдаются и под негодным сертификатом панели, со значком «!»: на сервере без домена другой выдачи нет.</p>
 
 <h2 id="отказы">Отказы</h2>
 
@@ -299,7 +332,7 @@
 
 <h2 id="текущий-сертификат">Текущий сертификат</h2>
 
-<p>Карточка показывает имя, издателя, SAN, срок действия, тип ключа, отпечаток и состояние цепочки. Доступен экспорт публичного сертификата и цепочки в PEM. Экспорт приватного ключа доступен из панели с подтверждением и соответствующими правами. Храните его отдельно от публичных файлов.</p>
+<p>Карточка показывает имя, издателя, список имён и адресов (SAN), срок действия, тип ключа, отпечаток и цепочку сертификатов. Выберите <strong>Сертификат (PEM)</strong> для самого сертификата или <strong>Цепочка (PEM)</strong> для него и приложенных сертификатов издателей. Закрытый ключ в выгрузку не входит.</p>
 
 
         <footer class="article-footer">

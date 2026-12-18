@@ -148,18 +148,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/service/panel/proxies.html">Proxies</a>
+            <a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.html">Proxy server</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.html">Server</a></li>
-              <li><a href="/amneziageo_server/service/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/service/panel/linked-servers.html">Linked servers</a></li>
               <li><a href="/amneziageo_server/service/panel/geo.html">Geo data</a></li>
               <li><a href="/amneziageo_server/service/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.html">Certificates</a></li>
-              <li><a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a></li>
-              <li><a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a></li>
               <li><a href="/amneziageo_server/service/panel/users.html">Users and roles</a></li>
               <li><a href="/amneziageo_server/service/panel/diagnostics.html">Diagnostics</a></li>
             </ul>
@@ -224,13 +228,23 @@
 
         <h1 id="overview">Overview</h1>
 
-<p>“Overview” is the first page of the panel. It reads the host every two seconds and shows its state, the services of the server, the update of the panel and the backup.</p>
+<p>Use <strong>Overview</strong> to stop the VPN, check services and certificate expiry, update the panel or restore a backup. Server metrics refresh every two seconds.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/overview.png" alt="Overview with reported service problems" width="1440" height="900" loading="lazy" /><figcaption>Service problems link to their settings.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/overview.png" alt="Running AmneziaWG, a DNS error in the video rule and the certificate expiry date" width="1440" height="576" loading="lazy" /><figcaption>This package installation can renew its Let's Encrypt certificate. Select Service alerts to open diagnostics.</figcaption></figure>
 
 <h2 id="page-header">Page header</h2>
 
-<p>Under the title stand <code class="language-plaintext highlighter-rouge">panel &lt;version&gt;</code>, the AmneziaWG module (<code class="language-plaintext highlighter-rouge">loaded &lt;version&gt;</code> or <code class="language-plaintext highlighter-rouge">not loaded</code>) and <code class="language-plaintext highlighter-rouge">interfaces N</code>: how many interfaces of the <code class="language-plaintext highlighter-rouge">amneziawg</code> type are up on the host. When a release newer than the panel is out, <code class="language-plaintext highlighter-rouge">&lt;version&gt; available</code> appears next to them with a link to its page, and the “Update” button, see <a href="#updates">Updates</a>; “Check for updates” asks for the releases now.</p>
+<p>The AmneziaWG row shows the module status and the number of active interfaces. The panel version appears on the right. Select <strong>Check for updates</strong> to check for a <a href="#updates">new version</a>.</p>
+
+<h3 id="pause-the-vpn">Pause the VPN</h3>
+
+<p>With <strong>Manage interfaces</strong> permission, select <strong>Stop</strong> and confirm. All clients on interfaces managed by this panel disconnect. The panel keeps running. If you access it over this VPN, make sure you have another way to reach it before you stop the VPN.</p>
+
+<p>The panel keeps the keys and settings. The VPN stays stopped across panel restarts. Select <strong>Start</strong> to bring up enabled interfaces and allow enabled clients to reconnect.</p>
+
+<h3 id="renew-the-certificate">Renew the certificate</h3>
+
+<p>With <strong>Manage access</strong> permission, check <strong>Current panel certificate</strong> for the domain, issuer, expiry date and days left. If the panel finds a local Certbot record for the active Let’s Encrypt certificate and can run renewal, select <strong>Renew</strong>. Check the expiry date. Certbot may keep the existing certificate if renewal is not due yet. See <a href="certificates.html">Certificates</a> for files and service assignments.</p>
 
 <h2 id="cards">Cards</h2>
 
@@ -276,7 +290,7 @@
     </tr>
     <tr>
       <td>Addresses</td>
-      <td>the addresses of all the interfaces up on the host</td>
+      <td>Select the eye icon to show the panel’s IPv4 and IPv6 addresses. The panel prefers public DNS records for a public name. A local connection can show private addresses. The field only appears if the panel finds a suitable address.</td>
     </tr>
   </tbody>
 </table>
@@ -285,11 +299,15 @@
 
 <h2 id="services">Services</h2>
 
-<p><strong>Overview</strong> shows reported service problems with their reason and a link to the relevant settings. The full list of ports, check times and status is under <a href="services.html">Settings → Server and services → Services</a>.</p>
+<p><strong>Overview</strong> shows service problems and links to the relevant settings. Select the <strong>Service alerts</strong> heading to open <a href="diagnostics.html#services">Settings → Diagnostics → Services</a> and see the full status, ports and check time.</p>
 
 <h2 id="updates">Updates</h2>
 
-<p>A minute after the start and every 12 hours the panel asks GitHub about the releases of <code class="language-plaintext highlighter-rouge">bor-project/amneziageo_server</code>: the latest release, and with pre-releases the five newest. It takes the newest of its channel that has an <code class="language-plaintext highlighter-rouge">update.json</code> manifest and an <code class="language-plaintext highlighter-rouge">update.json.sig</code> signature, checks the signature with the key it carries inside and offers the release if it is newer than itself. A manifest with a bad signature is not offered, and the panel names the reason. A request without an answer is repeated up to five times within a minute, after which the header says “updates not checked”, and the next check starts over.</p>
+<p>The panel checks for updates one minute after startup and then every 12 hours. Select <strong>Check for updates</strong> to check manually. The panel verifies the signature of <code class="language-plaintext highlighter-rouge">update.json</code> before offering a newer version for your installation.</p>
+
+<p>Open <a href="server.html">Settings → Server settings</a>. On a stable installation, turn on <strong>Receive beta updates</strong> to include prereleases. After the first start of a test build, <strong>Update channel</strong> replaces the switch. You can choose stable, beta or test. Test remains available after you switch to a stable version that supports this setting.</p>
+
+<p>The panel checks GitHub for stable and beta releases. For test builds it contacts a separate update server over HTTPS.</p>
 
 <p>The “Update” button, for a role with the “Update the panel” permission, leads through the steps “Download”, “Install”, “Restart”, “Done” with notes: “downloading &lt;version&gt;”, “putting the release on”, “the panel restarts, waiting for it”, “the panel runs &lt;version&gt;, the page reloads itself”. The page waits for the new panel to answer and loads it; if there is no answer for long, it says “the panel has not answered for N min”. A failed update, one whose script ended with an error or that left the panel on its former version, stays in the header as “the update to &lt;version&gt; failed” with its log until the next update goes through or a role with the “Update the panel” permission hides it with the “Hide” cross next to it; once hidden, it is hidden for every account. An update neither of whose two versions the panel runs any more (it was put on another way: the menu, <code class="language-plaintext highlighter-rouge">install.sh</code>, another image tag) is not shown in the header. The <code class="language-plaintext highlighter-rouge">update</code> directory keeps the logs and exit codes of the last five updates; older ones go at the next look at the releases.</p>
 
@@ -328,7 +346,23 @@
   </tbody>
 </table>
 
-<p>The release channel is the “Receive prerelease versions” box on the <a href="server.html">Server</a> tab; the variable <code class="language-plaintext highlighter-rouge">Update__Channel=test</code> in the environment of the panel takes pre-releases whatever the box says. Other variables: <code class="language-plaintext highlighter-rouge">Update__CheckHours</code>, how often to look at the releases (12; <code class="language-plaintext highlighter-rouge">0</code> leaves the check to the button), <code class="language-plaintext highlighter-rouge">Update__Repository</code>, whose releases to read, <code class="language-plaintext highlighter-rouge">Update__Manifest</code>, the address of a manifest instead of the releases, <code class="language-plaintext highlighter-rouge">Update__Key</code>, a file with another public key, <code class="language-plaintext highlighter-rouge">Update__Directory</code>, the directory of downloads and logs, <code class="language-plaintext highlighter-rouge">Update__Docker</code>, the socket of the daemon. What happens to interfaces, channels and the DNS server during the restart: see <a href="../install.html#updates">Installation</a>.</p>
+<p>To enable Test on an existing installation, set <code class="language-plaintext highlighter-rouge">Update__Channel=test</code> in the panel environment. Set <code class="language-plaintext highlighter-rouge">Update__TestBaseUrl</code> to the HTTPS root of the test feed. The panel appends <code class="language-plaintext highlighter-rouge">/server/index.json</code>.</p>
+
+<p>Set the interval in hours with <code class="language-plaintext highlighter-rouge">Update__CheckHours</code>. Use <code class="language-plaintext highlighter-rouge">0</code> for manual checks only. Other source options include <code class="language-plaintext highlighter-rouge">Update__Repository</code> (GitHub repository), <code class="language-plaintext highlighter-rouge">Update__Manifest</code> (direct manifest URL) and <code class="language-plaintext highlighter-rouge">Update__Key</code> (public key file). Set <code class="language-plaintext highlighter-rouge">Update__Directory</code> for downloads and logs and <code class="language-plaintext highlighter-rouge">Update__Docker</code> for the Docker socket. For VPN behaviour during the restart, see <a href="../install.html#updates">Installation</a>.</p>
+
+<h2 id="roll-back-an-update">Roll back an update</h2>
+
+<p><strong>Update backups</strong> lists the newest copy first. Check the date, previous version, installed version and size. You need <strong>Update the panel</strong> permission to roll back an update or delete a copy.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/overview-backups.png" alt="Panel addresses, database backup controls and two update backups" width="1194" height="325" loading="lazy" /><figcaption>To return from 2.0.2.0 to 2.0.1.0, select Roll back in the first row.</figcaption></figure>
+
+<ol>
+  <li><a href="#backup">Download a copy of the current database</a>. A rollback restores both the previous version and the database saved before that update. Later changes will be lost.</li>
+  <li>Select <strong>Roll back</strong> in the matching row and confirm. The server must still have the package for that version.</li>
+  <li>When the panel opens again, check the version at the top and review the settings.</li>
+</ol>
+
+<p>To free up space, select <strong>Delete</strong> next to an unwanted copy and confirm. You can no longer restore that copy from the panel. Wait for any update or rollback to finish before starting another operation.</p>
 
 <h2 id="backup">Backup</h2>
 
@@ -365,7 +399,7 @@
   </tbody>
 </table>
 
-<p>A backup moves the panel to another server: <code class="language-plaintext highlighter-rouge">amneziageo-server install --restore &lt;file&gt;</code> on the new host, see <a href="../recipes/move.html">Moving to another server</a>. The copies taken before updates lie in <code class="language-plaintext highlighter-rouge">backup</code> in the data directory and come back with menu item 5.</p>
+<p>A backup moves the panel to another server: <code class="language-plaintext highlighter-rouge">amneziageo-server install --restore &lt;file&gt;</code> on the new host, see <a href="../recipes/move.html">Moving to another server</a>.</p>
 
 
         <footer class="article-footer">

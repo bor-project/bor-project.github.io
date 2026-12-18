@@ -148,18 +148,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/service/panel/proxies.html">Proxies</a>
+            <a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.html">Proxy server</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.html">Server</a></li>
-              <li><a href="/amneziageo_server/service/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/service/panel/linked-servers.html">Linked servers</a></li>
               <li><a href="/amneziageo_server/service/panel/geo.html">Geo data</a></li>
               <li><a href="/amneziageo_server/service/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.html">Certificates</a></li>
-              <li><a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a></li>
-              <li><a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a></li>
               <li><a href="/amneziageo_server/service/panel/users.html">Users and roles</a></li>
               <li><a href="/amneziageo_server/service/panel/diagnostics.html">Diagnostics</a></li>
             </ul>
@@ -260,7 +264,7 @@
 
 <h2 id="the-first-interface">The first interface</h2>
 
-<p>“Interfaces” &gt; “Add”. The panel offers a draft that already fits together: the name <code class="language-plaintext highlighter-rouge">awg0</code>, UDP port 51820 or the first free one above it, the network <code class="language-plaintext highlighter-rouge">10.8.0.1/24</code>, MTU 1420, keepalive 25, DNS <code class="language-plaintext highlighter-rouge">1.1.1.1</code> and <code class="language-plaintext highlighter-rouge">1.0.0.1</code>, a new key pair and random obfuscation. Check four things.</p>
+<p>Open <strong>Interfaces → Add</strong>. For the first interface the panel suggests <code class="language-plaintext highlighter-rouge">awg0</code>, a free UDP port starting at 51820 and the address <code class="language-plaintext highlighter-rouge">10.8.0.1/24</code>. If another interface uses that subnet, the panel suggests a different one. A new interface with header protection uses an MTU of 1400 and a keepalive of 25 seconds. The panel generates a key pair and obfuscation parameters and suggests <code class="language-plaintext highlighter-rouge">1.1.1.1</code> and <code class="language-plaintext highlighter-rouge">1.0.0.1</code> for DNS. Check these four settings.</p>
 
 <ol>
   <li><strong>Host</strong>: the address or name at which the clients find the server; it goes into the <code class="language-plaintext highlighter-rouge">Endpoint</code> line of the client files. The panel fills in the name of another interface, the domain of the certificate of the panel or the public IPv4 of the host when it knows them; an enabled interface without a host is not saved.</li>
@@ -283,7 +287,7 @@
 
 <h2 id="check">Check</h2>
 
-<p><code class="language-plaintext highlighter-rouge">systemctl status amneziageo-server</code> shows <code class="language-plaintext highlighter-rouge">active (running)</code>; <code class="language-plaintext highlighter-rouge">amneziageo-server status</code> (menu item 18) prints the service, the answer of the panel and its version, the module, forwarding and the services line. In the panel the “Services” card on the <a href="panel/overview.html#services">Overview</a> lists the subscriptions, every interface, the DNS server and the certificates with what keeps them from working. The interface on the host: <code class="language-plaintext highlighter-rouge">ip -d link show type amneziawg</code> and <code class="language-plaintext highlighter-rouge">amneziageo-server device list</code>.</p>
+<p><code class="language-plaintext highlighter-rouge">systemctl status amneziageo-server</code> shows <code class="language-plaintext highlighter-rouge">active (running)</code>; <code class="language-plaintext highlighter-rouge">amneziageo-server status</code> (menu item 18) prints the service, the answer of the panel and its version, the module, forwarding and the services line. In the panel, open <a href="panel/diagnostics.html#services">Settings → Diagnostics → Services</a> to check subscriptions, interfaces, the DNS server and certificates. The interface on the host: <code class="language-plaintext highlighter-rouge">ip -d link show type amneziawg</code> and <code class="language-plaintext highlighter-rouge">amneziageo-server device list</code>.</p>
 
 
         <footer class="article-footer">

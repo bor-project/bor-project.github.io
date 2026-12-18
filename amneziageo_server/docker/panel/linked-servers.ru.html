@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Связанные серверы · Docker · AmneziaGeo Server</title>
+    <meta name="description" content="Проверка состояния связи, остановка обмена и удаление связи.">
+    <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/docker/panel/linked-servers.ru.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AmneziaGeo Server">
+    <meta property="og:title" content="Связанные серверы · Docker · AmneziaGeo Server">
+    <meta property="og:description" content="Проверка состояния связи, остановка обмена и удаление связи.">
+    <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/docker/panel/linked-servers.ru.html">
+    <meta property="og:locale" content="ru_RU">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/docker/panel/linked-servers.ru.html">
+    <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo_server/docker/panel/linked-servers.html">
+    <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo_server/docker/panel/linked-servers.html">
+    <script>
+      (function () {
+        var key = 'amneziageo-language';
+        document.addEventListener('click', function (event) {
+          var link = event.target.closest && event.target.closest('a.language');
+          if (link) {
+            try { localStorage.setItem(key, link.lang); } catch (e) {}
+          }
+        });
+      })();
+    </script>
+    <script>
+      try {
+        var theme = localStorage.getItem('amneziageo-theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      } catch (e) {}
+    </script>
+
+    <link rel="stylesheet" href="/amneziageo_server/assets/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Перейти к содержимому</a>
+    <header class="site-header">
+      <a class="brand" href="/amneziageo_server/index.ru.html">AmneziaGeo Server <span>Документация</span></a>
+      <nav class="header-links" aria-label="Ссылки проекта">
+        <a href="https://github.com/bor-project/amneziageo_server/releases">Релизы</a>
+        <a href="https://github.com/bor-project/amneziageo_server">GitHub</a>
+        <a href="/amneziageo/index.ru.html">Клиент</a>
+        <button class="theme" type="button" hidden data-auto="Тема: как в системе" data-light="Тема: светлая" data-dark="Тема: тёмная">
+          <svg class="theme-auto" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          <svg class="theme-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="theme-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <script>
+          (function () {
+            var key = 'amneziageo-theme';
+            var order = ['auto', 'light', 'dark'];
+            var root = document.documentElement;
+            var button = document.currentScript.previousElementSibling;
+            function current() {
+              return root.getAttribute('data-theme') || 'auto';
+            }
+            function label() {
+              var text = button.getAttribute('data-' + current());
+              button.title = text;
+              button.setAttribute('aria-label', text);
+            }
+            button.addEventListener('click', function () {
+              var next = order[(order.indexOf(current()) + 1) % order.length];
+              if (next === 'auto') {
+                root.removeAttribute('data-theme');
+              } else {
+                root.setAttribute('data-theme', next);
+              }
+              try {
+                if (next === 'auto') {
+                  localStorage.removeItem(key);
+                } else {
+                  localStorage.setItem(key, next);
+                }
+              } catch (e) {}
+              label();
+            });
+            label();
+            button.hidden = false;
+          })();
+        </script>
+
+        <a class="language" lang="en" hreflang="en" href="/amneziageo_server/docker/panel/linked-servers.html">English</a>
+
+      </nav>
+    </header>
+    <div class="page-grid">
+      <aside class="sidebar">
+        <nav class="kind-switch" aria-label="Способ установки">
+  <a href="/amneziageo_server/service/panel/linked-servers.ru.html">Служба</a>
+  <a href="/amneziageo_server/docker/panel/linked-servers.ru.html" aria-current="page">Docker</a>
+</nav>
+
+        <details class="toc-details" open>
+  <summary>Содержание</summary>
+  <nav class="toc" aria-label="Содержание">
+    <ul>
+      <li>
+        <a href="/amneziageo_server/docker/index.ru.html">Начало</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/install.ru.html">Установка</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/first-run.ru.html">Первый запуск</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/menu.ru.html">Консольное меню</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/panel/index.ru.html">Панель</a>
+        <ul>
+          <li>
+            <a href="/amneziageo_server/docker/panel/overview.ru.html">Обзор</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/interfaces.ru.html">Интерфейсы</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/clients.ru.html">Клиенты</a>
+            <ul>
+              <li><a href="/amneziageo_server/docker/panel/templates.ru.html">Шаблоны</a></li>
+              <li><a href="/amneziageo_server/docker/panel/presets.ru.html">Пресеты маршрутизации</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/routing.ru.html">Маршрутизация</a>
+            <ul>
+              <li><a href="/amneziageo_server/docker/panel/rules.ru.html">Правила</a></li>
+              <li><a href="/amneziageo_server/docker/panel/test.ru.html">Проверка</a></li>
+              <li><a href="/amneziageo_server/docker/panel/channels.ru.html">Связанные серверы</a></li>
+              <li><a href="/amneziageo_server/docker/panel/balancers.ru.html">Балансировщики</a></li>
+              <li><a href="/amneziageo_server/docker/panel/dns.ru.html">DNS-сервис</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/client-updates.ru.html">Обновления клиентов</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/subscriptions.ru.html">Подписки</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.ru.html">Сервер прокси</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/settings.ru.html">Настройки</a>
+            <ul>
+              <li><a href="/amneziageo_server/docker/panel/server.ru.html">Сервер</a></li>
+              <li><a href="/amneziageo_server/docker/panel/linked-servers.ru.html" aria-current="page">Связанные серверы</a></li>
+              <li><a href="/amneziageo_server/docker/panel/geo.ru.html">Геоданные</a></li>
+              <li><a href="/amneziageo_server/docker/panel/names.ru.html">Шаблоны имён</a></li>
+              <li><a href="/amneziageo_server/docker/panel/certificates.ru.html">Сертификаты</a></li>
+              <li><a href="/amneziageo_server/docker/panel/users.ru.html">Пользователи и роли</a></li>
+              <li><a href="/amneziageo_server/docker/panel/diagnostics.ru.html">Диагностика</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/recipes/index.ru.html">Рецепты</a>
+        <ul>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/another-server.ru.html">Выход через другой сервер</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/channel-group.ru.html">Группа каналов с резервом</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/websocket.ru.html">Туннель внутри WebSocket</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/family.ru.html">Подписка на несколько устройств</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/reach-client.ru.html">Доступ к устройству за клиентом</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/client-routing.ru.html">Маршрутизация на устройстве клиента</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/move.ru.html">Перенос на другой сервер</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/updates-service.ru.html">Отдельный сервер обновлений</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/android-certificate.ru.html">Сертификат, которому верят старые Android</a>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/cli.ru.html">Утилита</a>
+      </li>
+    </ul>
+  </nav>
+</details>
+
+        <div class="policy-links">
+          <a href="/amneziageo_server/api.ru.html">HTTP API</a>
+          <a href="/amneziageo_server/build.ru.html">Для разработчика</a>
+          <a href="/amneziageo_server/TERMS.ru.html">Условия использования</a>
+          <a href="/amneziageo_server/PRIVACY.ru.html">Конфиденциальность</a>
+          <a href="/amneziageo_server/THIRD-PARTY.ru.html">Сторонние компоненты</a>
+        </div>
+      </aside>
+      <main id="content" class="article" tabindex="-1">
+        <nav class="breadcrumbs" aria-label="Навигационная цепочка">
+  <ol>
+    <li><a href="/amneziageo_server/index.ru.html">AmneziaGeo Server</a></li>
+    <li><a href="/amneziageo_server/docker/index.ru.html">Docker</a></li>
+    <li><a href="/amneziageo_server/docker/panel/index.ru.html">Панель</a></li>
+    <li><a href="/amneziageo_server/docker/panel/settings.ru.html">Настройки</a></li>
+  </ol>
+</nav>
+
+        <h1 id="связанные-серверы">Связанные серверы</h1>
+
+<p>Откройте <strong>Настройки → Связанные серверы</strong>. В блоке <strong>Этот сервер</strong> видны локальные компоненты. Ниже перечислены серверы, с которыми настроен обмен по приглашению. Такой обмен может включать VPN-конфигурации, подписки, обновления и сведения о прокси, в зависимости от выбранных ролей.</p>
+
+<p>В разделах <strong>Подписки</strong>, <strong>Обновления</strong> и <strong>Сервер прокси</strong> видны связи для соответствующего сервиса. В общем списке можно найти сервер по адресу и отфильтровать его по сервису, направлению и статусу. Если вам нужен VPN-туннель для правила маршрутизации, см. <a href="channels.ru.html">Импорт конфигурации VPN</a>.</p>
+
+<p>В блоке <strong>Этот сервер</strong> нажмите <strong>Установить</strong>, чтобы добавить встроенный компонент. Кнопка <strong>Удалить</strong> отключает компонент и сохраняет его настройки и данные. При удалении сервера AmneziaGeo текущие VPN-соединения прервутся. Отдельно установленные пакеты и контейнеры обслуживаются вне панели.</p>
+
+<p>Чтобы изменить связь, нажмите адрес в списке. В карточке нажмите <strong>Открыть панель</strong>, чтобы перейти на другой сервер. При возврате в список сохраняются фильтры и сортировка.</p>
+
+<h2 id="связать-серверы">Связать серверы</h2>
+
+<p>Выберите действие над списком. <strong>Импортировать конфиг</strong> добавляет VPN-подключение из файла или текста. Для обмена между панелями нажмите <strong>Создать приглашение</strong> на одной стороне и <strong>Применить приглашение</strong> на другой.</p>
+
+<p>Если вы начали из раздела сервиса, его роль уже отмечена. Например, в маршрутизации выбрана роль <strong>Сервер AmneziaGeo</strong>. Проверьте роли и направления до создания приглашения. Кнопка <strong>Отмена</strong> вернёт вас в исходный раздел.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/linked-create.png" alt="Создание приглашения из маршрутизации с выбранной ролью сервера AmneziaGeo" width="1440" height="720" loading="lazy" /></figure>
+
+<p>Выберите роль для каждого сервиса, которым хотите поделиться. Один сервер может совмещать все четыре роли. Права на одну роль не распространяются на остальные.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Роль</th>
+      <th>Что передаёт сервер</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Сервер AmneziaGeo</td>
+      <td>Адреса VPN и выбранные конфигурации. Отдельная роль для конфигураций не нужна.</td>
+    </tr>
+    <tr>
+      <td>Сервер подписок</td>
+      <td>Сведения о сервисе и разрешённые копии подписок.</td>
+    </tr>
+    <tr>
+      <td>Сервер обновлений</td>
+      <td>Каталог установщиков для <a href="client-updates.ru.html#синхронизация-выпусков">синхронизации выпусков</a>.</td>
+    </tr>
+    <tr>
+      <td>Сервер прокси</td>
+      <td>Адреса активных прокси, протоколы и требования к авторизации.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Если компонент установлен только на одном сервере, создайте приглашение на нём и выберите <strong>От нас</strong>. Вторая сторона сможет принять данные <strong>К нам</strong>. Управлять сервисом по-прежнему нужно там, где он установлен. Если компонента нет ни на одной стороне, его нельзя выбрать.</p>
+
+<ol>
+  <li>Нажмите <strong>Создать приглашение</strong>. Проверьте публичный HTTPS-адрес своей панели, включая путь к ней. Отметьте роли и выберите направление для каждой. Для обмена <strong>В обе стороны</strong> компонент должен быть установлен на обоих серверах.</li>
+  <li>Создайте приглашение и передайте его администратору второй панели по закрытому каналу. Текст показывается один раз. Приглашение действует 15 минут.</li>
+  <li>На второй панели нажмите <strong>Применить приглашение</strong>, вставьте текст и нажмите <strong>Просмотреть приглашение</strong>. Сверьте оба адреса. Направления показаны со стороны этой панели. Например, <strong>От нас</strong> на первой стороне здесь будет <strong>К нам</strong>.</li>
+  <li>Отметьте нужные роли и нажмите <strong>Связать серверы</strong>. Согласованные направления включатся сразу. Проверьте связь на обеих панелях.</li>
+</ol>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/linked-invitation.png" alt="Проверка адресов и направлений на второй панели перед связыванием серверов" width="1440" height="764" loading="lazy" /><figcaption>Для AmneziaGeo выбран двусторонний обмен. Подписки и обновления эта панель только принимает.</figcaption></figure>
+
+<p>Если служба остановлена, согласованные права сохраняются. Установка компонента на втором сервере сама по себе не включает обратный обмен. Для расширения доступа согласуйте направления заново через приглашение. Если достаточно указать адрес источника обновлений, выберите <strong>Адрес</strong> в <a href="client-updates.ru.html#раздача">настройках раздачи</a>. Приглашение для этого не требуется.</p>
+
+<p>Для просмотра списка нужно право <strong>Чтение состояния</strong>. Чтобы открыть карточку из списка и управлять связью, также нужны <strong>Управление маршрутизацией</strong> и <strong>Управление доступом</strong>.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/linked-servers.png" alt="Список связанных серверов с ролями, направлениями и разными статусами" width="1440" height="940" loading="lazy" /><figcaption>Отфильтруйте связи по сервису, направлению или статусу.</figcaption></figure>
+
+<h2 id="какие-адреса-получает-приложение">Какие адреса получает приложение</h2>
+
+<p>При проверке сервера приложение получает список доступных адресов для своей конфигурации. Это ответ <code class="language-plaintext highlighter-rouge">hello</code>. Один связанный сервер может предоставить несколько сервисов. Администратор разрешает публикацию каждого сервиса отдельно.</p>
+
+<ol>
+  <li>На стороне, которая предоставляет сервис, проверьте направление <strong>От нас</strong> и включите <strong>Публиковать для клиентов</strong>. На принимающей стороне проверьте направление <strong>К нам</strong>. Если компонент установлен только у поставщика, доступ настраивает он.</li>
+  <li>Для резервного обновления профиля разрешите передачу его открытых параметров на связанный сервер. Для прокси проверьте, что ему разрешено подключение к адресу и порту VPN этой конфигурации.</li>
+  <li>Проверьте связь между серверами и обновите сведения о сервере в приложении, пока исходный сервер доступен.</li>
+</ol>
+
+<p>После отзыва публикации адрес исчезнет из приложения при следующем успешном получении обновлённого списка. Если источник недоступен, срок действия адресов ограничен 24 часами с последнего успешного обмена между серверами. Ранее выданные ссылки на копии отзывают отдельно.</p>
+
+<h2 id="разрешить-доступ-к-конфигурациям">Разрешить доступ к конфигурациям</h2>
+
+<p>Для передачи копий установите соответствующий компонент на обоих серверах. Откройте обе панели по HTTPS. Помимо прав на управление связью потребуется <strong>Управление клиентами</strong>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Режим доверия</th>
+      <th>Что можно передавать</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Частичный</strong></td>
+      <td>Только открытые параметры выбранных профилей. Клиент может обновить установленную конфигурацию, если на устройстве остались ключи. Для нового устройства такой копии недостаточно.</td>
+    </tr>
+    <tr>
+      <td><strong>Полный</strong></td>
+      <td>Можно дополнительно разрешить передачу приватных ключей. Выбирайте этот режим только между своими серверами. Оба администратора должны включить его для одной и той же роли.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>На источнике откройте карточку получателя. Для роли <strong>Сервер AmneziaGeo</strong> отметьте профили в разделе <strong>Публичная часть конфигураций</strong> или <strong>Полные копии конфигураций</strong>. Для роли <strong>Сервер подписок</strong> <a href="subscriptions.ru.html#раздавать-подписки-со-связанного-сервера">выберите подписку или отдельные профили</a>. Сохраните изменения и подтвердите выдачу доступа. На получателе нажмите <strong>Проверить</strong> и сверьте число полученных копий.</p>
+
+<p>Направление <strong>В обе стороны</strong> само по себе не даёт доступа к ключам. Даже после перехода в режим <strong>Полный</strong> для каждого профиля нужно отдельное разрешение на полную копию. Получатель не может передать эту копию дальше по другой связи.</p>
+
+<p>Если на получателе выбрать <strong>Частичный</strong>, доступ к полным копиям и восстановление прекратятся сразу. Если изменить режим у источника, получатель применит отзыв при следующем успешном обмене или по истечении срока действия копии. Открытые параметры останутся доступны.</p>
+
+<p>Переключатель <strong>Публиковать для клиентов</strong> определяет, узнают ли приложения о доступном сервисе. Например, для подписки он передаёт резервный адрес. Чтобы прекратить передачу копии, снимите разрешение на неё у источника.</p>
+
+<h2 id="восстановить-конфигурацию-на-новом-устройстве">Восстановить конфигурацию на новом устройстве</h2>
+
+<p>Если исходный сервер недоступен, восстановите профиль из полной копии на другом своём сервере. Она доступна до 24 часов с последней успешной синхронизации, пока действует разрешение.</p>
+
+<h3 id="подготовить-сервер">Подготовить сервер</h3>
+
+<ol>
+  <li>На сервере с копией откройте карточку источника. Проверьте, что для нужной роли включено <strong>К нам</strong> и выбран режим <strong>Полный</strong>. Включите <strong>Разрешить восстановление</strong> и сохраните настройки.</li>
+  <li>В блоке <strong>Восстановление конфигурации</strong> скопируйте адрес страницы для нового устройства. Передайте владельцу этот адрес.</li>
+</ol>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/linked-recovery.png" alt="На принимающем сервере включено восстановление и выбран один профиль из подписки" width="1440" height="1030" loading="lazy" /><figcaption>Кнопка «Выдать код» станет доступна, когда вы выберете профиль и вставите запрос устройства.</figcaption></figure>
+
+<h3 id="получить-и-применить-код">Получить и применить код</h3>
+
+<ol>
+  <li>Владелец открывает страницу на новом устройстве, копирует <strong>Запрос устройства</strong> и отправляет его администратору. Вкладку нужно оставить открытой.</li>
+  <li>Администратор проверяет личность владельца, выбирает нужный профиль, вставляет запрос и нажимает <strong>Выдать код</strong>. После подтверждения передаёт владельцу одноразовый код по защищённому каналу.</li>
+  <li>Владелец вводит код в той же вкладке и нажимает <strong>Восстановить</strong>. Затем копирует ссылку <code class="language-plaintext highlighter-rouge">vpn://</code> и импортирует её в AmneziaGeo. Ссылка содержит приватный ключ. После импорта нажмите <strong>Очистить</strong> на странице восстановления.</li>
+</ol>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/recovery-device.png" alt="Запрос устройства и поле для одноразового кода в браузере владельца" width="760" height="580" loading="lazy" /><figcaption>Код действует 10 минут и подходит только к запросу из этой вкладки.</figcaption></figure>
+
+<p>Если вкладку закрыли или код истёк, откройте страницу заново и передайте новый запрос. Если нужного профиля нет в списке, проверьте разрешение на полную копию у источника и время последней синхронизации. При восстановлении профиля сервер сохраняет исходные ключи. Перед подключением отключите этот профиль на прежнем устройстве.</p>
+
+<h2 id="проверить-состояние-связи">Проверить состояние связи</h2>
+
+<p>Получатель сам запрашивает изменения. После сохранения на источнике проверьте время синхронизации и число копий на принимающей стороне. Нажимать <strong>Проверить</strong> после каждого изменения не нужно. Если получатель был недоступен, он запросит данные при следующей плановой синхронизации.</p>
+
+<p>Откройте карточку сервера и нажмите <strong>Проверить</strong> рядом со статусом. Панель проверяет ответ удалённой панели по HTTPS. При активном приёме проверка повторяется автоматически. Если сервер только отправляет данные, он обновляет статус по проверкам от получателя.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Статус</th>
+      <th>Что это значит</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Сервер доступен</td>
+      <td>Удалённая панель ответила. Чтобы проверить обмен, посмотрите время последней синхронизации, результат и число полученных копий в строке нужного сервиса.</td>
+    </tr>
+    <tr>
+      <td>Сервер недоступен</td>
+      <td>Удалённая панель не ответила на проверку или не удалось подтвердить её ответ. Проверьте адрес и доступность HTTPS. Активная связь обновит статус после восстановления.</td>
+    </tr>
+    <tr>
+      <td>Ожидается проверка / Нет свежих данных</td>
+      <td>Проверки ещё не было или давно не поступало подтверждение от получателя. Нажмите <strong>Проверить</strong>.</td>
+    </tr>
+    <tr>
+      <td>Связь отключена на этом сервере / на другом сервере</td>
+      <td>Обмен приостановлен. Включите нужные направления на стороне, где он отключён.</td>
+    </tr>
+    <tr>
+      <td>Связь удалена на другом сервере</td>
+      <td>Старая связь отозвана. Для повторного связывания нужно новое приглашение.</td>
+    </tr>
+    <tr>
+      <td>Сервер не поддерживает проверку</td>
+      <td>Обновите другую панель и при необходимости свяжите серверы новым приглашением.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="приостановить-или-возобновить-обмен">Приостановить или возобновить обмен</h2>
+
+<p>На любой стороне откройте карточку и выключите <strong>К нам</strong> для приёма или <strong>От нас</strong> для отправки. В карточке одного сервиса эти переключатели находятся в строке <strong>Синхронизация</strong>. В общей карточке ищите строку нужного сервиса. Нажмите <strong>Сохранить</strong>. Направления, которых нет в приглашении, выключены и недоступны.</p>
+
+<p>Если отключить все направления у всех сервисов этой связи, панель покажет <strong>Связь отключена на этом сервере</strong>. Для возобновления включите нужные направления и сохраните. Проверка доступности сама по себе обмен не включает.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/linked-server-paused.png" alt="Карточка сервера подписок с отключённой связью и переключателями направлений" width="1440" height="680" loading="lazy" /><figcaption>Направление «К нам» согласовано в приглашении и его можно включить снова.</figcaption></figure>
+
+<h2 id="удалить-связь">Удалить связь</h2>
+
+<p>На любой стороне откройте карточку, нажмите <strong>Удалить связь</strong> и подтвердите действие внизу страницы. Это отзывает обмен по всем ролям этой пары, включая случай, когда второй сервер недоступен. Установленные компоненты и исходные профили остаются на своих серверах.</p>
+
+<p>При следующей проверке другой сервер узнает, что связь удалена. Чтобы возобновить обмен, создайте и примените новое приглашение.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/linked-server-remove.png" alt="Подтверждение удаления связи для всех сервисов пары" width="1440" height="860" loading="lazy" /><figcaption>Подтвердите удаление связи внизу карточки.</figcaption></figure>
+
+
+        <footer class="article-footer">
+          <a href="https://github.com/bor-project/amneziageo_server/issues">Сообщить о проблеме</a>
+        </footer>
+      </main>
+    </div>
+    <script>
+      if (window.matchMedia('(max-width: 800px)').matches) {
+        document.querySelectorAll('.toc-details').forEach(function (toc) { toc.removeAttribute('open'); });
+      }
+      // The window of the AmneziaGeo sign: the mouse resting on the sign opens it, a press holds it.
+      (function () {
+        var marks = document.querySelectorAll('.ag-mark');
+        var open = null;
+        var held = false;
+        var timer = null;
+        function stay() {
+          if (timer !== null) {
+            clearTimeout(timer);
+            timer = null;
+          }
+        }
+        function close() {
+          stay();
+          if (open === null) {
+            return;
+          }
+          open.querySelector('.ag-mark-card').hidden = true;
+          open.querySelector('.ag-mark-sign').setAttribute('aria-expanded', 'false');
+          open = null;
+          held = false;
+        }
+        function show(mark) {
+          if (open === mark) {
+            return;
+          }
+          close();
+          var sign = mark.querySelector('.ag-mark-sign');
+          var card = mark.querySelector('.ag-mark-card');
+          var box = sign.getBoundingClientRect();
+          var room = Math.min(400, window.innerWidth - 16);
+          card.hidden = false;
+          card.style.left = Math.max(8, Math.min(box.left - 8, window.innerWidth - room - 8)) + 'px';
+          card.style.top = (box.bottom + 4) + 'px';
+          var height = card.getBoundingClientRect().height;
+          if (box.bottom + 4 + height > window.innerHeight - 8 && box.top - 4 - height >= 8) {
+            card.style.top = (box.top - 4 - height) + 'px';
+          }
+          sign.setAttribute('aria-expanded', 'true');
+          open = mark;
+        }
+        if (marks.length === 0) {
+          return;
+        }
+        marks.forEach(function (mark) {
+          var sign = mark.querySelector('.ag-mark-sign');
+          mark.addEventListener('pointerenter', function (event) {
+            stay();
+            if (event.pointerType === 'mouse') {
+              show(mark);
+            }
+          });
+          mark.addEventListener('pointerleave', function (event) {
+            if (event.pointerType === 'mouse' && !held && open === mark) {
+              timer = setTimeout(close, 200);
+            }
+          });
+          sign.addEventListener('click', function () {
+            if (held && open === mark) {
+              close();
+              return;
+            }
+            show(mark);
+            held = true;
+          });
+        });
+        document.addEventListener('pointerdown', function (event) {
+          if (open !== null && held && !open.contains(event.target)) {
+            close();
+          }
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key !== 'Escape' || open === null) {
+            return;
+          }
+          var mark = open;
+          close();
+          if (mark.contains(document.activeElement)) {
+            mark.querySelector('.ag-mark-sign').focus();
+          }
+        });
+        document.addEventListener('scroll', close, true);
+        window.addEventListener('resize', close);
+      })();
+    </script>
+  </body>
+</html>

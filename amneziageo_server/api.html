@@ -318,6 +318,41 @@ curl -s -H "$T" -T AmneziaGeo-1.10.16.0-win-x64-fdd.patch "$U/releases/v1.10.16.
 curl -s "$U/beta/update.json"
 </code></pre></div></div>
 
+<h3 id="release-synchronization">Release synchronization</h3>
+
+<p>In the panel, use <code class="language-plaintext highlighter-rouge">/api/client-updates/sync</code> with a panel token that grants <code class="language-plaintext highlighter-rouge">client-updates:write</code>. On a standalone update server, use <code class="language-plaintext highlighter-rouge">&lt;base&gt;/sync</code> with the update server token. The table uses <code class="language-plaintext highlighter-rouge">&lt;sync&gt;</code> for the address you chose. <a href="/amneziageo_server/service/panel/client-updates.html#release-synchronization">Configure synchronization in the UI</a>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Request</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET &lt;sync&gt;</code></td>
+      <td>Read storage availability (<code class="language-plaintext highlighter-rouge">available</code>), linked sources (<code class="language-plaintext highlighter-rouge">sources</code>), repositories (<code class="language-plaintext highlighter-rouge">github</code>), download mode (<code class="language-plaintext highlighter-rouge">automatic</code>), run status (<code class="language-plaintext highlighter-rouge">running</code>) and the last result (<code class="language-plaintext highlighter-rouge">last</code>).</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">PUT &lt;sync&gt;</code></td>
+      <td>Send <code class="language-plaintext highlighter-rouge">{"automatic":true}</code> to enable automatic downloads or <code class="language-plaintext highlighter-rouge">{"automatic":false}</code> to disable them. Including a <code class="language-plaintext highlighter-rouge">github</code> array replaces the entire repository list. Each entry takes <code class="language-plaintext highlighter-rouge">url</code>, <code class="language-plaintext highlighter-rouge">stable</code> and <code class="language-plaintext highlighter-rouge">beta</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">POST &lt;sync&gt;</code></td>
+      <td>Run a one-time sync. If <code class="language-plaintext highlighter-rouge">running</code> is <code class="language-plaintext highlighter-rouge">true</code>, wait for the run to finish and repeat the <code class="language-plaintext highlighter-rouge">GET</code> request. Check <code class="language-plaintext highlighter-rouge">downloaded</code>, <code class="language-plaintext highlighter-rouge">skipped</code>, <code class="language-plaintext highlighter-rouge">conflicts</code> and <code class="language-plaintext highlighter-rouge">failed</code> in <code class="language-plaintext highlighter-rouge">last</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">POST &lt;sync&gt;/defaults</code></td>
+      <td>Add the official Stable source and enable automatic downloads. The panel also enables local distribution as the default for clients.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">POST &lt;sync&gt;/restore</code></td>
+      <td>Restore the previous settings and sources if <code class="language-plaintext highlighter-rouge">canRestore</code> is <code class="language-plaintext highlighter-rouge">true</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
 <h2 id="what-stays-in-the-console">What stays in the console</h2>
 
 <ul>

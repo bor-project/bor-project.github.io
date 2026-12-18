@@ -148,18 +148,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/service/panel/proxies.html">Proxies</a>
+            <a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.html">Proxy server</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.html">Server</a></li>
-              <li><a href="/amneziageo_server/service/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/service/panel/linked-servers.html">Linked servers</a></li>
               <li><a href="/amneziageo_server/service/panel/geo.html">Geo data</a></li>
               <li><a href="/amneziageo_server/service/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.html">Certificates</a></li>
-              <li><a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a></li>
-              <li><a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a></li>
               <li><a href="/amneziageo_server/service/panel/users.html">Users and roles</a></li>
               <li><a href="/amneziageo_server/service/panel/diagnostics.html">Diagnostics</a></li>
             </ul>
@@ -223,7 +227,9 @@
 
         <h1 id="installation">Installation</h1>
 
-<p>You need Debian 12 or newer or Ubuntu on amd64 or arm64, root, a public address and about 2 GB of free disk space. The panel raises the tunnel interfaces through the <code class="language-plaintext highlighter-rouge">amneziawg</code> kernel module, so the module goes on first; the console menu does this itself. Docker is not needed on this host. If it is already there, it turns the policy of the <code class="language-plaintext highlighter-rouge">FORWARD</code> chain to <code class="language-plaintext highlighter-rouge">DROP</code>, and the clients go no further than the server: the installation adds <code class="language-plaintext highlighter-rouge">"ip-forward-no-drop": true</code> to <code class="language-plaintext highlighter-rouge">/etc/docker/daemon.json</code> where the version of Docker takes it, and lifts a <code class="language-plaintext highlighter-rouge">DROP</code> already set where ufw does not hold the chain.</p>
+<p>For a VPN and panel installation, use a distribution such as Debian 12, Debian 13 or Ubuntu 22.04 or later on amd64 or arm64. You need root access, a public address and about 2 GB of free disk space. The tunnels require the <code class="language-plaintext highlighter-rouge">amneziawg</code> kernel module. If the module is missing, the installer offers to install it from the Amnezia repository. Docker is not needed on this host. If it is already there, it turns the policy of the <code class="language-plaintext highlighter-rouge">FORWARD</code> chain to <code class="language-plaintext highlighter-rouge">DROP</code>, and the clients go no further than the server: the installation adds <code class="language-plaintext highlighter-rouge">"ip-forward-no-drop": true</code> to <code class="language-plaintext highlighter-rouge">/etc/docker/daemon.json</code> where the version of Docker takes it, and lifts a <code class="language-plaintext highlighter-rouge">DROP</code> already set where ufw does not hold the chain.</p>
+
+<p>The panel package requires glibc 2.34 or later. Run <code class="language-plaintext highlighter-rouge">getconf GNU_LIBC_VERSION</code> to check your version. On Ubuntu 20.04, upgrade the OS or choose <a href="/amneziageo_server/docker/install.html">Docker installation</a>. The installer also validates routing rules with <code class="language-plaintext highlighter-rouge">nft --check</code> without changing the firewall. If the check fails, read the <code class="language-plaintext highlighter-rouge">nft</code> error. If it reports unsupported rule syntax, update <code class="language-plaintext highlighter-rouge">nftables</code> and retry the installation.</p>
 
 <h2 id="in-one-command">In one command</h2>
 
@@ -235,7 +241,64 @@ chmod 755 /usr/local/bin/amneziageo-server
 amneziageo-server install
 </code></pre></div></div>
 
-<p><code class="language-plaintext highlighter-rouge">install</code> first asks what to install: <code class="language-plaintext highlighter-rouge">1. Panel</code>, which hands the releases of the client out itself as well, or <code class="language-plaintext highlighter-rouge">2. Client updates server</code>, the update server of the client alone, without the panel, see <a href="/amneziageo_server/service/recipes/updates-service.html">An update server apart</a>. For the panel it looks the host over and prints what it carries: the system and the kernel, the upgrades waiting, the <code class="language-plaintext highlighter-rouge">amneziawg</code> module, memory and disk, Docker and its containers, forwarding and BBR, ufw, the ports taken with the services behind them, the AmneziaWG and WireGuard interfaces, the Let’s Encrypt certificates. It stops on what the panel cannot live with: no release for the architecture, a container host without the module. Then it asks all its questions at once, with defaults taken from the look, prints the plan and, once you agree, does everything on the list.</p>
+<h3 id="choose-components">Choose components</h3>
+
+<p>At <code class="language-plaintext highlighter-rouge">What to install</code>, choose <code class="language-plaintext highlighter-rouge">3. Full installation</code> for all four components or <code class="language-plaintext highlighter-rouge">4. Selected components</code> for any nonempty combination. At the <code class="language-plaintext highlighter-rouge">Components</code> prompt, enter the identifiers separated by commas without spaces.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Identifier</th>
+      <th>What it provides</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">amnezia</code></td>
+      <td>VPN, the web panel, interfaces, clients, configuration generation and routing</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">updates</code></td>
+      <td>Downloads for AmneziaGeo client releases</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">subscriptions</code></td>
+      <td>Subscription links and updates to installed VPN profiles</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">proxy</code></td>
+      <td>WebSocket, HTTP and QUIC transports for VPN connections</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>For VPN and its panel alone, choose <code class="language-plaintext highlighter-rouge">4</code> and enter <code class="language-plaintext highlighter-rouge">amnezia</code>. The shortcut <code class="language-plaintext highlighter-rouge">2. Client updates server</code> installs the update server on its own. The <code class="language-plaintext highlighter-rouge">updates</code>, <code class="language-plaintext highlighter-rouge">subscriptions</code> and <code class="language-plaintext highlighter-rouge">proxy</code> components can run independently without VPN or the panel. When the selection includes AmneziaGeo on a fresh host, the panel hosts the additional selected components locally.</p>
+
+<p>For standalone components, enter the installation type at <code class="language-plaintext highlighter-rouge">Install as (package or docker)</code>. Use <code class="language-plaintext highlighter-rouge">package</code> on this host.</p>
+
+<figure class="shot shot-terminal"><img src="/amneziageo_server/assets/img/en/install-components-package.png" alt="The installer menu and a selection of subscriptions and proxy without AmneziaGeo" width="920" height="440" loading="lazy" /><figcaption>Example of choosing the subscription and proxy servers. The installer prints the plan before applying it.</figcaption></figure>
+
+<p>For an unattended installation, save the following as <code class="language-plaintext highlighter-rouge">components.txt</code> and run <code class="language-plaintext highlighter-rouge">amneziageo-server install --answers components.txt</code> as root. The example installs only subscriptions and proxy.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>role=components
+components=subscriptions,proxy
+kind=package
+channel=stable
+license=yes
+go=yes
+</code></pre></div></div>
+
+<p>Set <code class="language-plaintext highlighter-rouge">role=full</code> for all four components. When the selection includes <code class="language-plaintext highlighter-rouge">amnezia</code>, the installer also uses the answers for the panel. Installers from older releases may offer only the panel and update server.</p>
+
+<h3 id="check-the-installation">Check the installation</h3>
+
+<p>Run <code class="language-plaintext highlighter-rouge">amneziageo-server components status --json</code> on the host. A stopped service is still installed. Use <code class="language-plaintext highlighter-rouge">amneziageo-server components start subscriptions</code> and <code class="language-plaintext highlighter-rouge">amneziageo-server components stop subscriptions</code> to control a standalone subscription service. The same commands accept <code class="language-plaintext highlighter-rouge">updates</code> and <code class="language-plaintext highlighter-rouge">proxy</code>. If a component is built into the panel, open <strong>Settings → Linked servers</strong> to see it and use its page to open the available controls.</p>
+
+<p>New standalone subscription and update services start with autostart off and need to be started explicitly. Client update downloads are off by default in a new panel, including a full installation. To enable them, open <strong>Client updates server</strong>, turn on <strong>Hand out updates to clients</strong> and save. An upgrade keeps the installed set and existing distribution settings.</p>
+
+<h3 id="panel-setup">Panel setup</h3>
+
+<p>When the selection includes AmneziaGeo, the installer checks the system, kernel, available resources, occupied ports and certificates. At <code class="language-plaintext highlighter-rouge">Install as</code>, choose <code class="language-plaintext highlighter-rouge">1. Package</code> to install the panel as a systemd service. Review the plan before confirming.</p>
 
 <h3 id="questions">Questions</h3>
 
@@ -249,9 +312,14 @@ amneziageo-server install
   </thead>
   <tbody>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">What to install</code>: <code class="language-plaintext highlighter-rouge">1. Panel</code>, <code class="language-plaintext highlighter-rouge">2. Client updates server</code></td>
+      <td><code class="language-plaintext highlighter-rouge">What to install</code></td>
       <td><code class="language-plaintext highlighter-rouge">1</code></td>
-      <td><code class="language-plaintext highlighter-rouge">role</code>: <code class="language-plaintext highlighter-rouge">panel</code> or <code class="language-plaintext highlighter-rouge">updates</code></td>
+      <td><code class="language-plaintext highlighter-rouge">role</code>: <code class="language-plaintext highlighter-rouge">panel</code>, <code class="language-plaintext highlighter-rouge">updates</code>, <code class="language-plaintext highlighter-rouge">full</code> or <code class="language-plaintext highlighter-rouge">components</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Components</code>, for selected installation</td>
+      <td>none</td>
+      <td><code class="language-plaintext highlighter-rouge">components</code>: comma-separated identifiers, or <code class="language-plaintext highlighter-rouge">all</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">Install as</code>: <code class="language-plaintext highlighter-rouge">1. Package</code> (the service), <code class="language-plaintext highlighter-rouge">2. Docker</code></td>
@@ -269,9 +337,9 @@ amneziageo-server install
       <td><code class="language-plaintext highlighter-rouge">upgrade</code></td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">Channel</code>: <code class="language-plaintext highlighter-rouge">1. Stable</code>, <code class="language-plaintext highlighter-rouge">2. Test</code> (prereleases)</td>
-      <td><code class="language-plaintext highlighter-rouge">1</code></td>
-      <td><code class="language-plaintext highlighter-rouge">channel</code>: <code class="language-plaintext highlighter-rouge">stable</code> or <code class="language-plaintext highlighter-rouge">test</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Channel</code></td>
+      <td><code class="language-plaintext highlighter-rouge">1. Stable</code> by default, <code class="language-plaintext highlighter-rouge">2. Test</code> for test builds, <code class="language-plaintext highlighter-rouge">3. Beta</code> for beta releases</td>
+      <td><code class="language-plaintext highlighter-rouge">channel</code>: <code class="language-plaintext highlighter-rouge">stable</code>, <code class="language-plaintext highlighter-rouge">test</code> or <code class="language-plaintext highlighter-rouge">beta</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">Backup file to restore, empty for a fresh panel</code></td>
@@ -359,8 +427,18 @@ amneziageo-server install
       <td><code class="language-plaintext highlighter-rouge">resolver_ufw</code></td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">Reboot now?</code> after an upgrade with a new kernel</td>
-      <td> </td>
+      <td>Update <code class="language-plaintext highlighter-rouge">amneziawg-dkms</code> before scheduled OS upgrades?</td>
+      <td>no</td>
+      <td><code class="language-plaintext highlighter-rouge">module_updates</code></td>
+    </tr>
+    <tr>
+      <td>Fall back to the running kernel in GRUB if the new one fails checks?</td>
+      <td>no</td>
+      <td><code class="language-plaintext highlighter-rouge">boot_guard</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Reboot now?</code> after the new kernel passes the check</td>
+      <td>yes</td>
       <td><code class="language-plaintext highlighter-rouge">reboot</code></td>
     </tr>
     <tr>
@@ -376,7 +454,7 @@ amneziageo-server install
 <h3 id="what-it-does">What it does</h3>
 
 <ul>
-  <li>upgrades the system; if a new kernel came, it reboots the host, and the same command goes on with the same answers after the reboot;</li>
+  <li>if you chose to upgrade the OS and a reboot is required, saves your answers and <a href="#kernel-update">checks the next boot</a>. If the check fails or is inconclusive, the installer stops before offering to reboot. Installation resumes automatically after reboot. Run <code class="language-plaintext highlighter-rouge">systemctl status amneziageo-install.service</code> to check progress.</li>
   <li>puts on the module from the Amnezia PPA (<code class="language-plaintext highlighter-rouge">amneziawg-dkms</code>) when the kernel lacks it, turns packet forwarding on now and at boot, and turns BBR on; the interface on which the host takes its IPv6 route from router advertisements gets <code class="language-plaintext highlighter-rouge">accept_ra = 2</code>, otherwise with forwarding on the kernel would drop that route at once;</li>
   <li>if Docker is on the host, lets the packets of the clients past its <code class="language-plaintext highlighter-rouge">DROP</code>, as said above;</li>
   <li>downloads the archive of the newest release of the channel, checks it against the key the releases are signed with and installs it with its <code class="language-plaintext highlighter-rouge">install.sh</code>;</li>
@@ -403,12 +481,71 @@ amneziageo-server install
 
 <p>The script checks the file, installs the panel and starts it on the database from the backup: accounts and tokens, interfaces with their keys, clients, rules and settings move as they are; it makes no administrator and no interface. The clients reach the server by the name in their configurations, so the name in DNS is moved to the new host. The certificate, the signing key and the geo files are not in the backup: the script offers to get a certificate for the same name once the name already points at the new host, drops the addresses of the old host from the settings of the panel, and the panel downloads the geo sources after it starts. On a running panel <code class="language-plaintext highlighter-rouge">amneziageo-server restore &lt;file&gt;</code> does the same. More in <a href="/amneziageo_server/service/panel/overview.html#backup">Backup</a>.</p>
 
+<p><a id="kernel-update"></a></p>
+
+<h2 id="before-rebooting-after-a-kernel-update">Before rebooting after a kernel update</h2>
+
+<p>Open <strong>Settings → Diagnostics → Server startup</strong> or run the check on the host.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>amneziageo-server boot-check
+</code></pre></div></div>
+
+<p>The check makes no changes. On a fresh host, the installer can check the boot files before installing the AmneziaWG module. In the JSON output, compare the running kernel (<code class="language-plaintext highlighter-rouge">current</code>), the kernel selected for the next boot (<code class="language-plaintext highlighter-rouge">next</code>) and the repair target (<code class="language-plaintext highlighter-rouge">target</code>). With a fallback in effect, <code class="language-plaintext highlighter-rouge">next</code> can point to the running kernel while <code class="language-plaintext highlighter-rouge">target</code> points to the new one. Check the <code class="language-plaintext highlighter-rouge">state</code> field.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Result</th>
+      <th>What to do</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ready</code></td>
+      <td>Confirm that GRUB selected the kernel you expect. Keep the previous kernel until the new one boots successfully.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">updating</code></td>
+      <td>Wait for APT to finish and run the check again.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">bootRisk</code></td>
+      <td>Postpone the reboot. If the new kernel lacks an initial RAM disk (<code class="language-plaintext highlighter-rouge">initrd</code>) or a storage driver, the host may fail to boot and you could lose SSH access.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">vpnRisk</code></td>
+      <td>Check the AmneziaWG module for the indicated kernel. The VPN may fail to connect after the reboot.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">unknown</code>, <code class="language-plaintext highlighter-rouge">unavailable</code></td>
+      <td>The check could not confirm readiness. Check permissions, access to the GRUB files and the selected boot entry from the host console.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>If <code class="language-plaintext highlighter-rouge">canRepair</code> is <code class="language-plaintext highlighter-rouge">true</code>, run <code class="language-plaintext highlighter-rouge">sudo amneziageo-server boot-repair</code>. Review the target kernel and the proposed steps before confirming. The command does not reboot the host. Repeat <code class="language-plaintext highlighter-rouge">boot-check</code> after the repair. If DKMS fails, check the headers for the target kernel and inspect <code class="language-plaintext highlighter-rouge">/var/lib/dkms/amneziawg/*/build/make.log</code>.</p>
+
+<p>If the server has already failed to boot, open the provider console and select the previous working kernel under advanced options in GRUB.</p>
+
+<h3 id="module-source-and-boot-protection">Module source and boot protection</h3>
+
+<p>On Ubuntu the installer selects the signed Amnezia repository by release codename (<code class="language-plaintext highlighter-rouge">jammy</code> for 22.04, <code class="language-plaintext highlighter-rouge">noble</code> for 24.04, <code class="language-plaintext highlighter-rouge">resolute</code> for 26.04). On Debian 12 and 13 it checks for <code class="language-plaintext highlighter-rouge">amneziawg-dkms</code> in <code class="language-plaintext highlighter-rouge">noble</code>. After an OS upgrade, run <code class="language-plaintext highlighter-rouge">sudo amneziageo-server module-updates source</code> to verify the signature and package availability and update entries created by the installer. Resolve any conflicts in custom APT sources manually.</p>
+
+<p>With the host menu installed, you can enable two independent features. Both are off by default.</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">sudo amneziageo-server module-updates enable</code> enables automatic updates of <code class="language-plaintext highlighter-rouge">amneziawg-dkms</code> before scheduled system upgrades. Security updates continue if the repository is unavailable. Before a manual OS upgrade, run <code class="language-plaintext highlighter-rouge">sudo amneziageo-server module-updates run</code>.</li>
+  <li><code class="language-plaintext highlighter-rouge">sudo amneziageo-server boot-guard enable</code> adds a check when GRUB generates its menu. If the first entry fails the check, GRUB can select the running kernel with a working <code class="language-plaintext highlighter-rouge">initrd</code>. Explicit choices of a different kernel take precedence.</li>
+</ul>
+
+<p>To turn off either feature, replace <code class="language-plaintext highlighter-rouge">enable</code> with <code class="language-plaintext highlighter-rouge">disable</code>. Before disabling boot protection, make sure the first GRUB entry is bootable.</p>
+
 <h2 id="by-hand">By hand</h2>
 
 <p>The same path is described in the reference of the repository, <a href="https://github.com/bor-project/amneziageo_server/blob/master/docs/install.md">install.md</a>, and step by step in Russian in <a href="https://github.com/bor-project/amneziageo_server/blob/master/docs/ru/install-debian12.md">Панель AmneziaGeo на Debian 12 без Docker</a>. In short:</p>
 
 <ol>
-  <li>Upgrade the system and reboot; install the kernel headers, <code class="language-plaintext highlighter-rouge">nftables</code>, <code class="language-plaintext highlighter-rouge">dkms</code>, <code class="language-plaintext highlighter-rouge">gcc</code>, <code class="language-plaintext highlighter-rouge">make</code>.</li>
+  <li>Upgrade the OS and check that the new kernel is ready to boot. After rebooting, install the headers for the running kernel, <code class="language-plaintext highlighter-rouge">nftables</code>, <code class="language-plaintext highlighter-rouge">dkms</code>, <code class="language-plaintext highlighter-rouge">gcc</code> and <code class="language-plaintext highlighter-rouge">make</code>.</li>
   <li>Install <code class="language-plaintext highlighter-rouge">amneziawg-dkms</code> from the Amnezia PPA and load the module: <code class="language-plaintext highlighter-rouge">modprobe amneziawg</code>, the line <code class="language-plaintext highlighter-rouge">amneziawg</code> in <code class="language-plaintext highlighter-rouge">/etc/modules-load.d/amneziawg.conf</code>. The <code class="language-plaintext highlighter-rouge">amneziawg-tools</code> package is not needed: the panel talks to the module itself.</li>
   <li>Turn forwarding on: <code class="language-plaintext highlighter-rouge">net.ipv4.ip_forward = 1</code> and <code class="language-plaintext highlighter-rouge">net.ipv6.conf.all.forwarding = 1</code> in <code class="language-plaintext highlighter-rouge">/etc/sysctl.d/90-amneziageo.conf</code>, then <code class="language-plaintext highlighter-rouge">sysctl --system</code>. If the host takes its IPv6 from router advertisements (SLAAC), the first line of the same file is <code class="language-plaintext highlighter-rouge">net/ipv6/conf/&lt;external interface&gt;/accept_ra = 2</code>: with forwarding on, the kernel drops such a route at once and takes no new advertisements.</li>
   <li>Download from the <a href="https://github.com/bor-project/amneziageo_server/releases">Releases</a> page the archive <code class="language-plaintext highlighter-rouge">amneziageo-server-&lt;version&gt;-linux-x64.tar.gz</code> (<code class="language-plaintext highlighter-rouge">-arm64</code> for arm64) and <code class="language-plaintext highlighter-rouge">update.json</code> of the same release, check the <code class="language-plaintext highlighter-rouge">sha256</code> of the archive against the manifest, unpack it and run the installer:</li>
@@ -424,7 +561,9 @@ amneziageo-server install
 
 <h2 id="updates">Updates</h2>
 
-<p>The panel installs a new release by itself. Every 12 hours it asks GitHub about releases, checks the signature of the <code class="language-plaintext highlighter-rouge">update.json</code> manifest with the release key and, if the release is newer, shows it in the header of “Overview” next to its own version. The “Update” button, for a role with the “Update the panel” permission, assembles the archive for the architecture of the host: the files the host already has are copied, the rest are downloaded from the release in parts (usually a megabyte or two out of about 55), each is checked against its digest, and the <code class="language-plaintext highlighter-rouge">install.sh</code> of the archive is run apart from the panel, through <code class="language-plaintext highlighter-rouge">systemd-run</code>. The page follows the steps “Download”, “Install”, “Restart”, “Done” and loads the new panel by itself once it answers; a failed update stays in the header with its log until it is hidden with the “Hide” cross or the next one goes through. More in <a href="/amneziageo_server/service/panel/overview.html#updates">Updates</a>.</p>
+<p>Every 12 hours the panel checks the <a href="/amneziageo_server/service/panel/server.html#update-channel">selected update channel</a>. By default it checks GitHub for stable and beta releases. Test uses a separate feed. The panel verifies the signature of <code class="language-plaintext highlighter-rouge">update.json</code> and shows available updates on the Overview page.</p>
+
+<p>The “Update” button, for a role with the “Update the panel” permission, assembles the archive for the architecture of the host: the files the host already has are copied, the rest are downloaded from the release in parts (usually a megabyte or two out of about 55), each is checked against its digest, and the <code class="language-plaintext highlighter-rouge">install.sh</code> of the archive is run apart from the panel, through <code class="language-plaintext highlighter-rouge">systemd-run</code>. The page follows the steps “Download”, “Install”, “Restart”, “Done” and loads the new panel by itself once it answers; a failed update stays in the header with its log until it is hidden with the “Hide” cross or the next one goes through. More in <a href="/amneziageo_server/service/panel/overview.html#updates">Updates</a>.</p>
 
 <p>The <code class="language-plaintext highlighter-rouge">install.sh</code> of the new release puts it next to the working one, stops the service, copies the database to <code class="language-plaintext highlighter-rouge">/var/lib/amneziageo-server/backup</code>, moves <code class="language-plaintext highlighter-rouge">current</code> to the new release and starts the service. It waits until the server says it is up and watches it for five more seconds: a release that did not come up or fell over in that time rolls back by itself: the copy of the database comes back, <code class="language-plaintext highlighter-rouge">current</code> points at the previous release, the service starts on it, and the script ends with an error. A service stopped before the update stays stopped.</p>
 
@@ -472,6 +611,24 @@ amneziageo-server install
 <p>From the console <code class="language-plaintext highlighter-rouge">amneziageo-server update</code> and <code class="language-plaintext highlighter-rouge">amneziageo-server update beta</code> do the same (menu items 2 and 3): the script asks the panel to update and waits until it answers with the new version. The panel takes pre-releases after “Receive prerelease versions” is checked on the <a href="/amneziageo_server/service/panel/server.html">Server</a> tab of the settings. By hand: unpack the new archive and run its <code class="language-plaintext highlighter-rouge">install.sh</code>, as the first time; an archive the host already carries is not installed again without <code class="language-plaintext highlighter-rouge">--force</code>.</p>
 
 <p>The web interface alone, while the server runs, is installed by <code class="language-plaintext highlighter-rouge">install.sh --ui</code> of the archive or by the <code class="language-plaintext highlighter-rouge">amneziageo-web.tar.gz</code> archive: the script puts the interface next to the one the server serves and moves <code class="language-plaintext highlighter-rouge">wwwroot</code> to it, and the next page opened is already new; a page that is open keeps working, because the files it may still ask for are copied from the previous interface. The archive knows which server it was built for and refuses a host with another one; <code class="language-plaintext highlighter-rouge">--force</code> installs it anyway.</p>
+
+<h3 id="migration-after-an-upgrade">Migration after an upgrade</h3>
+
+<p>On the first start after an upgrade, the panel registers its built-in components using the existing database and settings. If the panel was stopped before the upgrade, check the components after you start it. Components already installed separately keep their own service, data and address. The panel shows the standalone installation for that role.</p>
+
+<p>Open <strong>Settings → Linked servers → This server</strong> to check each component’s installation type and status. On the host, run <code class="language-plaintext highlighter-rouge">amneziageo-server components status --json</code>. Use existing client links to check that subscriptions, individual profiles and client updates still open. Check the profiles and their order in each subscription you rely on.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/migrated-components.png" alt="Installed components and their status under This server" width="1360" height="610" loading="lazy" /><figcaption>Example of a panel with four built-in components after an upgrade.</figcaption></figure>
+
+<h4 id="standalone-configuration-server">Standalone configuration server</h4>
+
+<p>If the host already runs <code class="language-plaintext highlighter-rouge">amneziageo-configs</code>, update it with the installer answers <code class="language-plaintext highlighter-rouge">role=components</code>, <code class="language-plaintext highlighter-rouge">components=configs</code> and the existing installation type. Use <code class="language-plaintext highlighter-rouge">kind=package</code> for a native service. The compatibility service keeps its database, HTTPS address, certificate settings and published links within the current access permissions. It runs without a VPN. For new links, use the subscription server role. If both services are already installed, update the legacy service separately and keep the two data directories separate.</p>
+
+<h4 id="access-to-private-copies">Access to private copies</h4>
+
+<p>Permission to keep an old trusted copy does not grant <strong>Full</strong> trust. The migration revokes legacy access to private replicas and recovery links. To share a new private copy, both servers need <strong>Full</strong> trust and the owner must explicitly grant access to that profile or subscription.</p>
+
+<p>If the service cannot distinguish owner publications from replicas at startup, it stops serving data from that store. Check its log for the affected store. Keep the existing database files and separate the verified originals from replicas before restarting. Ask the administrator who manages the source server to verify ownership if it is unclear.</p>
 
 <h2 id="rollback">Rollback</h2>
 

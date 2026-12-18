@@ -192,9 +192,36 @@
 
 <h2 id="catalogue">Catalogue</h2>
 
-<p>A configuration card shows its name, status, latency and subscription, if any. “In use” selects the configuration for the next connection. Use “Connect” to start the tunnel, “Settings” to open the configuration, and “Reorder” to move cards.</p>
+<p>A configuration card shows its name, status, latency and subscription, if any. “In use” selects the configuration for the next connection. Use the power button to start the tunnel and the gear to open the configuration settings.</p>
 
 <p>“Check” measures server latency. A connected configuration shows the latency of its tunnel. “Refresh configs” refreshes all subscriptions on demand. Apply a pending individual revision from that configuration’s settings. See <a href="connections.html#subscription-auto-refresh">Subscription auto-refresh</a> for the background check schedule.</p>
+
+<figure class="shot shot-phone"><img src="/amneziageo/assets/img/android/en/config-catalog.png" alt="Office and Home cards with the Move button next to the gear" width="356" height="418" loading="lazy" /></figure>
+
+<h3 id="card-order">Card order</h3>
+
+<p>The <strong>Move</strong> button appears when there are at least two cards in a list of configurations, routing lists or proxies.</p>
+
+<ol>
+  <li>Select the arrows next to the gear. The move controls take the place of the two buttons on that card.</li>
+  <li>Use the arrows to move the card. In a long list, you can press the same arrow several times in a row.</li>
+  <li>Select the check mark to save the new order or the cross to restore the previous order.</li>
+</ol>
+
+<figure class="shot shot-phone"><img src="/amneziageo/assets/img/android/en/config-moving.png" alt="The Office card shows direction arrows, a cross to cancel and a check mark to save" width="356" height="418" loading="lazy" /></figure>
+
+<details>
+<summary>Why do I only see a gear?</summary>
+<p>A single card has nowhere to move. Add a second card to see the arrows next to the gear.</p>
+
+<figure class="shot shot-phone"><img src="/amneziageo/assets/img/android/en/config-single.png" alt="The only card in the catalogue has a settings button and no Move button" width="356" height="268" loading="lazy" /></figure>
+
+
+</details>
+
+<p>On Android TV, select <strong>Move</strong> and use the arrow keys on the remote. Press <strong>OK</strong> to save the new order or <strong>Back</strong> to cancel.</p>
+
+<figure class="shot"><img src="/amneziageo/assets/img/tv/en/tv-moving.png" alt="The arrows on the Office card show that you can move it with the Android TV remote" width="824" height="261" loading="lazy" /></figure>
 
 <h2 id="adding-a-configuration">Adding a configuration</h2>
 
@@ -202,7 +229,7 @@
 
 <ul>
   <li>“Load file” - a <code class="language-plaintext highlighter-rouge">.conf</code> file or a picture with a QR code. The file is picked with the system file picker; on a TV and where there is none, with the built-in browser: “App folder”, “Shared storage”, and files outside the app folder show after “Allow access to all files…”.</li>
-  <li>“Paste” - from the clipboard: the text of a wg-quick configuration, a <code class="language-plaintext highlighter-rouge">vpn://</code> link or an <code class="language-plaintext highlighter-rouge">http(s)</code> subscription address. The application recognises a subscription address itself, reads it and loads the configurations it hands out, and then keeps them fresh, see <a href="connections.html#subscription-auto-refresh">Subscription auto-refresh</a>. An address without encryption is marked with a warning: the keys from the subscription travel as plain text. An address that is not served by an AmneziaGeo panel is not added: the application answers “subscription … is not from an AmneziaGeo panel” and writes a warning to the log.</li>
+  <li>“Paste” - from the clipboard: the text of a wg-quick configuration, a <code class="language-plaintext highlighter-rouge">vpn://</code> link or an <code class="language-plaintext highlighter-rouge">http(s)</code> subscription address. The application recognises a subscription address itself, reads it and loads the configurations it hands out, and then keeps them fresh, see <a href="connections.html#subscription-auto-refresh">Subscription auto-refresh</a>. An address without encryption is marked with a warning: the keys from the subscription travel as plain text. Import requires a full AmneziaGeo subscription. If the server sends the app a web page or only public profile settings, ask your administrator for the full subscription link.</li>
   <li>“Scan QR code” - with the camera, where there is one.</li>
   <li>“Create manually” - an editor of wg-quick text; the <code class="language-plaintext highlighter-rouge">[Interface]</code> and <code class="language-plaintext highlighter-rouge">[Peer]</code> sections are required.</li>
 </ul>
@@ -211,7 +238,7 @@
 
 <h2 id="configuration-settings">Configuration settings</h2>
 
-<p>The page of a configuration opens with the “Settings” link on its card. “Configuration name” - under it a configuration from a subscription shows the name of the subscription, the time of the last refresh and a “Refresh” button that reloads the entire subscription. “Configuration text” is hidden behind the “Show” button: it is the wg-quick text as it is saved, read only. The name is saved with the “Save” button at the bottom of the page. Further down the same page stand the transport settings, see <a href="#transport">Transport</a>.</p>
+<p>The page of a configuration opens with the “Settings” link on its card. “Configuration name” - under it a configuration from a subscription shows the name of the subscription, the time of the last check and a “Refresh” button that reloads the entire subscription. “Configuration text” is hidden behind the “Show” button: it is the wg-quick text as it is saved, read only. The name is saved with the “Save” button at the bottom of the page. Further down the same page stand the transport settings, see <a href="#transport">Transport</a>.</p>
 
 <p><span class="ag-mark"><button class="ag-mark-sign" type="button" aria-label="The subscription is off" aria-expanded="false"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#F5D9A8"></circle><path fill="#8A4B00" d="M10.75 5.5h2.5l-.45 8.5h-1.6zM12 15.7a1.55 1.55 0 1 1 0 3.1 1.55 1.55 0 0 1 0-3.1z"></path></svg></button><span class="ag-mark-card" role="dialog" aria-label="The subscription is off" hidden=""><span class="ag-mark-title"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#F5D9A8"></circle><path fill="#8A4B00" d="M10.75 5.5h2.5l-.45 8.5h-1.6zM12 15.7a1.55 1.55 0 1 1 0 3.1 1.55 1.55 0 0 1 0-3.1z"></path></svg>The subscription is off</span><span>The server turned its subscription off over its certificate: the configuration works, the subscription brings no updates.</span></span></span>
  When an AmneziaGeo server turned its subscription off over a certificate not every client takes, the card shows the “!” sign before “Refresh”, the page of the configuration shows it at its “Refresh” button, and “Refresh” does not press. The sign names the reason: the server holds no certificate, the certificate has run out, it is issued for another name, and so on; under the name of the configuration stands “The subscription of the server is off: &lt;reason&gt;”. The configuration works, and the app does not read the subscription until the server hands it out again.</p>
@@ -221,6 +248,16 @@
 <h3 id="subscription-updates">Subscription updates</h3>
 
 <p>With <a href="connections.html#subscription-auto-refresh">subscription auto-refresh</a> enabled, the app checks each installed profile’s revision with its provider. A changed file is validated and saved. If that tunnel is active, the client reconnects it. An inactive profile is updated without connecting. The name, proxy choice, DNS and routing preferences stored separately from the file are preserved.</p>
+
+<p>If the original subscription server is unreachable, AmneziaGeo tries the backup sources the server previously authorized for that subscription. You can refresh from the same configuration card. A backup can update the public settings of configurations already on the device. It preserves their private keys, local preferences and order. On first import the app uses only the address you enter.</p>
+
+<p>This update can change the tunnel addresses, DNS, MTU, VPN server address and port, <code class="language-plaintext highlighter-rouge">AllowedIPs</code> and <code class="language-plaintext highlighter-rouge">PersistentKeepalive</code>. The app checks the profile identity and its keys. A matching name alone is insufficient. The private key and the preshared key stay on the device. If the keys do not match, the app keeps the existing configuration. Ask the administrator for a full copy.</p>
+
+<p>If you replace your device or lose your keys, ask your administrator for a full subscription link. It can come from the original server or another server under the same ownership with permission to share this profile with its keys. To recover a single profile, the administrator can also issue a one-time code. Enter it in the tab where you created the request. Copy the resulting <code class="language-plaintext highlighter-rouge">vpn://</code> link and choose <strong>Add → Paste</strong> in the configuration catalogue.</p>
+
+<p>If the update fails, the app keeps the existing configurations and shows the reason under the configuration name. The “last attempt” time records when the check failed. A certificate validation failure at the original source stops the update. A successful check clears the error.</p>
+
+<p>Switching the subscription source does not switch the active VPN server.</p>
 
 <p>When a service check reports a pending update for manual review, the app shows the changed fields and offers “Update” or “Later”. “Later” dismisses that revision. You can apply it from the configuration’s settings. If the file on the server changes after the prompt appeared, the application checks the revisions again. A failed download or validation preserves the current file. Update local profiles without subscriptions manually.</p>
 
@@ -256,11 +293,13 @@
 
 <h3 id="proxy">Proxy</h3>
 
-<p>The “Proxy” section shows the address, source and transport. The top-right switch enables or disables the saved proxy. The gear at the bottom right opens the <a href="proxies.html">proxy catalog</a> for this configuration. The application may select a compatible proxy from the configuration’s provider until the user makes a choice. Turning the proxy off persists across catalog refreshes.</p>
+<p>Select the gear to <a href="proxies.html">choose proxies and set their order</a>. If the server supplied several entries, check which ones are selected. Turn on <strong>Proxies</strong> in the configuration settings or on the configuration card. Both controls change the same setting.</p>
 
-<figure class="shot shot-phone"><img src="/amneziageo/assets/img/android/en/config-proxy.png" alt="Configuration proxy switch, selected address and catalog settings" width="360" height="724" loading="lazy" /><figcaption>The saved choice and its enabled state are separate.</figcaption></figure>
+<figure class="shot shot-phone"><img src="/amneziageo/assets/img/android/en/config-proxy.png" alt="Proxy use enabled with two entries selected" width="380" height="111" loading="lazy" /><figcaption>The gear opens the list. The switch controls both entries.</figcaption></figure>
 
-<p>One specific proxy is selected. Failure of an enabled proxy, a bad token, a denied destination or an invalid certificate does not switch to another proxy or direct UDP. A running connection reports its actual transport separately; reconnect to apply a saved change.</p>
+<p>With the switch off, the app connects directly over UDP and remembers your selection. Deselecting the last entry turns the switch off and disables it. Select at least one entry, then turn the switch back on.</p>
+
+<p>Reordering entries keeps an active tunnel connected as long as its proxy remains selected. The new order applies on the next connection.</p>
 
 <h3 id="websocket">WebSocket</h3>
 
@@ -279,6 +318,12 @@
 <p>On Android the router stands when a part of the list is decided on the fly - a rule heavier than half the <a href="routing.html#route-table-threshold">threshold</a> (11,000 entries by default) or what no longer fits it - or “All UDP through the tunnel” is on: then connections are checked against the rules, the application among them, and every application sees the VPN. The rest is held by the route table: the addresses of domains are resolved at connect (first from the last time, then again through the tunnel), and the applications of the rules of an “Only selected” list are inside the network of the tunnel alone, see <a href="routing.html#who-sees-the-vpn">Who sees the VPN</a>. There is no switch in the window.</p>
 
 <h2 id="what-the-server-offers">What the server offers</h2>
+
+<p>The app saves the VPN servers, subscription servers, update servers and proxies authorized for each configuration. Entries remain available after a restart until they expire. A timeout or a reply from an older server without a list leaves existing entries in place. A newer list replaces the old one. If the administrator revokes all addresses, the app receives an empty list and clears the entries. Your settings and proxy order stay in place.</p>
+
+<p>If the information is out of date, open the configuration settings and select <strong>Reset server cache</strong> below “Configuration text”. The app clears the stored response and server address for this configuration, then requests fresh information. The server must be reachable for that request to succeed. “Server cache cleared” confirms only that the cache was cleared.</p>
+
+<figure class="shot shot-phone"><img src="/amneziageo/assets/img/android/en/cache-cleared.png" alt="Server cache cleared appears below Reset server cache" width="356" height="130" loading="lazy" /></figure>
 
 <p>The application asks an AmneziaGeo server what it offers a configuration: when the window opens, after a configuration is added or edited, after a subscription or a bundle brings a configuration whose server was not asked yet, and before a connect. The first connect of a configuration, and one after its Endpoint or keys changed, waits for the answer; later connects take the kept answer at once, and a server of ours is asked again behind the connect once a day. A server that keeps its subscription off (see <a href="#configuration-settings">Configuration settings</a>) is asked every time until it hands it out again. The question goes over TCP to the host of the Endpoint at the port of the services; the application proves the keys of the configuration, and the answer is sealed for it alone. While the tunnel of the configuration is up and the server named its address inside the tunnel in its last answer, the question goes there, plain HTTP through the tunnel; when no server of ours answers there, the question goes to the host of the Endpoint.</p>
 

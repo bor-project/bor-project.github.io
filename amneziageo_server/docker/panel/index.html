@@ -148,18 +148,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/docker/panel/proxies.html">Proxies</a>
+            <a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.html">Proxy server</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.html">Server</a></li>
-              <li><a href="/amneziageo_server/docker/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/docker/panel/linked-servers.html">Linked servers</a></li>
               <li><a href="/amneziageo_server/docker/panel/geo.html">Geo data</a></li>
               <li><a href="/amneziageo_server/docker/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.html">Certificates</a></li>
-              <li><a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a></li>
-              <li><a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a></li>
               <li><a href="/amneziageo_server/docker/panel/users.html">Users and roles</a></li>
               <li><a href="/amneziageo_server/docker/panel/diagnostics.html">Diagnostics</a></li>
             </ul>
@@ -275,19 +279,28 @@
     </ul>
   </li>
   <li>
-    <a href="/amneziageo_server/docker/panel/proxies.html">Proxies</a>
+    <a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a>
+    <span>Serve client updates, sync installers from linked servers and GitHub, and upload files or archives manually.</span>
+  </li>
+  <li>
+    <a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a>
+    <span>Client configurations by link: port, path, certificate, update interval.</span>
+  </li>
+  <li>
+    <a href="/amneziageo_server/docker/panel/proxies.html">Proxy server</a>
     <span>Transport, TLS, access tokens and allowed UDP destinations.</span>
   </li>
   <li>
     <a href="/amneziageo_server/docker/panel/settings.html">Settings</a>
-    <span>Server, certificates, subscriptions, users and roles, diagnostics.</span>
+    <span>Settings by installed component and role, linked servers, certificates and diagnostics.</span>
     <ul>
       <li>
         <a href="/amneziageo_server/docker/panel/server.html">Server</a>
-        <span>Address, port, path and language of the panel, configuration name template, pre-releases.</span>
+        <span>Panel address, port, path and language. How to select an update channel and configure the test feed.</span>
       </li>
       <li>
-        <a href="/amneziageo_server/docker/panel/services.html">Services</a>
+        <a href="/amneziageo_server/docker/panel/linked-servers.html">Linked servers</a>
+        <span>Check the status of a paired server, pause exchange or remove the link.</span>
       </li>
       <li>
         <a href="/amneziageo_server/docker/panel/geo.html">Geo data</a>
@@ -301,20 +314,12 @@
         <span>The certificate of the panel: a Let&#39;s Encrypt domain or your own files.</span>
       </li>
       <li>
-        <a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a>
-        <span>Client configurations by link: port, path, certificate, update interval.</span>
-      </li>
-      <li>
-        <a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a>
-        <span>Releases of the client from this server: own or a service apart, channels, upload by files or archive.</span>
-      </li>
-      <li>
         <a href="/amneziageo_server/docker/panel/users.html">Users and roles</a>
         <span>Accounts, roles with permissions and tokens for scripts.</span>
       </li>
       <li>
         <a href="/amneziageo_server/docker/panel/diagnostics.html">Diagnostics</a>
-        <span>Component versions, the event log and the connection log.</span>
+        <span>Service status, the event log and the connection log.</span>
       </li>
     </ul>
   </li>
@@ -329,7 +334,7 @@
 <p>On the left the name “AmneziaGeo” leads to “Overview”, next to it the breadcrumbs of the page; the browser tab is named after the last link: “Rules · AmneziaGeo”. On the right:</p>
 
 <ul>
-  <li>“Services down: N”: while at least one service of the server is down, the link leads to the “Services” card of the <a href="overview.html#services">Overview</a>;</li>
+  <li>The <strong>Service issues: N</strong>, <strong>DNS errors: N</strong> and <strong>DNS warnings: N</strong> indicators open <a href="diagnostics.html#services">Settings → Diagnostics → Services</a>.</li>
   <li>“Restart”: appears when saved settings of the “Server” and “Certificates” tabs or of the “DNS” page wait for a restart. The button stops the server, the restart policy of compose brings the container up again, and the page waits for the answer and moves to the new address by itself if the panel moved to another path or port;</li>
   <li>the theme icon: each press goes round “Auto”, “Light”, “Dark”; “Auto” follows the system;</li>
   <li>the account menu: the language (“Auto”, English, Русский), “Password change”, “Sign out”. The theme and the language are kept in the browser, not in the account, so every browser has its own;</li>
@@ -338,9 +343,40 @@
 
 <h2 id="menu">Menu</h2>
 
-<p>The sidebar has Overview, Interfaces, Clients, Routing, Proxies and Settings. On a narrow screen use the menu button. Routing has the Routing, Linked servers, Balancers and DNS service tabs. Open the route tester from the rules table or at <code class="language-plaintext highlighter-rouge">/routing/test</code>.</p>
+<p>The sidebar shows the components installed on this host that your role can access.</p>
 
-<p>Settings pages are shown according to the current role. Service health and Geo data can be read with state access. The other sections are seen by any role with the “Read the state” permission, but without the permission for a section the name in a row of the list stays plain text, and there is no row menu and no “Add” button.</p>
+<table>
+  <thead>
+    <tr>
+      <th>Installed component</th>
+      <th>Sidebar items</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>AmneziaGeo</td>
+      <td>Interfaces, Clients, Routing</td>
+    </tr>
+    <tr>
+      <td>Update server</td>
+      <td><a href="client-updates.html">Updates</a></td>
+    </tr>
+    <tr>
+      <td>Subscription server</td>
+      <td><a href="subscriptions.html">Subscriptions</a></td>
+    </tr>
+    <tr>
+      <td>Proxy server</td>
+      <td><a href="proxies.html">Proxy server</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>A stopped component keeps its sidebar item. A service available only on a linked server does not add a local item. Open <a href="settings.html">Settings</a> to check installed components and available settings. If a bookmarked page requires a missing component, the panel opens an available settings page.</p>
+
+<p>To link another server, use <strong>Create invitation</strong> or <strong>Apply invitation</strong> under <a href="linked-servers.html">Linked servers</a>. In the <strong>Updates</strong>, <strong>Subscriptions</strong> and <strong>Proxy server</strong> sections, this opens the invitation form with that service selected. Both actions require permission to read the state, manage routing and manage access.</p>
+
+<p>Open the menu with its button on a narrow screen. Under <strong>Routing</strong>, the tabs cover routing rules, linked servers, balancers and the DNS service. Open the route tester from the rules table or at <code class="language-plaintext highlighter-rouge">/routing/test</code>.</p>
 
 <h2 id="permissions">Permissions</h2>
 
@@ -354,7 +390,7 @@
   <tbody>
     <tr>
       <td>Read the state</td>
-      <td>“Overview” and all the lists: interfaces, clients, templates, rules, channels, geo, DNS, the route test</td>
+      <td>Overview, linked servers, diagnostics and lists for installed components</td>
     </tr>
     <tr>
       <td>Manage clients</td>
@@ -370,7 +406,11 @@
     </tr>
     <tr>
       <td>Manage access</td>
-      <td>the “Settings” section: server, certificates, subscriptions, users, roles and tokens, diagnostics and the connection log; restoring from a backup</td>
+      <td>panel settings, certificates, subscriptions, users and roles, and restoring from a backup</td>
+    </tr>
+    <tr>
+      <td>Client updates</td>
+      <td>manage client release distribution under Updates</td>
     </tr>
     <tr>
       <td>Update the panel</td>

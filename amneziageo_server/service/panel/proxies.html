@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Proxies · Service · AmneziaGeo Server</title>
+    <title>Proxy server · Service · AmneziaGeo Server</title>
     <meta name="description" content="Transport, TLS, access tokens and allowed UDP destinations.">
     <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/service/panel/proxies.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AmneziaGeo Server">
-    <meta property="og:title" content="Proxies · Service · AmneziaGeo Server">
+    <meta property="og:title" content="Proxy server · Service · AmneziaGeo Server">
     <meta property="og:description" content="Transport, TLS, access tokens and allowed UDP destinations.">
     <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/service/panel/proxies.html">
     <meta property="og:locale" content="en_US">
@@ -148,18 +148,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/service/panel/proxies.html" aria-current="page">Proxies</a>
+            <a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.html" aria-current="page">Proxy server</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.html">Server</a></li>
-              <li><a href="/amneziageo_server/service/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/service/panel/linked-servers.html">Linked servers</a></li>
               <li><a href="/amneziageo_server/service/panel/geo.html">Geo data</a></li>
               <li><a href="/amneziageo_server/service/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.html">Certificates</a></li>
-              <li><a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a></li>
-              <li><a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a></li>
               <li><a href="/amneziageo_server/service/panel/users.html">Users and roles</a></li>
               <li><a href="/amneziageo_server/service/panel/diagnostics.html">Diagnostics</a></li>
             </ul>
@@ -223,11 +227,17 @@
   </ol>
 </nav>
 
-        <h1 id="proxies">Proxies</h1>
+        <h1 id="proxy-server">Proxy server</h1>
 
-<p>The sidebar item <strong>Proxies</strong> holds independent transport proxies. A proxy accepts a protected client connection and forwards UDP to its selected VPN destination. One proxy can serve several local interfaces and external servers within its destination policy. It does not belong to a single interface.</p>
+<p>The <strong>Proxy server</strong> section appears in the sidebar when the proxy component is installed on this host. A transport proxy accepts a protected connection from a client and forwards UDP to an allowed VPN destination. One proxy can serve several local interfaces and external VPN servers.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/proxies.png" alt="Server proxy catalog with transport, public address and state" width="1440" height="900" loading="lazy" /><figcaption>Independent server proxies.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/proxies.png" alt="Proxy server page showing local controls, linked servers and a proxy catalog" width="1440" height="640" loading="lazy" /><figcaption>The local proxy is running. The linked server list is separate from the local proxy catalog.</figcaption></figure>
+
+<h2 id="start-or-stop-the-proxy">Start or stop the proxy</h2>
+
+<p>In <strong>Proxy server</strong>, the <strong>This server</strong> card shows the status and installation type. For a proxy built into the panel, <strong>Not configured</strong> means the catalog is empty. Add a proxy hosted on this server and enable it to make <strong>Start</strong> available. <strong>Stop</strong> interrupts connections through the local proxy. Saved proxies and their enabled switches are preserved, including after a panel restart. Press <strong>Start</strong> to use those entries again. These actions require permission to manage access and proxies.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/proxy-not-configured.png" alt="An empty proxy catalog leaves the Start button disabled" width="1176" height="78" loading="lazy" /><figcaption>Add and enable a local proxy to make Start available.</figcaption></figure>
 
 <h2 id="creating-a-proxy">Creating a proxy</h2>
 
@@ -276,7 +286,7 @@
   </tbody>
 </table>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/proxy-form.png" alt="Proxy editor with public and listening ports, destinations and certificate" width="1440" height="900" loading="lazy" /><figcaption>The public address and listening port are separate settings.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/proxy-form.png" alt="Proxy editor with public and listening ports, destinations and certificate" width="1440" height="1944" loading="lazy" /><figcaption>The public address and listening port are separate settings.</figcaption></figure>
 
 <p>A proxy can share a port with the panel and other services where shared listening is supported. HTTP services share TCP by path. A conflicting path/listener combination is rejected with its owning entity. QUIC uses UDP, and supported WG/AWG interfaces can share their public UDP port with QUIC. An unrelated process already bound to that UDP port cannot join this listener and produces a field-specific error.</p>
 
@@ -313,7 +323,7 @@
 
 <p>Save the proxy, then create a named token in its token list. Its secret is shown once on the standard creation screen. Copy it before leaving. Later, only its name, creation date and revocation action remain. Replace a lost secret with a new token. Tokens are independent and their names are unique within the proxy; revoking one does not require replacing the others.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/proxy-tokens.png" alt="Named proxy tokens without their secret values" width="1440" height="900" loading="lazy" /><figcaption>After creation only token metadata and revocation are available.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/proxy-tokens.png" alt="Named proxy tokens without their secret values" width="1176" height="308" loading="lazy" /><figcaption>After creation only token metadata and revocation are available.</figcaption></figure>
 
 <p>The header is <code class="language-plaintext highlighter-rouge">Authorization: Bearer &lt;token&gt;</code>. Its value is an opaque credential, not a JWT to construct. HTTP GET/POST v2 additionally signs requests; the header does not replace signing. A reverse proxy or CDN must forward Authorization to the origin. Do not log this header or share-cache authenticated responses.</p>
 
@@ -321,21 +331,28 @@
 
 <h2 id="publishing-and-cdn">Publishing and CDN</h2>
 
-<p>Select multiple proxies in the <a href="templates.html#proxies">client template</a>. They arrive as an array in hello and the client keeps its choice per VPN configuration. The VPN configuration determines which published proxy is used.</p>
+<p>Set the <a href="templates.html#proxies">proxy order in the template</a> or choose a <a href="clients.html#proxies">custom list for one client</a>. With failover enabled, the server includes compatible entries in the configuration. The user chooses which entries to try and in what order on the device.</p>
+
+<p>If an external proxy requires authentication, enter its <strong>Upstream proxy token</strong> under <strong>Access</strong>. Without a token, the server omits that proxy from the failover list. Check TLS and the allowed VPN address and UDP port as well.</p>
 
 <p>A CDN is tied to its configured origin. It delivers the request there, then the origin’s proxy selects an allowed UDP destination. The CDN address is therefore separate from the VPN destination and grants no forwarding permission by itself. Configure public TLS, HTTPS to the origin, matching Host/SNI, Authorization forwarding and no shared caching. GET uploads use headers without a body; POST, WebSocket Upgrade and QUIC are not substituted automatically. An HTTP-only origin is unsupported.</p>
 
 <h2 id="separate-process-and-docker">Separate process and Docker</h2>
 
-<p>For a separate proxy host, the repository installer accepts <code class="language-plaintext highlighter-rouge">deploy/publish.sh --proxy</code>, and a complete package accepts <code class="language-plaintext highlighter-rouge">install.sh --proxy-only</code>. A VPN installation with <code class="language-plaintext highlighter-rouge">--with-proxy</code> adds the proxy service; a fresh installation without a selection omits it, and upgrades preserve the existing choice.</p>
+<p>To run a proxy on a host without VPN or the web panel, open the standard AmneziaGeo Server installer. Choose <strong>Selected components</strong>, select only the proxy and pick a systemd package or Docker. An unattended installation uses <code class="language-plaintext highlighter-rouge">role=components</code> and <code class="language-plaintext highlighter-rouge">components=proxy</code>. On this host, set up the private proxy catalog and manage the service through systemd or Docker Compose.</p>
 
-<p>The service is <code class="language-plaintext highlighter-rouge">amneziageo-proxy.service</code>, its catalog is <code class="language-plaintext highlighter-rouge">/etc/amneziageo-proxy/proxies.json</code>, its state is <code class="language-plaintext highlighter-rouge">/var/lib/amneziageo-proxy/status.json</code>, and releases are under <code class="language-plaintext highlighter-rouge">/opt/amneziageo-proxy</code>. <code class="language-plaintext highlighter-rouge">amneziageo-proxy credential</code> creates a separate credential. <code class="language-plaintext highlighter-rouge">GET /api/proxies/{id}/export</code> exports the selected entry under the proxy-management scope. Keep secrets out of URLs and public files.</p>
+<p>For a systemd installation, the unit is <code class="language-plaintext highlighter-rouge">amneziageo-proxy.service</code>. The catalog is <code class="language-plaintext highlighter-rouge">/etc/amneziageo-proxy/proxies.json</code> and the runtime status is <code class="language-plaintext highlighter-rouge">/var/lib/amneziageo-proxy/status.json</code>. Read the logs with <code class="language-plaintext highlighter-rouge">journalctl -u amneziageo-proxy.service</code>. An exported catalog contains credentials. Transfer it privately and repeat the export after changing client access or allowed destinations.</p>
 
-<p><code class="language-plaintext highlighter-rouge">proxy-install.sh --rollback</code> restores the previous release; <code class="language-plaintext highlighter-rouge">--disable</code> stops the service while retaining its configuration. Read logs with <code class="language-plaintext highlighter-rouge">journalctl -u amneziageo-proxy.service</code>.</p>
+<h2 id="share-a-proxy-with-a-linked-server">Share a proxy with a linked server</h2>
 
-<p>Deploy an external instance from the standard catalog export as a separate service. A public hello entry alone is not a deployable configuration. The export contains runtime secrets and must be kept private. Export again after changing relevant interfaces, tokens or destinations.</p>
+<ol>
+  <li>On the proxy host, configure a listener with TLS and allow the destination VPN host and UDP port. The <strong>Local interfaces only</strong> setting covers only interfaces on the proxy host.</li>
+  <li>Enable catalog exchange over HTTPS on the proxy host. For a standalone host, see the <a href="https://github.com/bor-project/amneziageo_server/blob/dev/docs/proxy-service.md">proxy service reference</a> for the federation listener, certificate and CLI commands.</li>
+  <li>Create a proxy invitation on the host that provides the proxy. Use <strong>From us</strong> when only that host provides it. Apply the invitation on the VPN panel under <a href="linked-servers.html">Settings → Linked servers</a>. Choose exchange in both directions only if both hosts have the proxy component.</li>
+  <li>Enable <strong>Publish to clients</strong> on the proxy provider’s link. The VPN panel includes available proxies that permit the client’s VPN destination in its hello reply. The shared catalog contains connection details and authentication requirements. Tokens stay private. If clients need a token for the standalone proxy, give it to the authorized clients separately.</li>
+</ol>
 
-<p>The current beta’s official Docker image includes WebSocket/HTTP runtimes, QUIC and the isolated proxy host for amd64 and arm64. Executable bind mounts are unnecessary. The host still supplies the AmneziaWG kernel module. Remove an interim external helper only after confirming that the replacement image includes it.</p>
+<p>When a proxy stops or its link is revoked, the receiving server drops the affected entries at the next catalog refresh. Other authorized sources remain available.</p>
 
 <h2 id="known-http-get-limitation">Known HTTP GET limitation</h2>
 

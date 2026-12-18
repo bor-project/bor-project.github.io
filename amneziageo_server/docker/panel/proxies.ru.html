@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Прокси · Docker · AmneziaGeo Server</title>
+    <title>Сервер прокси · Docker · AmneziaGeo Server</title>
     <meta name="description" content="Транспорт, TLS, токены доступа и разрешённые UDP-назначения.">
     <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/docker/panel/proxies.ru.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AmneziaGeo Server">
-    <meta property="og:title" content="Прокси · Docker · AmneziaGeo Server">
+    <meta property="og:title" content="Сервер прокси · Docker · AmneziaGeo Server">
     <meta property="og:description" content="Транспорт, TLS, токены доступа и разрешённые UDP-назначения.">
     <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/docker/panel/proxies.ru.html">
     <meta property="og:locale" content="ru_RU">
@@ -139,18 +139,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/docker/panel/proxies.ru.html" aria-current="page">Прокси</a>
+            <a href="/amneziageo_server/docker/panel/client-updates.ru.html">Обновления клиентов</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/subscriptions.ru.html">Подписки</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.ru.html" aria-current="page">Сервер прокси</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.ru.html">Настройки</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.ru.html">Сервер</a></li>
-              <li><a href="/amneziageo_server/docker/panel/services.ru.html">Службы</a></li>
+              <li><a href="/amneziageo_server/docker/panel/linked-servers.ru.html">Связанные серверы</a></li>
               <li><a href="/amneziageo_server/docker/panel/geo.ru.html">Геоданные</a></li>
               <li><a href="/amneziageo_server/docker/panel/names.ru.html">Шаблоны имён</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.ru.html">Сертификаты</a></li>
-              <li><a href="/amneziageo_server/docker/panel/subscriptions.ru.html">Подписки</a></li>
-              <li><a href="/amneziageo_server/docker/panel/client-updates.ru.html">Обновления клиентов</a></li>
               <li><a href="/amneziageo_server/docker/panel/users.ru.html">Пользователи и роли</a></li>
               <li><a href="/amneziageo_server/docker/panel/diagnostics.ru.html">Диагностика</a></li>
             </ul>
@@ -214,11 +218,17 @@
   </ol>
 </nav>
 
-        <h1 id="прокси">Прокси</h1>
+        <h1 id="сервер-прокси">Сервер прокси</h1>
 
-<p>Раздел «Прокси» в боковом меню содержит отдельные транспортные прокси. Прокси принимает защищённое подключение клиента и передаёт его UDP к выбранному VPN-назначению. Один прокси может обслуживать несколько локальных интерфейсов и другие серверы в пределах разрешённых назначений. Настройка не принадлежит одному интерфейсу.</p>
+<p>Пункт «Сервер прокси» появляется в боковом меню, когда на этом узле установлен компонент прокси. Транспортный прокси принимает защищённое подключение клиента и пересылает UDP к разрешённому VPN-серверу. Один прокси может обслуживать несколько локальных интерфейсов и внешних VPN-серверов.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/ru/proxies.png" alt="Каталог серверных прокси: транспорт, публичный адрес и состояние" width="1440" height="900" loading="lazy" /><figcaption>Отдельные прокси сервера.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/proxies.png" alt="Страница сервера прокси с управлением, связанными серверами и каталогом" width="1440" height="640" loading="lazy" /><figcaption>Локальный прокси работает. Связанные серверы и локальные прокси показаны отдельно.</figcaption></figure>
+
+<h2 id="запуск-и-остановка">Запуск и остановка</h2>
+
+<p>Откройте «Сервер прокси». В карточке «Этот сервер» видны статус и тип установки. Для встроенного прокси статус «Не настроен» означает, что каталог пуст. Добавьте и включите прокси, размещённый на этом сервере, чтобы стала доступна кнопка «Запустить». Кнопка «Остановить» прерывает соединения через локальный прокси. Записи и их переключатели сохраняются, в том числе после перезапуска панели. Нажмите «Запустить», чтобы снова использовать сохранённые записи. Для этих действий нужны права управления доступом и прокси.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/proxy-not-configured.png" alt="При пустом каталоге кнопка «Запустить» недоступна" width="1176" height="78" loading="lazy" /><figcaption>Добавьте и включите локальный прокси, чтобы запустить службу.</figcaption></figure>
 
 <h2 id="создание">Создание</h2>
 
@@ -267,7 +277,7 @@
   </tbody>
 </table>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/ru/proxy-form.png" alt="Форма прокси с публичным и внутренним портом, назначениями и сертификатом" width="1440" height="900" loading="lazy" /><figcaption>Адрес для клиента и порт прослушивания задаются отдельно.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/proxy-form.png" alt="Форма прокси с публичным и внутренним портом, назначениями и сертификатом" width="1440" height="1976" loading="lazy" /><figcaption>Адрес для клиента и порт прослушивания задаются отдельно.</figcaption></figure>
 
 <p>Порт может совпадать с панелью и другими службами, если они поддерживают совместное прослушивание. HTTP-службы делят TCP-порт и различаются путями; занятую комбинацию пути и listener форма не принимает и называет конфликтующую сущность. QUIC использует UDP; поддерживаемые интерфейсы WG/AWG и QUIC могут делить публичный UDP-порт. Другой процесс, уже занявший UDP-порт, не становится участником этого общего listener и вызывает отказ с конкретным полем.</p>
 
@@ -304,7 +314,7 @@
 
 <p>Сохраните прокси, затем создайте именованный токен в его списке токенов. Значение показывается один раз на стандартном экране создания: скопируйте его до выхода. Позже доступны только имя и отзыв; утраченное значение заменяется новым токеном. Токены независимы, имена уникальны в пределах прокси. Отзыв одного не требует менять остальные.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/ru/proxy-tokens.png" alt="Список именованных токенов прокси без значений секретов" width="1440" height="900" loading="lazy" /><figcaption>После создания видны только сведения о токене и действие отзыва.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/proxy-tokens.png" alt="Список именованных токенов прокси без значений секретов" width="1176" height="308" loading="lazy" /><figcaption>После создания видны только сведения о токене и действие отзыва.</figcaption></figure>
 
 <p>Токен передаётся как <code class="language-plaintext highlighter-rouge">Authorization: Bearer &lt;токен&gt;</code>. Это непрозрачный секрет доступа, а не JWT для самостоятельной сборки. В HTTP GET/POST v2 этот заголовок дополняет подпись запроса; он её не заменяет. Reverse proxy или CDN должен пропускать Authorization к origin; журналирование заголовка и общий кэш авторизованных ответов недопустимы.</p>
 
@@ -312,21 +322,28 @@
 
 <h2 id="выдача-клиентам-и-cdn">Выдача клиентам и CDN</h2>
 
-<p>В <a href="templates.ru.html#прокси">шаблоне клиента</a> выберите несколько прокси, которые сервер должен опубликовать. Клиент получает массив вместе с hello и сам сохраняет выбор для каждой VPN-конфигурации. Используемый прокси определяется настройкой конфигурации VPN.</p>
+<p>Задайте <a href="templates.ru.html#прокси">порядок прокси в шаблоне</a> или <a href="clients.ru.html#прокси">свой список для клиента</a>. При резервировании сервер выдаёт подходящие записи с конфигурацией. Пользователь выбирает на устройстве, какие из них пробовать и в каком порядке.</p>
+
+<p>Для внешнего прокси с авторизацией укажите <strong>Токен внешнего прокси</strong> в разделе <strong>Доступ</strong>. Без токена такая запись не попадёт в резервный список. Проверьте также TLS и разрешение на адрес и UDP-порт VPN.</p>
 
 <p>CDN привязан к своему origin. Сначала он доставляет запрос туда, а уже прокси на origin выбирает разрешённое UDP-назначение. Поэтому адрес CDN не равен адресу VPN-назначения и не разрешает переадресацию сам по себе. Настройте публичный TLS на CDN, HTTPS до origin, правильные Host/SNI, передачу Authorization и отсутствие общего кэширования. Для GET данные идут в заголовках без тела; POST, WebSocket Upgrade и QUIC не подставляются автоматически. Ресурс только с HTTP-origin использовать нельзя.</p>
 
 <h2 id="отдельный-процесс-и-docker">Отдельный процесс и Docker</h2>
 
-<p>Для отдельной машины-прокси штатный установщик репозитория принимает <code class="language-plaintext highlighter-rouge">deploy/publish.sh --proxy</code>, а установщик полного пакета - <code class="language-plaintext highlighter-rouge">install.sh --proxy-only</code>. Установка VPN-сервера с <code class="language-plaintext highlighter-rouge">--with-proxy</code> добавляет службу прокси; новая установка без выбора её не добавляет, обновление сохраняет прежний выбор.</p>
+<p>Чтобы разместить прокси на машине без VPN и веб-панели, запустите штатный установщик AmneziaGeo Server. Выберите выборочную установку, отметьте только прокси и укажите пакет systemd или Docker. Для установки из файла ответов используются <code class="language-plaintext highlighter-rouge">role=components</code> и <code class="language-plaintext highlighter-rouge">components=proxy</code>. На этой машине настройте закрытый каталог прокси. Управляйте службой через systemd или Docker Compose.</p>
 
-<p>Служба называется <code class="language-plaintext highlighter-rouge">amneziageo-proxy.service</code>; каталог - <code class="language-plaintext highlighter-rouge">/etc/amneziageo-proxy/proxies.json</code>, состояние - <code class="language-plaintext highlighter-rouge">/var/lib/amneziageo-proxy/status.json</code>, файлы выпусков - <code class="language-plaintext highlighter-rouge">/opt/amneziageo-proxy</code>. Команда <code class="language-plaintext highlighter-rouge">amneziageo-proxy credential</code> выдаёт отдельный credential. Для экспорта выбранной записи используется <code class="language-plaintext highlighter-rouge">GET /api/proxies/{id}/export</code> с правом управления прокси. Не переносите секреты через URL или общедоступные файлы.</p>
+<p>При установке пакетом служба называется <code class="language-plaintext highlighter-rouge">amneziageo-proxy.service</code>. Каталог хранится в <code class="language-plaintext highlighter-rouge">/etc/amneziageo-proxy/proxies.json</code>, состояние службы в <code class="language-plaintext highlighter-rouge">/var/lib/amneziageo-proxy/status.json</code>. Журнал открывается командой <code class="language-plaintext highlighter-rouge">journalctl -u amneziageo-proxy.service</code>. Экспорт каталога содержит данные для авторизации. Передавайте файл по защищённому каналу и повторяйте экспорт после изменения доступа клиентов или разрешённых назначений.</p>
 
-<p>Установщик <code class="language-plaintext highlighter-rouge">proxy-install.sh --rollback</code> возвращает прежний выпуск; <code class="language-plaintext highlighter-rouge">--disable</code> останавливает службу, сохраняя конфигурацию. Журнал: <code class="language-plaintext highlighter-rouge">journalctl -u amneziageo-proxy.service</code>.</p>
+<h2 id="выдача-прокси-через-связанный-сервер">Выдача прокси через связанный сервер</h2>
 
-<p>Внешний прокси развёртывается из штатного экспорта каталога отдельной службой, а не переносом только публичной записи hello. Экспорт содержит секреты runtime и хранится как частная конфигурация. После изменения интерфейсов, токенов или назначений внешний экземпляр получает новый экспорт.</p>
+<ol>
+  <li>На сервере прокси настройте подключение с TLS. Разрешите адрес и UDP-порт VPN-сервера. Режим «Только локальные интерфейсы» разрешает только интерфейсы на машине, где работает прокси.</li>
+  <li>Включите обмен каталогом по HTTPS. Для отдельной установки порт, сертификат и команды описаны в <a href="https://github.com/bor-project/amneziageo_server/blob/dev/docs/proxy-service.md">справке службы прокси</a>.</li>
+  <li>Создайте приглашение с ролью «Сервер прокси» на узле, который предоставляет прокси. Если прокси предоставляет только этот узел, выберите «От нас». Примените приглашение в VPN-панели через <a href="linked-servers.ru.html">Настройки → Связанные серверы</a>. Двусторонний обмен доступен, когда компонент прокси установлен с обеих сторон.</li>
+  <li>На стороне поставщика включите «Публиковать для клиентов» у этой связи. VPN-панель передаст в hello доступные прокси, которые разрешают адрес и порт VPN-сервера из конфигурации клиента. Общий каталог содержит параметры подключения и требования к авторизации. Если для отдельного прокси нужен токен, передайте его разрешённым клиентам отдельно.</li>
+</ol>
 
-<p>Официальный Docker-образ текущей beta содержит WebSocket/HTTP runtime, QUIC runtime и изолированный proxy host для amd64 и arm64. Ручные bind mounts исполняемых файлов не нужны. Модуль AmneziaWG по-прежнему предоставляет хост. Переход с временного внешнего helper выполняйте после проверки, что новый образ содержит его штатно.</p>
+<p>После остановки прокси или отзыва связи принимающий сервер уберёт соответствующие записи при следующем обновлении каталога. Остальные разрешённые источники останутся доступны.</p>
 
 <h2 id="известное-ограничение-http-get">Известное ограничение HTTP GET</h2>
 

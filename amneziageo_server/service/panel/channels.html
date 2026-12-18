@@ -148,18 +148,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/service/panel/proxies.html">Proxies</a>
+            <a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.html">Proxy server</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.html">Server</a></li>
-              <li><a href="/amneziageo_server/service/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/service/panel/linked-servers.html">Linked servers</a></li>
               <li><a href="/amneziageo_server/service/panel/geo.html">Geo data</a></li>
               <li><a href="/amneziageo_server/service/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.html">Certificates</a></li>
-              <li><a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a></li>
-              <li><a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a></li>
               <li><a href="/amneziageo_server/service/panel/users.html">Users and roles</a></li>
               <li><a href="/amneziageo_server/service/panel/diagnostics.html">Diagnostics</a></li>
             </ul>
@@ -225,20 +229,22 @@
 
         <h1 id="linked-servers">Linked servers</h1>
 
-<p>Open <strong>Routing → Linked servers</strong>. Each linked server stores a client configuration for another VPN server. Choose where to use the connection in routing rules and balancers.</p>
+<p>Open <strong>Routing → Linked servers</strong>. Each linked server stores a client configuration for another VPN server. Choose where to use the connection in routing rules and balancers. For service exchange using invitations, see <a href="linked-servers.html">Settings → Linked servers</a>.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/channels.png" alt="Linked server list with addresses, DNS and status" width="1440" height="900" loading="lazy" /><figcaption>Registered VPN servers.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/channels.png" alt="Linked server list with addresses, DNS and status" width="1440" height="480" loading="lazy" /><figcaption>Registered VPN servers.</figcaption></figure>
 
 <h2 id="add-a-linked-server">Add a linked server</h2>
 
 <ol>
   <li>Create a dedicated VPN client on the remote server and export its configuration.</li>
-  <li>On the receiving panel, select <strong>Add</strong>. Paste the configuration or choose a file. <strong>Read</strong> fills in the editor for review. <strong>Apply</strong> reads and immediately saves the pasted configuration.</li>
+  <li>On the receiving panel, select <strong>Import a configuration</strong>. Paste the configuration or choose a file. <strong>Read</strong> fills in the editor for review. <strong>Apply</strong> reads and immediately saves the pasted configuration.</li>
   <li>Check the name, host, port, tunnel address and DNS. Select <strong>Save</strong> to save a draft populated with <strong>Read</strong>.</li>
   <li>Select <strong>Check now</strong> in the <strong>Connections</strong> header. For a saved, enabled server the panel probes the primary path and refreshes its advertised capabilities through hello using the profile.</li>
 </ol>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/channel-form.png" alt="Linked server editor with configuration import and Connections" width="1440" height="900" loading="lazy" /><figcaption>Connections shows the available methods and the check button.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/channel-form.png" alt="Linked server editor with configuration import and Connections" width="1440" height="723" loading="lazy" /><figcaption>Connections shows the available methods and the check button.</figcaption></figure>
+
+<p>For AmneziaWG, check the <a href="interfaces.html#obfuscation">signature packet profile</a>. To keep a custom sequence from an imported file, leave <strong>Custom</strong> selected and check I1 through I5.</p>
 
 <h2 id="ipv4-and-ipv6-transport">IPv4 and IPv6 transport</h2>
 

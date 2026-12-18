@@ -139,18 +139,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/service/panel/proxies.ru.html">Прокси</a>
+            <a href="/amneziageo_server/service/panel/client-updates.ru.html">Обновления клиентов</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/subscriptions.ru.html">Подписки</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.ru.html">Сервер прокси</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.ru.html">Настройки</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.ru.html">Сервер</a></li>
-              <li><a href="/amneziageo_server/service/panel/services.ru.html">Службы</a></li>
+              <li><a href="/amneziageo_server/service/panel/linked-servers.ru.html">Связанные серверы</a></li>
               <li><a href="/amneziageo_server/service/panel/geo.ru.html">Геоданные</a></li>
               <li><a href="/amneziageo_server/service/panel/names.ru.html">Шаблоны имён</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.ru.html">Сертификаты</a></li>
-              <li><a href="/amneziageo_server/service/panel/subscriptions.ru.html">Подписки</a></li>
-              <li><a href="/amneziageo_server/service/panel/client-updates.ru.html">Обновления клиентов</a></li>
               <li><a href="/amneziageo_server/service/panel/users.ru.html">Пользователи и роли</a></li>
               <li><a href="/amneziageo_server/service/panel/diagnostics.ru.html">Диагностика</a></li>
             </ul>
@@ -248,7 +252,7 @@
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">Services</code></td>
-      <td>строка служб панели, например <code class="language-plaintext highlighter-rouge">all 3 work</code> или <code class="language-plaintext highlighter-rouge">2 of 3 down: subscriptions (port-refused), endpoint awg1 (port-closed udp 443)</code>, та же, что в карточке «Службы» <a href="panel/overview.ru.html#службы">Обзора</a></td>
+      <td>строка служб панели, например <code class="language-plaintext highlighter-rouge">all 3 work</code> или <code class="language-plaintext highlighter-rouge">2 of 3 down: subscriptions (port-refused), endpoint awg1 (port-closed udp 443)</code>. В панели аналогичные сведения доступны в <a href="panel/diagnostics.ru.html#службы">Настройки → Диагностика → Службы</a>.</td>
     </tr>
   </tbody>
 </table>
@@ -267,7 +271,7 @@
   <tbody>
     <tr>
       <td>1 <code class="language-plaintext highlighter-rouge">Install</code></td>
-      <td>спрашивает, что ставить, панель или один сервер обновлений клиента, осматривает хост, спрашивает всё нужное и ставит выбранное, см. <a href="install.ru.html">Установка</a> и <a href="recipes/updates-service.ru.html">Отдельный сервер обновлений</a>; на хосте с панелью отвечает, что обновляет её пункт 2</td>
+      <td>открывает установщик панели, полного набора или выбранных компонентов. См. <a href="install.ru.html#выбор-компонентов">Установка</a>.</td>
     </tr>
     <tr>
       <td>2 <code class="language-plaintext highlighter-rouge">Update</code></td>
@@ -441,7 +445,7 @@
 
 <h2 id="обновления-клиентов">Обновления клиентов</h2>
 
-<p><strong>30 <code class="language-plaintext highlighter-rouge">Client Updates Service</code>.</strong> Виден, только пока рядом с панелью стоит контейнер сервера обновлений, поставленный этим пунктом раньше: перевести его на последний образ, новый токен, журнал, снять (выпуски и токен остаются на диске). Первое обновление переводит контейнер на сеть хоста, а его порт и сертификат - в <code class="language-plaintext highlighter-rouge">/etc/amneziageo-updates/updates.env</code>. Новый сервер обновлений ставится выбором 2 в <code class="language-plaintext highlighter-rouge">install</code> на своём хосте, см. <a href="recipes/updates-service.ru.html">Отдельный сервер обновлений</a>; панель раздаёт выпуски и сама, см. <a href="panel/client-updates.ru.html">Обновления клиентов</a>. Командой - <code class="language-plaintext highlighter-rouge">amneziageo-server updates</code>.</p>
+<p><strong>30 <code class="language-plaintext highlighter-rouge">Client Updates Service</code>, 31 <code class="language-plaintext highlighter-rouge">Subscriptions Server</code>, 33 <code class="language-plaintext highlighter-rouge">Proxy Server</code>.</strong> Установленные компоненты отображаются с текущим статусом, даже когда остановлены. В пункте отдельной службы можно её запустить, остановить или посмотреть журнал. Для контейнеров открывайте меню на хосте Docker. Настройки встроенных компонентов открываются в веб-панели. См. <a href="install.ru.html#выбор-компонентов">Выбор компонентов</a>.</p>
 
 <h2 id="команды">Команды</h2>
 
@@ -459,7 +463,15 @@
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">install [--restore &lt;файл&gt;] [--answers &lt;файл&gt;]</code></td>
-      <td>спросить, что ставить, осмотреть хост, спросить нужное и поставить панель или сервер обновлений; панель на копии базы с другой панели; с ответами из файла</td>
+      <td>установить панель, полный набор или выбранные компоненты. Можно указать копию базы панели или файл ответов.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">components status --json</code></td>
+      <td>показать установленные компоненты, тип установки и состояние</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">components start &lt;роль&gt;</code>, <code class="language-plaintext highlighter-rouge">components stop &lt;роль&gt;</code></td>
+      <td>запустить или остановить отдельную службу <code class="language-plaintext highlighter-rouge">updates</code>, <code class="language-plaintext highlighter-rouge">subscriptions</code> или <code class="language-plaintext highlighter-rouge">proxy</code> с хоста</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">restore &lt;файл&gt;</code></td>
@@ -490,6 +502,22 @@
       <td>стартовать ли панели с хостом</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">boot-check</code></td>
+      <td><a href="install.ru.html#kernel-update">проверить следующую загрузку</a> на хосте, включая ядро, <code class="language-plaintext highlighter-rouge">initrd</code> и модуль AmneziaWG</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">boot-repair</code></td>
+      <td>проверить план восстановления на хосте и подтвердить его выполнение без перезагрузки</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">boot-guard enable</code>, <code class="language-plaintext highlighter-rouge">boot-guard disable</code></td>
+      <td>включить или отключить резервную загрузку через GRUB на хосте</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">module-updates source</code>, <code class="language-plaintext highlighter-rouge">module-updates run</code>, <code class="language-plaintext highlighter-rouge">module-updates enable</code>, <code class="language-plaintext highlighter-rouge">module-updates disable</code></td>
+      <td>проверить и настроить источник Amnezia на хосте, обновить пакет модуля сейчас, включить или отключить его плановое обновление</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">bbr on</code>, <code class="language-plaintext highlighter-rouge">bbr off</code></td>
       <td>BBR с очередью <code class="language-plaintext highlighter-rouge">fq</code>, сейчас и при загрузке</td>
     </tr>
@@ -518,7 +546,7 @@
 
 <h2 id="меню-сервера-обновлений">Меню сервера обновлений</h2>
 
-<p>На хосте, где стоит один <a href="recipes/updates-service.ru.html">сервер обновлений клиента</a>, <code class="language-plaintext highlighter-rouge">amneziageo-server</code> открывает его меню, а не меню панели. Под меню - состояние:</p>
+<p>Команда <code class="language-plaintext highlighter-rouge">amneziageo-server updates</code> открывает меню <a href="recipes/updates-service.ru.html">отдельного сервера обновлений</a>. После установки выберите <strong>10. Start</strong>. Если сервер должен запускаться после перезагрузки, выберите также <strong>15. Enable Autostart</strong>. Остановленный компонент остаётся установленным.</p>
 
 <table>
   <thead>
@@ -552,12 +580,12 @@
   </thead>
   <tbody>
     <tr>
-      <td>1 <code class="language-plaintext highlighter-rouge">Install</code></td>
-      <td>отвечает, что сервер уже стоит и обновляет его пункт 2</td>
+      <td>1 <code class="language-plaintext highlighter-rouge">Install or update</code></td>
+      <td>открыть установщик, чтобы обновить текущую установку или добавить компоненты</td>
     </tr>
     <tr>
       <td>2 <code class="language-plaintext highlighter-rouge">Update</code>, 3 <code class="language-plaintext highlighter-rouge">Update Beta</code></td>
-      <td>переводит сервер на последний релиз его канала или тестового канала и ждёт, пока он ответит</td>
+      <td>обновить компонент из выбранного канала или установить бета-версию. Остановленная служба останется остановленной</td>
     </tr>
     <tr>
       <td>4 <code class="language-plaintext highlighter-rouge">Roll Back</code></td>

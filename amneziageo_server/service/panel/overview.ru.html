@@ -139,18 +139,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/service/panel/proxies.ru.html">Прокси</a>
+            <a href="/amneziageo_server/service/panel/client-updates.ru.html">Обновления клиентов</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/subscriptions.ru.html">Подписки</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.ru.html">Сервер прокси</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.ru.html">Настройки</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.ru.html">Сервер</a></li>
-              <li><a href="/amneziageo_server/service/panel/services.ru.html">Службы</a></li>
+              <li><a href="/amneziageo_server/service/panel/linked-servers.ru.html">Связанные серверы</a></li>
               <li><a href="/amneziageo_server/service/panel/geo.ru.html">Геоданные</a></li>
               <li><a href="/amneziageo_server/service/panel/names.ru.html">Шаблоны имён</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.ru.html">Сертификаты</a></li>
-              <li><a href="/amneziageo_server/service/panel/subscriptions.ru.html">Подписки</a></li>
-              <li><a href="/amneziageo_server/service/panel/client-updates.ru.html">Обновления клиентов</a></li>
               <li><a href="/amneziageo_server/service/panel/users.ru.html">Пользователи и роли</a></li>
               <li><a href="/amneziageo_server/service/panel/diagnostics.ru.html">Диагностика</a></li>
             </ul>
@@ -215,13 +219,23 @@
 
         <h1 id="обзор">Обзор</h1>
 
-<p>«Обзор» - первая страница панели. Она читает хост каждые две секунды и показывает его состояние, службы сервера, обновление панели и резервную копию.</p>
+<p>В <strong>Обзоре</strong> можно остановить VPN, проверить состояние служб и срок действия сертификата, обновить панель и восстановить резервную копию. Показатели сервера обновляются каждые две секунды.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/ru/overview.png" alt="Обзор со списком проблем служб" width="1440" height="900" loading="lazy" /><figcaption>Проблемы служб ведут к настройкам.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/overview.png" alt="Запущенный AmneziaWG, ошибка DNS правила video и срок действия сертификата" width="1440" height="596" loading="lazy" /><figcaption>На сервере с пакетной установкой доступно продление сертификата Let's Encrypt. Нажмите «Проблемы служб», чтобы открыть диагностику.</figcaption></figure>
 
 <h2 id="шапка-страницы">Шапка страницы</h2>
 
-<p>Под заголовком стоят <code class="language-plaintext highlighter-rouge">панель &lt;версия&gt;</code>, модуль AmneziaWG (<code class="language-plaintext highlighter-rouge">загружен &lt;версия&gt;</code> или <code class="language-plaintext highlighter-rouge">не загружен</code>) и <code class="language-plaintext highlighter-rouge">интерфейсов N</code> - сколько интерфейсов типа <code class="language-plaintext highlighter-rouge">amneziawg</code> поднято на хосте. Когда вышел релиз новее панели, рядом появляются <code class="language-plaintext highlighter-rouge">доступна &lt;версия&gt;</code> со ссылкой на его страницу и кнопка «Обновить», см. <a href="#обновление">Обновление</a>; «Проверить обновления» спрашивает релизы сейчас.</p>
+<p>В строке AmneziaWG видны состояние модуля и число работающих интерфейсов. Справа указана версия панели. Нажмите <strong>Проверить обновления</strong>, чтобы узнать, доступна ли <a href="#обновление">новая версия</a>.</p>
+
+<h3 id="как-приостановить-vpn">Как приостановить VPN</h3>
+
+<p>Если у вас есть право <strong>Управление интерфейсами</strong>, нажмите <strong>Остановить</strong> и подтвердите действие. Все клиенты управляемых интерфейсов отключатся. Панель продолжит работать, но если вы открыли её через этот VPN, связь с ней прервётся. Заранее проверьте, как войти в панель другим способом.</p>
+
+<p>Настройки и ключи сохранятся. После перезапуска панели VPN останется остановленным. Нажмите <strong>Запустить</strong>, чтобы вернуть в работу включённые интерфейсы и разрешить подключение включённым клиентам.</p>
+
+<h3 id="когда-продлевать-сертификат">Когда продлевать сертификат</h3>
+
+<p>С правом <strong>Управление доступом</strong> в карточке <strong>Текущий сертификат панели</strong> видны домен, издатель, дата окончания и оставшийся срок действия. Если панель нашла на сервере запись Certbot для действующего сертификата Let’s Encrypt и может запустить продление, нажмите <strong>Продлить</strong>. Проверьте дату окончания. Если срок продления ещё не подошёл, Certbot может оставить прежний сертификат. Файлы и назначения для отдельных служб доступны в разделе <a href="certificates.ru.html">Сертификаты</a>.</p>
 
 <h2 id="карточки">Карточки</h2>
 
@@ -267,7 +281,7 @@
     </tr>
     <tr>
       <td>Адреса</td>
-      <td>адреса всех поднятых интерфейсов хоста</td>
+      <td>Нажмите на значок глаза, чтобы увидеть IPv4 и IPv6 панели. Для публичного имени панель предпочитает публичные адреса из DNS. При подключении по локальной сети здесь могут быть внутренние адреса. Если подходящих адресов нет, поле скрыто.</td>
     </tr>
   </tbody>
 </table>
@@ -276,11 +290,15 @@
 
 <h2 id="службы">Службы</h2>
 
-<p>В «Обзоре» отображаются проблемы служб с указанием причины и переходом к настройкам. Полный список с портами, временем проверки и состоянием находится в <a href="services.ru.html">Настройки → Сервер и службы → Службы</a>.</p>
+<p>В «Обзоре» видны проблемы служб и ссылки на их настройки. Нажмите на заголовок <strong>Проблемы служб</strong>, чтобы открыть <a href="diagnostics.ru.html#службы">Настройки → Диагностика → Службы</a> и посмотреть полный список с портами, состоянием и временем проверки.</p>
 
 <h2 id="обновление">Обновление</h2>
 
-<p>Через минуту после старта и каждые 12 часов панель спрашивает GitHub о релизах <code class="language-plaintext highlighter-rouge">bor-project/amneziageo_server</code>: последний релиз, а с предварительными выпусками - пять новейших. Она берёт новейший своего канала, у которого есть манифест <code class="language-plaintext highlighter-rouge">update.json</code> и подпись <code class="language-plaintext highlighter-rouge">update.json.sig</code>, проверяет подпись ключом, который несёт в себе, и предлагает релиз, если он новее её. Манифест с плохой подписью не предлагается, и панель называет причину. Запрос без ответа повторяется до пяти раз в течение минуты, после чего шапка пишет «обновления не проверены», и следующая проверка начинается заново.</p>
+<p>Панель проверяет обновления через минуту после запуска и затем каждые 12 часов. Для ручной проверки нажмите <strong>Проверить обновления</strong>. Панель проверит подпись списка файлов <code class="language-plaintext highlighter-rouge">update.json</code> и предложит более новую версию для вашей установки.</p>
+
+<p>Откройте <a href="server.ru.html">Настройки → Параметры сервера</a>. На стабильной установке включите <strong>Получать бета-обновления</strong>, если хотите получать и предварительные выпуски. После первого запуска тестовой сборки вместо переключателя появляется <strong>Канал обновлений</strong> с вариантами «стабильный», «бета» и «тест». Тестовый канал остаётся доступным после перехода на стабильную версию с поддержкой этой настройки.</p>
+
+<p>Стабильные и бета-версии панель ищет на GitHub. Для тестовых выпусков она обращается к отдельному серверу обновлений по HTTPS.</p>
 
 <p>Кнопка «Обновить» для роли с правом «Обновление панели» ведёт по шагам «Загрузка», «Установка», «Перезапуск», «Готово» с пояснениями: «качается выпуск», «ставится выпуск», «панель перезапускается, ждём ответа», «панель &lt;версия&gt;, страница обновится сама». Страница ждёт ответа новой панели и загружает её; если ответа долго нет, пишет «панель не отвечает N мин». Неудачное обновление - скрипт кончился ошибкой или панель осталась на прежней версии - остаётся в шапке как «обновление до &lt;версия&gt; не удалось» с журналом, пока не пройдёт следующее обновление или роль с правом «Обновление панели» не скроет его крестиком «Скрыть» рядом; скрытое не видно ни одной учётной записи. Обновление, ни одну из двух версий которого панель уже не запускает (её поставили другим путём: меню, <code class="language-plaintext highlighter-rouge">install.sh</code>, другой тег образа), в шапке не показывается. В каталоге <code class="language-plaintext highlighter-rouge">update</code> остаются журналы и коды выхода пяти последних обновлений, старые убираются при следующей проверке релизов.</p>
 
@@ -319,7 +337,23 @@
   </tbody>
 </table>
 
-<p>Канал релизов - отметка «Получать предварительные версии» на вкладке <a href="server.ru.html">Сервер</a>; переменная <code class="language-plaintext highlighter-rouge">Update__Channel=test</code> в окружении панели берёт предварительные выпуски независимо от отметки. Прочие переменные: <code class="language-plaintext highlighter-rouge">Update__CheckHours</code> - как часто смотреть релизы (12, <code class="language-plaintext highlighter-rouge">0</code> оставляет проверку кнопке), <code class="language-plaintext highlighter-rouge">Update__Repository</code> - чьи релизы читать, <code class="language-plaintext highlighter-rouge">Update__Manifest</code> - адрес манифеста вместо релизов, <code class="language-plaintext highlighter-rouge">Update__Key</code> - файл с другим открытым ключом, <code class="language-plaintext highlighter-rouge">Update__Directory</code> - каталог загрузок и журналов, <code class="language-plaintext highlighter-rouge">Update__Docker</code> - сокет демона. Что происходит с интерфейсами, каналами и DNS-сервером во время перезапуска, см. <a href="../install.ru.html#обновление">Установка</a>.</p>
+<p>На существующей установке можно открыть доступ к тестовым версиям через <code class="language-plaintext highlighter-rouge">Update__Channel=test</code> в окружении панели. Параметр <code class="language-plaintext highlighter-rouge">Update__TestBaseUrl</code> задаёт корневой адрес тестового канала. Панель добавляет к нему <code class="language-plaintext highlighter-rouge">/server/index.json</code>.</p>
+
+<p>Укажите интервал проверок в часах в <code class="language-plaintext highlighter-rouge">Update__CheckHours</code>. Значение <code class="language-plaintext highlighter-rouge">0</code> оставит только ручную проверку. Для других источников служат <code class="language-plaintext highlighter-rouge">Update__Repository</code> (репозиторий GitHub), <code class="language-plaintext highlighter-rouge">Update__Manifest</code> (прямой адрес списка файлов) и <code class="language-plaintext highlighter-rouge">Update__Key</code> (файл открытого ключа). Каталог загрузок и журналов задаёт <code class="language-plaintext highlighter-rouge">Update__Directory</code>, сокет Docker задаёт <code class="language-plaintext highlighter-rouge">Update__Docker</code>. О работе VPN во время перезапуска см. <a href="../install.ru.html#обновление">Установка</a>.</p>
+
+<h2 id="откат-обновления">Откат обновления</h2>
+
+<p>В <strong>Резервных копиях обновлений</strong> сверху стоит последняя копия. Сверьте дату, предыдущую и установленную версии. Рядом указан размер копии. Для отката и удаления нужно право <strong>Обновление панели</strong>.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/overview-backups.png" alt="Адреса панели, кнопки для работы с базой и две копии обновлений" width="1194" height="325" loading="lazy" /><figcaption>Чтобы вернуться с версии 2.0.2.0 на 2.0.1.0, нажмите «Откатить» в первой строке.</figcaption></figure>
+
+<ol>
+  <li>Скачайте <a href="#резервная-копия">копию текущей базы</a>. При откате панель вернёт и предыдущую версию, и базу на момент обновления. Более поздние изменения пропадут.</li>
+  <li>В нужной строке нажмите <strong>Откатить</strong> и подтвердите действие. Для отката на сервере должен сохраниться пакет предыдущей версии.</li>
+  <li>Когда панель снова откроется, проверьте версию вверху страницы и настройки.</li>
+</ol>
+
+<p>Чтобы освободить место, нажмите <strong>Удалить</strong> в строке ненужной копии и подтвердите удаление. Восстановить эту копию из панели больше не получится. Пока идёт обновление или откат, дождитесь его окончания.</p>
 
 <h2 id="резервная-копия">Резервная копия</h2>
 
@@ -356,7 +390,7 @@
   </tbody>
 </table>
 
-<p>Копия переносит панель на другой сервер: <code class="language-plaintext highlighter-rouge">amneziageo-server install --restore &lt;файл&gt;</code> на новом хосте, см. <a href="../recipes/move.ru.html">Перенос на другой сервер</a>. Копии, снятые перед обновлениями, лежат в <code class="language-plaintext highlighter-rouge">backup</code> каталога данных и возвращаются пунктом 5 меню.</p>
+<p>Копия переносит панель на другой сервер: <code class="language-plaintext highlighter-rouge">amneziageo-server install --restore &lt;файл&gt;</code> на новом хосте, см. <a href="../recipes/move.ru.html">Перенос на другой сервер</a>.</p>
 
 
         <footer class="article-footer">

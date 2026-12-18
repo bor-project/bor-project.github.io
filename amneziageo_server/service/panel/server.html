@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Server · Service · AmneziaGeo Server</title>
-    <meta name="description" content="Address, port, path and language of the panel, configuration name template, pre-releases.">
+    <meta name="description" content="Panel address, port, path and language. How to select an update channel and configure the test feed.">
     <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/service/panel/server.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AmneziaGeo Server">
     <meta property="og:title" content="Server · Service · AmneziaGeo Server">
-    <meta property="og:description" content="Address, port, path and language of the panel, configuration name template, pre-releases.">
+    <meta property="og:description" content="Panel address, port, path and language. How to select an update channel and configure the test feed.">
     <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/service/panel/server.html">
     <meta property="og:locale" content="en_US">
     <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo_server/service/panel/server.html">
@@ -148,18 +148,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/service/panel/proxies.html">Proxies</a>
+            <a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.html">Proxy server</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.html" aria-current="page">Server</a></li>
-              <li><a href="/amneziageo_server/service/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/service/panel/linked-servers.html">Linked servers</a></li>
               <li><a href="/amneziageo_server/service/panel/geo.html">Geo data</a></li>
               <li><a href="/amneziageo_server/service/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.html">Certificates</a></li>
-              <li><a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a></li>
-              <li><a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a></li>
               <li><a href="/amneziageo_server/service/panel/users.html">Users and roles</a></li>
               <li><a href="/amneziageo_server/service/panel/diagnostics.html">Diagnostics</a></li>
             </ul>
@@ -225,7 +229,7 @@
 
         <h1 id="server">Server</h1>
 
-<p>The “Server” tab sets where the panel answers and a few settings of the panel as a whole. The address, port and path take effect after “Restart”, the language and pre-releases immediately.</p>
+<p>Open <strong>Settings → Server settings</strong> to change the panel address, language and update channel. After changing the address, port or path, select <strong>Restart</strong>.</p>
 
 <h2 id="panel">Panel</h2>
 
@@ -258,15 +262,31 @@
       <td>the language the panel opens in until the browser picks its own</td>
     </tr>
     <tr>
-      <td>Receive prerelease versions</td>
-      <td>whether to offer pre-releases of the panel; the panel looks at the releases again right after saving, see <a href="overview.html#updates">Updates</a></td>
+      <td>Receive beta updates</td>
+      <td>Enable this option and click <strong>Save</strong> to receive beta builds as well as stable releases.</td>
+    </tr>
+    <tr>
+      <td>Update channel</td>
+      <td>If this installation has access to Test, select <strong>stable</strong>, <strong>beta</strong> or <strong>test</strong>. The panel saves the selection immediately and checks for updates again.</td>
     </tr>
   </tbody>
 </table>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/server.png" alt="Panel bind address, port, path and language" width="1440" height="900" loading="lazy" /></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/server.png" alt="Server settings with Receive beta updates unchecked" width="1440" height="760" loading="lazy" /><figcaption>A fresh stable installation offers stable and beta releases.</figcaption></figure>
 
-<p>After a restart that moved the panel, the page moves to the new address by itself: to the new path at the same address, and to the new port and scheme as well, if the page is open on a port the panel listens on.</p>
+<h2 id="update-channel">Update channel</h2>
+
+<p>After the first launch of a test build, the checkbox changes to a channel list. Test stays available if you return to Stable and keep this installation’s data. Changing the channel requires permission to manage updates.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/server-test.png" alt="Test selected as the update channel in Server settings" width="1440" height="760" loading="lazy" /><figcaption>An installation with access to all three channels.</figcaption></figure>
+
+<p>By default the panel checks GitHub for stable and beta releases. Test uses a separate feed. The panel skips a test release if the latest manifest lacks a package for the host architecture. Check the result on the <a href="overview.html#updates">Overview</a> page.</p>
+
+<p>To use a Test mirror, set <code class="language-plaintext highlighter-rouge">Update__TestBaseUrl</code> in the panel environment, for example to <code class="language-plaintext highlighter-rouge">https://updates.example.org/test/</code>. The panel appends <code class="language-plaintext highlighter-rouge">server/index.json</code> and verifies the manifest signature. Changing the URL alone does not enable Test.</p>
+
+<h2 id="changing-the-address-and-port">Changing the address and port</h2>
+
+<p>After the restart the browser opens the new path automatically. If you opened the panel on a port it listens on, the browser also follows changes to the port and protocol.</p>
 
 <p>The panel can also answer on the TCP services port of the interfaces: it is enough to name the same port here. Then hello, the speed test, the WebSocket of the tunnel and subscriptions are answered by the panel itself on this port, no listener of its own is raised for it, and the server answers the world on one TCP port. Such a port always answers over TLS: under the certificate of the panel when there is one, otherwise under a certificate the panel makes itself. Only the path under which the WebSocket of an interface comes on this port is refused: “The path is taken on this port by the WebSocket of an interface”.</p>
 

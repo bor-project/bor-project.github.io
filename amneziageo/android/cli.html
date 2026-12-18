@@ -211,6 +211,10 @@ amneziageo tui                      <span class="c"># full-screen console over S
 
 <p><code class="language-plaintext highlighter-rouge">amneziageo help</code> lists every command.</p>
 
+<h2 id="update-channel">Update channel</h2>
+
+<p>Use <code class="language-plaintext highlighter-rouge">settings set update-channel stable</code> or <code class="language-plaintext highlighter-rouge">settings set update-channel beta</code> to select a channel. Devices with access to Test also accept <code class="language-plaintext highlighter-rouge">settings set update-channel test</code>. To use another Test feed, pass the HTTPS root without <code class="language-plaintext highlighter-rouge">client/index.json</code> to <code class="language-plaintext highlighter-rouge">settings set test-update-url</code>, for example <code class="language-plaintext highlighter-rouge">settings set test-update-url https://updates.example.org/test/</code>. Use <code class="language-plaintext highlighter-rouge">settings set test-update-url auto</code> to restore the default.</p>
+
 <h2 id="debugging">Debugging</h2>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>amneziageo log say <span class="s2">"run starts"</span>     <span class="c"># mark the agent log from a test script</span>

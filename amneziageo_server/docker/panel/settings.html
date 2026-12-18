@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Settings · Docker · AmneziaGeo Server</title>
-    <meta name="description" content="Server, certificates, subscriptions, users and roles, diagnostics.">
+    <meta name="description" content="Settings by installed component and role, linked servers, certificates and diagnostics.">
     <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/docker/panel/settings.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AmneziaGeo Server">
     <meta property="og:title" content="Settings · Docker · AmneziaGeo Server">
-    <meta property="og:description" content="Server, certificates, subscriptions, users and roles, diagnostics.">
+    <meta property="og:description" content="Settings by installed component and role, linked servers, certificates and diagnostics.">
     <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/docker/panel/settings.html">
     <meta property="og:locale" content="en_US">
     <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo_server/docker/panel/settings.html">
@@ -148,18 +148,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/docker/panel/proxies.html">Proxies</a>
+            <a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.html">Proxy server</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.html" aria-current="page">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.html">Server</a></li>
-              <li><a href="/amneziageo_server/docker/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/docker/panel/linked-servers.html">Linked servers</a></li>
               <li><a href="/amneziageo_server/docker/panel/geo.html">Geo data</a></li>
               <li><a href="/amneziageo_server/docker/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.html">Certificates</a></li>
-              <li><a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a></li>
-              <li><a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a></li>
               <li><a href="/amneziageo_server/docker/panel/users.html">Users and roles</a></li>
               <li><a href="/amneziageo_server/docker/panel/diagnostics.html">Diagnostics</a></li>
             </ul>
@@ -224,24 +228,28 @@
 
         <h1 id="settings">Settings</h1>
 
-<p>Open <strong>Settings</strong> from the sidebar. Available pages depend on your role. Use the breadcrumbs to go up one level.</p>
+<p>Open <strong>Settings</strong> from the sidebar. The catalogue shows the pages your role can open and the settings that apply to this installation. Groups with no available pages are hidden. Use the breadcrumbs to go up one level.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/settings.png" alt="The four groups in panel settings" width="1440" height="900" loading="lazy" /><figcaption>Settings catalogue.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/settings.png" alt="The three Settings groups and full sidebar menu" width="1360" height="610" loading="lazy" /><figcaption>Settings in a full installation, viewed as an administrator.</figcaption></figure>
 
 <ul>
-  <li><strong>Server and services</strong> contains server settings, services, certificates and diagnostics.</li>
-  <li><strong>Panel access</strong> contains users and roles. Use <strong>Change password</strong> in the user’s editor.</li>
-  <li><strong>Data and templates</strong> contains Geo data and the name templates for configurations and proxies.</li>
-  <li><strong>Subscriptions and updates</strong> contains subscriptions, linked-server refresh and application updates.</li>
+  <li><strong>Server and services</strong> includes server settings, <a href="linked-servers.html">linked servers</a>, certificates, <a href="diagnostics.html">diagnostics</a> and information about the panel. Open <strong>Linked servers → This server</strong> to check which components are installed and see their status.</li>
+  <li><strong>Panel access</strong> includes users and roles. Use <strong>Change password</strong> in the user’s editor.</li>
+  <li><strong>Data and templates</strong> includes <strong>Geo data</strong> when AmneziaGeo is installed and <strong>Name templates</strong> when AmneziaGeo or the proxy server is built into the panel.</li>
 </ul>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/settings-proxy-only.png" alt="Settings and sidebar with just the standalone proxy installed" width="1360" height="610" loading="lazy" /><figcaption>A standalone proxy keeps its sidebar item while stopped. Settings show only the applicable groups.</figcaption></figure>
+
+<p>Find <a href="subscriptions.html">Subscriptions</a>, <a href="client-updates.html">Updates</a> and <a href="proxies.html">Proxy server</a> directly in the sidebar when those components are installed.</p>
 
 <ul class="topic-list">
   <li>
     <a href="/amneziageo_server/docker/panel/server.html">Server</a>
-    <span>Address, port, path and language of the panel, configuration name template, pre-releases.</span>
+    <span>Panel address, port, path and language. How to select an update channel and configure the test feed.</span>
   </li>
   <li>
-    <a href="/amneziageo_server/docker/panel/services.html">Services</a>
+    <a href="/amneziageo_server/docker/panel/linked-servers.html">Linked servers</a>
+    <span>Check the status of a paired server, pause exchange or remove the link.</span>
   </li>
   <li>
     <a href="/amneziageo_server/docker/panel/geo.html">Geo data</a>
@@ -255,20 +263,12 @@
     <span>The certificate of the panel: a Let&#39;s Encrypt domain or your own files.</span>
   </li>
   <li>
-    <a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a>
-    <span>Client configurations by link: port, path, certificate, update interval.</span>
-  </li>
-  <li>
-    <a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a>
-    <span>Releases of the client from this server: own or a service apart, channels, upload by files or archive.</span>
-  </li>
-  <li>
     <a href="/amneziageo_server/docker/panel/users.html">Users and roles</a>
     <span>Accounts, roles with permissions and tokens for scripts.</span>
   </li>
   <li>
     <a href="/amneziageo_server/docker/panel/diagnostics.html">Diagnostics</a>
-    <span>Component versions, the event log and the connection log.</span>
+    <span>Service status, the event log and the connection log.</span>
   </li>
 </ul>
 

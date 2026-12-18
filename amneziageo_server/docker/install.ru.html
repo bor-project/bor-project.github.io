@@ -139,18 +139,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/docker/panel/proxies.ru.html">Прокси</a>
+            <a href="/amneziageo_server/docker/panel/client-updates.ru.html">Обновления клиентов</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/subscriptions.ru.html">Подписки</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.ru.html">Сервер прокси</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.ru.html">Настройки</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.ru.html">Сервер</a></li>
-              <li><a href="/amneziageo_server/docker/panel/services.ru.html">Службы</a></li>
+              <li><a href="/amneziageo_server/docker/panel/linked-servers.ru.html">Связанные серверы</a></li>
               <li><a href="/amneziageo_server/docker/panel/geo.ru.html">Геоданные</a></li>
               <li><a href="/amneziageo_server/docker/panel/names.ru.html">Шаблоны имён</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.ru.html">Сертификаты</a></li>
-              <li><a href="/amneziageo_server/docker/panel/subscriptions.ru.html">Подписки</a></li>
-              <li><a href="/amneziageo_server/docker/panel/client-updates.ru.html">Обновления клиентов</a></li>
               <li><a href="/amneziageo_server/docker/panel/users.ru.html">Пользователи и роли</a></li>
               <li><a href="/amneziageo_server/docker/panel/diagnostics.ru.html">Диагностика</a></li>
             </ul>
@@ -214,11 +218,10 @@
 
         <h1 id="установка">Установка</h1>
 
-<p>Контейнер приносит только панель, утилиту, WebSocket-прокси и меню. Хост даёт ему остальное:</p>
+<p>Docker, плагин Compose и работающая служба Docker нужны для всех контейнерных установок. Если выбран AmneziaGeo (VPN и его веб-панель), хост также должен выполнять следующие требования для VPN:</p>
 
 <ul>
   <li>модуль <code class="language-plaintext highlighter-rouge">amneziawg</code> в ядре: <code class="language-plaintext highlighter-rouge">modprobe amneziawg</code>, строка <code class="language-plaintext highlighter-rouge">amneziawg</code> в <code class="language-plaintext highlighter-rouge">/etc/modules-load.d/</code>, чтобы он поднимался с хостом;</li>
-  <li>Docker с плагином compose и работающей службой;</li>
   <li>
     <p>пересылку пакетов в обоих семействах: контейнер не пишет в <code class="language-plaintext highlighter-rouge">/proc/sys</code> хоста, поэтому без неё ни один интерфейс не поднимется, и применение интерфейса ответит <code class="language-plaintext highlighter-rouge">forwarding is off in /proc/sys/...</code>:</p>
 
@@ -233,6 +236,8 @@ sysctl --system
 
 <p>Что из этого хосту не хватает, контейнер называет в своём журнале при старте. Нужны Debian 12 и новее или Ubuntu на amd64 или arm64, права root, публичный адрес и около 2 ГБ свободного места на диске.</p>
 
+<p>Панель использует glibc и <code class="language-plaintext highlighter-rouge">nft</code> из образа. Ограничение пакета по версии glibc на хост Docker не распространяется. Модуль AmneziaWG устанавливается на хосте. Перед перезагрузкой <a href="#kernel-update">проверьте ядро хоста</a>.</p>
+
 <h2 id="одной-командой">Одной командой</h2>
 
 <p>Каждый релиз несёт скрипт <code class="language-plaintext highlighter-rouge">amneziageo-server</code> - <a href="/amneziageo_server/docker/menu.ru.html">консольное меню</a>, которое ставит панель на чистый хост и дальше обслуживает её. От root:</p>
@@ -243,7 +248,66 @@ chmod 755 /usr/local/bin/amneziageo-server
 amneziageo-server install
 </code></pre></div></div>
 
-<p>Скрипт спрашивает, что ставить, осматривает хост, задаёт все вопросы сразу, печатает план и после согласия делает всё по списку. На вопрос <code class="language-plaintext highlighter-rouge">What to install</code> ответьте <code class="language-plaintext highlighter-rouge">1</code> (панель; <code class="language-plaintext highlighter-rouge">2</code> ставит один сервер обновлений клиента, см. <a href="/amneziageo_server/docker/recipes/updates-service.ru.html">Отдельный сервер обновлений</a>), на <code class="language-plaintext highlighter-rouge">Install as</code> - <code class="language-plaintext highlighter-rouge">2</code> (Docker). Если на хосте нет Docker, его плагина compose или служба Docker не отвечает, скрипт печатает команды, которые ставят недостающее из репозитория Docker, и выходит, ничего не меняя; после их установки та же команда идёт дальше. Вопросы, ключи файла ответов для <code class="language-plaintext highlighter-rouge">install --answers &lt;файл&gt;</code> и шаги общие со службой, см. <a href="/amneziageo_server/service/install.ru.html#вопросы">Установка службы</a>; для Docker к ним добавляются два:</p>
+<h3 id="выбор-компонентов">Выбор компонентов</h3>
+
+<p>На вопрос <code class="language-plaintext highlighter-rouge">What to install</code> ответьте <code class="language-plaintext highlighter-rouge">3. Full installation</code>, чтобы установить все четыре компонента, или <code class="language-plaintext highlighter-rouge">4. Selected components</code>, чтобы выбрать один или несколько. На вопрос <code class="language-plaintext highlighter-rouge">Components</code> введите идентификаторы через запятую без пробелов.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Идентификатор</th>
+      <th>Назначение</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">amnezia</code></td>
+      <td>VPN, веб-панель, интерфейсы, клиенты, создание конфигураций и маршрутизация</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">updates</code></td>
+      <td>Раздача выпусков приложения AmneziaGeo</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">subscriptions</code></td>
+      <td>Ссылки подписок и обновление установленных VPN-конфигураций</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">proxy</code></td>
+      <td>Подключения к VPN через WebSocket, HTTP и QUIC</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Если нужны только VPN и его панель, выберите <code class="language-plaintext highlighter-rouge">4</code> и введите <code class="language-plaintext highlighter-rouge">amnezia</code>. Пункт <code class="language-plaintext highlighter-rouge">2. Client updates server</code> сразу выбирает отдельный сервер обновлений. Компоненты <code class="language-plaintext highlighter-rouge">updates</code>, <code class="language-plaintext highlighter-rouge">subscriptions</code> и <code class="language-plaintext highlighter-rouge">proxy</code> могут работать без VPN и панели. Если на чистом хосте выбран AmneziaGeo, остальные выбранные компоненты будут встроены в панель.</p>
+
+<p>Для отдельных компонентов укажите тип установки на вопрос <code class="language-plaintext highlighter-rouge">Install as (package or docker)</code>. Введите <code class="language-plaintext highlighter-rouge">docker</code> для контейнеров.</p>
+
+<figure class="shot shot-terminal"><img src="/amneziageo_server/assets/img/ru/install-components-docker.png" alt="Меню установщика и выбор сервера подписок и прокси без AmneziaGeo" width="920" height="440" loading="lazy" /><figcaption>Пример выбора сервера подписок и прокси. Установщик показывает план перед выполнением.</figcaption></figure>
+
+<p>Для установки из файла ответов сохраните этот пример в <code class="language-plaintext highlighter-rouge">components.txt</code> и выполните от root <code class="language-plaintext highlighter-rouge">amneziageo-server install --answers components.txt</code>. Пример устанавливает только подписки и прокси.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>role=components
+components=subscriptions,proxy
+kind=docker
+channel=stable
+license=yes
+go=yes
+</code></pre></div></div>
+
+<p>Для полной установки укажите <code class="language-plaintext highlighter-rouge">role=full</code>. Если выбран <code class="language-plaintext highlighter-rouge">amnezia</code>, установщик также читает ответы для панели. В старых выпусках меню может содержать только установку панели и отдельного сервера обновлений.</p>
+
+<h3 id="проверка-установки">Проверка установки</h3>
+
+<p>Выполните на хосте <code class="language-plaintext highlighter-rouge">amneziageo-server components status --json</code>. Остановленная служба остаётся установленной. Для отдельного сервера подписок используйте <code class="language-plaintext highlighter-rouge">amneziageo-server components start subscriptions</code> и <code class="language-plaintext highlighter-rouge">amneziageo-server components stop subscriptions</code>. Эти команды также принимают <code class="language-plaintext highlighter-rouge">updates</code> и <code class="language-plaintext highlighter-rouge">proxy</code>. Встроенные компоненты видны в «Настройки → Связанные серверы». Действия с ними доступны на страницах соответствующих компонентов.</p>
+
+<p>Новые отдельные серверы подписок и обновлений запускаются вручную, автозапуск у них выключен. В новой панели раздача обновлений клиентам выключена даже при полной установке. Чтобы включить её, откройте «Сервер обновлений», включите «Раздавать обновления клиентам» и сохраните. При обновлении панели сохраняются состав компонентов и настройки раздачи.</p>
+
+<h3 id="настройка-панели-в-docker">Настройка панели в Docker</h3>
+
+<p>Если выбран AmneziaGeo, на вопрос <code class="language-plaintext highlighter-rouge">Install as</code> ответьте <code class="language-plaintext highlighter-rouge">2. Docker</code>. При установке только отдельных компонентов введите <code class="language-plaintext highlighter-rouge">docker</code> на вопрос <code class="language-plaintext highlighter-rouge">Install as (package or docker)</code>.</p>
+
+<p>Общие для systemd и Docker параметры перечислены в <a href="/amneziageo_server/service/install.ru.html#вопросы">вопросах установки панели</a>. Для панели в Docker установщик дополнительно спрашивает:</p>
 
 <table>
   <thead>
@@ -282,6 +346,65 @@ amneziageo-server install
 <h3 id="перенос-с-другого-сервера">Перенос с другого сервера</h3>
 
 <p><code class="language-plaintext highlighter-rouge">amneziageo-server install --restore &lt;файл&gt;</code> ставит контейнер и, пока он остановлен, кладёт копию базы, скачанную с другой панели, на место базы; <code class="language-plaintext highlighter-rouge">amneziageo-server restore &lt;файл&gt;</code> делает то же на работающей панели. Подробнее - <a href="/amneziageo_server/service/install.ru.html#перенос-с-другого-сервера">Установка службы</a> и <a href="/amneziageo_server/docker/panel/overview.ru.html#резервная-копия">Резервная копия</a>.</p>
+
+<p><a id="kernel-update"></a></p>
+
+<h2 id="перед-перезагрузкой-после-обновления-ядра">Перед перезагрузкой после обновления ядра</h2>
+
+<p>Контейнер использует ядро хоста. Выполните команды на самом хосте. Если при установке выбрали <code class="language-plaintext highlighter-rouge">host_menu=no</code>, скачайте скрипт <code class="language-plaintext highlighter-rouge">amneziageo-server</code> из соответствующего выпуска и запустите его на хосте с аргументом <code class="language-plaintext highlighter-rouge">boot-check</code>.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>amneziageo-server boot-check
+</code></pre></div></div>
+
+<p>Проверка ничего не меняет. При первой установке проверка перед перезагрузкой может пройти ещё до установки модуля AmneziaWG. В выводе JSON сравните работающее ядро (<code class="language-plaintext highlighter-rouge">current</code>), ядро следующей загрузки (<code class="language-plaintext highlighter-rouge">next</code>) и цель восстановления (<code class="language-plaintext highlighter-rouge">target</code>). При резервной загрузке <code class="language-plaintext highlighter-rouge">next</code> может указывать на работающее ядро. Тогда <code class="language-plaintext highlighter-rouge">target</code> указывает на новое. Результат проверки приведён в поле <code class="language-plaintext highlighter-rouge">state</code>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Результат</th>
+      <th>Что делать</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ready</code></td>
+      <td>Проверьте, что GRUB выбрал ожидаемое ядро. Сохраните предыдущее ядро до успешной загрузки нового.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">updating</code></td>
+      <td>Дождитесь окончания работы APT и повторите проверку.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">bootRisk</code></td>
+      <td>Отложите перезагрузку. Если для нового ядра нет образа начальной загрузки (<code class="language-plaintext highlighter-rouge">initrd</code>) или драйвера диска, сервер может не загрузиться и вы потеряете доступ по SSH.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">vpnRisk</code></td>
+      <td>Проверьте модуль AmneziaWG для указанного ядра. После перезагрузки VPN может не подключиться.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">unknown</code>, <code class="language-plaintext highlighter-rouge">unavailable</code></td>
+      <td>Результат не подтверждён. Проверьте права, доступ к файлам GRUB и выбранную загрузочную запись в консоли хоста.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Если <code class="language-plaintext highlighter-rouge">canRepair</code> равно <code class="language-plaintext highlighter-rouge">true</code>, выполните <code class="language-plaintext highlighter-rouge">sudo amneziageo-server boot-repair</code>. Сверьте целевое ядро и план до подтверждения. Команда не перезагружает сервер. После восстановления повторите <code class="language-plaintext highlighter-rouge">boot-check</code>. При ошибке DKMS проверьте заголовки целевого ядра и журнал <code class="language-plaintext highlighter-rouge">/var/lib/dkms/amneziawg/*/build/make.log</code>.</p>
+
+<p>Если сервер уже не загружается, откройте консоль провайдера и в дополнительных параметрах GRUB выберите предыдущее рабочее ядро.</p>
+
+<h3 id="источник-модуля-и-защита-загрузки">Источник модуля и защита загрузки</h3>
+
+<p>На Ubuntu установщик выбирает подписанный репозиторий Amnezia по кодовому имени выпуска (<code class="language-plaintext highlighter-rouge">jammy</code> для 22.04, <code class="language-plaintext highlighter-rouge">noble</code> для 24.04, <code class="language-plaintext highlighter-rouge">resolute</code> для 26.04). На Debian 12 и 13 он проверяет пакет <code class="language-plaintext highlighter-rouge">amneziawg-dkms</code> из <code class="language-plaintext highlighter-rouge">noble</code>. После смены выпуска ОС выполните <code class="language-plaintext highlighter-rouge">sudo amneziageo-server module-updates source</code>. Команда проверит подпись и наличие пакета, затем обновит записи, созданные установщиком. Если ваши источники APT конфликтуют, устраните конфликт вручную.</p>
+
+<p>При установленном на хосте меню можно включить две независимые функции. По умолчанию обе выключены.</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">sudo amneziageo-server module-updates enable</code> включает поиск и установку обновлений <code class="language-plaintext highlighter-rouge">amneziawg-dkms</code> перед плановым обновлением системы. Если репозиторий недоступен, штатные обновления безопасности продолжаются. Перед ручным обновлением ОС выполните <code class="language-plaintext highlighter-rouge">sudo amneziageo-server module-updates run</code>.</li>
+  <li><code class="language-plaintext highlighter-rouge">sudo amneziageo-server boot-guard enable</code> добавляет защиту при создании меню GRUB. Если первая запись не прошла проверку, GRUB может выбрать работающее ядро с исправным <code class="language-plaintext highlighter-rouge">initrd</code>. Явный выбор другого ядра сохраняется.</li>
+</ul>
+
+<p>Для отключения нужной функции замените <code class="language-plaintext highlighter-rouge">enable</code> на <code class="language-plaintext highlighter-rouge">disable</code>. Перед отключением защиты GRUB убедитесь, что первая запись пригодна для загрузки.</p>
 
 <h2 id="вручную">Вручную</h2>
 
@@ -333,7 +456,9 @@ docker compose exec panel amneziageo-server init --user admin
 
 <h2 id="обновление">Обновление</h2>
 
-<p>Панель ставит новый релиз сама, когда <code class="language-plaintext highlighter-rouge">compose.yaml</code> даёт ей сокет демона. Раз в 12 часов она спрашивает GitHub о релизах, проверяет подпись манифеста <code class="language-plaintext highlighter-rouge">update.json</code> и показывает новый релиз в шапке «Обзора» рядом со своей версией. Кнопка «Обновить» тянет образ релиза по дайджесту, копирует базу в <code class="language-plaintext highlighter-rouge">/var/lib/amneziageo-server/backup</code>, пишет <code class="language-plaintext highlighter-rouge">AMNEZIAGEO_TAG=&lt;версия&gt;</code> в <code class="language-plaintext highlighter-rouge">.env</code> проекта, останавливает панель и пересоздаёт свой контейнер на новом образе с теми же настройками: меняется только образ. Прежний контейнер ждёт под своим именем: если новый не станет здоровым за три минуты, база и <code class="language-plaintext highlighter-rouge">.env</code> возвращаются, и снова работает он. Файлы compose при этом не читаются, поэтому обновление проходит, где бы они ни лежали; <code class="language-plaintext highlighter-rouge">.env</code> берёт тег, чтобы <code class="language-plaintext highlighter-rouge">docker compose up -d</code> руками потом поднял тот же образ. Подробнее - <a href="/amneziageo_server/docker/panel/overview.ru.html#обновление">Обновление</a>.</p>
+<p>Раз в 12 часов панель проверяет <a href="/amneziageo_server/docker/panel/server.ru.html#канал-обновлений">выбранный канал</a>. Для стабильных и бета-версий она по умолчанию обращается к GitHub, для тестовых сборок использует отдельный каталог. Панель проверяет подпись <code class="language-plaintext highlighter-rouge">update.json</code> и показывает доступное обновление на странице «Обзор».</p>
+
+<p>Для обновления в <code class="language-plaintext highlighter-rouge">compose.yaml</code> нужен доступ к сокету Docker. Нажмите <strong>Обновить</strong>. Для тестовой сборки панель скачает архив образа из каталога, для остальных загрузит образ по дайджесту из реестра. Затем панель копирует базу в <code class="language-plaintext highlighter-rouge">/var/lib/amneziageo-server/backup</code>, пишет <code class="language-plaintext highlighter-rouge">AMNEZIAGEO_TAG=&lt;версия&gt;</code> в <code class="language-plaintext highlighter-rouge">.env</code> проекта, останавливает панель и пересоздаёт свой контейнер на новом образе с теми же настройками: меняется только образ. Прежний контейнер ждёт под своим именем: если новый не станет здоровым за три минуты, база и <code class="language-plaintext highlighter-rouge">.env</code> возвращаются, и снова работает он. Файлы compose при этом не читаются, поэтому обновление проходит, где бы они ни лежали; <code class="language-plaintext highlighter-rouge">.env</code> берёт тег, чтобы <code class="language-plaintext highlighter-rouge">docker compose up -d</code> руками потом поднял тот же образ. Подробнее - <a href="/amneziageo_server/docker/panel/overview.ru.html#обновление">Обновление</a>.</p>
 
 <p>Слои образа идут от тех, что меняются реже, к тем, что меняет каждый релиз, поэтому демон тянет мегабайт-другой. Интерфейсы и клиенты живут в ядре и через обновление не рвутся; прокси, DNS-сервер, панель и подписки отсутствуют те секунды, пока контейнер стартует.</p>
 
@@ -347,6 +472,24 @@ docker compose up -d
 </code></pre></div></div>
 
 <p>Ручное обновление базу в сторону не копирует, поэтому копия берётся руками.</p>
+
+<h3 id="миграция-при-обновлении">Миграция при обновлении</h3>
+
+<p>При первом запуске после обновления панель регистрирует встроенные компоненты по существующей базе и настройкам. Если панель была остановлена до обновления, проверьте компоненты после её запуска. Установленные отдельно компоненты сохраняют свои службы, данные и адреса. Для такой роли панель показывает отдельную установку.</p>
+
+<p>Откройте «Настройки → Связанные серверы → Этот сервер» и проверьте тип установки и статус каждого компонента. На хосте выполните <code class="language-plaintext highlighter-rouge">amneziageo-server components status --json</code>. По прежним клиентским ссылкам проверьте, что открываются подписки, отдельные профили и обновления приложений. Сверьте состав и порядок профилей в используемых подписках.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/migrated-components.png" alt="Установленные компоненты и их состояние в разделе «Этот сервер»" width="1360" height="610" loading="lazy" /><figcaption>Пример панели с четырьмя встроенными компонентами после обновления.</figcaption></figure>
+
+<h4 id="отдельный-сервер-конфигураций">Отдельный сервер конфигураций</h4>
+
+<p>Если на хосте уже работает <code class="language-plaintext highlighter-rouge">amneziageo-configs</code>, обновите его с ответами установщика <code class="language-plaintext highlighter-rouge">role=components</code>, <code class="language-plaintext highlighter-rouge">components=configs</code> и прежним типом установки. Для Docker укажите <code class="language-plaintext highlighter-rouge">kind=docker</code>. Служба сохраняет базу, адрес HTTPS, настройки сертификата и опубликованные ссылки в пределах действующих прав. VPN для неё не нужен. Для новых связей используйте роль сервера подписок. Если обе службы уже установлены, обновляйте прежнюю службу отдельно и сохраняйте отдельные каталоги данных.</p>
+
+<h4 id="доступ-к-приватным-копиям">Доступ к приватным копиям</h4>
+
+<p>Прежнего разрешения на доверенную копию недостаточно для режима «Полный». Обновление отзывает прежний доступ к приватным репликам и ссылкам восстановления. Для передачи новой приватной копии на обоих серверах требуется режим «Полный». Владелец отдельно разрешает доступ к профилю или подписке.</p>
+
+<p>Если служба при запуске не может отличить публикации владельца от реплик, выдача из этого хранилища останавливается. Найдите затронутое хранилище в журнале службы. Сохраните файлы базы и перед повторным запуском отделите подтверждённые оригиналы от реплик. Если принадлежность данных неясна, обратитесь к администратору исходного сервера.</p>
 
 <h2 id="откат">Откат</h2>
 

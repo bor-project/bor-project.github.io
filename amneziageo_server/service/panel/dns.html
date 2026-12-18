@@ -148,18 +148,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/service/panel/proxies.html">Proxies</a>
+            <a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.html">Proxy server</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.html">Server</a></li>
-              <li><a href="/amneziageo_server/service/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/service/panel/linked-servers.html">Linked servers</a></li>
               <li><a href="/amneziageo_server/service/panel/geo.html">Geo data</a></li>
               <li><a href="/amneziageo_server/service/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.html">Certificates</a></li>
-              <li><a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a></li>
-              <li><a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a></li>
               <li><a href="/amneziageo_server/service/panel/users.html">Users and roles</a></li>
               <li><a href="/amneziageo_server/service/panel/diagnostics.html">Diagnostics</a></li>
             </ul>
@@ -227,13 +231,24 @@
 
 <p><strong>Routing → DNS service</strong> shows resolver health and manages query listeners, cache and DNS delivered to clients. The resolver adds learned IPv4 and IPv6 addresses to the sets for matching domain rules.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/dns.png" alt="DNS page: state, listen addresses, questions, cache, unanswered, the settings of the DNS server" width="1440" height="900" loading="lazy" /><figcaption>The DNS service settings.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/dns.png" alt="Local DNS is running but DNS queries for the video rule via relay.example.org fail" width="1440" height="834" loading="lazy" /><figcaption>In this example, the video rule uses Route DNS. Local DNS is running, but the query through relay.example.org timed out.</figcaption></figure>
 
 <p>The DNS server runs by itself while routing needs it: a rule matches domain names, or a template has <a href="templates.html#route-by-name">Route by name</a>. It also runs while clients need it: a client is given the DNS server of the panel (<a href="#name-servers-in-the-file">Name servers in the file</a>) or holds a file handed out with its address (<a href="#files-handed-out">Files handed out</a>). While nobody needs it, it does not run, and the clients get the name servers picked on this page, for the template or for the client in their configuration. This is the “Automatic” mode, which a fresh panel starts with; an update moves to it the panels whose DNS server was off too. The “Off” mode keeps the DNS server off whatever the rules, for example while the host runs a name server of its own: the “Mode” field here, item 29 of the console menu <code class="language-plaintext highlighter-rouge">DNS for Clients</code> or the command <code class="language-plaintext highlighter-rouge">amneziageo-server dns off</code>. A DNS server that is off holds no port and keeps no connections to upstream servers.</p>
 
 <h2 id="state">State</h2>
 
-<p>Above the settings the page shows what the DNS server does: “Running” or “Stopped”, “Listening on” with the addresses it took, “Questions”, “From cache”, “Unanswered”, “Addresses in the sets”, “Waiting” and “Rules by name”. A failure stands in the same line: no upstream server answers (<code class="language-plaintext highlighter-rouge">no name server answers: ...</code>), the channel is off, there is no address to answer on (<code class="language-plaintext highlighter-rouge">the resolver does not run yet: there is no address to answer the clients on</code>, while there is no interface at all).</p>
+<p><strong>Local DNS</strong> shows whether the service is running. The next card lists the addresses where it accepts queries. The other cards count queries, cached answers, unanswered queries, addresses in sets, queued work and rules that match names.</p>
+
+<p>If the service is running but some sites fail to open, check <strong>Routing DNS</strong>. The path appears under the rule name. An isolated failure raises a warning. Repeated failures or a known problem with the route raise an error. The header counts DNS errors separately from stopped services.</p>
+
+<p>Select <strong>Open settings</strong> next to the error. In this example, the <a href="rules.html#dns">video rule</a> opens. Check the selection under <strong>DNS for domains</strong>.</p>
+
+<ul>
+  <li><strong>Route DNS</strong>. Check the connection and DNS address in the settings for the <a href="channels.html">linked server</a> <code class="language-plaintext highlighter-rouge">relay.example.org</code>.</li>
+  <li><strong>System DNS of this server</strong>. Check the DNS settings on the host running the panel. Website traffic still goes through <code class="language-plaintext highlighter-rouge">relay.example.org</code>.</li>
+</ul>
+
+<p>Save any changes and wait for the <a href="diagnostics.html#services">next check</a>. If the problem persists, select <strong>Open log</strong> for the relevant event or send the details to your administrator. Access to settings and events depends on your role.</p>
 
 <h2 id="dns-server-for-clients">DNS server for clients <span class="ag-mark"><button class="ag-mark-sign" type="button" aria-label="Only in the AmneziaGeo app" aria-expanded="false"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB"></circle><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"></path></svg></button><span class="ag-mark-card" role="dialog" aria-label="Only in the AmneziaGeo app" hidden=""><span class="ag-mark-title"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB"></circle><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"></path></svg>Only in the AmneziaGeo app</span><span>The AmneziaGeo app learns the addresses of the DNS server and lets the user pick it for a configuration as the Server item, even where the DNS line of the file names another one.</span><span class="ag-mark-others">Other AmneziaWG clients reach it only when the DNS line of the file names it.</span><a href="/amneziageo_server/service/panel/#amneziageo-mark">Learn more</a></span></span></h2>
 
@@ -254,6 +269,10 @@
       <td>the port of the questions, 53 by default; a port below 1024 needs <code class="language-plaintext highlighter-rouge">CAP_NET_BIND_SERVICE</code></td>
     </tr>
     <tr>
+      <td>Maximum IP lifetime in rule, min</td>
+      <td>How long an IP can stay in a rule. This also caps DNS answers that would otherwise last longer.</td>
+    </tr>
+    <tr>
       <td>Listen addresses</td>
       <td>the addresses on which questions are taken; empty means the addresses of the interfaces of the panel. An address the host does not have is skipped</td>
     </tr>
@@ -262,15 +281,19 @@
 
 <h2 id="dns-in-routing-rules">DNS in routing rules</h2>
 
-<p>Select the resolver in the <a href="rules.html#dns">routing row</a>. <strong>Default</strong> uses DNS from its route. Custom addresses accept plain DNS (for example, <code class="language-plaintext highlighter-rouge">1.1.1.1</code>), DNS over TLS (<code class="language-plaintext highlighter-rouge">tls://1.1.1.1</code>) or DNS over HTTPS (<code class="language-plaintext highlighter-rouge">https://1.1.1.1/dns-query</code>). If the selected route is unavailable, the query does not fall back to the host’s direct route.</p>
+<p>In the <a href="rules.html#dns">routing rule</a>, select <strong>Route DNS</strong> to use the chosen route’s settings. Select <strong>System DNS of this server</strong> to resolve names on the host running the panel. Application traffic still follows the chosen route.</p>
+
+<p>With <strong>Custom DNS</strong>, enter a plain DNS server (<code class="language-plaintext highlighter-rouge">1.1.1.1</code>), DNS over TLS (<code class="language-plaintext highlighter-rouge">tls://1.1.1.1</code>) or DNS over HTTPS (<code class="language-plaintext highlighter-rouge">https://1.1.1.1/dns-query</code>). Queries to these servers follow the selected route. If that path is unavailable, the panel does not send them directly.</p>
 
 <h2 id="dns-in-client-configurations">DNS in client configurations</h2>
 
 <p>The “Preferred DNS” field picks the name servers of the <code class="language-plaintext highlighter-rouge">DNS</code> line of the files of the whole server: “Automatic”, “Panel DNS server”, “Network DNS”, “Own servers” or “Interface DNS”; what each means, see <a href="#name-servers-in-the-file">Name servers in the file</a>. The question mark beside opens what clients of other makes do with the choice. “Own servers” has the “Servers” field beside, and saving waits while it is empty; “Interface DNS” shows the name servers of the interfaces beside. Below, the page says for each interface what the configurations of its clients name now (“Now in the configurations of the clients: DNS = 10.0.0.1” or that they name no DNS), and warns where the choice sends the questions past the tunnel, see <a href="#contradictions">Contradictions</a>. A template or a client with a choice of its own does not take this one.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/dns-files.png" alt="DNS selection for client configurations" width="1440" height="900" loading="lazy" /></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/dns-files.png" alt="DNS selection for client configurations" width="1176" height="132" loading="lazy" /></figure>
 
 <h2 id="cache">Cache</h2>
+
+<p>The DNS time to live (TTL) tells the panel how long it can reuse an answer. The panel takes the shortest TTL in the chain, including aliases, and applies both upper limits in the settings. A client that gets a cached answer sees only the remaining time.</p>
 
 <table>
   <thead>
@@ -281,19 +304,27 @@
   </thead>
   <tbody>
     <tr>
-      <td>Record TTL, min</td>
-      <td>for how many minutes an answered address stands in the set of a rule</td>
-    </tr>
-    <tr>
       <td>Cache size, entries</td>
-      <td>how many answers are kept in memory, 0 means none</td>
+      <td>Number of answers to keep in memory. Set to 0 to disable the cache.</td>
     </tr>
     <tr>
-      <td>Answer TTL: min, s and max, s</td>
-      <td>the bounds the lifetime of an answer from the cache is clamped to</td>
+      <td>Minimum TTL for caching, s</td>
+      <td>The panel skips caching answers with a shorter lifetime. New installations use 0. Upgrades keep your previous setting.</td>
+    </tr>
+    <tr>
+      <td>Answer TTL: max, s</td>
+      <td>Upper limit on the lifetime of the answer and the IP address it adds to the rule.</td>
     </tr>
   </tbody>
 </table>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/dns-cache.png" alt="A cache of 4096 entries with a 60-second minimum TTL for caching and a maximum answer TTL of 3600 seconds." width="1048" height="218" loading="lazy" /><figcaption>With this 60-second threshold, the panel passes shorter-lived answers to the client without caching them.</figcaption></figure>
+
+<p>For example, with a threshold of 60 seconds, an answer with a 20-second TTL goes straight to the client. The next request triggers another lookup. The panel never caches an answer with a TTL of 0. It adds the IP to the rule for one second so the client can connect.</p>
+
+<p>If DNS times out or returns <code class="language-plaintext highlighter-rouge">SERVFAIL</code>, the panel can reuse the last cached address for the same name, record type (<code class="language-plaintext highlighter-rouge">A</code> or <code class="language-plaintext highlighter-rouge">AAAA</code>) and DNS route for up to 60 seconds after expiry. This answer has a TTL of 0. Each new request retries the lookup. A negative answer clears the fallback.</p>
+
+<p>Restarting the panel does not reset the lifetime of an IP in a rule. If several names share an IP, the rule keeps it until the last confirmed lifetime expires.</p>
 
 <h2 id="name-servers-in-the-file">Name servers in the file</h2>
 
@@ -447,7 +478,7 @@
 
 <p>An interface whose ports the panel does not hold is left to the host, and the firewall of the host may keep its clients from the port of the DNS server. A rule for the interface from the whole subnet of its clients, such as <code class="language-plaintext highlighter-rouge">ufw allow in on awg0 from 10.8.0.0/24 to any port 53</code>, lets them in; a rule from a part of the subnet does not. The panel then hands those clients no name server of its own and does not turn their questions to itself: the sites open for them through their own name servers, but routing by sites misses them. The panel reads ufw once a minute and names such interfaces: the DNS page writes this under the “Mode” field (“Routing does not work for the clients of &lt;interfaces&gt;: the server firewall keeps them from the DNS server of the panel”), and so does the form of a template with <a href="templates.html#route-by-name">Route by name</a>, with the commands that let them in. On the host, sub-item 13 of menu item 23 <code class="language-plaintext highlighter-rouge">Let the clients reach the resolver</code> and the command <code class="language-plaintext highlighter-rouge">amneziageo-server dns open</code> give ufw <code class="language-plaintext highlighter-rouge">allow in on &lt;interface&gt; to any port 53</code> for each such interface, with the comment <code class="language-plaintext highlighter-rouge">amneziageo resolver &lt;interface&gt;</code>; item 29 and the installation offer this themselves once the DNS server answers. A host without ufw keeps nobody out.</p>
 
-<p>The DNS server also asks the names of the rules itself, without waiting for a client: every name a rule compares by, the names of a <code class="language-plaintext highlighter-rouge">geosite:</code> category included, is asked, and the answers go into the set of the rule, so the rule works from the moment it is saved, even for a service whose address the client already holds in its cache. The names are asked in batches of sixteen, no more often than twice a second and no more than 256 per rule, and are asked again when half of the “Record TTL” has passed; a name without an answer is repeated after two seconds, and the wait doubles up to a minute. Keywords and expressions of categories are not asked: they have no name.</p>
+<p>For each rule, the panel runs DNS lookups in advance for up to 256 names, including names from <code class="language-plaintext highlighter-rouge">geosite:</code> categories. It queries them in batches of up to 16. This lets a rule apply even when the client already has the address in its own cache. The panel checks again halfway through the remaining lifetime of the answer, allowing at least two seconds between checks. If DNS does not respond, the panel retries at increasing intervals of up to one minute without extending the old address’s lifetime. It skips keywords and regular expressions.</p>
 
 <p>An answer that brought an address not yet in the sets goes to the client once the address is in the set, at most half a second later, so the first connection to it already follows the rule. A rule keeps its 128 newest addresses standing: once a minute they are written to the database and after a restart come back into the set before the first question, so a rebooted machine does not leave the rule empty.</p>
 
@@ -461,35 +492,39 @@
 
 <h2 id="names-from-connections">Names from connections</h2>
 
-<p>A client that asks its own name server, or any client with the DNS server off, goes to an address no answer of the panel carried. So the panel can read the name from the connection itself while at least one rule compares by name: the server name from the first TLS message on TCP 443, the <code class="language-plaintext highlighter-rouge">Host</code> header on TCP 80 and the server name from the first QUIC packets on UDP 443. The address goes into the sets of the rules the name fell under, for the “Record TTL”.</p>
+<p>A client that asks its own name server, or any client with the DNS server off, goes to an address no answer of the panel carried. So the panel can read the name from the connection itself while at least one rule compares by name: the server name from the first TLS message on TCP 443, the <code class="language-plaintext highlighter-rouge">Host</code> header on TCP 80 and the server name from the first QUIC packets on UDP 443. The address goes into the sets of the rules the name fell under, for the duration set in “Maximum IP lifetime in rule, min”.</p>
 
 <p>The reading is off until the environment of the panel carries <code class="language-plaintext highlighter-rouge">Names__IsEnabled=true</code>; with it the panel takes the first connection to an address to itself (TPROXY to port 7319), reads the name, decides by the rules like the route test, puts the address into the sets and leads the connection itself through the channel of the rule, through the host, or nowhere for a blocking rule; the next connections to the address are decided by the kernel. Only connections to ports 80 and 443 of public addresses are taken, no more than 300 a second and 4096 at once. The state of the DNS server shows what of this works, and the connections the panel led itself go into the <a href="diagnostics.html#connection-log">connection log</a>. Details are in the reference of the repository, <a href="https://github.com/bor-project/amneziageo_server/blob/master/docs/dns.md#names-read-out-of-the-connections">dns.md</a>.</p>
 
-<h2 id="refusals">Refusals</h2>
+<h2 id="refusals">Troubleshooting DNS</h2>
 
 <table>
   <thead>
     <tr>
-      <th>Message</th>
-      <th>What stands behind it</th>
+      <th>Problem</th>
+      <th>What to check</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>No upstream name server is named; The address of the upstream server was not read</td>
-      <td>“Upstream servers”</td>
+      <td>No DNS server address is set for the route</td>
+      <td>Open the <a href="rules.html#dns">rule</a> and check <strong>DNS for domains</strong>. For <strong>Custom DNS</strong>, enter an address. For <strong>Route DNS</strong>, check the DNS settings of the <a href="channels.html">linked server</a> or <a href="balancers.html">balancer</a>.</td>
     </tr>
     <tr>
-      <td>The address to listen on was not read; The port is outside 1 to 65535</td>
-      <td>the addresses and the port</td>
+      <td>The server or balancer in the rule was not found</td>
+      <td>Open the rule, choose an available server or balancer and save your changes.</td>
     </tr>
     <tr>
-      <td>The record TTL is outside the range; The cache size is outside the range; The answer TTL is outside the range</td>
-      <td>the cache</td>
+      <td>You cannot save <strong>Own servers</strong></td>
+      <td>Under <strong>DNS in client configurations</strong>, enter at least one IP address in <strong>Servers</strong>. Omit the port and protocol.</td>
     </tr>
     <tr>
-      <td>There is no such channel</td>
-      <td>the “Direction” field</td>
+      <td>Invalid local DNS address or port</td>
+      <td>Enter up to 16 IP addresses in <strong>Listen addresses</strong> or leave the field blank to use the VPN interface addresses. Set <strong>Port</strong> to a number from 1 to 65535.</td>
+    </tr>
+    <tr>
+      <td>IP lifetime, cache size or answer TTL out of range</td>
+      <td>Check the IP lifetime (1 to 1440 minutes), cache size (0 to 100000 entries) and answer TTL (0 to 604800 seconds). The minimum cannot exceed the maximum.</td>
     </tr>
   </tbody>
 </table>

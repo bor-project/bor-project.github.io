@@ -148,18 +148,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/service/panel/proxies.html">Proxies</a>
+            <a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.html">Proxy server</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.html">Server</a></li>
-              <li><a href="/amneziageo_server/service/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/service/panel/linked-servers.html">Linked servers</a></li>
               <li><a href="/amneziageo_server/service/panel/geo.html">Geo data</a></li>
               <li><a href="/amneziageo_server/service/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.html">Certificates</a></li>
-              <li><a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a></li>
-              <li><a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a></li>
               <li><a href="/amneziageo_server/service/panel/users.html">Users and roles</a></li>
               <li><a href="/amneziageo_server/service/panel/diagnostics.html">Diagnostics</a></li>
             </ul>
@@ -233,6 +237,16 @@
 <p>Any WireGuard client works this way: it sends into the tunnel only the addresses from the file. But the addresses of services change, while the file holds the ones of the last pass over the template: the panel computes it again once a day, after the geo databases change and with the “Refresh” button, and the client gets the new file through the subscription. Services behind a CDN with thousands of addresses give a long list: the panel warns about slowing down after 12000 ranges and does not save the template after 16000. More in <a href="../panel/templates.html">Templates</a>.</p>
 
 <p>For such services a template has the “Route by name” switch: the names of the template are not unfolded into addresses, the DNS server of the panel answers the clients about them with stand-in addresses out of <code class="language-plaintext highlighter-rouge">198.19.0.0/16</code>, and the server leads the connections to the real addresses, whichever cache answered. The file carries the DNS server of the panel as its only name server, so this works with any AmneziaWG app; it needs the DNS server of the panel answering on port 53 and the firewall of the server letting the clients reach it, and the form of the template tells by itself what keeps it from working. More in <a href="../panel/templates.html#route-by-name">Route by name</a>.</p>
+
+<p>If DNS lookups fail while the panel refreshes <code class="language-plaintext highlighter-rouge">AllowedIPs</code>, open the <a href="../panel/diagnostics.html#event-log">event log</a> and look for <code class="language-plaintext highlighter-rouge">TemplateRenewer</code> entries.</p>
+
+<ul>
+  <li>If you see <code class="language-plaintext highlighter-rouge">partial refresh</code>, the panel applies successful lookups and keeps the previous addresses for failed queries where available. For example, if the IPv4 address changes and the IPv6 lookup times out, the template gets the new IPv4 address and keeps the previous IPv6 address. Static networks stay in place.</li>
+  <li>If all lookups fail, the list and its last refresh time stay unchanged.</li>
+  <li>An empty answer or <code class="language-plaintext highlighter-rouge">NXDOMAIN</code> confirms that the address is absent. The panel then removes the old address for that query.</li>
+</ul>
+
+<p>After a partial refresh, the panel checks the template again on its next hourly run. Once DNS recovers, you can select <strong>Refresh</strong> in the template and then refresh the subscription on the device.</p>
 
 <h2 id="through-presets-the-amneziageo-app">Through presets: the AmneziaGeo app</h2>
 

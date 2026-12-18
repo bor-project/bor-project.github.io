@@ -148,18 +148,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/service/panel/proxies.html">Proxies</a>
+            <a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.html">Proxy server</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.html">Server</a></li>
-              <li><a href="/amneziageo_server/service/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/service/panel/linked-servers.html">Linked servers</a></li>
               <li><a href="/amneziageo_server/service/panel/geo.html">Geo data</a></li>
               <li><a href="/amneziageo_server/service/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.html">Certificates</a></li>
-              <li><a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a></li>
-              <li><a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a></li>
               <li><a href="/amneziageo_server/service/panel/users.html">Users and roles</a></li>
               <li><a href="/amneziageo_server/service/panel/diagnostics.html">Diagnostics</a></li>
             </ul>
@@ -225,38 +229,93 @@
 
         <h1 id="balancers">Balancers</h1>
 
-<p>Open <strong>Routing → Balancers</strong>, select <strong>Add</strong>, and set a name and strategy. Use <strong>Add linked server</strong> to register members. For each member, choose a connection when the linked server offers multiple methods.</p>
+<p>A balancer picks a route for each new connection. For example, mail and video calls can use <code class="language-plaintext highlighter-rouge">north</code> first and switch to <code class="language-plaintext highlighter-rouge">west</code> through a proxy if <code class="language-plaintext highlighter-rouge">north</code> becomes unavailable. Both <a href="rules.html">rules</a> use the same balancer, <code class="language-plaintext highlighter-rouge">office</code>.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/balancers.png" alt="Balancer list with linked servers, strategy and availability" width="1440" height="900" loading="lazy" /><figcaption>Select the balancer in a routing rule.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/balancers.png" alt="The office balancer lists two available members, north and west" width="1296" height="514" loading="lazy" /><figcaption>Select the balancer name to change the server order or connection method.</figcaption></figure>
+
+<h2 id="set-up-a-primary-route-and-a-fallback">Set up a primary route and a fallback</h2>
+
+<ol>
+  <li>Add your <a href="channels.html">linked servers</a> under <strong>Routing</strong>. Open each server and check its available connections.</li>
+  <li>Go to <strong>Routing → Balancers</strong> and select <strong>Add</strong>. Enter a name and choose <strong>Priority</strong>.</li>
+  <li>In <strong>Add a member</strong>, choose <strong>Primary</strong> under <code class="language-plaintext highlighter-rouge">north</code>. Open the list again and choose <strong>Proxy edge.example.org:443 WebSocket</strong> under <code class="language-plaintext highlighter-rouge">west</code>.</li>
+  <li>Use the arrows to move <code class="language-plaintext highlighter-rouge">north</code> above <code class="language-plaintext highlighter-rouge">west</code>. Select <strong>Save</strong>.</li>
+  <li>Under <strong>Use → Rules</strong>, add the rules and save your changes. You can also open a rule, choose <strong>Through a balancer</strong> and select <code class="language-plaintext highlighter-rouge">office</code>.</li>
+</ol>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/balancer-form.png" alt="North uses the primary connection and west uses a WebSocket proxy. Mail and Video calls use this balancer" width="1296" height="1024" loading="lazy" /><figcaption>To change a connection, open the list in the member’s row. You can keep the server in the group.</figcaption></figure>
+
+<h3 id="choose-a-connection">Choose a connection</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>Where traffic goes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Primary</td>
+      <td>Through the selected VPN server without a proxy</td>
+    </tr>
+    <tr>
+      <td>Proxy</td>
+      <td>To the same VPN server through the selected proxy. The list shows the host, port and protocol. It hides the connection path</td>
+    </tr>
+    <tr>
+      <td>Direct</td>
+      <td>To the internet through the current server, bypassing linked VPN servers</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>If a proxy is missing, open the linked server and select <strong>Check now</strong> under <strong>Connections</strong>. Only compatible options are selectable. If a previously selected proxy becomes unavailable, check its access settings or choose another connection.</p>
+
+<p>A single VPN connection can use only one path at a time. If the panel reports a conflict, compare the choices in enabled rules and balancers. Choose the same path throughout or select <strong>Follow shared path</strong> in a rule that uses the linked server directly. Use separate client configurations for two independent paths.</p>
+
+<h2 id="strategy-and-dns">Strategy and DNS</h2>
 
 <table>
   <thead>
     <tr>
       <th>Strategy</th>
-      <th>How it picks a path</th>
+      <th>How the balancer chooses a member</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>Priority</td>
-      <td>First available member in order</td>
+      <td>The first available member, starting at the top</td>
     </tr>
     <tr>
       <td>Random</td>
-      <td>Random available member for a new connection</td>
+      <td>A random available member for each new connection</td>
     </tr>
     <tr>
       <td>Best</td>
-      <td>Lowest latency when DNS probes are comparable. Uses priority order when comparable results are unavailable</td>
+      <td>The member with the lowest latency when all available members have measurements for the same DNS server. Otherwise, priority order applies</td>
     </tr>
   </tbody>
 </table>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/balancer-form.png" alt="Balancer editor for strategy, members, paths and DNS" width="1440" height="900" loading="lazy" /><figcaption>Choose the path for each member.</figcaption></figure>
+<p>If all members are unavailable, the balancer blocks matching traffic until a member recovers. It can use a direct route only if you include one in the list.</p>
 
-<p>The editor can register multiple connection options for one server. A VPN peer can use one path at a time. Use separate client configurations for independent concurrent connections.</p>
+<p>For rules that use <strong>Route DNS</strong>, enter shared resolvers in <strong>Balancer DNS</strong> or leave the field blank to use the selected member’s DNS. In this example, <code class="language-plaintext highlighter-rouge">north</code> is the first available member, so its DNS address, <code class="language-plaintext highlighter-rouge">10.11.0.1</code>, appears below the field.</p>
 
-<p>Enter balancer DNS addresses to use them in rules with <strong>Default</strong> DNS. Leave the field empty to inherit DNS from the selected server. The <strong>Usage</strong> section lists rules and lets you link one. If every member is unavailable, the rule holds matching traffic until a member becomes available. A new connection uses the current selection.</p>
+<h2 id="move-a-single-rule">Move a single rule</h2>
+
+<p>Under <strong>Use → Rules</strong>, select <strong>×</strong> next to the rule name. Under <strong>New route</strong>, choose another balancer, a linked server, <strong>Direct</strong> or <strong>Block</strong>. Once every rule you removed has a new route, select <strong>Save</strong>.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/balancer-rule.png" alt="Mail has a new route through south. The Video calls rule remains in the list" width="1044" height="220" loading="lazy" /><figcaption>After you save, Mail uses south and the Video calls rule stays on office.</figcaption></figure>
+
+<p>The rule keeps its addresses, filters, order and DNS mode. <strong>Route DNS</strong> follows the new route. Custom DNS addresses and <strong>System DNS of this server</strong> stay as configured. If the new connection requires a specific proxy, select it in the rule.</p>
+
+<h2 id="delete-a-balancer-and-keep-its-rules">Delete a balancer and keep its rules</h2>
+
+<p>Select <strong>Delete</strong> at the bottom of the editor. Choose a new route for every rule that uses this balancer, including disabled rules and the default rule if applicable. Review the routes and select <strong>Confirm</strong>. The panel moves the rules and deletes the balancer in one operation.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/balancer-remove.png" alt="Confirmation for deleting office with separate routes for Mail and Video calls" width="1044" height="190" loading="lazy" /><figcaption>When you delete office, you can route Mail through south and Video calls through north.</figcaption></figure>
 
 
         <footer class="article-footer">

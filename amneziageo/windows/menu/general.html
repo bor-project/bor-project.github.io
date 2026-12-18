@@ -214,9 +214,48 @@
 
 <h2 id="update">Update</h2>
 
-<p>“Check for updates” asks the update server picked in <a href="connections.html#update-server">“Connections”</a>; a version found is written beside it, “Download” fetches it, “Install” starts the installation, “Cancel” stops the download. “Update channel” is “Stable”, “Beta” or “Test”: “Beta” adds beta builds to the stable releases, “Test” adds test builds as well; “Test” is in the list only on a test build or when it is already picked. A build starts out on the channel of its kind - a stable release on “Stable”, a beta on “Beta”, a test build on “Test” - and a channel picked by hand stays through the updates. A beta updated to a stable release starts out on “Stable” and offers no more betas, unless “Beta” was picked by hand. In the console the channel is <code class="language-plaintext highlighter-rouge">settings set update-channel stable|beta|test</code>. The check also runs by itself: a new version is announced by the “Update available” bar at the top of the window and by a tray notification. The downloaded file is checked against the published checksum.</p>
+<p>Choose the <strong>Update channel</strong> and click <strong>Check for updates</strong>. If a new version is available, click <strong>Download</strong>, then <strong>Install</strong>. <strong>Cancel</strong> stops the download.</p>
 
-<p>Use the same button to check again after the previous check finishes. On Windows, the tray menu also provides the command while the window is closed.</p>
+<table>
+  <thead>
+    <tr>
+      <th>Channel</th>
+      <th>What the app checks</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Stable</td>
+      <td>Stable releases</td>
+    </tr>
+    <tr>
+      <td>Beta</td>
+      <td>Stable and beta releases</td>
+    </tr>
+    <tr>
+      <td>Test</td>
+      <td>Only the dedicated test feed. The <a href="connections.html#update-server">Update server</a> setting has no effect on this channel.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>On first launch the channel matches the installed build. An explicit selection persists through updates. If you install a stable release over a beta without selecting a channel manually, the app switches to <strong>Stable</strong>. Once you install a test build, <strong>Test</strong> remains available on that device even after you return to Stable, as long as you keep the app data.</p>
+
+<p>An empty test feed gives the message <strong>No updates.</strong> If the release only contains packages for other devices, the app offers no installation. If the check fails, verify your connection and the feed address. If it fails again, send the log message to your administrator.</p>
+
+<figure class="shot"><img src="/amneziageo/assets/img/windows/en/general-test-empty.png" alt="Test selected with the message No updates." width="726" height="132" loading="lazy" /><figcaption>The test feed is empty.</figcaption></figure>
+
+<p>Use <code class="language-plaintext highlighter-rouge">settings set update-channel test</code> when Test is available. To switch channels, use <code class="language-plaintext highlighter-rouge">stable</code> or <code class="language-plaintext highlighter-rouge">beta</code>. To change the Test feed, run <code class="language-plaintext highlighter-rouge">settings set test-update-url https://updates.example.org/test/</code>. Enter the HTTPS root without <code class="language-plaintext highlighter-rouge">client/index.json</code>. Run <code class="language-plaintext highlighter-rouge">settings set test-update-url auto</code> to restore the default.</p>
+
+<p>The check also runs by itself: a new version is announced by the “Update available” bar at the top of the window and by a tray notification. The downloaded file is checked against the published checksum.</p>
+
+<p>If you already see “Update available”, select <strong>Download</strong> once. The progress bar appears immediately. If a background check is still running, the download starts as soon as the check finishes.</p>
+
+<p>The top bar shows the download progress and percentage. Select <strong>Cancel</strong> to stop the download, even while the app is waiting. When the file is ready, select <strong>Install</strong>.</p>
+
+<figure class="shot"><img src="/amneziageo/assets/img/windows/en/update-progress.png" alt="The top bar shows 42 percent downloaded and a Cancel button below the progress bar" width="798" height="72" loading="lazy" /></figure>
+
+<p>Once the check finishes, you can select <strong>Check for updates</strong> again. On Windows, the tray menu also provides the command while the window is closed.</p>
 
 <figure class="shot"><img src="/amneziageo/assets/img/windows/en/general-update.png" alt="Update channel and the Check for updates button." width="984" height="752" loading="lazy" /></figure>
 
@@ -224,7 +263,17 @@
 
 <h2 id="network-repair">Network repair</h2>
 
-<p>When the internet is gone after a failure, the “Repair” button gives the network adapters their former DNS servers back; configurations and routes stay as they are. Administrator rights are needed: Windows asks for a confirmation.</p>
+<p>If one site stops loading over the VPN while others still work, select <strong>Repair</strong>. The service reconnects your active VPNs. The next time each configuration connects, the service clears its saved DNS answers and learned routes. Your configurations and routing lists stay intact. Expect a brief interruption while the VPNs reconnect.</p>
+
+<p>If the service is unavailable, Windows asks for administrator approval. In that case, <strong>Repair</strong> starts a helper that restores the network adapters’ original DNS servers.</p>
+
+<h3 id="when-the-client-refreshes-an-address">When the client refreshes an address</h3>
+
+<p>For a domain routed through the tunnel, the client queries DNS on first use after connecting. It caches IPv4 and IPv6 answers separately. Each answer expires at the earliest of its DNS lifetime (TTL), the route lifetime and five minutes. The next request waits for a new DNS answer even if the old IP still accepts connections. The client can check an IPv4 address sooner if it refuses a connection on TCP port 443.</p>
+
+<p>If DNS times out or returns <code class="language-plaintext highlighter-rouge">SERVFAIL</code>, the client can reuse the last answer from this session for up to 60 seconds after expiry. Each request retries the lookup. If DNS confirms there is no address, the client discards the old IP.</p>
+
+<p>If the browser still shows a certificate warning, do not bypass it. Ask your administrator to check which IP address DNS returns for the site and which name the certificate covers.</p>
 
 <h2 id="import--export">Import / export</h2>
 

@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Client updates · Service · AmneziaGeo Server</title>
-    <meta name="description" content="Releases of the client from this server: own or a service apart, channels, upload by files or archive.">
+    <meta name="description" content="Serve client updates, sync installers from linked servers and GitHub, and upload files or archives manually.">
     <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/service/panel/client-updates.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AmneziaGeo Server">
     <meta property="og:title" content="Client updates · Service · AmneziaGeo Server">
-    <meta property="og:description" content="Releases of the client from this server: own or a service apart, channels, upload by files or archive.">
+    <meta property="og:description" content="Serve client updates, sync installers from linked servers and GitHub, and upload files or archives manually.">
     <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/service/panel/client-updates.html">
     <meta property="og:locale" content="en_US">
     <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo_server/service/panel/client-updates.html">
@@ -148,18 +148,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/service/panel/proxies.html">Proxies</a>
+            <a href="/amneziageo_server/service/panel/client-updates.html" aria-current="page">Client updates</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.html">Proxy server</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.html">Server</a></li>
-              <li><a href="/amneziageo_server/service/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/service/panel/linked-servers.html">Linked servers</a></li>
               <li><a href="/amneziageo_server/service/panel/geo.html">Geo data</a></li>
               <li><a href="/amneziageo_server/service/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.html">Certificates</a></li>
-              <li><a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a></li>
-              <li><a href="/amneziageo_server/service/panel/client-updates.html" aria-current="page">Client updates</a></li>
               <li><a href="/amneziageo_server/service/panel/users.html">Users and roles</a></li>
               <li><a href="/amneziageo_server/service/panel/diagnostics.html">Diagnostics</a></li>
             </ul>
@@ -225,13 +229,13 @@
 
         <h1 id="client-updates">Client updates <span class="ag-mark ag-mark-large"><button class="ag-mark-sign" type="button" aria-label="Only in the AmneziaGeo app" aria-expanded="false"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB" /><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z" /></svg></button><span class="ag-mark-card" role="dialog" aria-label="Only in the AmneziaGeo app" hidden=""><span class="ag-mark-title"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB" /><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z" /></svg>Only in the AmneziaGeo app</span><span>The AmneziaGeo app takes its updates from the server: the server names where its releases lie, and the app checks them there under the certificate of the server.</span><span class="ag-mark-others">Other AmneziaWG clients do not get this: they get only the configuration file.</span><a href="/amneziageo_server/service/panel/#amneziageo-mark">Learn more</a></span></span></h1>
 
-<p>The tab hands out your releases of the client to the AmneziaGeo apps in place of the releases of the project on GitHub: a build with your own changes, say, or a version you checked yourself. The releases lie on an update server: in the panel itself (“Own”) or in a service apart (“Address”, see <a href="../recipes/updates-service.html">An update server apart</a>). The tab is seen by a role with the “Client updates” permission.</p>
+<p>Open <strong>Updates</strong> from the sidebar when this server has the update component installed. <strong>This server</strong> shows its status and installation type. The list below shows the <a href="linked-servers.html#check-link-status">linked update servers</a>. For a built-in component, use <strong>Manage access</strong> and <strong>Client updates</strong> permissions to configure distribution of AmneziaGeo client releases. Releases can be stored in the panel (<strong>Own</strong>) or served from another address. See <a href="../recipes/updates-service.html">A standalone update server</a>.</p>
 
 <h2 id="serving">Serving</h2>
 
-<p>“Hand out updates to clients” turns the serving on and opens its settings, “Source” picks “Own” or “Address”. “Save” takes effect at once: the panel brings the releases up again, and when the host does not give the port, it keeps the former settings and names the reason under the buttons.</p>
+<p>Enable <strong>Hand out updates to clients</strong> and choose a source. <strong>Own</strong> stores releases on this server. <strong>Address</strong> points to a standalone update server. Click <strong>Save</strong>. If the port is busy, the panel keeps the previous settings and shows the reason.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/client-updates.png" alt="The Client updates tab: serving on, source Own, directory, port, path, token, address for clients and the table of releases" width="1440" height="1023" loading="lazy" /><figcaption>An own update server in the panel.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/client-updates.png" alt="Updates with the local server status, linked servers and Own distribution settings" width="1440" height="1020" loading="lazy" /><figcaption>Client releases served by the built-in update server.</figcaption></figure>
 
 <h3 id="own">Own</h3>
 
@@ -249,7 +253,7 @@
     </tr>
     <tr>
       <td>Port</td>
-      <td>empty - the port of the panel: the releases sit beside it, under its certificate; another port - a listener of their own under the certificate of the panel. A port the firewall keeps closed is marked in the “Services” of the <a href="overview.html#services">Overview</a></td>
+      <td>empty - the port of the panel: the releases sit beside it, under its certificate; another port - a listener of their own under the certificate of the panel. A firewall blocking the port is reported under <a href="diagnostics.html#services">Settings → Diagnostics → Services</a></td>
     </tr>
     <tr>
       <td>Path</td>
@@ -264,29 +268,83 @@
       <td><code class="language-plaintext highlighter-rouge">https://&lt;host&gt;:&lt;port&gt;/&lt;path&gt;/</code>: the apps read the releases here</td>
     </tr>
     <tr>
-      <td>On by default</td>
-      <td>an app where no update server was picked by hand takes this one</td>
+      <td>Default source for clients</td>
+      <td>The app uses this server unless the user selects another one.</td>
     </tr>
   </tbody>
 </table>
 
 <h3 id="address">Address</h3>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/client-updates-address.png" alt="Source Address: the address and the token of the service apart, the Check button and the answer of the service" width="1440" height="824" loading="lazy" /><figcaption>Releases in a service apart.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/client-updates-address.png" alt="Updates using the address of a separate server" width="1440" height="1010" loading="lazy" /><figcaption>Distribution from a separate update server.</figcaption></figure>
 
-<p>“Address” is the <code class="language-plaintext highlighter-rouge">https://</code> address of the service of the releases apart, “Token” is its token: the menu prints it once when it installs the service. “Check” asks the service now and writes “answers: releases N, size” or “does not answer: reason”; the panel itself asks it once every 5 minutes. The panel keeps the certificate the service answered under and names it to the apps, so a certificate of the service’s own does as well. The releases of the service are created and changed in the panel as the own ones are; the service apart has a window of its own for them as well, see <a href="../recipes/updates-service.html#the-window-of-the-server">The window of the server</a>. “On by default” is as for “Own”.</p>
+<p>Enter the standalone server’s HTTPS address and token. The installer shows the token once. Save the settings and click <strong>Check</strong>. If the check succeeds, the panel shows the number of releases and their total size. It repeats the check every five minutes and sends the server’s certificate fingerprint to clients.</p>
+
+<p>You can create and edit releases on the standalone server from the panel. To download new releases from other sources, open <a href="../recipes/updates-service.html#the-window-of-the-server">the server window</a>.</p>
+
+<h2 id="release-synchronization">Release synchronization</h2>
+
+<p>The server downloads AmneziaGeo installers and serves them to clients from its own address. Files already on the server remain available if a source goes offline. The client handles installation on the device.</p>
+
+<p>If the panel stores the files, enable <strong>Hand out updates to clients</strong>, select <strong>Own</strong> and save. If you selected <strong>Address</strong>, configure synchronization in the <a href="../recipes/updates-service.html#the-window-of-the-server">standalone server window</a>.</p>
+
+<h3 id="choose-sources">Choose sources</h3>
+
+<ul>
+  <li><strong>Linked server</strong>. <a href="linked-servers.html#pair-two-servers">Pair the servers</a> with the <strong>Update server</strong> role. Enable <strong>From us</strong> on the source and <strong>To us</strong> on the recipient. The source address appears under <strong>Release synchronization</strong>. Two-way exchange requires the component on both servers.</li>
+  <li><strong>GitHub Releases</strong>. Click <strong>Add source</strong> next to this heading. Enter a public repository URL such as <code class="language-plaintext highlighter-rouge">https://github.com/owner/repository</code> without a token or query parameters. Select <strong>Stable</strong>, <strong>Beta</strong> or both. You can add up to eight repositories. Use the menu on a repository row to change channels or remove the source.</li>
+</ul>
+
+<p><strong>Add default</strong> adds the official <code class="language-plaintext highlighter-rouge">bor-project/amneziageo</code> repository and enables Stable and automatic downloads. In the panel, it also turns on <strong>Own</strong> storage and makes it the default source for clients, even if you previously selected <strong>Address</strong>. <strong>Restore previous settings</strong> restores the distribution settings and sources saved the first time you applied the defaults. Downloaded files remain on disk.</p>
+
+<p><strong>Additional update sources</strong> lists addresses for the client apps. To have the server download files from GitHub, add the repository under <strong>Release synchronization</strong>.</p>
+
+<h3 id="run-and-check-the-result">Run and check the result</h3>
+
+<p>Click <strong>Sync now</strong> for a single run. If the button is unavailable, save or cancel pending edits, check that a source is available and wait for any active sync to finish.</p>
+
+<p>Enable <strong>Download new releases automatically</strong> to run on a schedule. Automatic downloads are off by default. The first check starts when you turn them on. The server refreshes linked catalogs about every five minutes and checks GitHub hourly.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/client-updates-sync.png" alt="Release synchronization with GitHub and a linked server, with automatic downloads enabled" width="1176" height="307" loading="lazy" /><figcaption>The server downloaded two files and skipped three. See Releases for the available versions.</figcaption></figure>
+
+<p>The server selects the latest version for each channel, platform, architecture and installer variant. For example, if it already has Windows x64 and only Windows ARM64 is missing from that release, it downloads just ARM64. Repeated runs and identical files on multiple mirrors do not cause duplicate downloads. Even a manual sync skips older versions. You can <a href="#new-update">upload patches manually</a>.</p>
+
+<p>Before publishing a release, the server verifies file sizes, SHA-256 checksums and installer formats. If a transfer fails, it tries another mirror with matching file details when available. The previous release stays available during verification.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Result</th>
+      <th>What to do</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Files skipped</td>
+      <td>Check the version and files under <strong>Releases</strong>. If the installers you need are present, no further download is necessary.</td>
+    </tr>
+    <tr>
+      <td>File mismatches for the same version</td>
+      <td>The server skipped a release because file sizes or SHA-256 checksums differed. Open <strong>Details</strong>, compare the files with the original release, correct the source and sync again.</td>
+    </tr>
+    <tr>
+      <td>Sync errors</td>
+      <td>Some files may be unavailable. Check access to the source and free space in the release directory. Use <strong>Copy for administrator</strong> to share details with support.</td>
+    </tr>
+  </tbody>
+</table>
 
 <h2 id="releases">Releases</h2>
 
 <p>The “Releases” table goes page by page: version, channel, date, files out of 20 and size. The menu of a row has “Change” and “Delete”; deleting asks to confirm and takes the release away with its files. The releases do not run out: they lie until they are deleted.</p>
 
-<p>The channel sets who gets a release. An app on the “Stable” channel takes stable releases, on “Beta” - stable releases and betas, on “Test” - all of them; the channel is picked in “General” of the app, where “Test” shows only on a test build. Of the releases of its channel, the app takes the highest version, and a stable release wins over a beta of the same version. The app never installs a version below the installed one.</p>
+<p>In the app, <strong>Stable</strong> includes stable releases only. <strong>Beta</strong> also includes beta releases. <strong>Test</strong> uses a separate feed. The app verifies the signature of the release manifest. Uploading a file marked as test in this table does not publish it to the Test feed. The app only offers compatible updates and keeps the installed version if it is newer.</p>
 
 <h3 id="new-update">New update</h3>
 
 <p>“Create update” opens the “New update” window.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/client-release.png" alt="The New update window: version, channel, description and the release files with their choose buttons and the from version field of the patches" width="1440" height="1500" loading="lazy" /><figcaption>A new release: two files chosen.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/client-release.png" alt="New update in the Updates section with an installer and patch selected" width="1440" height="1100" loading="lazy" /><figcaption>A new release with a Windows installer and a patch.</figcaption></figure>
 
 <ul>
   <li>“Version” is four numbers, like 1.10.16.0; “Channel” is stable, beta or test; “Description” is one line of up to 256 characters.</li>
@@ -357,7 +415,7 @@
   </tbody>
 </table>
 
-<p>On the “Overview”, the serving shows as the “Client updates” row of “Services”; its reasons are “the directory of the releases does not read or write” and “the update service does not answer”.</p>
+<p>The <strong>Client updates</strong> row on the <a href="diagnostics.html#services">Services tab</a> reports whether the release directory is accessible and whether the update service responds.</p>
 
 
         <footer class="article-footer">

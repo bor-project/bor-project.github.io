@@ -199,9 +199,9 @@
   </li>
   <li>Включите «Весь UDP через туннель»: голосовые серверы Discord приходят не через DNS, и так в туннель уйдёт и голос, адреса которого в базах нет.</li>
   <li>
-    <p>При необходимости используйте WebSocket вместо прямого UDP: в настройках конфигурации нажмите шестерёнку в секции «Прокси», выберите доступную запись каталога и включите прокси. Для ручной записи укажите хост, порт, путь, TLS-имя и выданный токен; анонимный доступ возможен только с разрешения сервера. WebSocket передаёт VPN-трафик поверх TCP с TLS. Транспорт выбирается явно; автоматического переключения при неудаче подключения нет.</p>
+    <p>Если сеть блокирует прямой UDP, откройте <a href="../menu/proxies.ru.html">список прокси</a> в настройках конфигурации. Чтобы использовать только WebSocket, отметьте одну или несколько записей этого типа и включите <strong>Прокси</strong> в конфигурации. WebSocket передаёт трафик VPN по TCP с TLS. Если первый прокси недоступен, приложение попробует следующий отмеченный.</p>
 
-    <figure class="shot"><img src="/amneziageo/assets/img/linux/ru/config-websocket.png" alt="Страница конфигурации: «Прокси» (WebSocket) включён, изменение ещё не сохранено" width="984" height="752" loading="lazy" /><figcaption>WebSocket в настройках транспорта.</figcaption></figure>
+    <figure class="shot"><img src="/amneziageo/assets/img/linux/ru/config-websocket.png" alt="В конфигурации включён прокси WebSocket" width="1000" height="111" loading="lazy" /><figcaption>Для подключения выбран один прокси WebSocket.</figcaption></figure>
   </li>
   <li>Выберите список <code class="language-plaintext highlighter-rouge">discord</code> и подключитесь.</li>
 </ol>

@@ -148,18 +148,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/docker/panel/proxies.html">Proxies</a>
+            <a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.html">Proxy server</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.html">Server</a></li>
-              <li><a href="/amneziageo_server/docker/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/docker/panel/linked-servers.html">Linked servers</a></li>
               <li><a href="/amneziageo_server/docker/panel/geo.html">Geo data</a></li>
               <li><a href="/amneziageo_server/docker/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.html">Certificates</a></li>
-              <li><a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a></li>
-              <li><a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a></li>
               <li><a href="/amneziageo_server/docker/panel/users.html">Users and roles</a></li>
               <li><a href="/amneziageo_server/docker/panel/diagnostics.html">Diagnostics</a></li>
             </ul>
@@ -259,7 +263,7 @@
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">Services</code></td>
-      <td>the line of the services of the panel, for example <code class="language-plaintext highlighter-rouge">all 3 work</code> or <code class="language-plaintext highlighter-rouge">2 of 3 down: subscriptions (port-refused), endpoint awg1 (port-closed udp 443)</code>, the same as in the “Services” card of the <a href="panel/overview.html#services">Overview</a></td>
+      <td>the line of the services of the panel, for example <code class="language-plaintext highlighter-rouge">all 3 work</code> or <code class="language-plaintext highlighter-rouge">2 of 3 down: subscriptions (port-refused), endpoint awg1 (port-closed udp 443)</code>. See <a href="panel/diagnostics.html#services">Settings → Diagnostics → Services</a> in the panel.</td>
     </tr>
   </tbody>
 </table>
@@ -278,7 +282,7 @@
   <tbody>
     <tr>
       <td>1 <code class="language-plaintext highlighter-rouge">Install</code></td>
-      <td>asks what to install, the panel or the client update server alone, looks the host over, asks for everything needed and installs it, see <a href="install.html">Installation</a> and <a href="recipes/updates-service.html">An update server apart</a>; on a host with a panel it answers that item 2 updates it</td>
+      <td>opens the installer for the panel, a full installation or selected components. See <a href="install.html#choose-components">Installation</a>.</td>
     </tr>
     <tr>
       <td>2 <code class="language-plaintext highlighter-rouge">Update</code></td>
@@ -452,7 +456,7 @@
 
 <h2 id="client-updates">Client updates</h2>
 
-<p><strong>30 <code class="language-plaintext highlighter-rouge">Client Updates Service</code>.</strong> Shows only while a container of the update server that this item put beside the panel before stands there: move it to the latest image, a new token, the log, take it off (the releases and the token stay on the disk). The first update moves the container to the network of the host, and its port and certificate into <code class="language-plaintext highlighter-rouge">/etc/amneziageo-updates/updates.env</code>. A new update server goes on with answer 2 of <code class="language-plaintext highlighter-rouge">install</code> on a host of its own, see <a href="recipes/updates-service.html">An update server apart</a>; the panel hands the releases out itself as well, see <a href="panel/client-updates.html">Client updates</a>. Inside the container of the panel, the item answers that it does not reach the host: open it in the menu on the host. As a command: <code class="language-plaintext highlighter-rouge">amneziageo-server updates</code>.</p>
+<p><strong>30 <code class="language-plaintext highlighter-rouge">Client Updates Service</code>, 31 <code class="language-plaintext highlighter-rouge">Subscriptions Server</code>, 33 <code class="language-plaintext highlighter-rouge">Proxy Server</code>.</strong> Installed components appear with their current status, including when stopped. Open a standalone component to start or stop it or view its logs. Use the menu on the Docker host to control containers. For components built into the panel, open their settings in the web interface. See <a href="install.html#choose-components">Choose components</a>.</p>
 
 <h2 id="commands">Commands</h2>
 
@@ -470,7 +474,15 @@
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">install [--restore &lt;file&gt;] [--answers &lt;file&gt;]</code></td>
-      <td>ask what to install, look the host over, ask for what is needed and install the panel or the update server; the panel on a database backup from another panel; with answers from a file</td>
+      <td>install the panel, the full set or selected components. Use an existing backup for a panel or supply answers from a file.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">components status --json</code></td>
+      <td>list installed components, their installation type and runtime state</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">components start &lt;role&gt;</code>, <code class="language-plaintext highlighter-rouge">components stop &lt;role&gt;</code></td>
+      <td>start or stop a standalone <code class="language-plaintext highlighter-rouge">updates</code>, <code class="language-plaintext highlighter-rouge">subscriptions</code> or <code class="language-plaintext highlighter-rouge">proxy</code> service from the host</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">restore &lt;file&gt;</code></td>
@@ -501,6 +513,22 @@
       <td>whether the panel starts with the host</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">boot-check</code></td>
+      <td><a href="install.html#kernel-update">check the next boot</a> on the host, including the kernel, <code class="language-plaintext highlighter-rouge">initrd</code> and AmneziaWG module</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">boot-repair</code></td>
+      <td>review and confirm the repair plan on the host without rebooting</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">boot-guard enable</code>, <code class="language-plaintext highlighter-rouge">boot-guard disable</code></td>
+      <td>enable or disable GRUB fallback on the host</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">module-updates source</code>, <code class="language-plaintext highlighter-rouge">module-updates run</code>, <code class="language-plaintext highlighter-rouge">module-updates enable</code>, <code class="language-plaintext highlighter-rouge">module-updates disable</code></td>
+      <td>check and configure the Amnezia source on the host, update the module package now, or enable or disable scheduled updates</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">bbr on</code>, <code class="language-plaintext highlighter-rouge">bbr off</code></td>
       <td>BBR with the <code class="language-plaintext highlighter-rouge">fq</code> queue, now and at boot</td>
     </tr>
@@ -529,7 +557,7 @@
 
 <h2 id="the-menu-of-the-update-server">The menu of the update server</h2>
 
-<p>On a host that carries the <a href="recipes/updates-service.html">client update server</a> alone, <code class="language-plaintext highlighter-rouge">amneziageo-server</code> opens its menu rather than that of the panel. Under the menu, the state:</p>
+<p>Run <code class="language-plaintext highlighter-rouge">amneziageo-server updates</code> to open the menu for the <a href="recipes/updates-service.html">standalone update server</a>. Select <strong>10. Start</strong> after installation. To start at boot, also select <strong>15. Enable Autostart</strong>. A stopped service remains installed.</p>
 
 <table>
   <thead>
@@ -563,12 +591,12 @@
   </thead>
   <tbody>
     <tr>
-      <td>1 <code class="language-plaintext highlighter-rouge">Install</code></td>
-      <td>answers that the server is installed already and item 2 updates it</td>
+      <td>1 <code class="language-plaintext highlighter-rouge">Install or update</code></td>
+      <td>open the installer to update the installation or add components</td>
     </tr>
     <tr>
       <td>2 <code class="language-plaintext highlighter-rouge">Update</code>, 3 <code class="language-plaintext highlighter-rouge">Update Beta</code></td>
-      <td>moves the server to the latest release of its channel or of the test channel and waits until it answers</td>
+      <td>update from the selected channel or install a beta release. A stopped service stays stopped</td>
     </tr>
     <tr>
       <td>4 <code class="language-plaintext highlighter-rouge">Roll Back</code></td>

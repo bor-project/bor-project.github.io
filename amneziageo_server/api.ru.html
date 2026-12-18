@@ -309,6 +309,41 @@ curl -s -H "$T" -T AmneziaGeo-1.10.16.0-win-x64-fdd.patch "$U/releases/v1.10.16.
 curl -s "$U/beta/update.json"
 </code></pre></div></div>
 
+<h3 id="синхронизация-выпусков">Синхронизация выпусков</h3>
+
+<p>На панели используйте <code class="language-plaintext highlighter-rouge">/api/client-updates/sync</code> с токеном панели и правом <code class="language-plaintext highlighter-rouge">client-updates:write</code>. У отдельного сервера используйте <code class="language-plaintext highlighter-rouge">&lt;база&gt;/sync</code> с токеном сервера обновлений. В таблице ниже <code class="language-plaintext highlighter-rouge">&lt;sync&gt;</code> обозначает выбранный адрес. <a href="/amneziageo_server/service/panel/client-updates.ru.html#синхронизация-выпусков">Настройка в интерфейсе</a>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Запрос</th>
+      <th>Действие</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET &lt;sync&gt;</code></td>
+      <td>Получить доступность хранилища (<code class="language-plaintext highlighter-rouge">available</code>), связанные источники (<code class="language-plaintext highlighter-rouge">sources</code>), репозитории (<code class="language-plaintext highlighter-rouge">github</code>), режим (<code class="language-plaintext highlighter-rouge">automatic</code>), состояние запуска (<code class="language-plaintext highlighter-rouge">running</code>) и последний результат (<code class="language-plaintext highlighter-rouge">last</code>).</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">PUT &lt;sync&gt;</code></td>
+      <td>Передайте <code class="language-plaintext highlighter-rouge">{"automatic":true}</code> для включения автоматической загрузки или <code class="language-plaintext highlighter-rouge">{"automatic":false}</code> для отключения. Если передать массив <code class="language-plaintext highlighter-rouge">github</code>, он заменит весь список репозиториев. Для каждой записи укажите <code class="language-plaintext highlighter-rouge">url</code>, <code class="language-plaintext highlighter-rouge">stable</code> и <code class="language-plaintext highlighter-rouge">beta</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">POST &lt;sync&gt;</code></td>
+      <td>Запустить разовую синхронизацию. Если <code class="language-plaintext highlighter-rouge">running</code> равен <code class="language-plaintext highlighter-rouge">true</code>, дождитесь завершения и повторите <code class="language-plaintext highlighter-rouge">GET</code>. В <code class="language-plaintext highlighter-rouge">last</code> проверьте <code class="language-plaintext highlighter-rouge">downloaded</code>, <code class="language-plaintext highlighter-rouge">skipped</code>, <code class="language-plaintext highlighter-rouge">conflicts</code> и <code class="language-plaintext highlighter-rouge">failed</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">POST &lt;sync&gt;/defaults</code></td>
+      <td>Добавить официальный источник Stable и включить автоматическую загрузку. Панель также включает собственную раздачу по умолчанию.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">POST &lt;sync&gt;/restore</code></td>
+      <td>Восстановить прежние настройки и источники, если <code class="language-plaintext highlighter-rouge">canRestore</code> равен <code class="language-plaintext highlighter-rouge">true</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
 <h2 id="что-остаётся-в-консоли">Что остаётся в консоли</h2>
 
 <ul>

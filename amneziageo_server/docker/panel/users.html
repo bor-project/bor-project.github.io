@@ -148,18 +148,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/docker/panel/proxies.html">Proxies</a>
+            <a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.html">Proxy server</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.html">Server</a></li>
-              <li><a href="/amneziageo_server/docker/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/docker/panel/linked-servers.html">Linked servers</a></li>
               <li><a href="/amneziageo_server/docker/panel/geo.html">Geo data</a></li>
               <li><a href="/amneziageo_server/docker/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.html">Certificates</a></li>
-              <li><a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a></li>
-              <li><a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a></li>
               <li><a href="/amneziageo_server/docker/panel/users.html" aria-current="page">Users and roles</a></li>
               <li><a href="/amneziageo_server/docker/panel/diagnostics.html">Diagnostics</a></li>
             </ul>
@@ -227,7 +231,7 @@
 
 <p>The “Users and roles” tab carries three tables: “Users”, “Roles” and “Tokens”. People sign in to the panel with an account of the panel and a password; scripts with a long-lived token that acts on behalf of a role.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/users.png" alt="Users and roles: the users admin and root, the built-in Administrator role, a token" width="1440" height="900" loading="lazy" /><figcaption>An administrator, the system user and a token for scripts.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/users.png" alt="Users and roles: the users admin and root, the built-in Administrator role, a token" width="1440" height="980" loading="lazy" /><figcaption>An administrator, the system user and a token for scripts.</figcaption></figure>
 
 <h2 id="users">Users</h2>
 
@@ -282,7 +286,7 @@
   <tbody>
     <tr>
       <td>Read the state</td>
-      <td>reading everything: “Overview”, the lists, the route test</td>
+      <td>reading everything: “Overview”, the lists, the route test, <strong>Diagnostics → Services</strong></td>
     </tr>
     <tr>
       <td>Manage clients</td>
@@ -315,7 +319,7 @@
   </tbody>
 </table>
 
-<p>The “Roles” table shows the code, the name, the rights, the number of accounts and of tokens. The built-in <code class="language-plaintext highlighter-rouge">admin</code> role carries all the permissions and is neither removed nor cut down: at every start its permissions are lined up with those of the release, so a new permission reaches the administrator by itself. Roles of your own are made with “Add”: a code (like the name of an account), a name and the checked permissions. The settings of a role name its accounts and tokens. The field “Give the role to an account” gives the role to an account in place of its old one, the offer names its present role in grey; there is no cross: an account has one role, another one is given in another role or in the settings of the account. The bans are those of the settings of an account: you do not take the rights off yourself, the last administrator stays. A role given to accounts (“The role is given to accounts”) or carrying tokens (“Tokens act by this role”) is not removed; the removal page names them.</p>
+<p>The “Roles” table shows the code, the name, the rights, the number of accounts and of tokens. The built-in <code class="language-plaintext highlighter-rouge">admin</code> role carries all the permissions and is neither removed nor cut down: at every start its permissions are lined up with those of the release, so a new permission reaches the administrator by itself. Roles of your own are made with “Add”: a code (like the name of an account), a name and the checked permissions. The settings of a role name its accounts and tokens. The field “Give the role to an account” gives the role to an account in place of its old one, the offer names its present role in grey; there is no cross: an account has one role, another one is given in another role or in the settings of the account. The bans are those of the settings of an account: you do not take the rights off yourself, the last administrator stays. You cannot delete a role while accounts or tokens use it. Select <strong>Delete</strong> to see the accounts and tokens at the bottom of the card.</p>
 
 <h2 id="tokens">Tokens</h2>
 
@@ -391,7 +395,7 @@
   </tbody>
 </table>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/user-form.png" alt="User editor with the password change action" width="1440" height="900" loading="lazy" /></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/user-form.png" alt="User editor with the password change action" width="1440" height="1012" loading="lazy" /></figure>
 
 
         <footer class="article-footer">

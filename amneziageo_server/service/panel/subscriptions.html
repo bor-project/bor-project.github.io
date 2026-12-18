@@ -148,18 +148,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/service/panel/proxies.html">Proxies</a>
+            <a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/subscriptions.html" aria-current="page">Subscriptions</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.html">Proxy server</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.html">Server</a></li>
-              <li><a href="/amneziageo_server/service/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/service/panel/linked-servers.html">Linked servers</a></li>
               <li><a href="/amneziageo_server/service/panel/geo.html">Geo data</a></li>
               <li><a href="/amneziageo_server/service/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.html">Certificates</a></li>
-              <li><a href="/amneziageo_server/service/panel/subscriptions.html" aria-current="page">Subscriptions</a></li>
-              <li><a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a></li>
               <li><a href="/amneziageo_server/service/panel/users.html">Users and roles</a></li>
               <li><a href="/amneziageo_server/service/panel/diagnostics.html">Diagnostics</a></li>
             </ul>
@@ -225,13 +229,17 @@
 
         <h1 id="subscriptions">Subscriptions <span class="ag-mark ag-mark-large"><button class="ag-mark-sign" type="button" aria-label="Only in the AmneziaGeo app" aria-expanded="false"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB" /><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z" /></svg></button><span class="ag-mark-card" role="dialog" aria-label="Only in the AmneziaGeo app" hidden=""><span class="ag-mark-title"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB" /><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z" /></svg>Only in the AmneziaGeo app</span><span>The AmneziaGeo app reads subscriptions: from the address of its subscription it adds the configurations of the client itself and updates them.</span><span class="ag-mark-others">Other AmneziaWG clients do not get this: they get only the configuration file.</span><a href="/amneziageo_server/service/panel/#amneziageo-mark">Learn more</a></span></span></h1>
 
+<p>Open <strong>Subscriptions</strong> from the sidebar when the subscription component is installed on this host. <strong>This server</strong> shows its status and installation type. Below it are the <a href="linked-servers.html#check-link-status">linked subscription servers</a>. To edit distribution settings for the built-in service, use the <strong>Manage access</strong> permission.</p>
+
 <p>A subscription is an address from which the app of a client reads its configurations and to which it comes back by itself. Each client carries a subscription name, and a subscription carries all the clients under this name, so one person with several devices reads them from one address. A client without a private key and a disabled client have nothing to give into a subscription.</p>
+
+<p>For an existing standalone configuration server, see <a href="../install.html#migration-after-an-upgrade">Migration after an upgrade</a> to keep its published links and check access after the update.</p>
 
 <h2 id="serving">Serving</h2>
 
 <p>“Save” takes effect at once: the panel raises the subscription port again, and if the host did not give it, keeps the previous settings and writes the reason under the buttons.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/subscriptions.png" alt="Subscriptions tab: enabled, separate port, listen domains, base path, update interval, profile title" width="1440" height="900" loading="lazy" /><figcaption>Subscriptions on the ports of the interfaces.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/subscriptions.png" alt="Subscriptions with the local server status, linked servers and distribution settings" width="1440" height="850" loading="lazy" /><figcaption>Subscription distribution on the panel port.</figcaption></figure>
 
 <table>
   <thead>
@@ -278,7 +286,7 @@
       <td>The panel refreshes connection offers through hello. Defaults to 15 minutes. Use 0 to disable periodic refresh. The range is 0-1440.</td>
     </tr>
     <tr>
-      <td>Profile title</td>
+      <td>Subscription name</td>
       <td>the name the client gives the subscription; empty means the host of the address</td>
     </tr>
   </tbody>
@@ -289,9 +297,47 @@
 <p><span class="ag-mark"><button class="ag-mark-sign" type="button" aria-label="The subscription is off" aria-expanded="false"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#F5D9A8"></circle><path fill="#8A4B00" d="M10.75 5.5h2.5l-.45 8.5h-1.6zM12 15.7a1.55 1.55 0 1 1 0 3.1 1.55 1.55 0 0 1 0-3.1z"></path></svg></button><span class="ag-mark-card" role="dialog" aria-label="The subscription is off" hidden=""><span class="ag-mark-title"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#F5D9A8"></circle><path fill="#8A4B00" d="M10.75 5.5h2.5l-.45 8.5h-1.6zM12 15.7a1.55 1.55 0 1 1 0 3.1 1.55 1.55 0 0 1 0-3.1z"></path></svg>The subscription is off</span><span>Under a certificate not every client takes, the subscriptions are off.</span><a href="certificates.html#a-certificate-not-every-client-takes">How to set it right</a></span></span>
  Subscriptions answer only under a certificate every client takes: under one the panel made up, one that has run out, one issued for another name, one signed by itself, one without its intermediate or one whose chain ends at ISRG Root X2 they are off, see <a href="certificates.html#a-certificate-not-every-client-takes">A certificate not every client takes</a>.</p>
 
+<h2 id="serve-subscriptions-from-a-linked-server">Serve subscriptions from a linked server</h2>
+
+<p>A linked server keeps an authorized copy of a subscription and serves it from its own HTTPS address. If the source goes offline, the copy works for up to 24 hours after the last successful sync. The app can receive this address automatically as a backup.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>What to share</th>
+      <th>What the recipient can serve</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Without keys</strong></td>
+      <td>Public keys and network settings. AmneziaGeo can update an installed configuration if the device has the matching keys. The first import requires a full profile.</td>
+    </tr>
+    <tr>
+      <td><strong>With keys</strong></td>
+      <td>The full configuration with its private key and connection credentials. This requires <strong>Full</strong> trust on both ends and a separate grant for the selected profiles. Use it only between servers you own.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Install the subscription component on the server that will receive copies and enable serving over HTTPS. If the component is installed on one side only, configure one-way access on that side. Both servers need the component for a two-way exchange.</p>
+
+<ol>
+  <li><a href="linked-servers.html#pair-two-servers">Link the servers</a> with the <strong>Subscription server</strong> role. To send copies, enable <strong>From us</strong> on the source and <strong>To us</strong> on the recipient. For full copies, select <strong>Full</strong> and save on both ends. <strong>Partial</strong> trust allows <strong>Without keys</strong> copies.</li>
+  <li>On the source, open <strong>Subscriptions → Linked servers</strong> and select the recipient. In <strong>Subscriptions to share</strong>, select the entire subscription or individual configurations. Selecting an entire subscription includes configurations added to it later. If you select individual rows, mark each new configuration separately. Switching to <strong>Full</strong> keeps existing <strong>Without keys</strong> grants. To share full copies, select <strong>With keys</strong> separately.</li>
+  <li>To make a backup address available to the app, share the subscription <strong>Without keys</strong> and enable <strong>Publish to clients</strong>. Servers still sync when publication to clients is off. Save the changes and confirm the grant. The panel shows the links once. They work after synchronization. Keep them private, just like the original subscription address.</li>
+  <li>On the recipient, open the source’s card and select <strong>Check</strong>. Check the result and the number of subscriptions and configurations received. If you change the profiles or their order at the source, the subscription link and the links for remaining profiles stay the same. After synchronization they serve the updated data.</li>
+</ol>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/subscription-sharing.png" alt="Subscription server in Full trust mode with separate grants without and with private keys" width="1440" height="1020" loading="lazy" /><figcaption>The entire subscription is shared without keys, and one profile is shared with its keys.</figcaption></figure>
+
+<p>To revoke access, clear the matching selections on the source, save and run a check on the recipient. Once the recipient processes the revocation, the copy’s address stops serving data. If a previously shared private key should lose VPN access, rotate it in the source configuration. Turning off <strong>Publish to clients</strong> removes the backup address from the information sent to the app. Clear the grant to revoke the copy itself.</p>
+
+<p>If a new device has no keys, an administrator can <a href="linked-servers.html#recover-a-configuration-on-a-new-device">recover a configuration with a one-time code</a> from an authorized full copy.</p>
+
 <h2 id="what-a-subscription-answers">What a subscription answers</h2>
 
-<p><code class="language-plaintext highlighter-rouge">GET /&lt;path&gt;/&lt;subscription&gt;</code> returns base64 of <code class="language-plaintext highlighter-rouge">vpn://</code> links, one per line: a link for each enabled client with a private key on an enabled interface; the name of the configuration in the link is given by the <a href="names.html">name template</a>. A subscription with no client at all answers 404; a subscription all of whose clients are disabled answers with an empty body, and the app marks their configurations as gone. The subscription name is a secret: whoever reads the subscription gets the private keys of its clients.</p>
+<p><code class="language-plaintext highlighter-rouge">GET /&lt;path&gt;/&lt;subscription&gt;</code> returns base64 of <code class="language-plaintext highlighter-rouge">vpn://</code> links, one per line: a link for each enabled client with a private key on an enabled interface; the name of the configuration in the link is given by the <a href="names.html">name template</a>. A subscription with no client at all answers 404; a subscription all of whose clients are disabled answers with an empty body, and the app marks their configurations as gone. Keep the subscription name private. The original link and a full copy grant access to the private keys.</p>
 
 <table>
   <thead>

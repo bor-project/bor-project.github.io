@@ -148,18 +148,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/service/panel/proxies.html">Proxies</a>
+            <a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.html">Proxy server</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.html">Server</a></li>
-              <li><a href="/amneziageo_server/service/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/service/panel/linked-servers.html">Linked servers</a></li>
               <li><a href="/amneziageo_server/service/panel/geo.html">Geo data</a></li>
               <li><a href="/amneziageo_server/service/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.html">Certificates</a></li>
-              <li><a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a></li>
-              <li><a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a></li>
               <li><a href="/amneziageo_server/service/panel/users.html">Users and roles</a></li>
               <li><a href="/amneziageo_server/service/panel/diagnostics.html">Diagnostics</a></li>
             </ul>
@@ -303,8 +307,16 @@
       <td>one value, for scripts</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">panel set [--port &lt;n&gt;] [--path &lt;path&gt; | random | /] [--listen &lt;addresses&gt; | all] [--domains &lt;names&gt; | none] [--certificate &lt;chain&gt; --key &lt;key&gt; | --certificate none] [--opened on | off] [--channel stable | test]</code></td>
-      <td>the settings of the “Server” and “Certificates” tabs; <code class="language-plaintext highlighter-rouge">--opened</code> keeps the port of the panel open in the firewall, <code class="language-plaintext highlighter-rouge">--channel</code> is the release channel. Given before the first start, it writes the settings first, see <a href="panel/server.html#first-start">First start</a></td>
+      <td><code class="language-plaintext highlighter-rouge">panel set [--port &lt;n&gt;] [--path &lt;path&gt; | random | /] [--listen &lt;addresses&gt; | all] [--domains &lt;names&gt; | none] [--certificate &lt;chain&gt; --key &lt;key&gt; | --certificate none] [--opened on | off]</code></td>
+      <td>panel and certificate settings. <code class="language-plaintext highlighter-rouge">--opened</code> keeps the port open in the firewall. See <a href="panel/server.html#first-start">First start</a>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">update channel</code></td>
+      <td>show the selected panel update channel</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">update channel stable</code>, <code class="language-plaintext highlighter-rouge">update channel beta</code>, <code class="language-plaintext highlighter-rouge">update channel test</code></td>
+      <td>select a channel separately from network settings. The <a href="panel/server.html#update-channel">Test channel</a> must already be available to this installation.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">panel reset [--yes]</code></td>

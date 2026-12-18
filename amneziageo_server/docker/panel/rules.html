@@ -148,18 +148,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/docker/panel/proxies.html">Proxies</a>
+            <a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.html">Proxy server</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.html">Server</a></li>
-              <li><a href="/amneziageo_server/docker/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/docker/panel/linked-servers.html">Linked servers</a></li>
               <li><a href="/amneziageo_server/docker/panel/geo.html">Geo data</a></li>
               <li><a href="/amneziageo_server/docker/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.html">Certificates</a></li>
-              <li><a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a></li>
-              <li><a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a></li>
               <li><a href="/amneziageo_server/docker/panel/users.html">Users and roles</a></li>
               <li><a href="/amneziageo_server/docker/panel/diagnostics.html">Diagnostics</a></li>
             </ul>
@@ -227,24 +231,51 @@
 
 <p>In the first <strong>Routing</strong> tab, rules run from top to bottom. Click the name or gear to open the editor. <strong>Add</strong> opens a menu for creating or restoring rules.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/rules.png" alt="Routing rules in order with destinations, filters, routes and DNS" width="1440" height="900" loading="lazy" /><figcaption>The panel checks rules in order.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/rules.png" alt="Routing rules in order with destinations, filters, routes and DNS" width="1440" height="980" loading="lazy" /><figcaption>The panel checks rules in order.</figcaption></figure>
 
 <h2 id="conditions-and-route">Conditions and route</h2>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/rule-form.png" alt="Routing rule editor for destinations, filters, route and DNS" width="1440" height="900" loading="lazy" /><figcaption>Each rule holds its route and DNS settings.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/rule-form.png" alt="The video rule uses relay.example.org and the local system DNS" width="1440" height="1164" loading="lazy" /><figcaption>The server running this panel resolves the names. Website traffic goes through relay.example.org.</figcaption></figure>
 
 <ul>
   <li><strong>Selected addresses</strong> accepts domains, IP addresses, subnets, <code class="language-plaintext highlighter-rouge">geosite:</code> and <code class="language-plaintext highlighter-rouge">geoip:</code> entries. Type a value or choose a suggestion. Use <strong>Any address</strong> with a filter.</li>
   <li>Clients, incoming interfaces, ports and protocol narrow the match. An empty filter field is unrestricted. The filters above the table change which rows are shown and are retained on return.</li>
-  <li><strong>Where to send traffic</strong> selects Direct, Block, a linked server or a balancer. If a linked server offers compatible proxies, choose the direct connection or a specific proxy. For a balancer, choose the path for each member in its editor.</li>
+  <li><strong>Send traffic</strong> selects Direct, Block, a linked server or a balancer. If a linked server offers compatible proxies, choose the direct connection or a specific proxy. For a balancer, choose the path for each member in its editor.</li>
   <li><strong>Save</strong> applies the change and keeps the editor open. Use Close or the breadcrumbs to return. Arrows change priority. Dragging is available on the unfiltered list.</li>
 </ul>
 
 <h2 id="dns">DNS</h2>
 
-<p><strong>Default</strong> inherits the route’s resolver. Direct uses the host DNS, a linked server uses its stored DNS, and a balancer uses its configured DNS or the selected member’s DNS. You can also choose a resolver preset, enter your own addresses, reject DNS queries, or let the next rule choose DNS.</p>
+<p>Under <strong>DNS for domains</strong>, choose where to resolve website names. You can also set this in the <strong>Default</strong> row.</p>
 
-<p>DNS selection matches the queried name, client and incoming interface. Ports and protocol apply to application traffic. A custom resolver must be reachable through the selected route. An unavailable route holds matching traffic. <strong>Next rule</strong> passes on DNS selection only.</p>
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>How the panel resolves names</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Route DNS</td>
+      <td>Direct uses the host DNS. A linked server uses its saved DNS. A balancer uses its own DNS or, if that field is empty, the DNS of the selected member.</td>
+    </tr>
+    <tr>
+      <td>System DNS of this server</td>
+      <td>The server running the panel resolves the name even when traffic goes through a linked server or balancer.</td>
+    </tr>
+    <tr>
+      <td>A preset or Custom DNS</td>
+      <td>The query follows the selected route. Check that the resolver is reachable over that route.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>For the example above, select the linked server <code class="language-plaintext highlighter-rouge">relay.example.org</code> and choose <strong>System DNS of this server</strong>. The panel displays the resolver address automatically. Leave <code class="language-plaintext highlighter-rouge">127.0.0.53</code> out of <strong>Custom DNS</strong>.</p>
+
+<p>Choose <strong>Reject DNS</strong> to block both traffic and name resolution. <strong>Next rule</strong> passes the DNS query to the next matching rule while keeping the traffic block. For BitTorrent and new blocks based on ports or protocols, the panel selects <strong>Next rule</strong> automatically because DNS queries do not include these details.</p>
+
+<p>The panel selects DNS by domain, client and incoming interface. Port and protocol filters apply only to traffic. If the linked server is unavailable, the panel holds the traffic even when the system resolver has returned an address.</p>
 
 <h2 id="standard-rules">Standard rules</h2>
 

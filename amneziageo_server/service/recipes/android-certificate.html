@@ -148,18 +148,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/service/panel/proxies.html">Proxies</a>
+            <a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.html">Proxy server</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.html">Server</a></li>
-              <li><a href="/amneziageo_server/service/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/service/panel/linked-servers.html">Linked servers</a></li>
               <li><a href="/amneziageo_server/service/panel/geo.html">Geo data</a></li>
               <li><a href="/amneziageo_server/service/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.html">Certificates</a></li>
-              <li><a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a></li>
-              <li><a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a></li>
               <li><a href="/amneziageo_server/service/panel/users.html">Users and roles</a></li>
               <li><a href="/amneziageo_server/service/panel/diagnostics.html">Diagnostics</a></li>
             </ul>
@@ -231,7 +235,7 @@
 <ul>
   <li>The browser on Android before 14 says the connection is not private and does not open the panel or the subscription page.</li>
   <li>Apps that download the subscription by themselves answer with a connection error.</li>
-  <li>The “Services” card on the <a href="../panel/overview.html#services">Overview</a> says “the chain ends at ISRG Root X2: Android before 14 will not read the subscription” in the “Subscriptions” line and in the line of the certificate.</li>
+  <li>Under <a href="../panel/diagnostics.html#services">Settings → Diagnostics → Services</a>, the panel shows “the chain ends at ISRG Root X2: Android before 14 will not read the subscription” in the “Subscriptions” line and in the line of the certificate.</li>
 </ul>
 
 <p>Under such a chain the subscriptions are off for every client, and the AmneziaGeo app shows the subscription with the “!” sign, see <a href="../panel/certificates.html#a-certificate-not-every-client-takes">A certificate not every client takes</a>.</p>
@@ -297,7 +301,7 @@
 
 <h2 id="5-check">5. Check</h2>
 
-<p>On every port where the server answers over TLS the command of section 2 names ISRG Root X1 in the last <code class="language-plaintext highlighter-rouge">i:</code> line. The “Services” card on the Overview no longer names a reason in the “Subscriptions” line and in the line of the certificate.</p>
+<p>On every port where the server answers over TLS the command of section 2 names ISRG Root X1 in the last <code class="language-plaintext highlighter-rouge">i:</code> line. The <a href="../panel/diagnostics.html#services">Services tab</a> clears the certificate-chain warning for subscriptions and the certificate after the next check.</p>
 
 
         <footer class="article-footer">

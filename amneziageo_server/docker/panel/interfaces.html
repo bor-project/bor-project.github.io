@@ -148,18 +148,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/docker/panel/proxies.html">Proxies</a>
+            <a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.html">Proxy server</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.html">Server</a></li>
-              <li><a href="/amneziageo_server/docker/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/docker/panel/linked-servers.html">Linked servers</a></li>
               <li><a href="/amneziageo_server/docker/panel/geo.html">Geo data</a></li>
               <li><a href="/amneziageo_server/docker/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.html">Certificates</a></li>
-              <li><a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a></li>
-              <li><a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a></li>
               <li><a href="/amneziageo_server/docker/panel/users.html">Users and roles</a></li>
               <li><a href="/amneziageo_server/docker/panel/diagnostics.html">Diagnostics</a></li>
             </ul>
@@ -230,13 +234,33 @@
 
 <p>The list names the name, the host, the connection address <code class="language-plaintext highlighter-rouge">&lt;host&gt;:&lt;port&gt;</code>, the number of clients and the state. The number of clients leads to the list of the clients of the interface. Under the address of an enabled interface the closed ports are named if the firewall of the host does not let in its UDP port or TCP services port: “51820 is closed in the firewall of the host” or “51820 and 8446 are closed in the firewall of the host”, with the “Open” button when the panel can change the firewall. The name leads to the settings of the interface, “Add” opens the form of a new one. The “default” badge at the name marks the interface a new client goes on when no interface is named; an icon - the DNS settings of the interface or of its clients contradict, see <a href="dns.html#contradictions">Contradictions</a>.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/interfaces.png" alt="List of interfaces: two interfaces with the connection address, the interface address and the number of clients, the default one marked" width="1440" height="900" loading="lazy" /><figcaption>Two interfaces of one server.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/interfaces.png" alt="List of interfaces: two interfaces with the connection address, the interface address and the number of clients, the default one marked" width="1440" height="980" loading="lazy" /><figcaption>Two interfaces of one server.</figcaption></figure>
 
 <h2 id="form">Form</h2>
 
-<p>A new interface comes as a draft that already fits together: port 51820 or the first free one above it, the network <code class="language-plaintext highlighter-rouge">10.8.0.1/24</code>, MTU 1420, keepalive 25, DNS “Automatic” with the servers <code class="language-plaintext highlighter-rouge">1.1.1.1</code> and <code class="language-plaintext highlighter-rouge">1.0.0.1</code>, AllowedIPs <code class="language-plaintext highlighter-rouge">0.0.0.0/0</code> and <code class="language-plaintext highlighter-rouge">::/0</code>, a fresh key pair and random obfuscation. The name is the first free one like <code class="language-plaintext highlighter-rouge">awgN</code>; the host is the one another interface names, otherwise the domain of the certificate of the panel, otherwise the address the request came to if the clients reach it from outside, otherwise the public IPv4 of the host. The draft is not written until the form is saved.</p>
+<p>Select <strong>Add</strong>. The panel suggests an unused name such as <code class="language-plaintext highlighter-rouge">awg1</code>, a UDP port starting at 51820 and a private IPv4 <code class="language-plaintext highlighter-rouge">/24</code> subnet that other interfaces in the panel do not use. For example, if <code class="language-plaintext highlighter-rouge">awg0</code> already has <code class="language-plaintext highlighter-rouge">10.8.0.1/24</code>, the next suggestion for <code class="language-plaintext highlighter-rouge">awg1</code> may be <code class="language-plaintext highlighter-rouge">10.8.1.1/24</code>. Check that your local network does not use this subnet either.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/interface-form.png" alt="Interface, network and obfuscation settings" width="1440" height="900" loading="lazy" /></figure>
+<p>Check that clients can reach the <strong>Host</strong> from outside your network. The panel looks for a host on other interfaces, then in the panel certificate, the request address and the server’s public IPv4 addresses. The form comes with a new key pair, obfuscation settings, a 25-second keepalive, DNS servers <code class="language-plaintext highlighter-rouge">1.1.1.1</code> and <code class="language-plaintext highlighter-rouge">1.0.0.1</code>, and AllowedIPs <code class="language-plaintext highlighter-rouge">0.0.0.0/0</code> and <code class="language-plaintext highlighter-rouge">::/0</code>. If these values work for you, select <strong>Save</strong> right away.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/interface-form.png" alt="Interface awg1 with address 10.8.1.1/24, port 51821 and two clients" width="1296" height="934" loading="lazy" /><figcaption>A second interface on the same server has its own subnet.</figcaption></figure>
+
+<h3 id="if-you-cannot-save">If you cannot save</h3>
+
+<p>Check the message above the buttons at the bottom of the form. It shows one error at a time, even when the field is off screen. Correct the value, then check for another error. The message next to the field also stays visible until you fix it.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/interface-validation.png" alt="On a narrow screen, the error below the empty Host field also appears above Delete, Cancel and Save" width="320" height="756" loading="lazy" /><figcaption>An enabled interface needs a host.</figcaption></figure>
+
+<h3 id="if-addresses-overlap">If addresses overlap</h3>
+
+<p>Enabled interfaces need separate IPv4 subnets. If their ranges overlap, the VPN may connect but replies can go back through the wrong interface. Changing the port will not fix this.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/interface-overlap.png" alt="Network 10.8.0.128/25 on awg1 falls within 10.8.0.0/24 on awg0" width="908" height="128" loading="lazy" /><figcaption>Even if the interface addresses differ, one subnet can fall entirely inside another.</figcaption></figure>
+
+<ul>
+  <li>When you add, import or re-enable an interface, check both ranges in the message. For a new interface, enter an unused subnet in <strong>Interface address</strong>.</li>
+  <li>If the message names a client and a <a href="channels.html">linked server</a>, compare the client’s address with the outbound tunnel address. For example, if the client has <code class="language-plaintext highlighter-rouge">10.8.1.2/32</code>, the outbound connection cannot use that address as well. Request a separate configuration with a free address for that connection. This check covers both IPv4 and IPv6.</li>
+  <li>If you change a subnet already in use, review the addresses of clients on that interface and any routes to the previous DNS server in templates. After applying the change, refresh the profiles on those devices. For a file-based profile, import a new file.</li>
+</ul>
 
 <h3 id="general">General</h3>
 
@@ -258,7 +282,7 @@
     </tr>
     <tr>
       <td>Port</td>
-      <td>the UDP port of the tunnel, each interface has its own. A port closed by the firewall is named under the field with the “Open” or “Open on save” button</td>
+      <td>Public UDP port of the tunnel. VPN interfaces sharing a UDP port need different server keys. A port closed by the firewall is named under the field with the “Open” or “Open on save” button</td>
     </tr>
     <tr>
       <td>Services port <span class="ag-mark"><button class="ag-mark-sign" type="button" aria-label="Only in the AmneziaGeo app" aria-expanded="false"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB"></circle><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"></path></svg></button><span class="ag-mark-card" role="dialog" aria-label="Only in the AmneziaGeo app" hidden=""><span class="ag-mark-title"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB"></circle><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"></path></svg>Only in the AmneziaGeo app</span><span>On this port the AmneziaGeo app asks what the server offers it, measures the speed, reads its subscription and connects over WebSocket.</span><span class="ag-mark-others">Other AmneziaWG clients do not get this: they get only the configuration file.</span><a href="/amneziageo_server/docker/panel/#amneziageo-mark">Learn more</a></span></span></td>
@@ -289,8 +313,8 @@
       <td>whether to mask what the clients send out with the address of the host; without NAT the clients reach the internet only with routes to their network</td>
     </tr>
     <tr>
-      <td>Access to the clients</td>
-      <td>who in the tunnel may start a connection to the clients of the interface: “Closed”, nobody; “The server alone”, the panel and the host; “The whole tunnel network”, all the clients of the interface; a single client may choose its own, see <a href="clients.html#access-to-the-client">Access to the client</a></td>
+      <td>Allowed sources</td>
+      <td>Who can initiate connections to clients on this interface. You can override this for individual clients. See <a href="clients.html#access-to-the-client">Access to the client</a>.</td>
     </tr>
     <tr>
       <td>Client online for, s</td>
@@ -340,6 +364,18 @@
 
 <p>The clients carry the same lines as the interface, so changing the obfuscation of a working interface leaves them without a connection until they get a new configuration: the form warns “Clients stop connecting until they get a new configuration.” An interface with other obfuscation is put into the kernel anew: the module does not clear the obfuscation fields and takes some of the changes not in place; the clients go on top and shake hands again.</p>
 
+<p>Use <strong>Signature packet profile</strong> to choose what AmneziaWG sends before the handshake. The same field is available in the AmneziaWG settings for a <a href="channels.html">linked server</a>.</p>
+
+<ul>
+  <li><strong>Do not use</strong> clears I1 through I5 when you save.</li>
+  <li><strong>QUIC</strong> generates a packet for I1 and leaves the other fields empty. This mimics the start of a QUIC exchange. The tunnel still uses AmneziaWG.</li>
+  <li><strong>Custom</strong> opens I1 through I5. If you imported a configuration with a custom sequence, review it here before saving.</li>
+</ul>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/interface-cps.png" alt="Custom profile with a value in I1" width="1008" height="303" loading="lazy" /><figcaption>Select Custom to edit individual signature packets.</figcaption></figure>
+
+<p>If QUIC generation fails, the existing values stay in place. Select the profile again to retry. To return to your manual entries before saving, select <strong>Custom</strong> again.</p>
+
 <h3 id="client-configuration-changes">Client configuration changes</h3>
 
 <p>Adding IPv6 allocates an unused IPv6 address to each client within the interface network while preserving IPv4, keys and subscription URLs. If the addresses are exhausted, the whole change is rejected. The preview lists clients and fields affected by an interface edit. Apply it immediately or retain a pending change. Subscriptions serve the active configuration until you apply the change, then offer the updated file.</p>
@@ -362,11 +398,30 @@
 
 <p>The services port answers hello and speed measurements and retains compatible legacy routes. Several interfaces, the panel, subscriptions and HTTP proxies can share a supported TCP listener by distinct paths. External services use TLS. Hello publishes proxy catalogs, access restrictions, subscriptions, geo sources and template presets.</p>
 
-<p>Create transport proxies under <a href="proxies.html">Proxies</a>, not in the interface form. Select several published proxies in the <a href="templates.html#proxies">template</a>. The VPN UDP port, public proxy port and proxy listening port may differ.</p>
+<p>Create transport proxies under <a href="proxies.html">Proxy server</a>. Select several published proxies in the <a href="templates.html#proxies">template</a>. The VPN UDP port, public proxy port and proxy listening port may differ.</p>
 
 <p>Upgrades retain existing keys, service paths and legacy WebSocket routes. The new catalog does not require recreating VPN configurations. Settings for services inside an already protected tunnel do not permit an unencrypted external proxy.</p>
 
 <h2 id="ports-in-the-firewall">Ports in the firewall</h2>
+
+<h3 id="if-the-vpn-connects-but-sites-do-not-open">If the VPN connects but sites do not open</h3>
+
+<p>Open <strong>VPN firewall access</strong> on the enabled interface. A handshake confirms the link to the VPN server. To open websites the client also needs DNS replies and traffic forwarding. The firewall can block forwarding even when NAT is on.</p>
+
+<ol>
+  <li>Select <strong>Details</strong> for the relevant warning. For DNS, check the interface, client subnet, DNS server address and both UDP and TCP. For direct internet access, check the outgoing interface. Note whether the warning concerns IPv4 or IPv6.</li>
+  <li>If the panel can manage UFW, save or cancel any edits to the interface and select <strong>Allow</strong> beside the warning. The panel changes the rules for that warning only and checks again. One DNS warning can cover both protocols. Allowing DNS leaves any separate forwarding block in place.</li>
+  <li>If a UFW rule explicitly blocks this traffic, review the addresses and direction in the confirmation dialog. Confirm the exception only if you intend to allow access.</li>
+  <li>On the connected device, check that DNS returns the site’s address and that the site opens.</li>
+</ol>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/interface-firewall.png" alt="VPN firewall access for awg1 with UFW commands for UDP and TCP DNS and a separate forwarding warning" width="870" height="289" loading="lazy" /><figcaption>Each warning has its own Allow button when the panel can change the rules.</figcaption></figure>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/interface-exception.png" alt="Confirmation of a UFW exception for forwarding from 10.8.1.0/24 on awg1 to eth0" width="448" height="226" loading="lazy" /><figcaption>The dialog identifies the block that will change.</figcaption></figure>
+
+<p>If <strong>Allow</strong> is unavailable, select <strong>Copy for administrator</strong> and send the report to whoever manages the firewall. When an allow rule is missing, <strong>Details</strong> may include commands starting with <code class="language-plaintext highlighter-rouge">sudo</code>. Select a command to copy just that line. Run it separately on the server after checking the addresses and the rule order.</p>
+
+<h3 id="managing-ports">Managing ports</h3>
 
 <p>The panel keeps ports open only where it was asked to; by default it leaves the firewall of the host alone. The ports of an interface (the UDP port, the TCP services port, both directions of forwarding through the interface and the port of the DNS server on the interface while the DNS server answers at its address), the port of the panel and the subscription port are turned on with item 23 of the <a href="../menu.html">menu</a>, the commands <code class="language-plaintext highlighter-rouge">amneziageo-server endpoint open &lt;name&gt;</code>, <code class="language-plaintext highlighter-rouge">panel set --opened on</code>, <code class="language-plaintext highlighter-rouge">subscriptions set --opened on</code>, or the “Open” button next to a closed port in the panel. The panel turns the switch on and never turns it off by itself; saving a form without a word about the port leaves the switch as it is.</p>
 
@@ -412,7 +467,14 @@ systemctl start amneziageo-server
 
 <h2 id="removing">Removing</h2>
 
-<p>Removing stands on the page of the interface: “Remove &lt;name&gt;?”. It takes the interface off the host together with its clients, which the page names. The name of the interface and of its clients leaves the routing rules that name others too, and a rule it was the last one of goes off; the removal page names these rules.</p>
+<p>Select <strong>Delete</strong> at the bottom of the form. Review the interface name, its clients and the affected rules. On a narrow screen, scroll within the confirmation area to see a long list.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/interface-remove.png" alt="Confirmation of deleting awg1 and its clients laptop and phone on a narrow screen" width="292" height="149" loading="lazy" /><figcaption>The confirmation appears in the same form.</figcaption></figure>
+
+<ul>
+  <li><strong>Cancel</strong> next to <strong>Confirm</strong> returns you to the form with your edits intact.</li>
+  <li><strong>Confirm</strong> deletes the interface and its clients. They lose their connections. The panel removes them from routing rules and disables any rule that no longer has a target.</li>
+</ul>
 
 <h2 id="refusals">Refusals</h2>
 
@@ -433,8 +495,8 @@ systemctl start amneziageo-server
       <td>the host did not parse; an enabled interface without a host</td>
     </tr>
     <tr>
-      <td>The port is outside 1 to 65535; The port is already taken by another interface</td>
-      <td>the UDP port</td>
+      <td>UDP port error</td>
+      <td>Enter a number from 1 to 65535. If another service is using that port, choose a free one.</td>
     </tr>
     <tr>
       <td>The interface address is not an address range; AllowedIPs is not an address range; Name the addresses of the name servers: the list is empty or holds something else; Unknown DNS choice; A closed range is not an address range</td>

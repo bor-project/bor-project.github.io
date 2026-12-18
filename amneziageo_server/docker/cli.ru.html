@@ -139,18 +139,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/docker/panel/proxies.ru.html">Прокси</a>
+            <a href="/amneziageo_server/docker/panel/client-updates.ru.html">Обновления клиентов</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/subscriptions.ru.html">Подписки</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.ru.html">Сервер прокси</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.ru.html">Настройки</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.ru.html">Сервер</a></li>
-              <li><a href="/amneziageo_server/docker/panel/services.ru.html">Службы</a></li>
+              <li><a href="/amneziageo_server/docker/panel/linked-servers.ru.html">Связанные серверы</a></li>
               <li><a href="/amneziageo_server/docker/panel/geo.ru.html">Геоданные</a></li>
               <li><a href="/amneziageo_server/docker/panel/names.ru.html">Шаблоны имён</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.ru.html">Сертификаты</a></li>
-              <li><a href="/amneziageo_server/docker/panel/subscriptions.ru.html">Подписки</a></li>
-              <li><a href="/amneziageo_server/docker/panel/client-updates.ru.html">Обновления клиентов</a></li>
               <li><a href="/amneziageo_server/docker/panel/users.ru.html">Пользователи и роли</a></li>
               <li><a href="/amneziageo_server/docker/panel/diagnostics.ru.html">Диагностика</a></li>
             </ul>
@@ -294,8 +298,16 @@
       <td>одно значение, для скриптов</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">panel set [--port &lt;n&gt;] [--path &lt;путь&gt; | random | /] [--listen &lt;адреса&gt; | all] [--domains &lt;имена&gt; | none] [--certificate &lt;цепочка&gt; --key &lt;ключ&gt; | --certificate none] [--opened on | off] [--channel stable | test]</code></td>
-      <td>настройки вкладок «Сервер» и «Сертификаты»; <code class="language-plaintext highlighter-rouge">--opened</code> держит порт панели открытым в брандмауэре, <code class="language-plaintext highlighter-rouge">--channel</code> - канал релизов. Данная до первого старта, записывает настройки первой, см. <a href="panel/server.ru.html#первый-старт">Первый старт</a></td>
+      <td><code class="language-plaintext highlighter-rouge">panel set [--port &lt;n&gt;] [--path &lt;путь&gt; | random | /] [--listen &lt;адреса&gt; | all] [--domains &lt;имена&gt; | none] [--certificate &lt;цепочка&gt; --key &lt;ключ&gt; | --certificate none] [--opened on | off]</code></td>
+      <td>настройки панели и сертификатов. <code class="language-plaintext highlighter-rouge">--opened</code> сохраняет порт открытым в брандмауэре. См. <a href="panel/server.ru.html#первый-старт">Первый старт</a>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">update channel</code></td>
+      <td>показать текущий канал обновлений панели</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">update channel stable</code>, <code class="language-plaintext highlighter-rouge">update channel beta</code>, <code class="language-plaintext highlighter-rouge">update channel test</code></td>
+      <td>выбрать канал отдельно от настроек адреса панели. <a href="panel/server.ru.html#канал-обновлений">Тестовый канал</a> должен быть доступен этой установке.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">panel reset [--yes]</code></td>

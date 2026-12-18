@@ -139,18 +139,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/docker/panel/proxies.ru.html">Прокси</a>
+            <a href="/amneziageo_server/docker/panel/client-updates.ru.html">Обновления клиентов</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/subscriptions.ru.html">Подписки</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.ru.html">Сервер прокси</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.ru.html">Настройки</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.ru.html">Сервер</a></li>
-              <li><a href="/amneziageo_server/docker/panel/services.ru.html">Службы</a></li>
+              <li><a href="/amneziageo_server/docker/panel/linked-servers.ru.html">Связанные серверы</a></li>
               <li><a href="/amneziageo_server/docker/panel/geo.ru.html">Геоданные</a></li>
               <li><a href="/amneziageo_server/docker/panel/names.ru.html">Шаблоны имён</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.ru.html">Сертификаты</a></li>
-              <li><a href="/amneziageo_server/docker/panel/subscriptions.ru.html">Подписки</a></li>
-              <li><a href="/amneziageo_server/docker/panel/client-updates.ru.html">Обновления клиентов</a></li>
               <li><a href="/amneziageo_server/docker/panel/users.ru.html">Пользователи и роли</a></li>
               <li><a href="/amneziageo_server/docker/panel/diagnostics.ru.html">Диагностика</a></li>
             </ul>
@@ -252,7 +256,7 @@ docker compose exec panel amneziageo-server init --user admin
 
 <h2 id="первый-интерфейс">Первый интерфейс</h2>
 
-<p>«Интерфейсы» &gt; «Добавить». Панель предлагает заготовку, которая уже сходится: имя <code class="language-plaintext highlighter-rouge">awg0</code>, UDP-порт 51820 или первый свободный выше, сеть <code class="language-plaintext highlighter-rouge">10.8.0.1/24</code>, MTU 1420, keepalive 25, DNS <code class="language-plaintext highlighter-rouge">1.1.1.1</code> и <code class="language-plaintext highlighter-rouge">1.0.0.1</code>, новая пара ключей и случайная обфускация. Проверьте четыре вещи.</p>
+<p>Откройте <strong>Интерфейсы → Добавить</strong>. Для первого интерфейса панель предложит имя <code class="language-plaintext highlighter-rouge">awg0</code>, свободный UDP-порт начиная с 51820 и адрес <code class="language-plaintext highlighter-rouge">10.8.0.1/24</code>. Если подсеть уже занята другим интерфейсом, панель предложит другую. У нового интерфейса с защитой заголовка MTU равен 1400, Keepalive равен 25 секундам. Панель создаст пару ключей и параметры обфускации, а для DNS предложит <code class="language-plaintext highlighter-rouge">1.1.1.1</code> и <code class="language-plaintext highlighter-rouge">1.0.0.1</code>. Проверьте четыре настройки.</p>
 
 <ol>
   <li><strong>Хост</strong> - адрес или имя, по которому клиенты найдут сервер; он идёт в строку <code class="language-plaintext highlighter-rouge">Endpoint</code> файлов клиентов. Панель подставляет имя другого интерфейса, домен сертификата панели или публичный IPv4 хоста, если знает их; без хоста включённый интерфейс не сохранится.</li>
@@ -275,7 +279,7 @@ docker compose exec panel amneziageo-server init --user admin
 
 <h2 id="проверка">Проверка</h2>
 
-<p><code class="language-plaintext highlighter-rouge">docker compose ps</code> показывает контейнер <code class="language-plaintext highlighter-rouge">healthy</code>; <code class="language-plaintext highlighter-rouge">amneziageo-server status</code> (пункт 18 меню) печатает службу, ответ панели и версию, модуль, пересылку и строку служб. В панели карточка «Службы» на <a href="panel/overview.ru.html#службы">Обзоре</a> перечисляет подписки, каждый интерфейс, DNS-сервер и сертификаты с тем, что мешает им работать. Интерфейс на хосте: <code class="language-plaintext highlighter-rouge">ip -d link show type amneziawg</code> и <code class="language-plaintext highlighter-rouge">amneziageo-server device list</code>.</p>
+<p><code class="language-plaintext highlighter-rouge">docker compose ps</code> показывает контейнер <code class="language-plaintext highlighter-rouge">healthy</code>; <code class="language-plaintext highlighter-rouge">amneziageo-server status</code> (пункт 18 меню) печатает службу, ответ панели и версию, модуль, пересылку и строку служб. В панели откройте <a href="panel/diagnostics.ru.html#службы">Настройки → Диагностика → Службы</a>, чтобы проверить подписки, интерфейсы, DNS-сервер и сертификаты. Интерфейс на хосте: <code class="language-plaintext highlighter-rouge">ip -d link show type amneziawg</code> и <code class="language-plaintext highlighter-rouge">amneziageo-server device list</code>.</p>
 
 
         <footer class="article-footer">

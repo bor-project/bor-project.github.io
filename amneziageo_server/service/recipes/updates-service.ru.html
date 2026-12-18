@@ -139,18 +139,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/service/panel/proxies.ru.html">Прокси</a>
+            <a href="/amneziageo_server/service/panel/client-updates.ru.html">Обновления клиентов</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/subscriptions.ru.html">Подписки</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.ru.html">Сервер прокси</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.ru.html">Настройки</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.ru.html">Сервер</a></li>
-              <li><a href="/amneziageo_server/service/panel/services.ru.html">Службы</a></li>
+              <li><a href="/amneziageo_server/service/panel/linked-servers.ru.html">Связанные серверы</a></li>
               <li><a href="/amneziageo_server/service/panel/geo.ru.html">Геоданные</a></li>
               <li><a href="/amneziageo_server/service/panel/names.ru.html">Шаблоны имён</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.ru.html">Сертификаты</a></li>
-              <li><a href="/amneziageo_server/service/panel/subscriptions.ru.html">Подписки</a></li>
-              <li><a href="/amneziageo_server/service/panel/client-updates.ru.html">Обновления клиентов</a></li>
               <li><a href="/amneziageo_server/service/panel/users.ru.html">Пользователи и роли</a></li>
               <li><a href="/amneziageo_server/service/panel/diagnostics.ru.html">Диагностика</a></li>
             </ul>
@@ -215,7 +219,7 @@
 
         <h1 id="отдельный-сервер-обновлений">Отдельный сервер обновлений</h1>
 
-<p>Выпуски клиента можно держать не в панели, а на отдельном сервере обновлений: на другом хосте, на другом диске или один на несколько панелей. Это тот же сервер обновлений, что «Свой» в панели, только отдельной программой: выпуски он отдаёт приложениям без авторизации, а принимает по токену из своего окна, из панели или скриптом. Панель на своём хосте раздаёт выпуски сама, см. <a href="../panel/client-updates.ru.html">Обновления клиентов</a>, поэтому на хосте стоит что-то одно: панель или сервер обновлений. В примере сервер стоит на <code class="language-plaintext highlighter-rouge">updates.example.com</code>, а панель берёт его выпуски по адресу.</p>
+<p>Отдельный сервер обновлений хранит установщики AmneziaGeo и раздаёт их клиентам по HTTPS. Его можно подключить к нескольким панелям. Для управления выпусками и синхронизацией нужен токен сервера. В примере файлы хранятся на <code class="language-plaintext highlighter-rouge">updates.example.org</code>, а панель передаёт этот адрес клиентам.</p>
 
 <h2 id="поставить-сервер">Поставить сервер</h2>
 
@@ -239,9 +243,9 @@ amneziageo-server install
   </thead>
   <tbody>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">What to install</code>: <code class="language-plaintext highlighter-rouge">1. Panel</code>, <code class="language-plaintext highlighter-rouge">2. Client updates server</code></td>
-      <td><code class="language-plaintext highlighter-rouge">1</code></td>
-      <td><code class="language-plaintext highlighter-rouge">role</code>: <code class="language-plaintext highlighter-rouge">panel</code> или <code class="language-plaintext highlighter-rouge">updates</code></td>
+      <td><code class="language-plaintext highlighter-rouge">What to install</code></td>
+      <td><code class="language-plaintext highlighter-rouge">1</code>. Для отдельного сервера обновлений введите <code class="language-plaintext highlighter-rouge">2</code>.</td>
+      <td><code class="language-plaintext highlighter-rouge">role=updates</code></td>
     </tr>
     <tr>
       <td>принять условия использования</td>
@@ -264,9 +268,9 @@ amneziageo-server install
       <td><code class="language-plaintext highlighter-rouge">upgrade</code></td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">Channel</code>: <code class="language-plaintext highlighter-rouge">1. Stable</code>, <code class="language-plaintext highlighter-rouge">2. Test</code> (предварительные выпуски)</td>
-      <td><code class="language-plaintext highlighter-rouge">1</code></td>
-      <td><code class="language-plaintext highlighter-rouge">channel</code>: <code class="language-plaintext highlighter-rouge">stable</code> или <code class="language-plaintext highlighter-rouge">test</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Channel</code></td>
+      <td><code class="language-plaintext highlighter-rouge">1. Stable</code> для стабильных выпусков, <code class="language-plaintext highlighter-rouge">2. Test</code> для тестовых, <code class="language-plaintext highlighter-rouge">3. Beta</code> для бета-версий</td>
+      <td><code class="language-plaintext highlighter-rouge">channel</code>: <code class="language-plaintext highlighter-rouge">stable</code>, <code class="language-plaintext highlighter-rouge">test</code> или <code class="language-plaintext highlighter-rouge">beta</code></td>
     </tr>
     <tr>
       <td>имя сервера для сертификата Let’s Encrypt, пусто без него; почта и согласие с условиями Let’s Encrypt</td>
@@ -299,7 +303,7 @@ amneziageo-server install
   <li>обновляет систему, если согласились; если пришло новое ядро, перезагружает хост, и та же команда после перезагрузки продолжает с теми же ответами;</li>
   <li>получает сертификат Let’s Encrypt на имя сервера (<code class="language-plaintext highlighter-rouge">certbot</code>, проверка на TCP 80, продление таймером <code class="language-plaintext highlighter-rouge">certbot.timer</code>) или берёт тот, что у хоста уже есть; без имени сервер отвечает под своим сертификатом, а приложения проверяют его по отпечатку, который называет панель;</li>
   <li>делает токен и случайный путь окна;</li>
-  <li>службой: скачивает архив сервера из последнего релиза канала, сверяет его со списком релиза, подписанным ключом релизов, и ставит службу <code class="language-plaintext highlighter-rouge">amneziageo-updates</code>; в Docker: кладёт проект compose в <code class="language-plaintext highlighter-rouge">/opt/amneziageo-updates</code> и поднимает контейнер <code class="language-plaintext highlighter-rouge">amneziageo-updates</code> из образа <code class="language-plaintext highlighter-rouge">ghcr.io/bor-project/amneziageo-updates</code> того же релиза, на сети хоста;</li>
+  <li>Для службы установщик скачивает и проверяет подписанный пакет, затем устанавливает <code class="language-plaintext highlighter-rouge">amneziageo-updates</code>. Для Docker он создаёт проект Compose в <code class="language-plaintext highlighter-rouge">/opt/amneziageo-updates</code> и контейнер <code class="language-plaintext highlighter-rouge">amneziageo-updates</code> в сети хоста.</li>
   <li>открывает порт в ufw или включает ufw;</li>
   <li>печатает адрес выпусков для панелей и приложений, <code class="language-plaintext highlighter-rouge">https://&lt;имя или адрес хоста&gt;:&lt;порт&gt;/</code>, адрес окна и один раз токен.</li>
 </ul>
@@ -343,7 +347,20 @@ amneziageo-server install
   </tbody>
 </table>
 
-<p>Дальше сервером управляют из его меню: <code class="language-plaintext highlighter-rouge">amneziageo-server</code> на таком хосте открывает <a href="../menu.ru.html#меню-сервера-обновлений">меню сервера обновлений</a> с обновлением и откатом, новым токеном, новым путём окна, портом, сертификатами и брандмауэром.</p>
+<h3 id="первый-запуск">Первый запуск</h3>
+
+<p>После новой установки через меню служба или контейнер остановлены. Автозапуск выключен. Прежде чем открывать адрес в браузере или добавлять его в панель, запустите сервер от имени root.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>amneziageo-server updates status <span class="nt">--json</span>
+amneziageo-server components start updates
+amneziageo-server updates status <span class="nt">--json</span>
+</code></pre></div></div>
+
+<p>Проверьте, что <code class="language-plaintext highlighter-rouge">installed</code> равно <code class="language-plaintext highlighter-rouge">true</code>, а <code class="language-plaintext highlighter-rouge">state</code> изменилось с <code class="language-plaintext highlighter-rouge">stopped</code> на <code class="language-plaintext highlighter-rouge">running</code>. Поле <code class="language-plaintext highlighter-rouge">kind</code> показывает тип установки, <code class="language-plaintext highlighter-rouge">package</code> или <code class="language-plaintext highlighter-rouge">docker</code>. Если у контейнера состояние <code class="language-plaintext highlighter-rouge">unknown</code>, проверьте, работает ли Docker на хосте.</p>
+
+<p>Для запуска при загрузке хоста откройте <a href="../menu.ru.html#меню-сервера-обновлений">меню сервера обновлений</a> командой <code class="language-plaintext highlighter-rouge">amneziageo-server updates</code> и выберите <strong>15. Enable Autostart</strong>. Проверьте, что <code class="language-plaintext highlighter-rouge">autostart</code> равно <code class="language-plaintext highlighter-rouge">true</code>.</p>
+
+<p>Команда <code class="language-plaintext highlighter-rouge">amneziageo-server components stop updates</code> останавливает раздачу и закрывает доступ к окну управления. Выпуски, токен и настройки остаются на диске. При обновлении компонента сохраняются состояние службы и настройка автозапуска.</p>
 
 <h3 id="без-меню">Без меню</h3>
 
@@ -392,35 +409,55 @@ amneziageo-server install
 
 <h2 id="окно-сервера">Окно сервера</h2>
 
-<p>Адрес окна - <code class="language-plaintext highlighter-rouge">https://updates.example.com:8445/&lt;путь&gt;/</code>: путь из 16 букв и цифр печатают установка и пункт 9 меню <code class="language-plaintext highlighter-rouge">View Current Settings</code>, новый путь даёт пункт 7 <code class="language-plaintext highlighter-rouge">Reset UI Path</code>. Вход в окно - по токену сервера.</p>
+<p>Адрес окна - <code class="language-plaintext highlighter-rouge">https://updates.example.org:8445/&lt;путь&gt;/</code>: путь из 16 букв и цифр печатают установка и пункт 9 меню <code class="language-plaintext highlighter-rouge">View Current Settings</code>, новый путь даёт пункт 7 <code class="language-plaintext highlighter-rouge">Reset UI Path</code>. Вход в окно - по токену сервера.</p>
 
 <figure class="shot"><img src="/amneziageo_server/assets/img/ru/updates-window-login.png" alt="Вход в окно сервера обновлений: поле «Токен», кнопка «Войти», версия, язык и тема" width="464" height="374" loading="lazy" /><figcaption>Вход по токену.</figcaption></figure>
 
-<p>После входа окно показывает адрес выпусков для панелей и приложений с кнопкой «Копировать», директорию выпусков со свободным местом и таблицу «Выпуски». Выпуски создаются, правятся и удаляются так же, как во вкладке панели, см. <a href="../panel/client-updates.ru.html#выпуски">Выпуски</a>. Окно, открытое до нового токена из меню, при следующем обращении к серверу возвращается ко входу: войти можно уже с новым токеном.</p>
+<p>После входа проверьте адрес для клиентов и свободное место в директории выпусков. Если вы сменили токен через меню, при следующем запросе окно предложит войти с новым токеном.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/ru/updates-window.png" alt="Окно сервера обновлений: адрес для панелей и клиентов, директория, свободное место и таблица выпусков" width="1440" height="572" loading="lazy" /><figcaption>Адрес выпусков, директория и выпуски.</figcaption></figure>
+<p>В блоке <a href="../panel/client-updates.ru.html#синхронизация-выпусков">Синхронизация выпусков</a> выберите источники и нажмите <strong>Синхронизировать</strong>. После проверки установщики появятся в таблице <strong>Выпуски</strong>. Раздача продолжится и при недоступности источника.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/updates-window.png" alt="Отдельный сервер обновлений с адресом для клиентов, результатом синхронизации и таблицей выпусков" width="1440" height="865" loading="lazy" /><figcaption>В списке доступен стабильный выпуск с пятью файлами.</figcaption></figure>
+
+<h3 id="синхронизация-из-терминала">Синхронизация из терминала</h3>
+
+<p>Для установки в виде службы выполните команду на хосте с настройками этой службы.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>systemd-run <span class="nt">--quiet</span> <span class="nt">--wait</span> <span class="nt">--pipe</span> <span class="nt">--collect</span> <span class="se">\</span>
+  <span class="nt">--property</span><span class="o">=</span><span class="nv">EnvironmentFile</span><span class="o">=</span>-/etc/amneziageo-updates/updates.env <span class="se">\</span>
+  <span class="nt">--working-directory</span><span class="o">=</span>/opt/amneziageo-updates/current <span class="se">\</span>
+  <span class="nt">--</span> /opt/amneziageo-updates/current/AmneziaGeo.Server.Updates.Host federation releases status
+</code></pre></div></div>
+
+<p>Для установки в Docker выполните команду в работающем контейнере.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>docker <span class="nb">exec </span>amneziageo-updates <span class="se">\</span>
+  /opt/amneziageo-updates/AmneziaGeo.Server.Updates.Host federation releases status
+</code></pre></div></div>
+
+<p>Команда <code class="language-plaintext highlighter-rouge">status</code> покажет источники и режим загрузки. Замените последнее слово на <code class="language-plaintext highlighter-rouge">sync</code> для разового запуска, <code class="language-plaintext highlighter-rouge">auto</code> для включения автоматической загрузки или <code class="language-plaintext highlighter-rouge">manual</code> для её отключения. Команда <code class="language-plaintext highlighter-rouge">sync</code> выводит результат и возвращает код <code class="language-plaintext highlighter-rouge">1</code> при конфликте или ошибке загрузки.</p>
 
 <h2 id="подключить-к-панели">Подключить к панели</h2>
 
 <ol>
-  <li>«Настройки» - «Обновления клиентов»: включить «Раздавать обновления клиентам», «Источник» - «Адрес».</li>
-  <li>«Адрес» - <code class="language-plaintext highlighter-rouge">https://updates.example.com:8445/</code>, «Токен» - токен сервера, «Проверить». Ответ - «отвечает: выпусков 0, 0 Б».</li>
-  <li>«Сохранить». Панель запомнит сертификат сервера и будет называть его приложениям.</li>
+  <li>Откройте <strong>Обновления</strong>, включите <strong>Раздавать обновления клиентам</strong> и выберите источник <strong>Адрес</strong>.</li>
+  <li>Укажите <code class="language-plaintext highlighter-rouge">https://updates.example.org:8445/</code> и токен сервера. Нажмите <strong>Сохранить</strong>.</li>
+  <li>Нажмите <strong>Проверить</strong>. Сверьте число выпусков и их размер с данными на отдельном сервере. Панель передаст приложениям адрес и отпечаток сертификата.</li>
 </ol>
 
-<p>Брандмауэр хоста сервера должен пускать его порт: приложения качают выпуски прямо с сервера, а не через панель.</p>
+<p>Откройте порт отдельного сервера для клиентских устройств. Приложения скачивают установщики напрямую с этого адреса.</p>
 
 <h2 id="положить-выпуск">Положить выпуск</h2>
 
-<p>«Создать обновление» в окне сервера или на вкладке панели с «Адресом»: версия, канал, файлы, «Подтвердить», см. <a href="../panel/client-updates.ru.html#новое-обновление">Новое обновление</a>. Приложение с конфигурацией этой панели видит сервер в «Подключениях» - «Сервер обновлений» по его адресу; если стоит «Включён по умолчанию», приложение берёт его, пока сервер обновлений не выбран рукой, и предлагает выпуск своего канала, когда он новее установленной версии.</p>
+<p>Для ручной загрузки нажмите <strong>Создать обновление</strong> в окне сервера или в разделе <strong>Обновления</strong> панели. Выберите канал, укажите версию и добавьте файлы. См. <a href="../panel/client-updates.ru.html#новое-обновление">Новое обновление</a>.</p>
 
 <h2 id="проверить">Проверить</h2>
 
 <ul>
-  <li><code class="language-plaintext highlighter-rouge">curl -s -o /dev/null -w '%{http_code}\n' https://updates.example.com:8445/health</code> - 204.</li>
-  <li><code class="language-plaintext highlighter-rouge">curl https://updates.example.com:8445/beta/update.json</code> - манифест самого нового стабильного выпуска или беты; 404, пока их нет.</li>
+  <li><code class="language-plaintext highlighter-rouge">curl -s -o /dev/null -w '%{http_code}\n' https://updates.example.org:8445/health</code> - 204.</li>
+  <li><code class="language-plaintext highlighter-rouge">curl https://updates.example.org:8445/beta/update.json</code> - манифест самого нового стабильного выпуска или беты; 404, пока их нет.</li>
   <li><code class="language-plaintext highlighter-rouge">amneziageo-server status</code> на хосте сервера: отвечает ли сервер и его окно, сертификат, порт в ufw.</li>
-  <li>Строка «Обновления клиентов» в «Службах» <a href="../panel/overview.ru.html#службы">Обзора</a> панели стоит без причины.</li>
+  <li>На вкладке <a href="../panel/diagnostics.ru.html#службы">Службы</a> строка <strong>Обновления клиентов</strong> отображается без предупреждений.</li>
 </ul>
 
 <h2 id="контейнер-рядом-с-панелью-поставленный-пунктом-30">Контейнер рядом с панелью, поставленный пунктом 30</h2>

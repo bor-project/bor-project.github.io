@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Сервер · Служба · AmneziaGeo Server</title>
-    <meta name="description" content="Адрес, порт, путь и язык панели, шаблон имени конфигурации, предварительные версии.">
+    <meta name="description" content="Адрес, порт, путь и язык панели. Как выбрать канал обновлений и настроить источник тестовых сборок.">
     <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/service/panel/server.ru.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AmneziaGeo Server">
     <meta property="og:title" content="Сервер · Служба · AmneziaGeo Server">
-    <meta property="og:description" content="Адрес, порт, путь и язык панели, шаблон имени конфигурации, предварительные версии.">
+    <meta property="og:description" content="Адрес, порт, путь и язык панели. Как выбрать канал обновлений и настроить источник тестовых сборок.">
     <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/service/panel/server.ru.html">
     <meta property="og:locale" content="ru_RU">
     <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/service/panel/server.ru.html">
@@ -139,18 +139,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/service/panel/proxies.ru.html">Прокси</a>
+            <a href="/amneziageo_server/service/panel/client-updates.ru.html">Обновления клиентов</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/subscriptions.ru.html">Подписки</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.ru.html">Сервер прокси</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.ru.html">Настройки</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.ru.html" aria-current="page">Сервер</a></li>
-              <li><a href="/amneziageo_server/service/panel/services.ru.html">Службы</a></li>
+              <li><a href="/amneziageo_server/service/panel/linked-servers.ru.html">Связанные серверы</a></li>
               <li><a href="/amneziageo_server/service/panel/geo.ru.html">Геоданные</a></li>
               <li><a href="/amneziageo_server/service/panel/names.ru.html">Шаблоны имён</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.ru.html">Сертификаты</a></li>
-              <li><a href="/amneziageo_server/service/panel/subscriptions.ru.html">Подписки</a></li>
-              <li><a href="/amneziageo_server/service/panel/client-updates.ru.html">Обновления клиентов</a></li>
               <li><a href="/amneziageo_server/service/panel/users.ru.html">Пользователи и роли</a></li>
               <li><a href="/amneziageo_server/service/panel/diagnostics.ru.html">Диагностика</a></li>
             </ul>
@@ -216,7 +220,7 @@
 
         <h1 id="сервер">Сервер</h1>
 
-<p>Вкладка «Сервер» задаёт, где отвечает панель, и несколько настроек панели целиком. Адрес, порт и путь вступают в силу после «Перезапустить», язык и предварительные версии действуют сразу.</p>
+<p>Откройте <strong>Настройки → Параметры сервера</strong>, чтобы изменить адрес панели, язык и канал обновлений. После смены адреса, порта или пути нажмите <strong>Перезапустить</strong>.</p>
 
 <h2 id="панель">Панель</h2>
 
@@ -249,15 +253,31 @@
       <td>язык, на котором открывается панель, пока браузер не выбрал свой</td>
     </tr>
     <tr>
-      <td>Получать предварительные версии</td>
-      <td>предлагать ли предварительные выпуски панели; панель пересматривает релизы сразу после сохранения, см. <a href="overview.ru.html#обновление">Обновление</a></td>
+      <td>Получать бета-обновления</td>
+      <td>Включите и нажмите <strong>Сохранить</strong>, чтобы получать бета-версии наряду со стабильными выпусками.</td>
+    </tr>
+    <tr>
+      <td>Канал обновлений</td>
+      <td>Если этой установке доступен Тест, выберите <strong>стабильный</strong>, <strong>бета</strong> или <strong>тест</strong>. Панель сохраняет выбор сразу и повторяет проверку.</td>
     </tr>
   </tbody>
 </table>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/ru/server.png" alt="Адрес и порт панели, путь и язык" width="1440" height="900" loading="lazy" /></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/server.png" alt="Параметры сервера с выключенной настройкой «Получать бета-обновления»" width="1440" height="760" loading="lazy" /><figcaption>На новой стабильной установке доступны стабильные и бета-версии.</figcaption></figure>
 
-<p>После перезапуска, который перевёз панель, страница сама переходит на новый адрес: на новый путь на том же адресе, а на новый порт и схему тоже, если страница открыта на порту, который слушает панель.</p>
+<h2 id="канал-обновлений">Канал обновлений</h2>
+
+<p>После первого запуска тестовой сборки на месте флажка появится список каналов. Если вернуться на стабильную версию с сохранением данных этой установки, тестовый канал останется доступен. Для смены канала нужны права на управление обновлениями.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/server-test.png" alt="В параметрах сервера выбран тестовый канал обновлений" width="1440" height="760" loading="lazy" /><figcaption>Установка с доступом к трём каналам.</figcaption></figure>
+
+<p>Для стабильных и бета-версий панель по умолчанию проверяет GitHub. Для тестовых сборок она использует отдельный каталог. Если в последнем тестовом выпуске нет пакета для архитектуры хоста, панель его не предложит. Проверить результат можно на странице <a href="overview.ru.html#обновление">Обзор</a>.</p>
+
+<p>Для собственного зеркала Test задайте в окружении панели <code class="language-plaintext highlighter-rouge">Update__TestBaseUrl</code>, например <code class="language-plaintext highlighter-rouge">https://updates.example.org/test/</code>. Панель добавит <code class="language-plaintext highlighter-rouge">server/index.json</code> и проверит подпись манифеста. Изменение адреса само по себе не открывает доступ к каналу.</p>
+
+<h2 id="смена-адреса-и-порта">Смена адреса и порта</h2>
+
+<p>После перезапуска браузер откроет новый путь автоматически. Если панель была открыта на порту, который она слушает, браузер также учтёт смену порта и протокола.</p>
 
 <p>Панель может отвечать и на TCP-порту сервисов интерфейсов: достаточно назвать здесь тот же порт. Тогда hello, замер скорости, WebSocket туннеля и подписки отвечает она сама на этом порту, своего слушателя для него не поднимается, и сервер отвечает миру одним TCP-портом. Такой порт всегда отвечает по TLS: под сертификатом панели, когда он есть, иначе под сертификатом, который панель делает себе. Отказывается только путь, под которым на этом порту приходит WebSocket интерфейса: «Путь на этом порту занят WebSocket интерфейса».</p>
 

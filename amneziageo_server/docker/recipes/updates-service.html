@@ -148,18 +148,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/docker/panel/proxies.html">Proxies</a>
+            <a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.html">Proxy server</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.html">Server</a></li>
-              <li><a href="/amneziageo_server/docker/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/docker/panel/linked-servers.html">Linked servers</a></li>
               <li><a href="/amneziageo_server/docker/panel/geo.html">Geo data</a></li>
               <li><a href="/amneziageo_server/docker/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.html">Certificates</a></li>
-              <li><a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a></li>
-              <li><a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a></li>
               <li><a href="/amneziageo_server/docker/panel/users.html">Users and roles</a></li>
               <li><a href="/amneziageo_server/docker/panel/diagnostics.html">Diagnostics</a></li>
             </ul>
@@ -224,7 +228,7 @@
 
         <h1 id="an-update-server-apart">An update server apart</h1>
 
-<p>The releases of the client can be kept on an update server apart rather than in the panel: on another host, on another disk, or one for several panels. It is the same update server as “Own” in the panel, only as a program of its own: it hands the releases to the apps without authorization and takes them by a token from its own window, from the panel or from a script. A panel on its host hands the releases out itself, see <a href="../panel/client-updates.html">Client updates</a>, so a host carries one of the two: the panel or the update server. In the example, the server stands at <code class="language-plaintext highlighter-rouge">updates.example.com</code>, and the panel takes its releases by the address.</p>
+<p>A standalone update server stores AmneziaGeo installers and serves them to clients over HTTPS. Several panels can use the same server. Managing releases and synchronization requires the server token. In this example, the files are stored on <code class="language-plaintext highlighter-rouge">updates.example.org</code> and the panel sends that address to clients.</p>
 
 <h2 id="install-the-server">Install the server</h2>
 
@@ -248,9 +252,9 @@ amneziageo-server install
   </thead>
   <tbody>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">What to install</code>: <code class="language-plaintext highlighter-rouge">1. Panel</code>, <code class="language-plaintext highlighter-rouge">2. Client updates server</code></td>
-      <td><code class="language-plaintext highlighter-rouge">1</code></td>
-      <td><code class="language-plaintext highlighter-rouge">role</code>: <code class="language-plaintext highlighter-rouge">panel</code> or <code class="language-plaintext highlighter-rouge">updates</code></td>
+      <td><code class="language-plaintext highlighter-rouge">What to install</code></td>
+      <td><code class="language-plaintext highlighter-rouge">1</code>. Enter <code class="language-plaintext highlighter-rouge">2</code> for the standalone update server.</td>
+      <td><code class="language-plaintext highlighter-rouge">role=updates</code></td>
     </tr>
     <tr>
       <td>accept the terms of use</td>
@@ -273,9 +277,9 @@ amneziageo-server install
       <td><code class="language-plaintext highlighter-rouge">upgrade</code></td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">Channel</code>: <code class="language-plaintext highlighter-rouge">1. Stable</code>, <code class="language-plaintext highlighter-rouge">2. Test</code> (prereleases)</td>
-      <td><code class="language-plaintext highlighter-rouge">1</code></td>
-      <td><code class="language-plaintext highlighter-rouge">channel</code>: <code class="language-plaintext highlighter-rouge">stable</code> or <code class="language-plaintext highlighter-rouge">test</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Channel</code></td>
+      <td><code class="language-plaintext highlighter-rouge">1. Stable</code> by default, <code class="language-plaintext highlighter-rouge">2. Test</code> for test builds, <code class="language-plaintext highlighter-rouge">3. Beta</code> for beta releases</td>
+      <td><code class="language-plaintext highlighter-rouge">channel</code>: <code class="language-plaintext highlighter-rouge">stable</code>, <code class="language-plaintext highlighter-rouge">test</code> or <code class="language-plaintext highlighter-rouge">beta</code></td>
     </tr>
     <tr>
       <td>the name of the server for a Let’s Encrypt certificate, empty for none; the email and the consent to the terms of Let’s Encrypt</td>
@@ -308,7 +312,7 @@ amneziageo-server install
   <li>upgrades the system when agreed; when a new kernel comes, it reboots the host, and the same command goes on after the reboot with the same answers;</li>
   <li>gets a Let’s Encrypt certificate for the name of the server (<code class="language-plaintext highlighter-rouge">certbot</code>, the check on TCP 80, renewals by <code class="language-plaintext highlighter-rouge">certbot.timer</code>) or takes the one the host already holds; without a name the server answers under a certificate of its own, and the apps check it by the digest the panel names;</li>
   <li>makes the token and a random path of the window;</li>
-  <li>as a service: downloads the archive of the server from the latest release of the channel, checks it against the list of the release signed with the key of the releases and puts on the <code class="language-plaintext highlighter-rouge">amneziageo-updates</code> service; in Docker: puts the compose project in <code class="language-plaintext highlighter-rouge">/opt/amneziageo-updates</code> and starts the <code class="language-plaintext highlighter-rouge">amneziageo-updates</code> container from the image <code class="language-plaintext highlighter-rouge">ghcr.io/bor-project/amneziageo-updates</code> of the same release, on the network of the host;</li>
+  <li>For a native service, the installer downloads the package, checks it against the signed manifest and installs <code class="language-plaintext highlighter-rouge">amneziageo-updates</code>. For Docker, it creates the Compose project in <code class="language-plaintext highlighter-rouge">/opt/amneziageo-updates</code> and the <code class="language-plaintext highlighter-rouge">amneziageo-updates</code> container on the host network.</li>
   <li>opens the port in ufw or turns ufw on;</li>
   <li>prints the address of the releases for the panels and the apps, <code class="language-plaintext highlighter-rouge">https://&lt;name or address of the host&gt;:&lt;port&gt;/</code>, the address of the window and, once, the token.</li>
 </ul>
@@ -352,7 +356,20 @@ amneziageo-server install
   </tbody>
 </table>
 
-<p>From then on its menu looks after the server: <code class="language-plaintext highlighter-rouge">amneziageo-server</code> on such a host opens <a href="../menu.html#the-menu-of-the-update-server">the menu of the update server</a> with the update and the rollback, a new token, a new path of the window, the port, the certificates and the firewall.</p>
+<h3 id="first-start">First start</h3>
+
+<p>A fresh installation through the menu leaves the service or container stopped with autostart off. Start the server as root before opening its web interface or adding its address to the panel.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>amneziageo-server updates status <span class="nt">--json</span>
+amneziageo-server components start updates
+amneziageo-server updates status <span class="nt">--json</span>
+</code></pre></div></div>
+
+<p>Check that <code class="language-plaintext highlighter-rouge">installed</code> is <code class="language-plaintext highlighter-rouge">true</code> and <code class="language-plaintext highlighter-rouge">state</code> changes from <code class="language-plaintext highlighter-rouge">stopped</code> to <code class="language-plaintext highlighter-rouge">running</code>. The <code class="language-plaintext highlighter-rouge">kind</code> field shows <code class="language-plaintext highlighter-rouge">package</code> or <code class="language-plaintext highlighter-rouge">docker</code>. If a container reports <code class="language-plaintext highlighter-rouge">unknown</code>, check whether Docker is running on the host.</p>
+
+<p>To start the service at boot, run <code class="language-plaintext highlighter-rouge">amneziageo-server updates</code> to open the <a href="../menu.html#the-menu-of-the-update-server">update server menu</a>. Select <strong>15. Enable Autostart</strong> and verify that <code class="language-plaintext highlighter-rouge">autostart</code> is <code class="language-plaintext highlighter-rouge">true</code>.</p>
+
+<p>Run <code class="language-plaintext highlighter-rouge">amneziageo-server components stop updates</code> to stop downloads and close access to the web interface. Releases, the token and settings stay on disk. Updating the component preserves the running state and autostart setting.</p>
 
 <h3 id="without-the-menu">Without the menu</h3>
 
@@ -401,35 +418,55 @@ amneziageo-server install
 
 <h2 id="the-window-of-the-server">The window of the server</h2>
 
-<p>The address of the window is <code class="language-plaintext highlighter-rouge">https://updates.example.com:8445/&lt;path&gt;/</code>: the installation and item 9 <code class="language-plaintext highlighter-rouge">View Current Settings</code> of the menu print the path of 16 letters and digits, item 7 <code class="language-plaintext highlighter-rouge">Reset UI Path</code> gives a new one. The window is signed into with the token of the server.</p>
+<p>The address of the window is <code class="language-plaintext highlighter-rouge">https://updates.example.org:8445/&lt;path&gt;/</code>: the installation and item 9 <code class="language-plaintext highlighter-rouge">View Current Settings</code> of the menu print the path of 16 letters and digits, item 7 <code class="language-plaintext highlighter-rouge">Reset UI Path</code> gives a new one. The window is signed into with the token of the server.</p>
 
 <figure class="shot"><img src="/amneziageo_server/assets/img/en/updates-window-login.png" alt="Sign-in to the window of the update server: the Token field, the Sign in button, the version, the language and the theme" width="464" height="374" loading="lazy" /><figcaption>Sign-in by the token.</figcaption></figure>
 
-<p>Once signed in, the window shows the address of the releases for the panels and the apps with “Copy”, the directory of the releases with the room left, and the “Releases” table. Releases are created, changed and removed as on the tab of the panel, see <a href="../panel/client-updates.html#releases">Releases</a>. A window opened before a new token from the menu goes back to the sign-in at its next request to the server: sign in with the new token.</p>
+<p>After signing in, check the address for clients and free space in the release directory. If you change the token in the menu, the next request prompts you to sign in with the new token.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/updates-window.png" alt="The window of the update server: the address for panels and clients, the directory, the room left and the table of releases" width="1440" height="572" loading="lazy" /><figcaption>The address of the releases, the directory and the releases.</figcaption></figure>
+<p>Under <a href="../panel/client-updates.html#release-synchronization">Release synchronization</a>, choose your sources and click <strong>Sync now</strong>. Verified installers appear in the <strong>Releases</strong> table. They remain available if a source goes offline.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/updates-window.png" alt="Standalone update server showing the client address, sync results and the releases table" width="1440" height="865" loading="lazy" /><figcaption>The server offers a stable release with five files.</figcaption></figure>
+
+<h3 id="synchronize-from-the-terminal">Synchronize from the terminal</h3>
+
+<p>For a native installation, run the command on the host with the service settings.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>systemd-run <span class="nt">--quiet</span> <span class="nt">--wait</span> <span class="nt">--pipe</span> <span class="nt">--collect</span> <span class="se">\</span>
+  <span class="nt">--property</span><span class="o">=</span><span class="nv">EnvironmentFile</span><span class="o">=</span>-/etc/amneziageo-updates/updates.env <span class="se">\</span>
+  <span class="nt">--working-directory</span><span class="o">=</span>/opt/amneziageo-updates/current <span class="se">\</span>
+  <span class="nt">--</span> /opt/amneziageo-updates/current/AmneziaGeo.Server.Updates.Host federation releases status
+</code></pre></div></div>
+
+<p>For Docker, run the command in the running container.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>docker <span class="nb">exec </span>amneziageo-updates <span class="se">\</span>
+  /opt/amneziageo-updates/AmneziaGeo.Server.Updates.Host federation releases status
+</code></pre></div></div>
+
+<p>The <code class="language-plaintext highlighter-rouge">status</code> command shows the sources and download mode. Replace the last word with <code class="language-plaintext highlighter-rouge">sync</code> to run once, <code class="language-plaintext highlighter-rouge">auto</code> to enable automatic downloads or <code class="language-plaintext highlighter-rouge">manual</code> to disable them. The <code class="language-plaintext highlighter-rouge">sync</code> command prints the result and returns exit code <code class="language-plaintext highlighter-rouge">1</code> for conflicts or download failures.</p>
 
 <h2 id="connect-it-to-the-panel">Connect it to the panel</h2>
 
 <ol>
-  <li>“Settings” - “Client updates”: turn on “Hand out updates to clients”, “Source” - “Address”.</li>
-  <li>“Address” - <code class="language-plaintext highlighter-rouge">https://updates.example.com:8445/</code>, “Token” - the token of the server, “Check”. The answer is “answers: releases 0, 0 B”.</li>
-  <li>“Save”. The panel keeps the certificate of the server and names it to the apps.</li>
+  <li>Open <strong>Updates</strong>, enable <strong>Hand out updates to clients</strong> and select <strong>Address</strong> as the source.</li>
+  <li>Enter <code class="language-plaintext highlighter-rouge">https://updates.example.org:8445/</code> and the server token. Click <strong>Save</strong>.</li>
+  <li>Click <strong>Check</strong>. Compare the release count and size with the standalone server. The panel sends the address and certificate fingerprint to clients.</li>
 </ol>
 
-<p>The firewall of the host of the server must let its port in: the apps download the releases straight from the server, not through the panel.</p>
+<p>Allow client devices to reach the standalone server’s port. Apps download installers directly from this address.</p>
 
 <h2 id="put-a-release">Put a release</h2>
 
-<p>“Create update” in the window of the server or on the tab of the panel with “Address”: version, channel, files, “Confirm”, see <a href="../panel/client-updates.html#new-update">New update</a>. An app with a configuration of this panel sees the server in “Connections” - “Update server” by its address; with “On by default” set, the app takes it while no update server is picked by hand, and offers the release of its channel when it is newer than the installed version.</p>
+<p>To upload a release manually, click <strong>Create update</strong> in the standalone server window or under <strong>Updates</strong> in the panel. Select the channel, enter the version and add files. See <a href="../panel/client-updates.html#new-update">New update</a>.</p>
 
 <h2 id="check">Check</h2>
 
 <ul>
-  <li><code class="language-plaintext highlighter-rouge">curl -s -o /dev/null -w '%{http_code}\n' https://updates.example.com:8445/health</code> - 204.</li>
-  <li><code class="language-plaintext highlighter-rouge">curl https://updates.example.com:8445/beta/update.json</code> - the manifest of the newest stable release or beta; 404 while there is none.</li>
+  <li><code class="language-plaintext highlighter-rouge">curl -s -o /dev/null -w '%{http_code}\n' https://updates.example.org:8445/health</code> - 204.</li>
+  <li><code class="language-plaintext highlighter-rouge">curl https://updates.example.org:8445/beta/update.json</code> - the manifest of the newest stable release or beta; 404 while there is none.</li>
   <li><code class="language-plaintext highlighter-rouge">amneziageo-server status</code> on the host of the server: whether the server and its window answer, the certificate, the port in ufw.</li>
-  <li>The “Client updates” row in the “Services” of the <a href="../panel/overview.html#services">Overview</a> of the panel stands without a reason.</li>
+  <li>On the <a href="../panel/diagnostics.html#services">Services tab</a>, <strong>Client updates</strong> reports no problems.</li>
 </ul>
 
 <h2 id="a-container-beside-the-panel-from-item-30">A container beside the panel from item 30</h2>

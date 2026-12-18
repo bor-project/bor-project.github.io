@@ -148,18 +148,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/docker/panel/proxies.html">Proxies</a>
+            <a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.html">Proxy server</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.html">Server</a></li>
-              <li><a href="/amneziageo_server/docker/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/docker/panel/linked-servers.html">Linked servers</a></li>
               <li><a href="/amneziageo_server/docker/panel/geo.html">Geo data</a></li>
               <li><a href="/amneziageo_server/docker/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.html">Certificates</a></li>
-              <li><a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a></li>
-              <li><a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a></li>
               <li><a href="/amneziageo_server/docker/panel/users.html">Users and roles</a></li>
               <li><a href="/amneziageo_server/docker/panel/diagnostics.html">Diagnostics</a></li>
             </ul>
@@ -228,7 +232,7 @@
 
 <h2 id="list">List</h2>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/clients.png" alt="List of clients: the interface filter, search and the Online only switch; switch, name, interface, template, address, speed, traffic and the time last online" width="1440" height="900" loading="lazy" /><figcaption>Clients of two interfaces.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/clients.png" alt="The phone client on awg0 with the office template" width="1440" height="510" loading="lazy" /><figcaption>Select the name to open the client.</figcaption></figure>
 
 <p>The “Configs” tab shows the clients of every interface or of one, as chosen with “Every interface” above the list, with a choice of template (“Every template”, “Default” for the clients without one) and a search by name. The “Online only” switch next to them keeps the clients that are online now. The columns:</p>
 
@@ -291,13 +295,15 @@
 
 <p><strong>Info</strong> shows the latest handshake and observed activity, traffic, limits, effective configuration and statistics when the connection log is enabled. The panel does not track session start. Resetting cumulative traffic requires confirmation and preserves quota usage and daily history.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/client-info.png" alt="Client connection, traffic and limits" width="1440" height="900" loading="lazy" /></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/client-info.png" alt="Client connection, traffic and limits" width="1440" height="1381" loading="lazy" /></figure>
+
+<p><strong>Available proxies</strong> counts the entries in the template. If the client has a custom list, check <strong>Proxies</strong> on the <strong>Settings</strong> tab for its actual entries.</p>
 
 <h3 id="export">Export</h3>
 
 <p>Three cards with a QR code: “QR: .conf file”, the file of the client; “QR: vpn:// link”, the same configuration as an Amnezia link; “QR: subscription” <span class="ag-mark"><button class="ag-mark-sign" type="button" aria-label="Only in the AmneziaGeo app" aria-expanded="false"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB"></circle><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"></path></svg></button><span class="ag-mark-card" role="dialog" aria-label="Only in the AmneziaGeo app" hidden=""><span class="ag-mark-title"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB"></circle><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"></path></svg>Only in the AmneziaGeo app</span><span>The AmneziaGeo app reads this code: it adds every configuration of the subscription and updates them itself.</span><span class="ag-mark-others">Other AmneziaWG clients do not get this: they get only the configuration file.</span><a href="/amneziageo_server/docker/panel/#amneziageo-mark">Learn more</a></span></span>, the subscription address, while subscriptions are on (otherwise “Subscriptions are off”, “The client has no subscription address” or “The client has no private key”). Each has “Copy the text”, “Copy the picture” and “Download”. The picture is copied only over HTTPS or from <code class="language-plaintext highlighter-rouge">localhost</code>, where the browser allows it; the text is copied always. A long <code class="language-plaintext highlighter-rouge">AllowedIPs</code> list may not fit into the QR code of the file: then the panel opens the card on the link, in which it takes far less room, and if that does not fit either, it writes “Does not fit in a QR code”.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/client-export.png" alt="Export tab of a client: QR codes of the subscription, the .conf file and the vpn:// link with buttons to copy and download" width="1440" height="900" loading="lazy" /><figcaption>QR codes of an invented configuration.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/client-export.png" alt="Export tab of a client: QR codes of the subscription, the .conf file and the vpn:// link with buttons to copy and download" width="1440" height="980" loading="lazy" /><figcaption>QR codes of an invented configuration.</figcaption></figure>
 
 <p>The file carries the private key of the client, its addresses, name servers, the packet size and the obfuscation of the interface, and under <code class="language-plaintext highlighter-rouge">[Peer]</code> the public key of the interface, the preshared key, <code class="language-plaintext highlighter-rouge">AllowedIPs</code>, <code class="language-plaintext highlighter-rouge">Endpoint</code> with the host of the interface and keepalive. A client with a template takes <code class="language-plaintext highlighter-rouge">AllowedIPs</code>, name servers, the packet size and keepalive from the template. An interface without a host gives a file without the <code class="language-plaintext highlighter-rouge">Endpoint</code> line, and such a client has nowhere to connect. Which name servers the <code class="language-plaintext highlighter-rouge">DNS</code> line names is picked by the “DNS” field; when it is the DNS server of the panel, the line carries the address of the interface of the client, and <code class="language-plaintext highlighter-rouge">AllowedIPs</code> carries this address too when the ranges leave it out, see <a href="dns.html#name-servers-in-the-file">Name servers in the file</a>. A client of a template with <a href="templates.html#route-by-name">Route by name</a> gets the DNS server of the panel as its only name server and <code class="language-plaintext highlighter-rouge">198.19.0.0/16</code> in <code class="language-plaintext highlighter-rouge">AllowedIPs</code>.</p>
 
@@ -368,15 +374,28 @@
   </tbody>
 </table>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/client-settings.png" alt="Settings tab of a client: enabled, interface, name, preshared key, address, note, template, DNS and the line on the name servers of the file" width="1440" height="900" loading="lazy" /><figcaption>A client with a template.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/client-settings.png" alt="Client settings with the office template and a custom proxy order" width="1440" height="1610" loading="lazy" /><figcaption>This client tries backup first.</figcaption></figure>
 
 <p>To move a client, open Settings and select another interface. Review the allocated addresses and save. The client ID and subscription URL stay the same. The connection uses the destination interface settings after the client receives its updated configuration.</p>
+
+<h3 id="proxies">Proxies</h3>
+
+<p>On the <strong>Settings</strong> tab, open <strong>Proxy list</strong>. This section appears when the proxy component is installed.</p>
+
+<ul>
+  <li><strong>From template</strong> uses the entries and order in the <a href="templates.html#proxies">client template</a>. Clients without an assigned template use <strong>Default</strong>.</li>
+  <li><strong>Custom list</strong> starts with a copy of the template entries. Use the arrows to change the order, add or remove proxies and save. The client receives this list with the configuration even when failover is off in the template.</li>
+</ul>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/client-proxies.png" alt="A custom list with backup ahead of edge" width="1032" height="190" loading="lazy" /><figcaption>This client tries backup first. The template order stays the same.</figcaption></figure>
+
+<p>Save an empty <strong>Custom list</strong> to stop sending template proxies to this client. Select <strong>From template</strong> and save to follow template changes again.</p>
 
 <h3 id="routing">Routing</h3>
 
 <p>The “Routing” part names the rules that name the client, a name leads to the rule. The field adds a rule: the name of the client is written into the “Clients” of the rule, the offer names the clients of the rule in grey. The cross takes the name off; a rule the client is the last one of has no cross. A rule ruled to another interface carries a grey “not on &lt;interface&gt;”. Below, under “For every client”, the rules without clients on the interface of the client, to read only. The changes are kept with the client; without the “Manage routing” permission the part only shows the rules.</p>
 
-<p>Removing stands at the bottom of the page: “Remove &lt;name&gt;?”. The client is taken off the interface, its name leaves the rules that name other clients too, and a rule it was the last one of goes off; the removal page names these rules.</p>
+<p>Select <strong>Delete</strong> at the bottom of the card to review the client addresses and affected rules. Select <strong>Cancel</strong> to keep editing. <strong>Confirm</strong> removes the client from the interface and the rules. If this was the last client in a rule, the panel disables that rule.</p>
 
 <h2 id="access-to-the-client">Access to the client</h2>
 
@@ -413,6 +432,8 @@
 <p>There is no client import button in the panel: clients from ready files are moved over by the console and the API. The commands <code class="language-plaintext highlighter-rouge">amneziageo-server import peers</code> and <code class="language-plaintext highlighter-rouge">import clients</code> read files of the host, see <a href="interfaces.html#moving-from-awg-quick">Moving from awg-quick</a>. The route <code class="language-plaintext highlighter-rouge">POST /api/clients/import</code>, for a role with the “Manage clients” permission, takes <code class="language-plaintext highlighter-rouge">{ configId, text, prefix }</code>: the number of the interface and the text, either an <code class="language-plaintext highlighter-rouge">awg-quick</code> interface file whose peers become clients, or a file in which the host kept its clients with private keys, with an IPv6 prefix for the second address. The answer says how many clients were taken (<code class="language-plaintext highlighter-rouge">taken</code>), how many were skipped as already known by public key (<code class="language-plaintext highlighter-rouge">held</code>), which ones were taken under another name (<code class="language-plaintext highlighter-rouge">renamed</code>) and which ones were refused with a code (<code class="language-plaintext highlighter-rouge">refused</code>), and it puts the interface on the host once. A text with no clients of this interface gets the refusal <code class="language-plaintext highlighter-rouge">bad-client-import</code>.</p>
 
 <h2 id="refusals">Refusals</h2>
+
+<p>If the message above the buttons mentions a linked server, compare the two addresses. For example, the linked server’s local tunnel address <code class="language-plaintext highlighter-rouge">10.8.0.5/32</code> cannot also belong to a client on this host. Pick an unused address in the interface subnet. After changing the address, update the profile on the device.</p>
 
 <table>
   <thead>

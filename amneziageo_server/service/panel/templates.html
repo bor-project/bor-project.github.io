@@ -148,18 +148,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/service/panel/proxies.html">Proxies</a>
+            <a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.html">Proxy server</a>
           </li>
           <li>
             <a href="/amneziageo_server/service/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/service/panel/server.html">Server</a></li>
-              <li><a href="/amneziageo_server/service/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/service/panel/linked-servers.html">Linked servers</a></li>
               <li><a href="/amneziageo_server/service/panel/geo.html">Geo data</a></li>
               <li><a href="/amneziageo_server/service/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/service/panel/certificates.html">Certificates</a></li>
-              <li><a href="/amneziageo_server/service/panel/subscriptions.html">Subscriptions</a></li>
-              <li><a href="/amneziageo_server/service/panel/client-updates.html">Client updates</a></li>
               <li><a href="/amneziageo_server/service/panel/users.html">Users and roles</a></li>
               <li><a href="/amneziageo_server/service/panel/diagnostics.html">Diagnostics</a></li>
             </ul>
@@ -225,11 +229,13 @@
 
         <h1 id="templates">Templates</h1>
 
-<p>A template carries what in a client file does not belong to one client: <code class="language-plaintext highlighter-rouge">AllowedIPs</code>, name servers, the packet size and keepalive, and also the routing presets the AmneziaGeo app gets. A client points at a template rather than holding a copy: editing the template changes the files of all its clients, and a subscription serves the new file at once, because the file is assembled at the moment of the request. A fresh panel starts with the <code class="language-plaintext highlighter-rouge">default</code> template.</p>
+<p>A template stores shared client settings, including routes (<code class="language-plaintext highlighter-rouge">AllowedIPs</code>), DNS, MTU, keepalive, proxies and routing presets. After you edit a template, clients get the updated configuration the next time they request it through their subscription.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/templates.png" alt="List of templates: a template with geo keys and the default one, the number of addresses in the file and of clients" width="1440" height="900" loading="lazy" /><figcaption>Templates of the server.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/templates.png" alt="List of templates: a template with geo keys and the default one, the number of addresses in the file and of clients" width="1440" height="520" loading="lazy" /><figcaption>Templates of the server.</figcaption></figure>
 
-<p>The “Templates” tab of the “Clients” page lists the templates with their <code class="language-plaintext highlighter-rouge">AllowedIPs</code>, DNS, MTU, keepalive and the number of clients, the row “Default” with the clients without a template first; the number leads to the list of the clients of the template, the name to the settings, the choice “Every preset” keeps the templates with one preset, “Add” opens a new one, “Duplicate” in the row menu makes a copy “&lt;name&gt; copy”; an icon at the name - the DNS settings of the template contradict, see <a href="dns.html#contradictions">Contradictions</a>. The “Template” field in the settings of a client picks its template, “Default” leaves the client the settings of the interface.</p>
+<p>Open <strong>Clients → Templates</strong>. On a new installation, the only row is <strong>Default</strong>. It applies to clients without a separate template. Select <strong>Add</strong> to create a template.</p>
+
+<p><strong>AllowedIPs</strong> shows the original entries. <strong>In the file</strong> shows the number of calculated ranges. Select a name to edit the template or the client count to list its clients. Filter by preset to find the templates that use it. If a DNS warning appears next to the name, check for <a href="dns.html#contradictions">conflicts</a>.</p>
 
 <h2 id="main">Main</h2>
 
@@ -243,13 +249,17 @@
 
 <h2 id="proxies">Proxies</h2>
 
-<p>In Proxies, select multiple entries from the <a href="proxies.html">server catalog</a>, using the same membership control as interface clients. Remove entries from that selection as needed and save the template. Each template client receives enabled selected proxies as an array in hello, including destination restrictions and access parameters. No selected proxies produces an empty catalog from this server.</p>
+<p>If the proxy component is installed on this server, use <strong>Add a proxy</strong> to select entries from the <a href="proxies.html">catalog</a>. Use the arrows to put the preferred proxy first, followed by its backups. The cross removes an entry from this template.</p>
 
-<p>Publication does not automatically select a proxy for a VPN configuration. The user chooses a compatible proxy on their device. Hello settings, including proxy publication and routing restrictions, are applied after adding the configuration and receiving the server data; a VPN connection is not required first.</p>
+<p>Turn on <strong>Proxy failover</strong> and save the template. The client receives the list when importing a <code class="language-plaintext highlighter-rouge">.conf</code> file, a <code class="language-plaintext highlighter-rouge">vpn://</code> link or a subscription. The server checks which proxies allow each configuration’s VPN address and UDP port. The client refreshes the list on its next request. On a new device, the user turns on proxies in the configuration settings.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/template-proxies.png" alt="Proxy failover enabled with edge first and backup second" width="1032" height="150" loading="lazy" /><figcaption>The client receives the proxies in this order.</figcaption></figure>
+
+<p>With failover off, the app receives the catalog through <code class="language-plaintext highlighter-rouge">hello</code>. You can <a href="clients.html#proxies">override the list for one client</a>.</p>
 
 <h2 id="routing">Routing</h2>
 
-<p>The entries of a template are what the client sends into the tunnel. Ranges are not written by hand: the template holds a list of entries, like the lists of the AmneziaGeo client, and unfolds them into addresses itself.</p>
+<p>In <strong>AllowedIPs</strong>, pick a suggestion or enter a domain, an IPv4 or IPv6 address, or a network with its prefix length. Press Enter or select <strong>Add</strong> in the field. The panel detects the type, so you can enter a network as <code class="language-plaintext highlighter-rouge">192.0.2.0/24</code>. It skips duplicates and leaves invalid input in the field for correction.</p>
 
 <table>
   <thead>
@@ -288,9 +298,34 @@
   </tbody>
 </table>
 
-<p>A network, address or name typed without a prefix gets one as it is added; a link keeps its host. What the field does not accept stays in it marked “Not accepted: …”, the rest is added. The names are asked in both families through the upstream servers of the DNS server of the panel; from a geosite category only domains and exact names are asked, since keywords and expressions have no address. One pass asks up to 4000 names and ends after a minute; a name without an answer counts as not found. Addresses a packet through the tunnel would not go to (loopback, zero, link-local, multicast, broadcast) are dropped; a private address stays, because a name of an internal DNS server may lead to a host behind the server.</p>
+<p>If you paste a URL, the panel uses its host. Addresses, networks and GeoIP ranges go into the configuration without a DNS lookup. For domains and GeoSite entries, the result depends on <a href="#route-by-name">Route by name</a>.</p>
 
-<p>What the entries gave is folded into the fewest ranges and kept with the template, together with the entries that gave nothing and the time of the pass: “Refreshed &lt;time&gt;”, “Nothing found for: &lt;list&gt;”. This is what goes into <code class="language-plaintext highlighter-rouge">AllowedIPs</code> of every client of the template; an empty list gives <code class="language-plaintext highlighter-rouge">0.0.0.0/0</code>, and a client with an IPv6 address also gets <code class="language-plaintext highlighter-rouge">::/0</code>. A name server of the file inside the network of the interface, the DNS server of the panel among them, answers only through the tunnel: when the ranges leave it out, it is added to <code class="language-plaintext highlighter-rouge">AllowedIPs</code> as a single address. The list is computed again on save, with the “Refresh” button, on its own once a day and right after the geo databases change: names move and the geo databases update, and the files of the clients change only after a new pass. When the name servers give no answer, the panel keeps the list it had and tries again in an hour.</p>
+<h3 id="look-up-addresses-in-advance">Look up addresses in advance</h3>
+
+<p>Turn off <strong>Route by name</strong> to include website IP addresses in <code class="language-plaintext highlighter-rouge">AllowedIPs</code>. Under <strong>DNS for geo rules and domains</strong>, choose how the panel looks up addresses.</p>
+
+<ul>
+  <li><strong>Follow routing</strong> applies this server’s DNS rules for the domain.</li>
+  <li><strong>System DNS of this server</strong> uses the operating system’s resolver on the panel host.</li>
+  <li>Select a linked server to query its DNS through the tunnel.</li>
+  <li>Choose <strong>Google</strong> or <strong>Cloudflare</strong>, or select <strong>Custom value</strong> to enter DNS addresses.</li>
+</ul>
+
+<p>Expand a domain or GeoSite row using the arrow on the right to override DNS for that entry. Choose <strong>Default</strong> to use the template setting again. The <strong>DNS</strong> field under <strong>Network</strong> sets the name servers for the device.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/template-static.png" alt="System DNS for the template and Google for one expanded domain" width="1032" height="621" loading="lazy" /><figcaption>Only docs.example.org uses Google for address lookups.</figcaption></figure>
+
+<p>The panel looks up IPv4 and IPv6 addresses for domains and exact names in GeoSite. Keywords and regular expressions have no addresses of their own. A pass handles up to 4000 names within a minute. Private addresses can be included. The panel excludes loopback, multicast and broadcast addresses.</p>
+
+<h3 id="refresh-addresses">Refresh addresses</h3>
+
+<p>Select <strong>Refresh</strong> under <strong>Routing</strong> to recalculate the addresses for the saved rules. Unsaved edits stay in the form. To apply those edits now, select <strong>Save</strong>. While an operation runs, the panel blocks navigation and repeated clicks. The footer shows the current operation. If it fails, you can still edit the draft.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/template-progress.png" alt="Spinner and Refreshing in the footer" width="1032" height="70" loading="lazy" /><figcaption>Wait for the refresh to finish before editing the template.</figcaption></figure>
+
+<p>The panel also refreshes addresses daily and after a geo database update. If some DNS requests time out, successful results still update. For failed requests, the panel keeps the last addresses for the same name, resolver and IP family. If all requests fail, the list and the last refresh time stay unchanged. The panel retries in an hour. A DNS reply confirming that a record is absent removes its old address.</p>
+
+<p>The panel merges adjacent ranges. With no rules, the file includes <code class="language-plaintext highlighter-rouge">0.0.0.0/0</code> and also <code class="language-plaintext highlighter-rouge">::/0</code> for a client with IPv6. If the client’s DNS server is on the interface network but outside the selected ranges, the panel adds its address to <code class="language-plaintext highlighter-rouge">AllowedIPs</code>.</p>
 
 <p>While a template is being edited, the panel counts what each entry gives: “Addresses: N” on the entry and on the whole template, “Show what it holds” unfolds the first addresses or names of a category (“No entries: the category is absent from the downloaded databases”). Over 12000 ranges means “the speed may drop”, over 16000 “too many addresses to save”. A template holds no more than 256 entries.</p>
 
@@ -300,9 +335,11 @@
 
 <h2 id="route-by-name">Route by name</h2>
 
-<p>A client with nothing but <code class="language-plaintext highlighter-rouge">AllowedIPs</code> cannot follow a name. A service behind a CDN answers with the cache nearest to whoever asks; the caches stand in the networks of providers and change, and neither the addresses a pass found nor the geo ranges of the service cover them. With the “Route by name” switch in the “Routing” part, the names of the template (<code class="language-plaintext highlighter-rouge">geosite:</code> and <code class="language-plaintext highlighter-rouge">domain:</code>) are not unfolded into addresses, and such entries show “by name” instead of a number of addresses. The DNS server of the panel answers a client of the template about these names with a stand-in address out of <code class="language-plaintext highlighter-rouge">198.19.0.0/16</code>: one address per name, the same for as long as the name is asked about, and the same on every server as long as two names do not land on one address. The host leads a connection to the stand-in to the real address the DNS server got for the name and decides it by the real one, so the rules of the server see such a connection as any other, see <a href="dns.html#stand-in-addresses">Stand-in addresses</a>.</p>
+<p><strong>Route by name</strong> is on for new templates and the factory default template. Existing templates keep their saved setting. The switch takes effect when the list includes a domain or a GeoSite entry.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/template-form.png" alt="Form of a template: geosite entries marked by name, the Route by name switch on, the Routing presets and Server lists only fields with the AmneziaGeo mark" width="1440" height="900" loading="lazy" /><figcaption>A template with routing by name.</figcaption></figure>
+<p>The panel’s DNS server looks up names when the client requests them, following the server’s routing rules. This helps with sites that change IP addresses frequently. The client receives a <a href="dns.html#stand-in-addresses">stand-in address</a> from <code class="language-plaintext highlighter-rouge">198.19.0.0/16</code>. The server forwards the connection to the site’s current address. The DNS fields for advance lookups are disabled and retain their settings for when you turn this mode off.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/template-form.png" alt="Route by name enabled and advance DNS lookup disabled" width="1032" height="509" loading="lazy" /><figcaption>The domain and GeoSite rows show by name. The network and IP address still go into the configuration.</figcaption></figure>
 
 <p>The file of such a client carries the DNS server of the panel as its only name server (the “DNS” field of the “Network” part stands at “Panel DNS server” and cannot be edited), and in <code class="language-plaintext highlighter-rouge">AllowedIPs</code> the networks and addresses of the template, <code class="language-plaintext highlighter-rouge">198.19.0.0/16</code> and the address of the DNS server. A geo key of addresses (<code class="language-plaintext highlighter-rouge">geoip:</code>) stays a range: it serves the applications that go to addresses without asking a name, Telegram and calls among them.</p>
 
@@ -362,7 +399,7 @@
 
 <h2 id="removing">Removing</h2>
 
-<p>A template taken by at least one client is not removed: “The template is in use”. The removal page names these clients; first they are taken off the template in its settings.</p>
+<p>You cannot delete a template that is still assigned to a client. Select <strong>Delete</strong> to see the clients at the bottom of the card. Select <strong>Cancel</strong>, unassign the clients in the template settings and save before trying again.</p>
 
 <h2 id="refusals">Refusals</h2>
 
@@ -401,7 +438,7 @@
 
 <p>Open the default entry in Templates. Its settings apply to clients without an assigned template. You can edit the entry, refresh its calculated addresses, or restore its defaults.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/default-template.png" alt="Default client configuration settings" width="1440" height="900" loading="lazy" /></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/default-template.png" alt="Default client configuration settings" width="1440" height="1490" loading="lazy" /></figure>
 
 
         <footer class="article-footer">

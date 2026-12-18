@@ -210,6 +210,18 @@
 
 <p>“Collect archive” puts the logs, the settings and the state of the tunnel into one zip archive for support; keys and passwords in it are hidden. From the console: <code class="language-plaintext highlighter-rouge">amneziageo diag collect</code>.</p>
 
+<h2 id="dns-warning-while-connected">DNS warning while connected</h2>
+
+<p>A DNS warning below “Connected” means the app had trouble looking up website addresses. Some sites may be unavailable even while the VPN is connected.</p>
+
+<figure class="shot"><img src="/amneziageo/assets/img/windows/en/dns-conflict.png" alt="A warning below Connected identifies AdGuard as a possible cause" width="347" height="106" loading="lazy" /><figcaption>In this example, AdGuard is using the local address AmneziaGeo needs for DNS requests.</figcaption></figure>
+
+<p>If the warning names an app, check its DNS filtering settings. If you enabled filtering yourself, pause it briefly and try opening the site again. The warning clears when the DNS check succeeds. Restore the previous setting after the test.</p>
+
+<p>If you do not recognise the app or the problem returns, select <strong>Collect archive</strong>. Send the archive and the time of the failure to support.</p>
+
+<p><strong>For support.</strong> Select <code class="language-plaintext highlighter-rouge">dns</code> under “Log”. At the default <code class="language-plaintext highlighter-rouge">error</code> level, the archive also contains the failure in <code class="language-plaintext highlighter-rouge">dns.log</code>. Find <code class="language-plaintext highlighter-rouge">DNS check failed</code> and compare the Windows and local DNS results. For <code class="language-plaintext highlighter-rouge">port-in-use</code>, identify the process using local port 53. For <code class="language-plaintext highlighter-rouge">system-resolver</code>, check the DNS settings on the active network adapter. For <code class="language-plaintext highlighter-rouge">proxy-no-response</code>, check whether the local AmneziaGeo DNS service responds. After the fix, verify that the warning clears and sites load again.</p>
+
 <h2 id="route-and-speed-check">Route and speed check</h2>
 
 <p>The probe answers the question of where a connection actually went. Give it a domain or an address and a path: <strong>auto</strong> - as the rules decide, <strong>tunnel</strong> or <strong>bypass</strong> - forced.</p>

@@ -206,7 +206,9 @@
   </li>
   <li>Turn “All UDP through the tunnel” on: the voice servers of Discord arrive without DNS, and this way voice whose addresses are not in the databases goes into the tunnel too.</li>
   <li>
-    <p>If needed, use WebSocket instead of direct UDP: open the gear in the Proxies section in the configuration, select an available catalog entry and enable the proxy. For a manual entry, provide the host, port, path, TLS server name and issued token; anonymous access requires server permission. WebSocket carries VPN traffic over TCP with TLS. Select the transport explicitly; connection failure does not switch transports automatically.</p>
+    <p>If the network blocks direct UDP, open the <a href="../menu/proxies.html">proxy list</a> in the configuration settings. To use only WebSocket, select one or more WebSocket entries and turn on <strong>Proxies</strong> in the configuration. WebSocket carries VPN traffic over TCP with TLS. If the first proxy is unavailable, the app tries the next selected entry.</p>
+
+    <figure class="shot"><img src="/amneziageo/assets/img/linux/en/config-websocket.png" alt="WebSocket proxy enabled in the configuration" width="1000" height="111" loading="lazy" /><figcaption>One WebSocket proxy is selected for this connection.</figcaption></figure>
   </li>
   <li>Select the <code class="language-plaintext highlighter-rouge">discord</code> list and connect.</li>
 </ol>

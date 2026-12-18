@@ -148,18 +148,22 @@
             </ul>
           </li>
           <li>
-            <a href="/amneziageo_server/docker/panel/proxies.html">Proxies</a>
+            <a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.html">Proxy server</a>
           </li>
           <li>
             <a href="/amneziageo_server/docker/panel/settings.html">Settings</a>
             <ul>
               <li><a href="/amneziageo_server/docker/panel/server.html">Server</a></li>
-              <li><a href="/amneziageo_server/docker/panel/services.html">Services</a></li>
+              <li><a href="/amneziageo_server/docker/panel/linked-servers.html">Linked servers</a></li>
               <li><a href="/amneziageo_server/docker/panel/geo.html">Geo data</a></li>
               <li><a href="/amneziageo_server/docker/panel/names.html">Name templates</a></li>
               <li><a href="/amneziageo_server/docker/panel/certificates.html" aria-current="page">Certificates</a></li>
-              <li><a href="/amneziageo_server/docker/panel/subscriptions.html">Subscriptions</a></li>
-              <li><a href="/amneziageo_server/docker/panel/client-updates.html">Client updates</a></li>
               <li><a href="/amneziageo_server/docker/panel/users.html">Users and roles</a></li>
               <li><a href="/amneziageo_server/docker/panel/diagnostics.html">Diagnostics</a></li>
             </ul>
@@ -225,9 +229,13 @@
 
         <h1 id="certificates">Certificates</h1>
 
-<p>The “Certificates” tab sets the certificate under which the panel answers over HTTPS. With it the TCP services ports of the interfaces and the subscriptions on the port of the panel answer over TLS too. Without a certificate the panel answers in plain HTTP, and the services ports under a certificate the panel makes itself at the start.</p>
+<p>Open <strong>Settings → Certificates</strong> with <strong>Manage access</strong> permission. Choose the main panel certificate and assign other certificates to individual services or domains. Check the main certificate’s expiry date and renewal options on <a href="overview.html">Overview</a>.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/certificates.png" alt="Certificate settings and details" width="1440" height="900" loading="lazy" /></figure>
+<p>The main certificate covers HTTPS for the panel, subscriptions on its port and TLS on the interfaces’ TCP service ports. Without it, the panel uses HTTP and generates a certificate for the service ports at startup.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/certificates.png" alt="Main panel certificate, catalog and assignments by address, port and name" width="1440" height="1030" loading="lazy" /><figcaption>Keep multiple certificates in the catalog and select one for each domain.</figcaption></figure>
+
+<h2 id="main-panel-certificate">Main panel certificate</h2>
 
 <table>
   <thead>
@@ -254,13 +262,38 @@
 
 <p>Saving reads both files and refuses one that does not load, with a code that names the file; the certificate takes effect after “Restart”. The directory of the domains is set by <code class="language-plaintext highlighter-rouge">Web__CertificateRoot</code>, <code class="language-plaintext highlighter-rouge">/etc/letsencrypt/live</code> by default. The file is read again whenever it changes on the disk, so a renewed certificate is taken without a restart. A certificate missing from the disk at the start stops the server. The certificate is read inside the container, so its directory must be in <code class="language-plaintext highlighter-rouge">volumes</code>: <code class="language-plaintext highlighter-rouge">/etc/letsencrypt:/etc/letsencrypt:ro</code>; the menu adds this line itself.</p>
 
+<h2 id="add-a-certificate-to-the-catalog">Add a certificate to the catalog</h2>
+
+<p>If you have the files on the server, select <strong>Add certificate files</strong>. Enter a name for the entry and the paths to the certificate chain and private key in PEM format. Leave the key path blank if the same PEM file contains the chain and the key.</p>
+
+<p>For a test server, select <strong>Issue self-signed certificate</strong>. Name the entry, list the DNS names and IP addresses clients use to connect, separated by commas, and set the validity in days. Select <strong>Issue</strong>. Configure trust for this certificate separately on each client.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/certificate-issue.png" alt="Issuing a 90-day certificate for lab.example.org and 192.168.10.20" width="448" height="342" loading="lazy" /><figcaption>Include both the name and IP address in the SAN list if clients use both.</figcaption></figure>
+
+<h2 id="assign-a-certificate-to-a-service">Assign a certificate to a service</h2>
+
+<ol>
+  <li>Under <strong>TLS listener assignments</strong>, select <strong>Add assignment</strong>.</li>
+  <li>Select a certificate and service. Check the transport and port filled in by the panel. Set the listening address or keep <code class="language-plaintext highlighter-rouge">*</code> for all addresses.</li>
+  <li>In <strong>SNI</strong>, enter the domain the client sends when connecting. Leave this blank to set a default certificate for clients that send no name or a name without its own assignment.</li>
+  <li>Select <strong>Save</strong> and open the service using the specified name.</li>
+</ol>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/certificate-assign.png" alt="Assigning the panel certificate to TCP 443 for lab.example.org" width="448" height="414" loading="lazy" /><figcaption>The * covers all listening addresses. The SNI name limits this assignment to one domain.</figcaption></figure>
+
+<p>The panel selects the certificate before receiving the HTTP path. Use different names when the panel and WebSocket share a TCP address and port. Add a separate assignment for QUIC. Select <strong>Change certificate</strong> to switch certificates. Before deleting a catalog entry, use <strong>Remove assignment</strong> on each of its assignments.</p>
+
+<p>Select <strong>Details</strong> to check the expiry date and names on a certificate. Select <strong>Replace files</strong> to update one catalog entry for all of its assignments.</p>
+
+<p>When moving to another server, copy the PEM files and the <code class="language-plaintext highlighter-rouge">tls-certificates</code> directory next to the database separately. The database backup stores only the file paths.</p>
+
 <h2 id="lets-encrypt">Let’s Encrypt</h2>
 
 <p>A certificate for the name of the server is got by item 22 of the console <a href="../menu.html">menu</a> <code class="language-plaintext highlighter-rouge">SSL Certificate Management</code>: it checks that the name resolves and TCP 80 is free, installs <code class="language-plaintext highlighter-rouge">certbot</code>, opens 80 in ufw, gets a certificate with an RSA 2048 key by the HTTP-01 check, enables the renewal timer <code class="language-plaintext highlighter-rouge">certbot.timer</code>, puts the certificate on the panel and offers to open the panel on every address of the host. The question about the name of the server at the installation does the same. The files are taken by their paths in <code class="language-plaintext highlighter-rouge">live</code>, not as copies: at renewal <code class="language-plaintext highlighter-rouge">certbot</code> updates the links in <code class="language-plaintext highlighter-rouge">live</code>, and the panel reads the file again by itself. For renewal the name must point at the server and TCP 80 must stay reachable from outside: <code class="language-plaintext highlighter-rouge">certbot</code> listens on it only during the check.</p>
 
 <p>The RSA key keeps the chain up to the ISRG Root X1 root, which every Android since 7.1 holds; how to check a chain and move a certificate to RSA, see the recipe <a href="../recipes/android-certificate.html">A certificate older Android trusts</a>.</p>
 
-<p>The “Services” card on the <a href="overview.html#services">Overview</a> shows each certificate file with its end date and warns 14 days ahead: “Runs out in N d.”.</p>
+<p><a href="diagnostics.html#services">Settings → Diagnostics → Services</a> shows each certificate file with its end date and warns 14 days ahead: “Runs out in N d.”.</p>
 
 <p>The same settings in the environment of the panel: <code class="language-plaintext highlighter-rouge">Web__Certificate</code> and <code class="language-plaintext highlighter-rouge">Web__CertificateKey</code>; they hold until the panel has written its own path, see <a href="server.html#first-start">First start</a>.</p>
 
@@ -279,7 +312,7 @@
   <li>the chain ends at ISRG Root X2, which Android before version 14 lacks, see <a href="../recipes/android-certificate.html">A certificate older Android trusts</a>.</li>
 </ul>
 
-<p>Under such a certificate the subscriptions answer 404, and a port of their own without a certificate does not open. Hello works under any certificate and tells the AmneziaGeo app that the subscription is off: the app shows it with the “!” sign and does not read it. On the “Export” tab of a client the “QR: subscription” sheet stays read-only with the “!” sign and a hint naming the reason, and the “Services” card of the <a href="overview.html#services">Overview</a> names the reason in the “Subscriptions” line and in the line of the certificate. The <code class="language-plaintext highlighter-rouge">.conf</code> file and the <code class="language-plaintext highlighter-rouge">vpn://</code> link are handed out under such a certificate of the panel too, with the “!” sign: a server without a domain has no other way to hand them out.</p>
+<p>Under such a certificate the subscriptions answer 404, and a port of their own without a certificate does not open. Hello works under any certificate and tells the AmneziaGeo app that the subscription is off: the app shows it with the “!” sign and does not read it. On the “Export” tab of a client the “QR: subscription” sheet stays read-only with the “!” sign and a hint naming the reason, and the <a href="diagnostics.html#services">Services tab</a> shows the reason in the “Subscriptions” line and in the line of the certificate. The <code class="language-plaintext highlighter-rouge">.conf</code> file and the <code class="language-plaintext highlighter-rouge">vpn://</code> link are handed out under such a certificate of the panel too, with the “!” sign: a server without a domain has no other way to hand them out.</p>
 
 <h2 id="refusals">Refusals</h2>
 
@@ -308,7 +341,7 @@
 
 <h2 id="current-certificate">Current certificate</h2>
 
-<p>The card shows the subject, issuer, SAN entries, validity, key type, fingerprint and chain status. Public certificate and chain PEM exports are available. Private key export requires the appropriate permission and confirmation. Keep the key separate from public files.</p>
+<p>The card shows the subject, issuer, subject alternative names (SAN), validity, key type, fingerprint and certificate chain. Select <strong>Certificate (PEM)</strong> for the certificate alone or <strong>Chain (PEM)</strong> to include the supplied issuer certificates. Neither download includes the private key.</p>
 
 
         <footer class="article-footer">
