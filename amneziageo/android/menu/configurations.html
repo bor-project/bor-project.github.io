@@ -249,6 +249,8 @@
 
 <p>With <a href="connections.html#subscription-auto-refresh">subscription auto-refresh</a> enabled, the app checks each installed profile’s revision with its provider. A changed file is validated and saved. If that tunnel is active, the client reconnects it. An inactive profile is updated without connecting. The name, proxy choice, DNS and routing preferences stored separately from the file are preserved.</p>
 
+<p>With auto-refresh enabled, an authorized backup server can notify the app of a subscription change. The app checks the revision in the background. The time the profile changed can differ from the last full subscription check. Compare the updated field too, for example DNS.</p>
+
 <p>If the original subscription server is unreachable, AmneziaGeo tries the backup sources the server previously authorized for that subscription. You can refresh from the same configuration card. A backup can update the public settings of configurations already on the device. It preserves their private keys, local preferences and order. On first import the app uses only the address you enter.</p>
 
 <p>This update can change the tunnel addresses, DNS, MTU, VPN server address and port, <code class="language-plaintext highlighter-rouge">AllowedIPs</code> and <code class="language-plaintext highlighter-rouge">PersistentKeepalive</code>. The app checks the profile identity and its keys. A matching name alone is insufficient. The private key and the preshared key stay on the device. If the keys do not match, the app keeps the existing configuration. Ask the administrator for a full copy.</p>
@@ -257,7 +259,15 @@
 
 <p>If the update fails, the app keeps the existing configurations and shows the reason under the configuration name. The “last attempt” time records when the check failed. A certificate validation failure at the original source stops the update. A successful check clears the error.</p>
 
+<p>If certificate validation fails, check the subscription address and your device clock. For a name mismatch, an expired or not yet valid certificate, or an untrusted issuer, send the administrator the host name and the reason. Ask them to check the certificate names, dates and trust chain. Retry the import or refresh after the fix. Keep the full subscription link private.</p>
+
 <p>Switching the subscription source does not switch the active VPN server.</p>
+
+<h3 id="multiple-vpn-nodes-in-one-configuration">Multiple VPN nodes in one configuration</h3>
+
+<p>After the app receives the server information, open configuration settings and find <strong>VPN server priority</strong>. If the server offers two or more VPN nodes for this configuration, they appear inside the same card. Choose the primary node. The previous primary becomes the first backup. The app remembers the priority.</p>
+
+<p>On a network failure, the app tries the next node in order. If all attempts fail, check server availability. Cancelling stops further attempts. This order is independent of the priority of separate configurations in multiple connection mode.</p>
 
 <p>When a service check reports a pending update for manual review, the app shows the changed fields and offers “Update” or “Later”. “Later” dismisses that revision. You can apply it from the configuration’s settings. If the file on the server changes after the prompt appeared, the application checks the revisions again. A failed download or validation preserves the current file. Update local profiles without subscriptions manually.</p>
 
@@ -274,7 +284,10 @@
 <p>The transport settings on the page of a configuration: “Proxy”, “Services port”, “MTU”, “DNS”, “IPv6”, “Routing”, “Hold traffic when the tunnel drops”, “Allow the server to disconnect the tunnel”.</p>
 
 <ul>
-  <li><strong>Services port.</strong> The panel’s TCP port for service requests to the Endpoint host, including hello. Enter a value from 1 to 65535. Clearing the field restores the port in <code class="language-plaintext highlighter-rouge"># AmneziaGeo Services</code>, or the Endpoint port if the comment is absent. The VPN UDP port and the selected proxy’s port are set separately.</li>
+  <li>
+    <p><strong>Services port.</strong> The panel’s TCP port for service requests to the Endpoint host, including hello. Enter a value from 1 to 65535. Clearing the field restores the port in <code class="language-plaintext highlighter-rouge"># AmneziaGeo Services</code>, or the Endpoint port if the comment is absent. The VPN UDP port and the selected proxy’s port are set separately.</p>
+  </li>
+  <li>To restore automatic selection, clear all digits and save. The placeholder shows the calculated port. Entering <code class="language-plaintext highlighter-rouge">1</code> explicitly selects port 1.</li>
   <li><strong>MTU.</strong> “Auto” chooses a packet size for the connection. The resolved size appears below the selector when available. “Config” reads the size from the file, and “Manual” opens a field for a value from 1280 to 1500. Command: <code class="language-plaintext highlighter-rouge">amneziageo config mtu &lt;name&gt; auto|config|&lt;number&gt;</code>.</li>
   <li>“DNS” <span class="ag-mark"><button class="ag-mark-sign" type="button" aria-label="Only with an AmneziaGeo server" aria-expanded="false"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB"></circle><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"></path></svg></button><span class="ag-mark-card" role="dialog" aria-label="Only with an AmneziaGeo server" hidden=""><span class="ag-mark-title"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB"></circle><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"></path></svg>Only with an AmneziaGeo server</span><span>The Server item asks the DNS server of the AmneziaGeo panel inside the tunnel.</span><a href="/amneziageo/android/menu/configurations.html#amneziageo-mark">Learn more</a></span></span> - who the names that go through the VPN are asked of: “Default” - what the AmneziaGeo server of this configuration picked, the <code class="language-plaintext highlighter-rouge">DNS</code> line of its text otherwise; “Network” - the DNS of the network of the device, past the tunnel; “Server” - the DNS server of the server itself inside the tunnel, available when the server offers it; the choice is known to this client alone, and when the DNS server of the panel stops (the “Automatic” mode with no rules by name), at the next connect the names go as with “Default”; “Custom” - the addresses of the field, one of them IPv4, an empty field means <code class="language-plaintext highlighter-rouge">1.1.1.1</code>, <code class="language-plaintext highlighter-rouge">1.0.0.1</code>. The field beside shows in grey what the choice settles on. It takes effect at the next connect. From the console: <code class="language-plaintext highlighter-rouge">amneziageo config vpn-dns &lt;name&gt; default|network|server|own [&lt;servers&gt;]</code>.</li>
   <li><strong>IPv6.</strong> “Auto” enables IPv6 inside the tunnel when the OS supports it and the configuration has a usable IPv6 address and IPv6 routes. “Yes” retains the explicit IPv6 setting, and “No” removes IPv6 addresses, routes and DNS from the generated tunnel. The status beneath the selector reports whether the configuration uses IPv6 or availability is still unknown. This checks the tunnel parameters. Access to IPv6 sites beyond the VPN server depends on that server. Linux uses “Auto” for legacy settings with no explicit mode. Windows and Android preserve the previous choice.</li>
@@ -313,6 +326,8 @@
 
 <p>The server takes the tunnel down when this client is turned off on the server. The switch is available while the panel of the AmneziaGeo server of this configuration has turned the signal on for this client; with another server or without the signal it is off and not available, and the choice made before is kept. How it acts: <a href="home.html#holding-traffic-when-the-tunnel-drops">Holding traffic when the tunnel drops</a>.</p>
 
+<p>If the switch is unavailable, connect and wait for the server to respond. The open card updates in place. If there is no response, check the services TCP port in transport settings and make sure it is reachable on the server.</p>
+
 <h3 id="router">Router</h3>
 
 <p>On Android the router stands when a part of the list is decided on the fly - a rule heavier than half the <a href="routing.html#route-table-threshold">threshold</a> (11,000 entries by default) or what no longer fits it - or “All UDP through the tunnel” is on: then connections are checked against the rules, the application among them, and every application sees the VPN. The rest is held by the route table: the addresses of domains are resolved at connect (first from the last time, then again through the tunnel), and the applications of the rules of an “Only selected” list are inside the network of the tunnel alone, see <a href="routing.html#who-sees-the-vpn">Who sees the VPN</a>. There is no switch in the window.</p>
@@ -322,6 +337,8 @@
 <p>The app saves the VPN servers, subscription servers, update servers and proxies authorized for each configuration. Entries remain available after a restart until they expire. A timeout or a reply from an older server without a list leaves existing entries in place. A newer list replaces the old one. If the administrator revokes all addresses, the app receives an empty list and clears the entries. Your settings and proxy order stay in place.</p>
 
 <p>If the information is out of date, open the configuration settings and select <strong>Reset server cache</strong> below “Configuration text”. The app clears the stored response and server address for this configuration, then requests fresh information. The server must be reachable for that request to succeed. “Server cache cleared” confirms only that the cache was cleared.</p>
+
+<p>Reset clears both the saved data and the in-memory copy. The option to let the server disconnect the tunnel is unavailable until a fresh reply arrives. When routing changes, a connected app requests updated information in the background. An offline device requests it when it connects.</p>
 
 <figure class="shot shot-phone"><img src="/amneziageo/assets/img/android/en/cache-cleared.png" alt="Server cache cleared appears below Reset server cache" width="356" height="130" loading="lazy" /></figure>
 

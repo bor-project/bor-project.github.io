@@ -203,6 +203,8 @@
 
 <p>On <strong>Stable</strong> and <strong>Beta</strong>, the app checks available sources and selects the newest compatible version. An administrator can add sources under <a href="https://bor-project.github.io/amneziageo_server/service/panel/client-updates.html">Updates</a>. A patch requires the original installation source. If the source changes, the app downloads a full installer. If the selected server leaves the list, the app reverts to <strong>Default</strong>. Downloads require a certificate trusted by the system or one that matches the fingerprint provided by the configuration server.</p>
 
+<p>The app checks each distinct address once. If a source does not respond, it continues with the remaining sources. A reply from a backup does not change your selection.</p>
+
 <p>On <strong>Test</strong>, the app checks only the <a href="general.html#update">dedicated test feed</a>. The <strong>Update server</strong> selection stays in place for the other channels.</p>
 
 <p>When the check fails, the reason stands under the row, and a mark stands by the state on the <a href="home.html#update-check-error">home screen</a>:</p>

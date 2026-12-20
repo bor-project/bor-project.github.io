@@ -231,6 +231,8 @@
 
 <p>Geo lists are the geo databases rules and templates compare against: <code class="language-plaintext highlighter-rouge">geoip.dat</code> files with the ranges of countries and networks and <code class="language-plaintext highlighter-rouge">geosite.dat</code> files with the domains of categories, in the v2ray and Xray format, the same the AmneziaGeo client reads. A source is the address the panel downloads the file from, its type and its place in the order. The files lie in <code class="language-plaintext highlighter-rouge">geo</code> next to the database of the panel (<code class="language-plaintext highlighter-rouge">Geo__Path</code> sets the directory).</p>
 
+<p>For Google services use <code class="language-plaintext highlighter-rouge">geoip:ag-google</code> to match networks or <code class="language-plaintext highlighter-rouge">geosite:ag-google</code> to match names, including Gemini and Chrome. Use <code class="language-plaintext highlighter-rouge">geoip:ag-youtube</code> for YouTube networks alone. These networks also belong to <code class="language-plaintext highlighter-rouge">geoip:ag-google</code>. To use different exits, put the narrower YouTube rule first and check the route.</p>
+
 <h2 id="list">List</h2>
 
 <table>

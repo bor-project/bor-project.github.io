@@ -259,6 +259,8 @@ amneziageo-server install
 
 <h3 id="choose-components">Choose components</h3>
 
+<p>If the installer shows <code class="language-plaintext highlighter-rouge">AmneziaGeo is already installed</code>, choose <code class="language-plaintext highlighter-rouge">1</code> to update an existing instance and check its name. For a second independent panel, choose <code class="language-plaintext highlighter-rouge">2</code>, enter a unique name and pick a free port. Additional instances use Docker Compose and have separate data directories. Choose <code class="language-plaintext highlighter-rouge">3</code> to add components or <code class="language-plaintext highlighter-rouge">0</code> to cancel.</p>
+
 <p>At <code class="language-plaintext highlighter-rouge">What to install</code>, choose <code class="language-plaintext highlighter-rouge">3. Full installation</code> for all four components or <code class="language-plaintext highlighter-rouge">4. Selected components</code> for any nonempty combination. At the <code class="language-plaintext highlighter-rouge">Components</code> prompt, enter the identifiers separated by commas without spaces.</p>
 
 <table>
@@ -310,7 +312,7 @@ go=yes
 
 <p>Run <code class="language-plaintext highlighter-rouge">amneziageo-server components status --json</code> on the host. A stopped service is still installed. Use <code class="language-plaintext highlighter-rouge">amneziageo-server components start subscriptions</code> and <code class="language-plaintext highlighter-rouge">amneziageo-server components stop subscriptions</code> to control a standalone subscription service. The same commands accept <code class="language-plaintext highlighter-rouge">updates</code> and <code class="language-plaintext highlighter-rouge">proxy</code>. If a component is built into the panel, open <strong>Settings → Linked servers</strong> to see it and use its page to open the available controls.</p>
 
-<p>New standalone subscription and update services start with autostart off and need to be started explicitly. Client update downloads are off by default in a new panel, including a full installation. To enable them, open <strong>Client updates server</strong>, turn on <strong>Hand out updates to clients</strong> and save. An upgrade keeps the installed set and existing distribution settings.</p>
+<p>New standalone subscription and update services have autostart turned off. Start them manually. A new panel starts with update distribution off even after a full installation. Under <strong>Updates</strong>, turn on the service in the top card. An upgrade keeps installed components and distribution settings.</p>
 
 <h3 id="panel-setup-in-docker">Panel setup in Docker</h3>
 

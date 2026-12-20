@@ -234,6 +234,8 @@ amneziageo-server install
 
 <h3 id="выбор-компонентов">Выбор компонентов</h3>
 
+<p>Если установщик нашёл панель, он покажет <code class="language-plaintext highlighter-rouge">AmneziaGeo is already installed</code>. Выберите <code class="language-plaintext highlighter-rouge">1</code> для обновления существующего экземпляра и проверьте его имя. Для второй независимой панели выберите <code class="language-plaintext highlighter-rouge">2</code>, задайте уникальное имя и свободный порт. Дополнительный экземпляр устанавливается через Docker Compose и хранит свои данные отдельно. Пункт <code class="language-plaintext highlighter-rouge">3</code> добавляет компоненты, <code class="language-plaintext highlighter-rouge">0</code> отменяет установку.</p>
+
 <p>На вопрос <code class="language-plaintext highlighter-rouge">What to install</code> ответьте <code class="language-plaintext highlighter-rouge">3. Full installation</code>, чтобы установить все четыре компонента, или <code class="language-plaintext highlighter-rouge">4. Selected components</code>, чтобы выбрать один или несколько. На вопрос <code class="language-plaintext highlighter-rouge">Components</code> введите идентификаторы через запятую без пробелов.</p>
 
 <table>
@@ -285,7 +287,7 @@ go=yes
 
 <p>Выполните на хосте <code class="language-plaintext highlighter-rouge">amneziageo-server components status --json</code>. Остановленная служба остаётся установленной. Для отдельного сервера подписок используйте <code class="language-plaintext highlighter-rouge">amneziageo-server components start subscriptions</code> и <code class="language-plaintext highlighter-rouge">amneziageo-server components stop subscriptions</code>. Эти команды также принимают <code class="language-plaintext highlighter-rouge">updates</code> и <code class="language-plaintext highlighter-rouge">proxy</code>. Встроенные компоненты видны в «Настройки → Связанные серверы». Действия с ними доступны на страницах соответствующих компонентов.</p>
 
-<p>Новые отдельные серверы подписок и обновлений запускаются вручную, автозапуск у них выключен. В новой панели раздача обновлений клиентам выключена даже при полной установке. Чтобы включить её, откройте «Сервер обновлений», включите «Раздавать обновления клиентам» и сохраните. При обновлении панели сохраняются состав компонентов и настройки раздачи.</p>
+<p>У новых отдельных серверов подписок и обновлений автозапуск выключен. Запустите их вручную. В новой панели раздача обновлений выключена даже после полной установки. В разделе <strong>Обновления</strong> включите службу в верхней карточке. При обновлении панели сохраняются состав компонентов и настройки раздачи.</p>
 
 <h3 id="настройка-панели">Настройка панели</h3>
 

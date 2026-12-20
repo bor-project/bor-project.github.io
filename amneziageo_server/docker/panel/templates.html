@@ -298,11 +298,11 @@
   </tbody>
 </table>
 
-<p>If you paste a URL, the panel uses its host. Addresses, networks and GeoIP ranges go into the configuration without a DNS lookup. For domains and GeoSite entries, the result depends on <a href="#route-by-name">Route by name</a>.</p>
+<p>If you paste a URL, the panel uses its host. Addresses, networks and GeoIP ranges go into the configuration without a DNS lookup. For domains and GeoSite entries, the result depends on <a href="#route-by-name">Fake DNS</a>.</p>
 
 <h3 id="look-up-addresses-in-advance">Look up addresses in advance</h3>
 
-<p>Turn off <strong>Route by name</strong> to include website IP addresses in <code class="language-plaintext highlighter-rouge">AllowedIPs</code>. Under <strong>DNS for geo rules and domains</strong>, choose how the panel looks up addresses.</p>
+<p>Turn off <strong>Fake DNS</strong> to include website IP addresses in <code class="language-plaintext highlighter-rouge">AllowedIPs</code>. Under <strong>DNS for geo rules and domains</strong>, choose how the panel looks up addresses.</p>
 
 <ul>
   <li><strong>Follow routing</strong> applies this server’s DNS rules for the domain.</li>
@@ -335,13 +335,15 @@
 
 <h2 id="route-by-name">Route by name</h2>
 
-<p><strong>Route by name</strong> is on for new templates and the factory default template. Existing templates keep their saved setting. The switch takes effect when the list includes a domain or a GeoSite entry.</p>
+<p><strong>Fake DNS</strong> is on for new templates and the factory default template. Existing templates keep their saved setting. The switch takes effect when the list includes a domain or a GeoSite entry.</p>
 
 <p>The panel’s DNS server looks up names when the client requests them, following the server’s routing rules. This helps with sites that change IP addresses frequently. The client receives a <a href="dns.html#stand-in-addresses">stand-in address</a> from <code class="language-plaintext highlighter-rouge">198.19.0.0/16</code>. The server forwards the connection to the site’s current address. The DNS fields for advance lookups are disabled and retain their settings for when you turn this mode off.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/template-form.png" alt="Route by name enabled and advance DNS lookup disabled" width="1032" height="509" loading="lazy" /><figcaption>The domain and GeoSite rows show by name. The network and IP address still go into the configuration.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/template-form.png" alt="Fake DNS is on for example.org. The network 192.0.2.0/24 goes directly into the configuration." width="1176" height="443" loading="lazy" /></figure>
 
 <p>The file of such a client carries the DNS server of the panel as its only name server (the “DNS” field of the “Network” part stands at “Panel DNS server” and cannot be edited), and in <code class="language-plaintext highlighter-rouge">AllowedIPs</code> the networks and addresses of the template, <code class="language-plaintext highlighter-rouge">198.19.0.0/16</code> and the address of the DNS server. A geo key of addresses (<code class="language-plaintext highlighter-rouge">geoip:</code>) stays a range: it serves the applications that go to addresses without asking a name, Telegram and calls among them.</p>
+
+<p>For <code class="language-plaintext highlighter-rouge">example.org</code> the server returns a virtual address from this range. When the client connects to that address through the VPN, the server forwards the connection to the site’s current IP. This works with any compatible VPN client that uses the DNS and routes in the file. A browser using a different resolver may get the real address and bypass the rule. Turning on Fake DNS alone does not add a default route.</p>
 
 <p>The switch works while the DNS server of the panel answers the clients on port 53 and the firewall of the host lets them reach it. The template is saved with the switch on in any case, and the form under it names what keeps it from working, with the command that mends it:</p>
 

@@ -325,15 +325,15 @@
     </tr>
     <tr>
       <td>Interface</td>
-      <td>the interface the client goes on; a new client starts on the default interface, see <a href="interfaces.html#general">Interfaces</a>; “Open” under the field leads to the settings of the interface</td>
+      <td>New clients use the default interface. Select <strong>Open</strong> above the field to edit the interface.</td>
     </tr>
     <tr>
       <td>Address</td>
       <td>one address out of each network of the interface; the panel fills in the first free number and hints at a taken one: “Taken by &lt;name&gt;”</td>
     </tr>
     <tr>
-      <td>Private and public keys</td>
-      <td>the pair of the client, “Generate” makes a new one; the public key is computed from the private one</td>
+      <td>Public key</td>
+      <td>Enter the device’s public key to reuse its key pair. Leave the field blank for a new pair. The panel prepares the pair in the draft and stores it when you save.</td>
     </tr>
     <tr>
       <td>Preshared key</td>
@@ -341,7 +341,7 @@
     </tr>
     <tr>
       <td>Template</td>
-      <td>the template of the client or “Default”; “Open” under the field leads to its settings</td>
+      <td>The client template or <strong>Default</strong>. Select <strong>Open</strong> above the field to edit the template.</td>
     </tr>
     <tr>
       <td>DNS</td>
@@ -360,8 +360,8 @@
       <td>whether the interface takes the client</td>
     </tr>
     <tr>
-      <td>Access to the client</td>
-      <td>“As the interface says”, “Closed”, “The server alone”, “The whole tunnel network”, see below</td>
+      <td>Allowed sources</td>
+      <td>Devices that can initiate connections to this client. See <a href="#access-to-the-client">Access to the client</a>.</td>
     </tr>
     <tr>
       <td>Allow the server to disconnect the tunnel <span class="ag-mark"><button class="ag-mark-sign" type="button" aria-label="Only in the AmneziaGeo app" aria-expanded="false"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB"></circle><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"></path></svg></button><span class="ag-mark-card" role="dialog" aria-label="Only in the AmneziaGeo app" hidden=""><span class="ag-mark-title"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB"></circle><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"></path></svg>Only in the AmneziaGeo app</span><span>When the client is turned off in the panel, the server sends a signal and the AmneziaGeo app takes the tunnel down on the device.</span><span class="ag-mark-others">Other AmneziaWG clients do not get this: they get only the configuration file.</span><a href="/amneziageo_server/docker/panel/#amneziageo-mark">Learn more</a></span></span></td>
@@ -374,7 +374,7 @@
   </tbody>
 </table>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/client-settings.png" alt="Client settings with the office template and a custom proxy order" width="1440" height="1610" loading="lazy" /><figcaption>This client tries backup first.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/client-settings.png" alt="The laptop client uses the office template and allows connections from the server and phone" width="1440" height="1420" loading="lazy" /></figure>
 
 <p>To move a client, open Settings and select another interface. Review the allocated addresses and save. The client ID and subscription URL stay the same. The connection uses the destination interface settings after the client receives its updated configuration.</p>
 
@@ -399,7 +399,40 @@
 
 <h2 id="access-to-the-client">Access to the client</h2>
 
-<p>A client is reached from the tunnel only as far as its access allows: “Closed”, nobody in the tunnel starts a connection to it; “The server alone”, the panel and the host reach it; “The whole tunnel network”, all the clients of the interface as well. “As the interface says” takes the “Access to the clients” of the interface, and a new client starts with it. The panel puts this as firewall rules of the interface: the address of the client goes into the set of the interface with the whole network, and the rest towards the clients is dropped. Clients made before this setting appeared got “Closed”.</p>
+<p>In the destination client’s settings, select <strong>Allowed sources</strong>. <strong>As the interface says</strong> follows the interface list. To make an exception for one device, choose sources on that device’s card.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Source</th>
+      <th>Who can connect</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>No sources selected</td>
+      <td>No new incoming connections from the VPN.</td>
+    </tr>
+    <tr>
+      <td>Server</td>
+      <td>The server itself, for example to check a service on the client.</td>
+    </tr>
+    <tr>
+      <td>Interface</td>
+      <td>Enabled clients on the same VPN interface.</td>
+    </tr>
+    <tr>
+      <td>Client name</td>
+      <td>A particular device, even on another interface of this server.</td>
+    </tr>
+    <tr>
+      <td>Everyone</td>
+      <td>The server and enabled clients on all its enabled VPN interfaces.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Combine the server, interface and individual clients as needed. <strong>Everyone</strong> and <strong>As the interface says</strong> replace other selections. Access is one-way and does not expose a device to the internet. Existing connections can still receive replies. Traffic between networks also requires routing and forwarding.</p>
 
 <p>The device on its side lets connections from the tunnel in only when it is told to on the device: in the AmneziaGeo client this is “Allow incoming connections from the VPN network” in the settings of the configuration, or <code class="language-plaintext highlighter-rouge">amneziageo config inbound &lt;name&gt; host</code> for the server and <code class="language-plaintext highlighter-rouge">network</code> for the whole network. The file and the <code class="language-plaintext highlighter-rouge">vpn://</code> link do not carry this. The whole scenario: <a href="../recipes/reach-client.html">Reaching a device behind a client</a>.</p>
 

@@ -235,6 +235,8 @@
 
 <p>Under <strong>This server</strong>, select <strong>Install</strong> to add a built-in component. <strong>Remove</strong> stops the component and keeps its settings and data. Removing the AmneziaGeo server disconnects active VPN sessions. Manage standalone packages and containers outside the panel.</p>
 
+<p>Use the switch beside the status to start or stop an installed component immediately. The same switch appears on Overview for VPN and at the top of the proxy, subscription and update pages. Stopping VPN requires confirmation. If you access the panel through this VPN, open it another way first.</p>
+
 <p>Select an address in the list to edit the link. Select <strong>Open panel</strong> on the details page to visit the other server. When you return to the list, it keeps your filters and sort order.</p>
 
 <h2 id="pair-two-servers">Pair two servers</h2>
@@ -296,12 +298,22 @@
 <p>When the app checks its server, the <code class="language-plaintext highlighter-rouge">hello</code> response lists the addresses available to that configuration. A linked server can provide several services. The administrator controls publication for each service separately.</p>
 
 <ol>
-  <li>On the server providing the service, check <strong>From us</strong> and enable <strong>Publish to clients</strong>. Check <strong>To us</strong> on the receiving side. If only the provider has the component, configure access there.</li>
+  <li>On the server providing the service, check <strong>From us</strong> and enable <strong>Publish to clients</strong>. Check <strong>To us</strong> on the receiving side. If only the provider has the component, configure access there. Pausing <strong>From us</strong> preserves the <strong>Publish to clients</strong> preference. Check the saved value after resuming exchange.</li>
   <li>To let the app refresh a profile from a backup, allow a public copy of that profile on the linked server. For a proxy, check that it can reach the VPN address and port for this configuration.</li>
   <li>Check the link between servers and refresh the server information in the app while the original server is available.</li>
 </ol>
 
 <p>When you stop publishing an address, the app removes it the next time it receives an updated list. During an outage, entries expire within 24 hours of the last successful exchange between the servers. Revoke any previously issued links to copies separately.</p>
+
+<h3 id="a-second-vpn-node-for-one-profile">A second VPN node for one profile</h3>
+
+<ol>
+  <li>Create a client on the backup server with the original client’s <strong>public key</strong>. Keep the private key on the device.</li>
+  <li>Allow the backup server to send its AmneziaGeo catalog, select the client’s public data and enable <strong>Publish to clients</strong>. Allow the original server to receive the catalog.</li>
+  <li>Check synchronization and connect the original configuration. Open its settings in the app and choose a primary node. If the second node is missing, compare the public keys and check the exchange direction.</li>
+</ol>
+
+<p>A backup subscription provides profile updates. Switching the VPN itself requires a configured client on the other server.</p>
 
 <h2 id="grant-access-to-configurations">Grant access to configurations</h2>
 

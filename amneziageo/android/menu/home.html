@@ -196,7 +196,7 @@
 
 <h2 id="update-check-error">Update check error</h2>
 
-<p>When the application did not find its updates on the update server, a mark “!” stands beside the state under the button. A tap opens a sheet with the reason, the same as under the <a href="connections.html#update-server">“Update server”</a> row; “Hide” takes the mark away until a new error comes.</p>
+<p>If all sources fail, select the exclamation mark next to the status and check the reason under <a href="connections.html#update-server">Update server</a>. A successful check with no newer version produces no warning.</p>
 
 <figure class="shot shot-phone"><img src="/amneziageo/assets/img/android/en/update-fault.png" alt="Home screen: the mark by the state and the reason does not answer with the Hide button" width="360" height="724" loading="lazy" /><figcaption>The update server does not answer.</figcaption></figure>
 
@@ -223,6 +223,8 @@
 
 <h2 id="reconnecting">Reconnecting</h2>
 
+<p>If the server does not respond, check its address and port. The connection status shows a warning during retries.</p>
+
 <p>A connect stays dialled until the tunnel is up or you take it back: with no network it waits for one, and after a failure it tries again at once, then in 5, 10 and 20 s, then every 60 s. Between attempts there is no tunnel, so traffic leaves by the physical path unless the system setting “Block connections without VPN” is on or the leak protection holds a tunnel that stood.</p>
 
 <h2 id="switching-the-configuration">Switching the configuration</h2>
@@ -234,6 +236,8 @@
 <p>The application follows the tunnel process: when the system kills it and nobody asked for a disconnect, a window that is on the screen raises the tunnel again within a few seconds. With no window on the screen the tunnel raises itself: while a session is wanted the service keeps pushing an alarm of the system ahead, and once the process is gone the alarm starts it again within a few minutes. A tunnel the alarm has raised three times in a row without a connection stays down, and a “The tunnel has stopped” notification with a “Connect” button says so; that notification has a category of its own, so its sound can be set apart from the rest.</p>
 
 <h2 id="the-tunnel-notification">The tunnel notification</h2>
+
+<p>The VPN notification stays in the notification shade. Only an available app update can trigger an app icon badge. Badge visibility depends on Android notification settings and the launcher.</p>
 
 <p>The notification of the tunnel names the configuration and shows the stage with the speed in both directions, refreshed every 5 seconds while the screen is on, and the attempt while the tunnel is dialled again; unfolded it names the routing list in use. Its button takes the tunnel down, and a tap opens the application. A tunnel you took down leaves a “Disconnected” notification with a “Connect” button, which can be swiped away.</p>
 

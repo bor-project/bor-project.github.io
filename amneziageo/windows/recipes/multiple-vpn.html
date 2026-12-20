@@ -229,6 +229,17 @@
 
 <p>How rules move between servers is set under the “Allow several VPNs” switch: “Check interval”, “Checks before a switch”, “Switch threshold”. When the server the tunnel ran on is gone, the tunnel moves to another one, and the window says so.</p>
 
+<h2 id="checking-a-route-after-a-switch">Checking a route after a switch</h2>
+
+<p>Suppose the primary VPN handles a category of sites and <code class="language-plaintext highlighter-rouge">example.org</code> is assigned to the second VPN. The exact name takes precedence over the category and overlapping IP ranges. When the primary returns, connections to this domain should still use the second VPN.</p>
+
+<ol>
+  <li>Check the site address in diagnostics. Open a new connection for the test.</li>
+  <li>Move the domain or a single IPv4 address (<code class="language-plaintext highlighter-rouge">/32</code>) to another connected VPN and save. Routes to known addresses are recalculated without restarting the tunnels. Resolve the name again once the cached entry expires.</li>
+  <li>Disconnect the selected VPN and check the fallback route. New requests to known IPs of a VPN domain can briefly fail while rules change. Repeat the check after the switch, then reconnect and verify the exact rule.</li>
+  <li>If lookups fail, check the route to the DNS server too. When two VPNs share a service address, it can move to the remaining connection and return when the primary recovers.</li>
+</ol>
+
 
         <footer class="article-footer">
           <a href="https://github.com/bor-project/amneziageo/issues">Report an issue</a>

@@ -230,7 +230,7 @@
 
 <p>Use <strong>Overview</strong> to stop the VPN, check services and certificate expiry, update the panel or restore a backup. Server metrics refresh every two seconds.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/overview.png" alt="Running AmneziaWG, a DNS error in the video rule and the certificate expiry date" width="1440" height="576" loading="lazy" /><figcaption>This package installation can renew its Let's Encrypt certificate. Select Service alerts to open diagnostics.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/overview.png" alt="Overview with local DNS running and a DNS error for the video rule" width="1440" height="594" loading="lazy" /><figcaption>Check which rule has a DNS problem. Use the link in the alert to open the settings or log.</figcaption></figure>
 
 <h2 id="page-header">Page header</h2>
 
@@ -238,9 +238,13 @@
 
 <h3 id="pause-the-vpn">Pause the VPN</h3>
 
-<p>With <strong>Manage interfaces</strong> permission, select <strong>Stop</strong> and confirm. All clients on interfaces managed by this panel disconnect. The panel keeps running. If you access it over this VPN, make sure you have another way to reach it before you stop the VPN.</p>
+<p>Turn off AmneziaWG and confirm. This requires <strong>Manage interfaces</strong>. Clients disconnect and the panel keeps running. If you opened it through this VPN, check another way to sign in first.</p>
 
-<p>The panel keeps the keys and settings. The VPN stays stopped across panel restarts. Select <strong>Start</strong> to bring up enabled interfaces and allow enabled clients to reconnect.</p>
+<p>Settings and keys are preserved. VPN stays off across panel restarts. Turn AmneziaWG back on to start the enabled interfaces.</p>
+
+<h3 id="before-rebooting">Before rebooting</h3>
+
+<p>Postpone the reboot if the next boot check reports a problem. Missing boot files could cost you SSH access. A problem with the AmneziaWG module puts VPN connectivity at risk. Open <a href="diagnostics.html#server-startup">Diagnostics → Server startup</a> to verify the result even if Overview shows no warning. An unavailable check also leaves Overview clear.</p>
 
 <h3 id="renew-the-certificate">Renew the certificate</h3>
 

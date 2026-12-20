@@ -263,6 +263,8 @@ docker compose exec panel amneziageo-server init --user admin
 
 <p>The sign-in page asks for the name and the password; above the form stand the theme and language switches, so that a browser with neither Russian nor English is not left with nothing. The panel asks to replace a temporary password at once: “The password came from an administrator, replace it”. Ten misses close the sign-in for fifteen minutes. What you see after signing in: <a href="panel/index.html">Panel</a>.</p>
 
+<p>After signing in with a temporary password, enter the new password twice and save. You do not need to type the temporary password again. Later password changes from the account menu require your current password.</p>
+
 <h2 id="the-first-interface">The first interface</h2>
 
 <p>Open <strong>Interfaces → Add</strong>. For the first interface the panel suggests <code class="language-plaintext highlighter-rouge">awg0</code>, a free UDP port starting at 51820 and the address <code class="language-plaintext highlighter-rouge">10.8.0.1/24</code>. If another interface uses that subnet, the panel suggests a different one. A new interface with header protection uses an MTU of 1400 and a keepalive of 25 seconds. The panel generates a key pair and obfuscation parameters and suggests <code class="language-plaintext highlighter-rouge">1.1.1.1</code> and <code class="language-plaintext highlighter-rouge">1.0.0.1</code> for DNS. Check these four settings.</p>

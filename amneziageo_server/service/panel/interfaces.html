@@ -232,9 +232,9 @@
 
 <h2 id="list">List</h2>
 
-<p>The list names the name, the host, the connection address <code class="language-plaintext highlighter-rouge">&lt;host&gt;:&lt;port&gt;</code>, the number of clients and the state. The number of clients leads to the list of the clients of the interface. Under the address of an enabled interface the closed ports are named if the firewall of the host does not let in its UDP port or TCP services port: “51820 is closed in the firewall of the host” or “51820 and 8446 are closed in the firewall of the host”, with the “Open” button when the panel can change the firewall. The name leads to the settings of the interface, “Add” opens the form of a new one. The “default” badge at the name marks the interface a new client goes on when no interface is named; an icon - the DNS settings of the interface or of its clients contradict, see <a href="dns.html#contradictions">Contradictions</a>.</p>
+<p>Select an interface name to edit it or the client count to list its clients. A star beside the name marks the default interface for new clients. To move the star, select <strong>Default</strong> on another interface and save. A blocked port shows a warning under the address and an <strong>Open</strong> button when permitted. See also <a href="dns.html#contradictions">DNS conflicts</a>.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/interfaces.png" alt="List of interfaces: two interfaces with the connection address, the interface address and the number of clients, the default one marked" width="1440" height="980" loading="lazy" /><figcaption>Two interfaces of one server.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/interfaces.png" alt="A star beside awg0 marks it as the default interface" width="1440" height="455" loading="lazy" /></figure>
 
 <h2 id="form">Form</h2>
 
@@ -368,13 +368,20 @@
 
 <ul>
   <li><strong>Do not use</strong> clears I1 through I5 when you save.</li>
-  <li><strong>QUIC</strong> generates a packet for I1 and leaves the other fields empty. This mimics the start of a QUIC exchange. The tunnel still uses AmneziaWG.</li>
+  <li><strong>QUIC</strong> is the default for new interfaces. It resembles the start of a QUIC exchange.</li>
+  <li><strong>STUN</strong> creates a short STUN packet.</li>
+  <li><strong>SIP/UDP</strong> uses a SIP OPTIONS request.</li>
+  <li><strong>DNS</strong> resembles a DNS query. It does not change the client’s DNS resolver.</li>
   <li><strong>Custom</strong> opens I1 through I5. If you imported a configuration with a custom sequence, review it here before saving.</li>
 </ul>
 
+<p>A preset fills I1 and clears I2, I3, I4 and I5. STUN, SIP/UDP and DNS identifiers vary with each send. The tunnel still uses AmneziaWG. Keep <strong>Custom</strong> to retain an imported sequence.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/interface-stun.png" alt="STUN selected in the profile list" width="1138" height="60" loading="lazy" /></figure>
+
 <figure class="shot"><img src="/amneziageo_server/assets/img/en/interface-cps.png" alt="Custom profile with a value in I1" width="1008" height="303" loading="lazy" /><figcaption>Select Custom to edit individual signature packets.</figcaption></figure>
 
-<p>If QUIC generation fails, the existing values stay in place. Select the profile again to retry. To return to your manual entries before saving, select <strong>Custom</strong> again.</p>
+<p>If packet generation fails, the previous values remain. Try selecting the preset again. To restore your manual sequence before saving, select <strong>Custom</strong> again.</p>
 
 <h3 id="client-configuration-changes">Client configuration changes</h3>
 

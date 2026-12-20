@@ -203,6 +203,10 @@
 
 <p>С терминала он спрашивает, поставить ли короткую команду консольного клиента и как её назвать, по умолчанию <code class="language-plaintext highlighter-rouge">ag-c</code>: это ссылка <code class="language-plaintext highlighter-rouge">/usr/local/bin/ag-c</code> на <code class="language-plaintext highlighter-rouge">/usr/bin/amneziageo</code>, и <code class="language-plaintext highlighter-rouge">ag-c status</code> делает то же, что <code class="language-plaintext highlighter-rouge">amneziageo status</code>. Имя, занятое другой программой или командой оболочки, скрипт не трогает и спрашивает другое. <code class="language-plaintext highlighter-rouge">--shortcut &lt;имя&gt;</code> ставит ссылку без вопроса, <code class="language-plaintext highlighter-rouge">--no-shortcut</code> ничего не спрашивает, без терминала ссылка не ставится. Повторный запуск оставляет найденную ссылку, удаление пакета её убирает.</p>
 
+<h3 id="установка-приостановлена">Установка приостановлена</h3>
+
+<p>Перед установкой консольного или графического клиента скрипт проверяет состояние пакетов и план APT. Код <code class="language-plaintext highlighter-rouge">41</code> означает, что нужно проверить <code class="language-plaintext highlighter-rouge">sudo dpkg --audit</code> и завершить обновление системы. При коде <code class="language-plaintext highlighter-rouge">42</code> план затрагивает ядро, загрузчик, DKMS или удаление пакетов. Проверьте указанный пакет и завершите обслуживание ОС отдельно. При коде <code class="language-plaintext highlighter-rouge">43</code> проверьте файлы пакетов и сообщение APT. Повторите установку клиента, когда проверка проходит.</p>
+
 <h2 id="пакеты-вручную">Пакеты вручную</h2>
 
 <p>Возьмите пакеты своей архитектуры со страницы <a href="https://github.com/bor-project/amneziageo/releases">Releases</a> - собираются amd64 и arm64 - и поставьте через apt, он подтянет названные ими библиотеки:</p>

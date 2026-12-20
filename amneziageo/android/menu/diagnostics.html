@@ -192,6 +192,8 @@
 
 <h2 id="log">Log</h2>
 
+<p>To record UI delays after a tap, set the recording level to <strong>Debug</strong> before reproducing the issue. <strong>Warning</strong> does not record these messages.</p>
+
 <p>“Log” picks what to show: the agent log, the routing log, active connections and the current configuration. The agent log have a “Level” of recording: none, error, warning, info, debug, trace; it is also <code class="language-plaintext highlighter-rouge">amneziageo settings set log-level</code>. The routing log has the “Log connections” switch: routes and the addresses found for domains reach the log only with it on. “Refresh” pulls new entries in; while Ctrl is held, refreshing pauses. The search finds lines by their text, and “Load earlier” pages back. “Clear” wipes the log, “Copy what is shown” puts the lines on screen on the clipboard, “Export” saves the log to a file. A log line: time · [level] · component · message.</p>
 
 <p>The tunnel process writes a <code class="language-plaintext highlighter-rouge">memory:</code> line to the routing log once a minute: its size as the system counts it, the managed heap, and what the engine holds in use, free and has given back. After a session comes up it collects in both runtimes and gives the freed memory back to the system, and a stream the relay carries holds a buffer only while it carries bytes.</p>

@@ -199,7 +199,7 @@
 
 <h2 id="update-check-error">Update check error</h2>
 
-<p>When the application did not find its updates on the update server, a mark “!” stands beside the state under the button. A tap opens a window with the reason, the same as under the <a href="connections.html#update-server">“Update server”</a> row; “Hide” takes the mark away until a new error comes.</p>
+<p>If all sources fail, select the exclamation mark next to the status and check the reason under <a href="connections.html#update-server">Update server</a>. A successful check with no newer version produces no warning.</p>
 
 <figure class="shot"><img src="/amneziageo/assets/img/linux/en/update-fault.png" alt="Home screen: the mark by the state and the reason does not answer with the Hide button" width="984" height="752" loading="lazy" /><figcaption>The update server does not answer.</figcaption></figure>
 
@@ -220,6 +220,8 @@
 </ul>
 
 <h2 id="reconnecting">Reconnecting</h2>
+
+<p>If the server does not respond, check its address and port. The connection status shows a warning during retries.</p>
 
 <p>A dropped tunnel or a failed connect is dialled again 30 s later (<code class="language-plaintext highlighter-rouge">periodic-reconnect-interval-seconds</code>), and so on until it connects, while auto reconnect is on; it is on unless you turn it off. A tunnel whose server falls silent is repaired in place first, then raised again, and taken down when the server does not answer the new session within 30 s. Between attempts there is no tunnel, so traffic leaves by the physical path unless the leak protection holds a tunnel that stood.</p>
 

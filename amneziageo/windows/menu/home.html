@@ -214,7 +214,7 @@
 
 <h2 id="update-check-error">Update check error</h2>
 
-<p>When the application did not find its updates on the update server, a mark “!” stands beside the state under the button. A tap opens a window with the reason, the same as under the <a href="connections.html#update-server">“Update server”</a> row; “Hide” takes the mark away until a new error comes.</p>
+<p>If all sources fail, select the exclamation mark next to the status and check the reason under <a href="connections.html#update-server">Update server</a>. A successful check with no newer version produces no warning.</p>
 
 <figure class="shot"><img src="/amneziageo/assets/img/windows/en/update-fault.png" alt="Home screen: the mark by the state and the reason does not answer with the Hide button" width="984" height="752" loading="lazy" /><figcaption>The update server does not answer.</figcaption></figure>
 
@@ -235,6 +235,8 @@
 </ul>
 
 <h2 id="reconnecting">Reconnecting</h2>
+
+<p>If the server does not respond, check its address and port. The connection status shows a warning during retries. With multiple VPNs, the warning appears on the affected server’s row. Other connections may still work.</p>
 
 <p>A dropped or failed connect is dialled again whatever auto reconnect says: at once, then in 5, 10 and 20 s, then every 60 s. With the setting on, the longest pause is its interval instead of 60 s, and <code class="language-plaintext highlighter-rouge">amneziageo status</code> says <code class="language-plaintext highlighter-rouge">always</code> either way. The setting is on the <a href="connections.html#tunnel">Tunnel</a> tab of Connections.</p>
 

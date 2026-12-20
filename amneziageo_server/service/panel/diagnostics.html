@@ -231,6 +231,8 @@
 
 <p>Open <strong>Settings → Diagnostics</strong>. The tabs depend on your permissions and the installed components.</p>
 
+<p>If a page fails to load, reload it and check whether your changes were saved before repeating the action. If it fails again, open <strong>Details</strong>, select <strong>Copy for administrator</strong> and share the report with the steps that triggered the problem. The technical stack can be expanded separately.</p>
+
 <table>
   <thead>
     <tr>
@@ -261,6 +263,14 @@
 <p>To check component versions, open <strong>Settings → Server and services → About</strong> or select <strong>About</strong> at the bottom of the sidebar. What you see depends on installed components and permissions.</p>
 
 <figure class="shot"><img src="/amneziageo_server/assets/img/en/diagnostics-about.png" alt="About lists panel, AmneziaWG, .NET, operating system and kernel versions" width="1180" height="720" loading="lazy" /><figcaption>Include the relevant versions from About when asking for help.</figcaption></figure>
+
+<h2 id="server-startup">Server startup</h2>
+
+<p>Select <strong>Check again</strong>. Compare the running kernel with the kernel selected for the next boot in the details. If an OS update is in progress, let it finish and repeat the check.</p>
+
+<p>If available, open <strong>Review repair plan</strong>. Verify the target kernel and actions before confirming. Run the check again after repair. If repair is unavailable or the problem persists, send the details to the host administrator before rebooting. A container may be unable to run this check. Check the kernel on the host in that case.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/boot-check.png" alt="The check reports an AmneziaWG module issue and offers a repair plan" width="1440" height="525" loading="lazy" /></figure>
 
 <h2 id="services">Services</h2>
 
@@ -308,7 +318,7 @@
 
 <h3 id="summary-and-connections">Summary and connections</h3>
 
-<p>The filters: “Period” (“Last hour”, “Last 6 hours”, “Last 24 hours”, “Last 7 days”, “Custom range” with “From” and “To”), “Client” (a client or a source address, “all”), “How” (locally, relayed, through &lt;channel&gt;, direct, block, held, guard), “Outcome” (success, failure, no answer, reset, no data, unreachable), “Name or address”.</p>
+<p>The filters: “Period” (“Last hour”, “Last 6 hours”, “Last 24 hours”, “Last 7 days”, “Custom range” with “From” and “To”), “Client” (a client or a source address, “all”), “How” (locally, relayed, through &lt;channel&gt;, direct, block, held, guard), “Outcome” (success, failure, no answer, reset, closed, no data, unreachable), “Name or address”.</p>
 
 <p>“Summary” counts the connections, locally, relayed, blocked and held, success and failure, and groups them with “Group by” by domain (the last two parts of the name, three under a country with second-level domains), name, rule, channel or client: up to 500 of the largest groups with the number of successful and failed ones (“The N largest groups are shown”). “Connections” lists the records: the time, the client, “Where to” (a name or an address with the port), the rule (“none” if no rule matched), “How” and “Outcome”; “Show more” loads further.</p>
 
@@ -364,8 +374,12 @@
       <td>the other side took the TCP connection and sent nothing for 10 seconds</td>
     </tr>
     <tr>
+      <td>closed</td>
+      <td>A TCP connection ended normally without data (FIN). It counts towards total connections only, with no change to successes or failures.</td>
+    </tr>
+    <tr>
       <td>reset</td>
-      <td>the other side reset the TCP connection or closed it without sending anything</td>
+      <td>The peer forcibly reset the TCP connection (RST).</td>
     </tr>
     <tr>
       <td>no answer</td>

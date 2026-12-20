@@ -222,6 +222,8 @@
 
 <p>Геоданные включают базы, по которым сравниваются правила и шаблоны: файлы <code class="language-plaintext highlighter-rouge">geoip.dat</code> с диапазонами стран и сетей и <code class="language-plaintext highlighter-rouge">geosite.dat</code> с доменами категорий, в формате v2ray и Xray, те же, что читает клиент AmneziaGeo. Источник - адрес, откуда панель скачивает файл, вид и место в порядке. Файлы лежат в <code class="language-plaintext highlighter-rouge">geo</code> рядом с базой панели (каталог задаёт <code class="language-plaintext highlighter-rouge">Geo__Path</code>).</p>
 
+<p>Для сервисов Google выбирайте <code class="language-plaintext highlighter-rouge">geoip:ag-google</code> по IP-сетям или <code class="language-plaintext highlighter-rouge">geosite:ag-google</code> по именам, в том числе для Gemini и Chrome. Для отдельного правила по сетям YouTube доступен <code class="language-plaintext highlighter-rouge">geoip:ag-youtube</code>. Эти сети входят и в <code class="language-plaintext highlighter-rouge">geoip:ag-google</code>. Если выходы должны отличаться, поставьте более узкое правило YouTube выше общего и проверьте маршрут.</p>
+
 <h2 id="список">Список</h2>
 
 <table>

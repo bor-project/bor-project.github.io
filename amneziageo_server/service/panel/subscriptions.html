@@ -229,7 +229,7 @@
 
         <h1 id="subscriptions">Subscriptions <span class="ag-mark ag-mark-large"><button class="ag-mark-sign" type="button" aria-label="Only in the AmneziaGeo app" aria-expanded="false"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB" /><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z" /></svg></button><span class="ag-mark-card" role="dialog" aria-label="Only in the AmneziaGeo app" hidden=""><span class="ag-mark-title"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB" /><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z" /></svg>Only in the AmneziaGeo app</span><span>The AmneziaGeo app reads subscriptions: from the address of its subscription it adds the configurations of the client itself and updates them.</span><span class="ag-mark-others">Other AmneziaWG clients do not get this: they get only the configuration file.</span><a href="/amneziageo_server/service/panel/#amneziageo-mark">Learn more</a></span></span></h1>
 
-<p>Open <strong>Subscriptions</strong> from the sidebar when the subscription component is installed on this host. <strong>This server</strong> shows its status and installation type. Below it are the <a href="linked-servers.html#check-link-status">linked subscription servers</a>. To edit distribution settings for the built-in service, use the <strong>Manage access</strong> permission.</p>
+<p>Open <strong>Subscriptions</strong> from the sidebar when the subscription component is installed on this host. Use the switch under <strong>This server</strong> to start or stop the service immediately. Below it are the <a href="linked-servers.html#check-link-status">linked subscription servers</a>. To edit distribution settings for the built-in service, use the <strong>Manage access</strong> permission.</p>
 
 <p>A subscription is an address from which the app of a client reads its configurations and to which it comes back by itself. Each client carries a subscription name, and a subscription carries all the clients under this name, so one person with several devices reads them from one address. A client without a private key and a disabled client have nothing to give into a subscription.</p>
 
@@ -249,10 +249,6 @@
     </tr>
   </thead>
   <tbody>
-    <tr>
-      <td>Enabled</td>
-      <td>whether the panel serves subscriptions; no by default</td>
-    </tr>
     <tr>
       <td>Separate port</td>
       <td>subscriptions on a port of their own; cleared means “The certificate of the panel”: subscriptions next to the panel on its port, under its certificate</td>
@@ -298,6 +294,8 @@
  Subscriptions answer only under a certificate every client takes: under one the panel made up, one that has run out, one issued for another name, one signed by itself, one without its intermediate or one whose chain ends at ISRG Root X2 they are off, see <a href="certificates.html#a-certificate-not-every-client-takes">A certificate not every client takes</a>.</p>
 
 <h2 id="serve-subscriptions-from-a-linked-server">Serve subscriptions from a linked server</h2>
+
+<p>When a published copy changes, a linked server can notify an authorized app of the new revision. Enable publication, wait for a successful exchange and refresh server information in the app. If an update is missing, check the link direction, profile access and subscription auto-refresh on the device.</p>
 
 <p>A linked server keeps an authorized copy of a subscription and serves it from its own HTTPS address. If the source goes offline, the copy works for up to 24 hours after the last successful sync. The app can receive this address automatically as a backup.</p>
 

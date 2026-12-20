@@ -229,13 +229,13 @@
 
         <h1 id="client-updates">Client updates <span class="ag-mark ag-mark-large"><button class="ag-mark-sign" type="button" aria-label="Only in the AmneziaGeo app" aria-expanded="false"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB" /><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z" /></svg></button><span class="ag-mark-card" role="dialog" aria-label="Only in the AmneziaGeo app" hidden=""><span class="ag-mark-title"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB" /><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z" /></svg>Only in the AmneziaGeo app</span><span>The AmneziaGeo app takes its updates from the server: the server names where its releases lie, and the app checks them there under the certificate of the server.</span><span class="ag-mark-others">Other AmneziaWG clients do not get this: they get only the configuration file.</span><a href="/amneziageo_server/docker/panel/#amneziageo-mark">Learn more</a></span></span></h1>
 
-<p>Open <strong>Updates</strong> from the sidebar when this server has the update component installed. <strong>This server</strong> shows its status and installation type. The list below shows the <a href="linked-servers.html#check-link-status">linked update servers</a>. For a built-in component, use <strong>Manage access</strong> and <strong>Client updates</strong> permissions to configure distribution of AmneziaGeo client releases. Releases can be stored in the panel (<strong>Own</strong>) or served from another address. See <a href="../recipes/updates-service.html">A standalone update server</a>.</p>
+<p>Open <strong>Updates</strong> from the sidebar when this server has the update component installed. Use the switch under <strong>This server</strong> to start or stop the service immediately. The list below shows the <a href="linked-servers.html#check-link-status">linked update servers</a>. For a built-in component, use <strong>Manage access</strong> and <strong>Client updates</strong> permissions to configure distribution of AmneziaGeo client releases. Releases can be stored in the panel (<strong>Own</strong>) or served from another address. See <a href="../recipes/updates-service.html">A standalone update server</a>.</p>
 
 <h2 id="serving">Serving</h2>
 
-<p>Enable <strong>Hand out updates to clients</strong> and choose a source. <strong>Own</strong> stores releases on this server. <strong>Address</strong> points to a standalone update server. Click <strong>Save</strong>. If the port is busy, the panel keeps the previous settings and shows the reason.</p>
+<p>Distribution starts off on a new installation. Select <strong>Own</strong> for a local catalog or <strong>Address</strong> for a standalone server. Save the settings and turn the service on. The panel reports a conflict if the port is in use.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/client-updates.png" alt="Updates with the local server status, linked servers and Own distribution settings" width="1440" height="1020" loading="lazy" /><figcaption>Client releases served by the built-in update server.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/client-updates.png" alt="Updates with the local server status, linked servers and Own distribution settings" width="1440" height="1190" loading="lazy" /><figcaption>Client releases served by the built-in update server.</figcaption></figure>
 
 <h3 id="own">Own</h3>
 
@@ -260,8 +260,12 @@
       <td>what follows the port; random by default, “New path” makes another. On the port of the panel, the path cannot start with <code class="language-plaintext highlighter-rouge">api</code>, <code class="language-plaintext highlighter-rouge">assets</code>, the path of the panel or the path of the subscriptions</td>
     </tr>
     <tr>
-      <td>Token</td>
-      <td>the key of the <a href="../../api.html#the-service-of-the-client-releases">API of the releases</a> for scripts; its start and end are seen, “Copy” puts it on the clipboard, “New token” makes another</td>
+      <td>Management token</td>
+      <td>Grants API access to manage releases. Keep it out of client profiles.</td>
+    </tr>
+    <tr>
+      <td>Download token</td>
+      <td>If set, enter this token in the receiving server’s source settings. For apps without a token, use a second server that mirrors these files.</td>
     </tr>
     <tr>
       <td>Address for clients</td>
@@ -274,9 +278,11 @@
   </tbody>
 </table>
 
+<p>Enable <strong>Linked servers only</strong> and save to supply releases only to linked servers. The client address and <strong>Default source for clients</strong> controls become unavailable. Turn this mode off and save to serve apps again.</p>
+
 <h3 id="address">Address</h3>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/client-updates-address.png" alt="Updates using the address of a separate server" width="1440" height="1010" loading="lazy" /><figcaption>Distribution from a separate update server.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/client-updates-address.png" alt="Updates using the address of a separate server" width="1440" height="1060" loading="lazy" /><figcaption>Distribution from a separate update server.</figcaption></figure>
 
 <p>Enter the standalone server’s HTTPS address and token. The installer shows the token once. Save the settings and click <strong>Check</strong>. If the check succeeds, the panel shows the number of releases and their total size. It repeats the check every five minutes and sends the server’s certificate fingerprint to clients.</p>
 
@@ -286,26 +292,39 @@
 
 <p>The server downloads AmneziaGeo installers and serves them to clients from its own address. Files already on the server remain available if a source goes offline. The client handles installation on the device.</p>
 
-<p>If the panel stores the files, enable <strong>Hand out updates to clients</strong>, select <strong>Own</strong> and save. If you selected <strong>Address</strong>, configure synchronization in the <a href="../recipes/updates-service.html#the-window-of-the-server">standalone server window</a>.</p>
+<p>For <strong>Own</strong>, configure downloads here. For <strong>Address</strong>, use the <a href="../recipes/updates-service.html#the-window-of-the-server">standalone server window</a>.</p>
 
 <h3 id="choose-sources">Choose sources</h3>
 
 <ul>
   <li><strong>Linked server</strong>. <a href="linked-servers.html#pair-two-servers">Pair the servers</a> with the <strong>Update server</strong> role. Enable <strong>From us</strong> on the source and <strong>To us</strong> on the recipient. The source address appears under <strong>Release synchronization</strong>. Two-way exchange requires the component on both servers.</li>
-  <li><strong>GitHub Releases</strong>. Click <strong>Add source</strong> next to this heading. Enter a public repository URL such as <code class="language-plaintext highlighter-rouge">https://github.com/owner/repository</code> without a token or query parameters. Select <strong>Stable</strong>, <strong>Beta</strong> or both. You can add up to eight repositories. Use the menu on a repository row to change channels or remove the source.</li>
+  <li><strong>GitHub Releases</strong>. Select <strong>Add</strong> under <strong>Release synchronization</strong>, choose GitHub and enter <code class="language-plaintext highlighter-rouge">https://github.com/owner/repository</code>. Select Stable, Beta or both channels.</li>
+  <li><strong>AmneziaGeo server</strong>. In the same dialog, select the server type and enter its HTTPS release catalog address, for example <code class="language-plaintext highlighter-rouge">https://updates.example.org/releases/</code>. The management window has a separate address.</li>
 </ul>
 
-<p><strong>Add default</strong> adds the official <code class="language-plaintext highlighter-rouge">bor-project/amneziageo</code> repository and enables Stable and automatic downloads. In the panel, it also turns on <strong>Own</strong> storage and makes it the default source for clients, even if you previously selected <strong>Address</strong>. <strong>Restore previous settings</strong> restores the distribution settings and sources saved the first time you applied the defaults. Downloaded files remain on disk.</p>
+<p>If the source requires authentication, enter its <strong>Access token</strong>. Use a token with read access to GitHub releases or the <strong>Download token</strong> from the AmneziaGeo server. Keep tokens out of URLs. Leave this field blank for public downloads.</p>
+
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/release-add.png" alt="Adding a GitHub source with channels, the default server link and an optional token" width="448" height="394" loading="lazy" /></figure>
+
+<p>To use the preset, click <strong>Default server</strong> above the repository URL. Check the URL, channels and sync mode, then select <strong>Add</strong>. The link is available until the source has been added. Removing a source keeps existing releases and other sources.</p>
+
+<p>Use the server terminal to inspect or set the preset for the next addition. The second command selects the official repository, the stable channel and automatic sync.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>amneziageo-server updates defaults show
+<span class="nb">sudo </span>amneziageo-server updates defaults <span class="nb">set </span>https://github.com/bor-project/amneziageo stable auto
+</code></pre></div></div>
+
+<p>Choose <code class="language-plaintext highlighter-rouge">stable</code>, <code class="language-plaintext highlighter-rouge">beta</code> or <code class="language-plaintext highlighter-rouge">both</code> for channels and <code class="language-plaintext highlighter-rouge">auto</code> or <code class="language-plaintext highlighter-rouge">manual</code> for sync. To apply a changed preset to an existing default source, remove it in the panel and add it again.</p>
 
 <p><strong>Additional update sources</strong> lists addresses for the client apps. To have the server download files from GitHub, add the repository under <strong>Release synchronization</strong>.</p>
 
 <h3 id="run-and-check-the-result">Run and check the result</h3>
 
-<p>Click <strong>Sync now</strong> for a single run. If the button is unavailable, save or cancel pending edits, check that a source is available and wait for any active sync to finish.</p>
+<p>Select <strong>Sync now</strong> on the source row. Use <strong>Cancel</strong> to interrupt the download. The source must be enabled and allow incoming releases. A <strong>From us</strong> only link cannot download or sync automatically. If the button is disabled, finish editing and check whether a sync is already running.</p>
 
-<p>Enable <strong>Download new releases automatically</strong> to run on a schedule. Automatic downloads are off by default. The first check starts when you turn them on. The server refreshes linked catalogs about every five minutes and checks GitHub hourly.</p>
+<p>Each source has its own <strong>Automatic sync</strong> switch. Open the source to edit its settings, pause downloads or remove it. Select the error icon in a row or open the source card for details and troubleshooting instructions. Starting a new sync clears the previous error. Check the last successful sync time and the releases table when it finishes.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/client-updates-sync.png" alt="Release synchronization with GitHub and a linked server, with automatic downloads enabled" width="1176" height="307" loading="lazy" /><figcaption>The server downloaded two files and skipped three. See Releases for the available versions.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/client-updates-sync.png" alt="Automatic sync is on for GitHub. The second server is checked manually." width="1176" height="265" loading="lazy" /></figure>
 
 <p>The server selects the latest version for each channel, platform, architecture and installer variant. For example, if it already has Windows x64 and only Windows ARM64 is missing from that release, it downloads just ARM64. Repeated runs and identical files on multiple mirrors do not cause duplicate downloads. Even a manual sync skips older versions. You can <a href="#new-update">upload patches manually</a>.</p>
 
@@ -363,6 +382,8 @@
 <h2 id="how-the-app-finds-the-releases">How the app finds the releases</h2>
 
 <p>While the serving is on, the answer of the server to the app (hello) carries the address of the releases, the “default” mark and the SHA-256 of a certificate: for “Own”, of the certificate the releases answer under, for “Address”, of the one the service answered under. The address of “Own” is built from the name the app came by. The app reads <code class="language-plaintext highlighter-rouge">&lt;address&gt;/&lt;channel&gt;/update.json</code> and the files beside it under a certificate the system trusts or the one named. In the app, such a server shows in “Connections” - “Update server”, see <a href="https://bor-project.github.io/amneziageo/windows/menu/connections.html#update-server">the site of the client</a>.</p>
+
+<p>If the built-in catalog is missing in the app, open <strong>Overview → Service alerts</strong>. Check the interface, address family and TCP port. The panel omits the address from the configuration and the <code class="language-plaintext highlighter-rouge">hello</code> response if UFW blocks access or the shared port does not listen on the VPN address. Allow read access to the catalog from the required interface, check the listening address and reconnect the client. Management access can stay restricted. If the check cannot run, the address stays in the list.</p>
 
 <p>A server of an earlier version says nothing about releases in its answer, and its apps take their updates from GitHub.</p>
 
