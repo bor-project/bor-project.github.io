@@ -13,20 +13,26 @@
     <meta property="og:url" content="https://bor-project.github.io/amneziageo/android/menu/configurations.html">
     <meta property="og:locale" content="en_US">
     <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo/android/menu/configurations.html">
-    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo/android/menu/configurations.ru.html">
     <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo/android/menu/configurations.html">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo/android/menu/configurations.ru.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bor-project.github.io/amneziageo/android/menu/configurations.zh-CN.html">
     <script>
       (function () {
         var key = 'amneziageo-language';
-        // An English page opens in Russian for a reader who chose Russian or whose browser asks for it first.
-        try {
-          var chosen = localStorage.getItem(key);
-          var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-          if (chosen === 'ru' || (!chosen && /^ru(-|$)/i.test(browser))) {
-            location.replace("/amneziageo/android/menu/configurations.ru.html");
-            return;
+        var chosen;
+        try { chosen = localStorage.getItem(key); } catch (e) {}
+        var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+        var lang = chosen || (/^ru(-|$)/i.test(browser) ? 'ru' : /^zh($|-(Hans|CN|SG)(-|$))/i.test(browser) ? 'zh-CN' : 'en');
+        if (lang !== 'en' && location.protocol !== 'file:') {
+          var links = document.querySelectorAll('link[rel="alternate"][hreflang]');
+          for (var i = 0; i < links.length; i++) {
+            if (links[i].hreflang === lang) {
+              var target = new URL(links[i].href);
+              location.replace(target.pathname + location.search + (lang === 'zh-CN' ? location.hash : ''));
+              return;
+            }
           }
-        } catch (e) {}
+        }
         document.addEventListener('click', function (event) {
           var link = event.target.closest && event.target.closest('a.language');
           if (link) {
@@ -94,8 +100,9 @@
           })();
         </script>
 
+        
         <a class="language" lang="ru" hreflang="ru" href="/amneziageo/android/menu/configurations.ru.html">Русский</a>
-
+        <a class="language" lang="zh-CN" hreflang="zh-CN" href="/amneziageo/android/menu/configurations.zh-CN.html">简体中文</a>
       </nav>
     </header>
     <div class="page-grid">
@@ -233,6 +240,8 @@
   <li>“Scan QR code” - with the camera, where there is one.</li>
   <li>“Create manually” - an editor of wg-quick text; the <code class="language-plaintext highlighter-rouge">[Interface]</code> and <code class="language-plaintext highlighter-rouge">[Peer]</code> sections are required.</li>
 </ul>
+
+<p>To open a <code class="language-plaintext highlighter-rouge">.conf</code> file from a file manager, select <strong>Open with → AmneziaGeo</strong>. Review the draft and tap <strong>Save</strong>. See <a href="../first-config.html#add-a-configuration">First configuration</a> for instructions on opening files and scanning QR codes.</p>
 
 <p>A configuration with a parameter the engine does not know is turned down with a message that a newer version of AmneziaWG is needed. A shared settings file from another device - configurations and routing lists together - is imported through “Import / export” in <a href="general.html#import--export">General</a>.</p>
 

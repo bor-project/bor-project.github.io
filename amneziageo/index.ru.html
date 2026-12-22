@@ -12,9 +12,10 @@
     <meta property="og:description" content="VPN-клиент AmneziaWG для Windows, Linux и Android: защищённый доступ к удалённым сетям и раздельное туннелирование по geosite, geoip, доменам, адресам и приложениям. Несколько VPN одновременно на Windows.">
     <meta property="og:url" content="https://bor-project.github.io/amneziageo/index.ru.html">
     <meta property="og:locale" content="ru_RU">
-    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo/index.ru.html">
     <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo/">
     <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo/">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo/index.ru.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bor-project.github.io/amneziageo/index.zh-CN.html">
     <script>
       (function () {
         var key = 'amneziageo-language';
@@ -36,11 +37,12 @@
     </script>
 
     <link rel="stylesheet" href="/amneziageo/assets/style.css">
+    <link rel="stylesheet" href="/amneziageo/assets/overview.css">
   </head>
   <body>
     <a class="skip-link" href="#content">Перейти к содержимому</a>
     <header class="site-header">
-      <a class="brand" href="/amneziageo/index.ru.html">AmneziaGeo <span>Документация</span></a>
+      <a class="brand" href="/index.ru.html">AmneziaGeo <span>Документация</span></a>
       <nav class="header-links" aria-label="Ссылки проекта">
         <a href="https://github.com/bor-project/amneziageo/releases">Скачать</a>
         <a href="https://github.com/bor-project/amneziageo">GitHub</a>
@@ -85,8 +87,9 @@
           })();
         </script>
 
+        
         <a class="language" lang="en" hreflang="en" href="/amneziageo/">English</a>
-
+        <a class="language" lang="zh-CN" hreflang="zh-CN" href="/amneziageo/index.zh-CN.html">简体中文</a>
       </nav>
     </header>
     <div class="page-grid">
@@ -106,11 +109,15 @@
         </div>
       </aside>
       <main id="content" class="article" tabindex="-1">
-        <h1 id="amneziageo">AmneziaGeo</h1>
+        <h1 id="amneziageo">AmneziaGeo Client</h1>
 
-<p>Кроссплатформенный VPN-клиент для Windows, Linux и Android на движке AmneziaWG, основанном на WireGuard. Подключается к вашему серверу, поднимает сетевой интерфейс, ставит маршруты и применяет DNS из конфигурации: всё, что находится за сервером, доступно как из локальной сети.</p>
+<p>VPN-клиент на базе AmneziaWG для Windows, Linux и Android. Правила определяют, какие сайты и приложения используют VPN, какие подключаются напрямую и какие соединения блокируются.</p>
 
-<p>Раздельное туннелирование (split tunneling) выбирает, что идёт через VPN: категории сайтов и страны из гео-баз, отдельные домены, диапазоны адресов или приложения. Остальное идёт напрямую. На Windows можно подключить несколько VPN одновременно и направлять разные правила через разные серверы.</p>
+<div class="ov-release-row">
+<a class="ov-release" href="/amneziageo/releases/v2.1.0.0.html?lang=ru"><svg class="ov-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H5V3h1Zm8 0v5h5m-10 4h6m-6 4h5" />
+</svg>
+Изменения в выпуске</a>
+</div>
 
 <h2 id="выберите-устройство">Выберите устройство</h2>
 
@@ -132,96 +139,104 @@
   </li>
 </ul>
 
+<h2 id="как-клиент-находит-сервисы">Как клиент находит сервисы</h2>
+
+<p>При подключении к AmneziaGeo Server клиент получает в ответе <code class="language-plaintext highlighter-rouge">hello</code> адреса VPN-узлов, прокси, серверов подписок и обновлений, доступных текущему профилю. Клиент хранит этот список отдельно для каждого профиля.</p>
+
+<p>Например, при проверке обновлений клиент запрашивает список выпусков по полученным адресам. Если администратор изменил доступ к сервису, клиент учтёт это при следующем успешном обновлении списка.</p>
+
 <h2 id="гео-базы">Гео-базы</h2>
 
-<p>Гео-база - файл <code class="language-plaintext highlighter-rouge">geosite.dat</code> или <code class="language-plaintext highlighter-rouge">geoip.dat</code> в формате v2ray и Xray. В <code class="language-plaintext highlighter-rouge">geosite</code> лежат категории доменов: сервисы и темы вроде <code class="language-plaintext highlighter-rouge">youtube</code>, <code class="language-plaintext highlighter-rouge">telegram</code> или <code class="language-plaintext highlighter-rouge">category-ads-all</code>. В <code class="language-plaintext highlighter-rouge">geoip</code> - диапазоны адресов стран и сетей: <code class="language-plaintext highlighter-rouge">ru</code>, <code class="language-plaintext highlighter-rouge">telegram</code>. Правило ссылается на категорию по имени, и вместо тысяч доменов и адресов в списке остаётся одна строка.</p>
+<p>Гео-базы позволяют одной строкой правила охватить тысячи доменов или IP-адресов. Файл <code class="language-plaintext highlighter-rouge">geosite.dat</code> содержит категории доменов по сервисам и темам, например <code class="language-plaintext highlighter-rouge">youtube</code>, <code class="language-plaintext highlighter-rouge">telegram</code> и <code class="language-plaintext highlighter-rouge">category-ads-all</code>. В <code class="language-plaintext highlighter-rouge">geoip.dat</code> хранятся диапазоны IP-адресов стран и сетей, например <code class="language-plaintext highlighter-rouge">ru</code> и <code class="language-plaintext highlighter-rouge">telegram</code>. Оба формата совместимы с v2ray и Xray.</p>
 
 <ul>
-  <li><strong>Готовые базы с первого запуска</strong> - установка подключает <a href="https://github.com/Loyalsoldier/v2ray-rules-dat">Loyalsoldier/v2ray-rules-dat</a>, базы <a href="https://github.com/runetfreedom/russia-blocked-geosite">runetfreedom</a>, <a href="https://github.com/jameszeroX/zkeen-ip">zkeen-ip</a> и собственную базу <a href="https://github.com/bor-project/amneziageo-geo">amneziageo-geo</a>. Базы runetfreedom лежат в комплекте, поэтому правила работают ещё до первой загрузки.</li>
-  <li><strong>Свои базы</strong> - любой <code class="language-plaintext highlighter-rouge">geosite.dat</code> или <code class="language-plaintext highlighter-rouge">geoip.dat</code> добавляется по прямой ссылке. Базы складываются: категория берётся из последней базы в списке, где она есть, поэтому своя база дополняет общие, а не заменяет их.</li>
-  <li><strong>Обновление</strong> - автообновление проверяет базы по расписанию и сообщает о новых версиях. Проверка сверяет контрольную сумму и заголовки, не скачивая файл, а загрузка берёт только изменившиеся базы. Установщик Windows обновляет базы при установке.</li>
-  <li><strong>Домены и адреса одним правилом</strong> - имя категории раскрывается во всех базах сразу: <code class="language-plaintext highlighter-rouge">geosite:telegram</code> берёт и домены Telegram, и его сети из <code class="language-plaintext highlighter-rouge">geoip</code>. Страна забирает ещё свои доменные зоны: <code class="language-plaintext highlighter-rouge">geoip:ru</code> - это адреса России и сайты в <code class="language-plaintext highlighter-rouge">.ru</code>, <code class="language-plaintext highlighter-rouge">.su</code> и <code class="language-plaintext highlighter-rouge">.рф</code>.</li>
-  <li><strong>Видно, что внутри</strong> - редактор правил подсказывает категории по мере ввода и показывает содержимое любой из них. В консоли то же делают <code class="language-plaintext highlighter-rouge">amneziageo geo list --filter &lt;текст&gt;</code> и <code class="language-plaintext highlighter-rouge">amneziageo geo show &lt;правило&gt;</code>.</li>
-  <li><strong>Базы от сервера</strong> - сервер AmneziaGeo присылает свои гео-базы вместе с ответом конфигурации, и клиент подключает и скачивает их сам.</li>
+  <li><strong>При первом запуске</strong> доступны источники <a href="https://github.com/Loyalsoldier/v2ray-rules-dat">Loyalsoldier/v2ray-rules-dat</a>, <a href="https://github.com/runetfreedom/russia-blocked-geosite">runetfreedom</a>, <a href="https://github.com/jameszeroX/zkeen-ip">zkeen-ip</a> и <a href="https://github.com/bor-project/amneziageo-geo">amneziageo-geo</a>. Базы runetfreedom входят в комплект, поэтому правила работают ещё до первой загрузки.</li>
+  <li><strong>Собственные базы</strong> можно добавить по прямой ссылке на файл. Если категория есть в нескольких базах, клиент берёт её из последней такой базы в списке. Остальные категории сохраняются.</li>
+  <li><strong>Обновление баз</strong> выполняется по расписанию. Клиент проверяет контрольную сумму и заголовки, сообщает о новых версиях и загружает только изменившиеся базы. В Windows базы обновляются и при установке приложения.</li>
+  <li><strong>Домены и адреса</strong> можно объединить в одном правиле. Например, <code class="language-plaintext highlighter-rouge">geosite:telegram</code> охватывает домены Telegram и его сети из <code class="language-plaintext highlighter-rouge">geoip</code>. Правило <code class="language-plaintext highlighter-rouge">geoip:ru</code> включает адреса России и сайты в зонах <code class="language-plaintext highlighter-rouge">.ru</code>, <code class="language-plaintext highlighter-rouge">.su</code> и <code class="language-plaintext highlighter-rouge">.рф</code>.</li>
+  <li><strong>Просмотр категорий</strong> доступен в редакторе правил. Начните вводить название и выберите категорию из подсказок, чтобы увидеть её содержимое. В консоли используйте <code class="language-plaintext highlighter-rouge">amneziageo geo list --filter &lt;текст&gt;</code> и <code class="language-plaintext highlighter-rouge">amneziageo geo show &lt;правило&gt;</code>.</li>
+  <li><strong>Базы сервера AmneziaGeo</strong> клиент подключает и скачивает автоматически, когда получает их список с настройками профиля.</li>
 </ul>
 
-<p>Собственная база закрывает то, чего нет в общих: <code class="language-plaintext highlighter-rouge">geoip:ag-youtube</code> - адреса YouTube вместе с видеокешами, <code class="language-plaintext highlighter-rouge">geoip:ag-discord-voice</code> - голосовые серверы Discord, <code class="language-plaintext highlighter-rouge">geoip:ag-tiktok</code> и <code class="language-plaintext highlighter-rouge">geosite:ag-tiktok</code> - TikTok.</p>
+<p>В базе проекта <code class="language-plaintext highlighter-rouge">geoip:ag-youtube</code> содержит адреса YouTube и видеокэшей, а <code class="language-plaintext highlighter-rouge">geoip:ag-discord-voice</code> охватывает голосовые серверы Discord. Для TikTok доступны сети <code class="language-plaintext highlighter-rouge">geoip:ag-tiktok</code> и домены <code class="language-plaintext highlighter-rouge">geosite:ag-tiktok</code>.</p>
 
-<p>Подробнее - в разделе «Источники geo»: <a href="/amneziageo/windows/menu/geo-sources.ru.html">Windows</a>, <a href="/amneziageo/linux/menu/geo-sources.ru.html">Linux</a>, <a href="/amneziageo/android/menu/geo-sources.ru.html">Android</a>.</p>
+<p>Настройка источников геоданных для <a href="/amneziageo/windows/menu/geo-sources.ru.html">Windows</a>, <a href="/amneziageo/linux/menu/geo-sources.ru.html">Linux</a> и <a href="/amneziageo/android/menu/geo-sources.ru.html">Android</a>.</p>
 
 <h2 id="как-выбирается-трафик">Как выбирается трафик</h2>
 
-<p>WireGuard маршрутизирует по IP-адресам и ничего не знает о доменных именах. Однократно развернуть список доменов в адреса недостаточно: крупные сайты живут на CDN, и адреса у них постоянно меняются. Приложение обращается к адресу, которого ещё нет в маршрутах, и соединение уходит мимо VPN.</p>
+<p>WireGuard направляет трафик по IP-адресам. У сайтов с сетью доставки контента (CDN) адреса часто меняются. Если составить список адресов только при подключении, часть запросов может пройти мимо VPN.</p>
 
-<p>AmneziaGeo отслеживает ответы DNS. Как только система получила адрес домена из правил - заданного отдельно или из категории <code class="language-plaintext highlighter-rouge">geosite</code>, - клиент добавляет его в туннель до того, как приложение установит соединение. Диапазоны <code class="language-plaintext highlighter-rouge">geoip</code> и правила по адресам применяются сразу при подключении.</p>
+<p>AmneziaGeo отслеживает ответы DNS. Когда система получает новый адрес домена из правила или категории <code class="language-plaintext highlighter-rouge">geosite</code>, клиент добавляет маршрут до того, как приложение установит соединение. Правила по IP-адресам и диапазонам <code class="language-plaintext highlighter-rouge">geoip</code> действуют с момента подключения.</p>
 
-<p>У каждого правила одна из трёх ролей: через туннель, напрямую или блок. Правила собираются в списки, а список подключается к конфигурациям.</p>
+<p>Для каждого правила выберите действие «Через VPN», «Напрямую» или «Блокировка». Объедините правила в список и назначьте его нужным конфигурациям.</p>
 
 <h2 id="готовые-списки">Готовые списки</h2>
 
-<p>Список не нужно собирать с нуля: при создании выбирается шаблон.</p>
+<p>При создании списка в режиме «Только выбранное» Windows и Linux предлагают шаблон «Недоступные сайты», а Android предлагает «Недоступные приложения». До сохранения можно выбрать другой шаблон.</p>
 
 <ul>
-  <li><strong>Готовый набор приложений</strong> - весь трафик приложений из набора идёт через VPN, остальное напрямую.</li>
-  <li><strong>Готовый набор сайтов</strong> - сайты из набора идут через VPN, остальное напрямую.</li>
-  <li><strong>Всё, кроме выбранного региона</strong> - через VPN идёт всё, кроме сайтов и адресов отмеченных стран.</li>
-  <li><strong>Всё через VPN</strong> - весь трафик через туннель, кроме домашней сети.</li>
-  <li><strong>Блокировать рекламу</strong> - добавляется к любому шаблону и закрывает рекламные домены <code class="language-plaintext highlighter-rouge">geosite:category-ads-all</code>.</li>
+  <li><strong>Готовый набор приложений</strong> направляет через VPN только трафик выбранных приложений.</li>
+  <li><strong>Готовый набор сайтов</strong> направляет через VPN только запросы к сайтам из набора.</li>
+  <li><strong>Всё, кроме выбранного региона</strong> оставляет прямой доступ к сайтам и адресам отмеченных стран. Остальной трафик идёт через VPN.</li>
+  <li><strong>Всё через VPN</strong> направляет в туннель весь трафик, кроме трафика домашней сети.</li>
+  <li><strong>Блокировать рекламу</strong> можно включить для любого шаблона. Клиент блокирует домены из <code class="language-plaintext highlighter-rouge">geosite:category-ads-all</code>.</li>
 </ul>
 
 <h2 id="возможности">Возможности</h2>
 
 <ul>
-  <li><strong>Раздельный туннель (split tunneling)</strong> - по умолчанию трафик идёт напрямую, через VPN уходят только соединения, подошедшие под правила.</li>
-  <li><strong>Полный туннель</strong> - весь трафик через VPN, локальная сеть остаётся доступной напрямую. Kill switch перекрывает выход в интернет, если туннель перестал работать.</li>
-  <li><strong>Маршрутизация приложений</strong> - весь трафик выбранной программы и её дочерних процессов идёт через туннель, к каким бы адресам она ни обращалась; в полном туннеле программу можно, наоборот, оставить напрямую. Подробности - в разделе «Маршрутизация»: <a href="/amneziageo/windows/menu/routing.ru.html#маршрутизация-приложений">Windows</a>, <a href="/amneziageo/linux/menu/routing.ru.html#маршрутизация-приложений">Linux</a>, <a href="/amneziageo/android/menu/routing.ru.html#маршрутизация-приложений">Android</a>.</li>
-  <li><strong>Несколько VPN одновременно (Windows)</strong> - несколько активных туннелей, основной и резервные серверы, выбор сервера и запасного маршрута для каждого правила. Подробнее: <a href="/amneziageo/windows/recipes/multiple-vpn.ru.html">Несколько VPN одновременно</a>.</li>
-  <li><strong>Удержание трафика при обрыве туннеля</strong> - пока туннель переподключается, выбранное правилами для VPN ждёт и не уходит напрямую. Подробнее: <a href="/amneziageo/windows/menu/home.ru.html#удержание-трафика-при-обрыве-туннеля">Windows</a>, <a href="/amneziageo/linux/menu/home.ru.html#удержание-трафика-при-обрыве-туннеля">Linux</a>, <a href="/amneziageo/android/menu/home.ru.html#удержание-трафика-при-обрыве-туннеля">Android</a>.</li>
-  <li><strong>Правила без переподключения</strong> - изменения доменов и списков стран вступают в силу на лету.</li>
-  <li><strong>Весь UDP через туннель</strong> - для звонков, голосовых чатов и игр, которые узнают адреса серверов не через DNS.</li>
-  <li><strong>Транспорты VPN</strong> - прямой UDP или выбранный прокси WebSocket, HTTP GET/POST либо QUIC. Для прокси обязателен TLS; совместимость и ограничения описаны в разделе <a href="windows/menu/proxies.ru.html">Прокси</a>.</li>
-  <li><strong>Подписки и импорт</strong> - конфигурация добавляется файлом <code class="language-plaintext highlighter-rouge">.conf</code>, текстом, ссылкой <code class="language-plaintext highlighter-rouge">vpn://</code>, адресом подписки или QR-кодом, подписки обновляются сами. Конфигурации и списки маршрутизации переносятся между устройствами одним файлом.</li>
-  <li><strong>Сервер AmneziaGeo</strong> - клиент работает с любым сервером AmneziaWG, а от сервера AmneziaGeo ещё получает гео-базы, списки маршрутизации и вход WebSocket; клиента, выключенного в панели, сервер отключает сам. Подробнее: <a href="/amneziageo/windows/menu/configurations.ru.html#что-предлагает-сервер">Что предлагает сервер</a>; сам сервер - <a href="https://github.com/bor-project/amneziageo_server">amneziageo_server</a>.</li>
-  <li><strong>Доступ в удалённую сеть</strong> - рабочая сеть, домашний NAS, камеры и принтер за сервером доступны через полный туннель или правилом по диапазону адресов, а DNS из конфигурации резолвит внутренние имена.</li>
-  <li><strong>Прокси для локальной сети</strong> - встроенные SOCKS5 и HTTP подключают телевизоры, телефоны, приставки и другие устройства без установки клиента. Настраиваются порты, учётные записи или доступ без пароля, виден список подключённых.</li>
-  <li><strong>Точка доступа Wi-Fi (Windows, Linux)</strong> - компьютер раздаёт Wi-Fi, и подключённые устройства выходят в интернет через туннель. Подробнее: <a href="/amneziageo/windows/recipes/hotspot.ru.html">Windows</a>, <a href="/amneziageo/linux/recipes/hotspot.ru.html">Linux</a>.</li>
-  <li><strong>Проверка маршрута и скорости</strong> - диагностика по домену или адресу показывает, ушло соединение в туннель или напрямую и по какому правилу, и измеряет задержку, джиттер, потери, скорость приёма и отдачи.</li>
-  <li><strong>Консоль</strong> - команда <code class="language-plaintext highlighter-rouge">amneziageo</code> управляет конфигурациями, списками, гео-базами и диагностикой на всех трёх платформах. Подробнее: <a href="/amneziageo/windows/cli.ru.html">Windows</a>, <a href="/amneziageo/linux/cli.ru.html">Linux</a>, <a href="/amneziageo/android/cli.ru.html">Android</a>.</li>
+  <li><strong>Резервные серверы одного профиля.</strong> Если сервер AmneziaGeo предоставил несколько VPN-узлов, выберите основной в настройках профиля. При сбое клиент автоматически попробует резервные по порядку. Приоритеты сохраняются после перезапуска. В этом режиме работает один туннель.</li>
+  <li><strong><a href="/amneziageo/windows/recipes/multiple-vpn.ru.html">Несколько VPN одновременно</a> в Windows.</strong> Можно держать открытыми несколько туннелей и назначать каждому правилу свой основной и запасной маршрут. Правила для доменов, отдельных IP-адресов и диапазонов можно переносить между активными VPN без переподключения.</li>
+  <li><strong>Раздельный туннель.</strong> По умолчанию трафик идёт напрямую. Через VPN проходят только соединения, для которых это задано правилами.</li>
+  <li><strong>Полный туннель.</strong> Трафик идёт через VPN, а локальная сеть остаётся доступной напрямую. При обрыве туннеля функция Kill switch перекрывает доступ в интернет.</li>
+  <li><strong>Маршрутизация приложений.</strong> Через туннель можно направить трафик программы и её дочерних процессов независимо от адреса назначения. В полном туннеле для отдельных программ можно оставить прямой доступ. См. инструкции для <a href="/amneziageo/windows/menu/routing.ru.html#маршрутизация-приложений">Windows</a>, <a href="/amneziageo/linux/menu/routing.ru.html#маршрутизация-приложений">Linux</a> и <a href="/amneziageo/android/menu/routing.ru.html#маршрутизация-приложений">Android</a>.</li>
+  <li><strong>Удержание трафика.</strong> На время переподключения клиент задерживает трафик, который по правилам должен идти через VPN. См. настройки для <a href="/amneziageo/windows/menu/home.ru.html#удержание-трафика-при-обрыве-туннеля">Windows</a>, <a href="/amneziageo/linux/menu/home.ru.html#удержание-трафика-при-обрыве-туннеля">Linux</a> и <a href="/amneziageo/android/menu/home.ru.html#удержание-трафика-при-обрыве-туннеля">Android</a>.</li>
+  <li><strong>Изменение правил.</strong> Новые правила для доменов и изменения списков стран вступают в силу без переподключения. В Windows при совпадении нескольких правил точное имя домена имеет приоритет над категорией и диапазоном IP.</li>
+  <li><strong>Весь UDP через туннель.</strong> Этот режим подходит для звонков, голосовых чатов и игр, которые получают адреса серверов без DNS.</li>
+  <li><strong>Подключение через прокси.</strong> Доступны прямое подключение по UDP и <a href="windows/menu/proxies.ru.html">прокси</a> WebSocket, HTTP GET/POST или QUIC с обязательным TLS. Отметьте нужные прокси, расположите их по приоритету и включите их использование в профиле. Если один прокси не отвечает, клиент пробует следующий отмеченный в списке.</li>
+  <li><strong>Импорт и перенос.</strong> Добавьте конфигурацию из файла <code class="language-plaintext highlighter-rouge">.conf</code>, текста, ссылки <code class="language-plaintext highlighter-rouge">vpn://</code>, адреса подписки или QR-кода. Конфигурации и списки маршрутизации можно перенести между устройствами одним файлом.</li>
+  <li><strong>Подписки.</strong> Обновление одного профиля обновляет все конфигурации той же подписки. При включённом автообновлении клиент получает уведомления связанных серверов. На Android уведомления поступают, пока приложение открыто. После перерыва клиент проверит актуальную версию.</li>
+  <li><strong>Резервный адрес подписки.</strong> Если основной адрес недоступен, клиент пробует разрешённые резервные адреса. При отказе в авторизации переключения нет. Публичная копия позволяет обновить существующий профиль, сохранив приватные ключи на устройстве. Для нового устройства нужна полная конфигурация.</li>
+  <li><strong>Сервер AmneziaGeo.</strong> Клиент работает с серверами AmneziaWG. <a href="https://github.com/bor-project/amneziageo_server">Сервер AmneziaGeo</a> также передаёт списки маршрутизации, параметры WebSocket и сведения о доступных сервисах. При изменении маршрутизации клиент обновляет сведения в фоне или при следующем подключении. Клиент учитывает разрешённые сервером источники входящих подключений. Сервер может отключить туннель, если это разрешено в профиле. См. <a href="/amneziageo/windows/menu/configurations.ru.html#что-предлагает-сервер">Что предлагает сервер</a>.</li>
+  <li><strong>Обновления приложения.</strong> Клиент проверяет каждый адрес источника один раз и предлагает последнюю совместимую версию. Предупреждение о недоступности появляется, только если не ответил ни один источник.</li>
+  <li><strong>Доступ в удалённую сеть.</strong> Для доступа к сети офиса, домашнему NAS, камерам или принтеру за сервером включите полный туннель или задайте правило по диапазону адресов. DNS из конфигурации разрешает внутренние имена.</li>
+  <li><strong>Прокси для локальной сети.</strong> Встроенные SOCKS5 и HTTP позволяют использовать VPN на телевизорах, телефонах и приставках без установки клиента. Можно настроить порты и учётные записи, разрешить доступ без пароля и посмотреть список подключённых устройств.</li>
+  <li><strong>Точка доступа Wi-Fi.</strong> Компьютер раздаёт Wi-Fi, а подключённые устройства выходят в интернет через туннель. См. инструкции для <a href="/amneziageo/windows/recipes/hotspot.ru.html">Windows</a> и <a href="/amneziageo/linux/recipes/hotspot.ru.html">Linux</a>.</li>
+  <li><strong>Проверка маршрута и скорости.</strong> По домену или адресу можно узнать, какое правило сработало и через какое подключение пошёл трафик. Диагностика измеряет задержку, джиттер, потери пакетов и скорость приёма и передачи.</li>
+  <li><strong>Консоль.</strong> Команда <code class="language-plaintext highlighter-rouge">amneziageo</code> управляет конфигурациями, списками, гео-базами и диагностикой в <a href="/amneziageo/windows/cli.ru.html">Windows</a>, <a href="/amneziageo/linux/cli.ru.html">Linux</a> и <a href="/amneziageo/android/cli.ru.html">Android</a>.</li>
 </ul>
 
 <h2 id="поддерживаемые-платформы">Поддерживаемые платформы</h2>
 
 <ul>
-  <li>Windows 7, 10 и 11 - x64 и ARM64</li>
-  <li>Linux - пакеты deb для amd64 и arm64</li>
-  <li>Android</li>
+  <li>Windows 7, 10 и 11 для x64 и ARM64.</li>
+  <li>Linux с пакетами deb для amd64 и arm64.</li>
+  <li>Android 7.0 или новее на телефонах, планшетах и телевизорах.</li>
 </ul>
 
-<p>Режим нескольких VPN сейчас доступен на Windows, точка доступа Wi-Fi - на Windows и Linux. На Linux и Android используется одно активное VPN-подключение; сам клиент, гео-базы и маршрутизация доступны на всех трёх платформах.</p>
+<p>На Linux и Android доступно одно активное VPN-подключение. В Windows можно подключить несколько VPN одновременно. Гео-базы и маршрутизация доступны на всех трёх платформах.</p>
 
-<p>Готовые сборки - на странице <a href="https://github.com/bor-project/amneziageo/releases">Releases</a>.</p>
+<p>Готовые сборки доступны на странице <a href="https://github.com/bor-project/amneziageo/releases">Releases</a>.</p>
 
 <h2 id="разработчикам">Разработчикам</h2>
 
-<p>Windows, Linux и Android: <a href="/amneziageo/build.ru.html">Сборка из исходников</a>.</p>
+<p><a href="/amneziageo/build.ru.html">Сборка из исходников</a> для Windows, Linux и Android.</p>
 
 <h2 id="поддержать-проект">Поддержать проект</h2>
 
-<p>Если AmneziaGeo оказался вам полезен и вы хотите поддержать его развитие, можно сделать пожертвование в криптовалюте:</p>
+<p>Если вы хотите поддержать разработку AmneziaGeo, можно отправить пожертвование в сети TRON (TRC20).</p>
 
-<ul>
-  <li><strong>TRON (TRC20):</strong> <code class="language-plaintext highlighter-rouge">TNHcrYqUv2pUfW7BEzYJyXfVk9wEJrs4FR</code></li>
-</ul>
+<p><code class="language-plaintext highlighter-rouge">TNHcrYqUv2pUfW7BEzYJyXfVk9wEJrs4FR</code></p>
 
 <p>Спасибо за поддержку!</p>
 
 <h2 id="лицензия">Лицензия</h2>
 
-<p>GPL-3.0 или новее, см. <a href="https://github.com/bor-project/amneziageo/blob/master/LICENSE">LICENSE</a>. Проект использует движок AmneziaWG на условиях лицензии его авторов.</p>
+<p>AmneziaGeo распространяется по лицензии GPL-3.0 или новее. См. <a href="https://github.com/bor-project/amneziageo/blob/master/LICENSE">LICENSE</a>. Движок AmneziaWG используется на условиях лицензии его авторов.</p>
 
 <h2 id="подпись-кода">Подпись кода</h2>
 
-<p>Сборки для Windows пока не подписаны: работа по выпуску сертификата идёт. До неё SmartScreen предупреждает о неизвестном издателе.</p>
+<p>Сборки для Windows пока не подписаны. Идёт оформление сертификата. До его выпуска SmartScreen предупреждает о неизвестном издателе.</p>
 
 <!--
 Сборки для Windows подписываются через SignPath.io, см. [политику подписи кода](/amneziageo/CODE_SIGNING.html).
@@ -231,13 +246,13 @@ Free code signing provided by [SignPath.io](https://signpath.io/), certificate b
 
 <h2 id="конфиденциальность">Конфиденциальность</h2>
 
-<p>AmneziaGeo не собирает пользовательские данные, см. <a href="/amneziageo/PRIVACY.html">политику конфиденциальности</a>.</p>
+<p>AmneziaGeo не собирает пользовательские данные. См. <a href="PRIVACY.ru.html">политику конфиденциальности</a>.</p>
 
 <h2 id="благодарности">Благодарности</h2>
 
-<p>Построено на экосистеме <a href="https://github.com/amnezia-vpn">Amnezia VPN</a>: протокол и движки AmneziaWG. AmneziaGeo добавляет к ним выбор трафика по гео-базам.</p>
+<p>Проект использует протокол и движки AmneziaWG из экосистемы <a href="https://github.com/amnezia-vpn">Amnezia VPN</a>. AmneziaGeo добавляет выбор трафика по гео-базам.</p>
 
-<p>Гео-базы по умолчанию: <a href="https://github.com/Loyalsoldier/v2ray-rules-dat">Loyalsoldier/v2ray-rules-dat</a>, <a href="https://github.com/runetfreedom">runetfreedom</a>, <a href="https://github.com/jameszeroX/zkeen-ip">zkeen-ip</a>.</p>
+<p>За гео-базы благодарим <a href="https://github.com/Loyalsoldier/v2ray-rules-dat">Loyalsoldier/v2ray-rules-dat</a>, <a href="https://github.com/runetfreedom">runetfreedom</a> и <a href="https://github.com/jameszeroX/zkeen-ip">zkeen-ip</a>.</p>
 
         <footer class="article-footer">
           <a href="https://github.com/bor-project/amneziageo/issues">Сообщить о проблеме</a>

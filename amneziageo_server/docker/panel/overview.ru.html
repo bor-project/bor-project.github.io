@@ -12,9 +12,10 @@
     <meta property="og:description" content="Состояние хоста, службы, обновление и резервная копия.">
     <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/docker/panel/overview.ru.html">
     <meta property="og:locale" content="ru_RU">
-    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/docker/panel/overview.ru.html">
     <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo_server/docker/panel/overview.html">
     <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo_server/docker/panel/overview.html">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/docker/panel/overview.ru.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bor-project.github.io/amneziageo_server/docker/panel/overview.zh-CN.html">
     <script>
       (function () {
         var key = 'amneziageo-language';
@@ -85,8 +86,9 @@
           })();
         </script>
 
+        
         <a class="language" lang="en" hreflang="en" href="/amneziageo_server/docker/panel/overview.html">English</a>
-
+        <a class="language" lang="zh-CN" hreflang="zh-CN" href="/amneziageo_server/docker/panel/overview.zh-CN.html">简体中文</a>
       </nav>
     </header>
     <div class="page-grid">
@@ -347,13 +349,13 @@
 
 <h2 id="откат-обновления">Откат обновления</h2>
 
-<p>В <strong>Резервных копиях обновлений</strong> сверху стоит последняя копия. Сверьте дату, предыдущую и установленную версии. Рядом указан размер копии. Для отката и удаления нужно право <strong>Обновление панели</strong>.</p>
+<p>В разделе <strong>Резервные копии обновлений</strong> первой показана самая новая копия. В каждой строке указаны дата создания копии, версия для восстановления и размер. Если панель не смогла определить версию старой копии, в строке указано <strong>Неизвестно</strong> и кнопка <strong>Откатить</strong> недоступна. Для отката и удаления нужно право <strong>Обновление панели</strong>.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/ru/overview-backups.png" alt="Адреса панели, кнопки для работы с базой и две копии обновлений" width="1194" height="325" loading="lazy" /><figcaption>Чтобы вернуться с версии 2.0.2.0 на 2.0.1.0, нажмите «Откатить» в первой строке.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/ru/overview-backups.png" alt="Две резервные копии обновлений с датой создания, версией для восстановления и размером" width="1194" height="180" loading="lazy" /><figcaption>Выберите копию по дате создания и проверьте, какую версию вернёт панель при откате.</figcaption></figure>
 
 <ol>
-  <li>Скачайте <a href="#резервная-копия">копию текущей базы</a>. При откате панель вернёт и предыдущую версию, и базу на момент обновления. Более поздние изменения пропадут.</li>
-  <li>В нужной строке нажмите <strong>Откатить</strong> и подтвердите действие. Для отката на сервере должен сохраниться образ Docker предыдущей версии.</li>
+  <li>Скачайте <a href="#резервная-копия">копию текущей базы</a>. При откате панель восстановит выбранную версию и базу из этой копии. Более поздние изменения пропадут.</li>
+  <li>В нужной строке нажмите <strong>Откатить</strong> и подтвердите действие. Для отката на сервере должен сохраниться образ Docker выбранной версии.</li>
   <li>Когда панель снова откроется, проверьте версию вверху страницы и настройки.</li>
 </ol>
 

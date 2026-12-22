@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>通用 · Windows · AmneziaGeo</title>
+    <meta name="description" content="外观、更新和应用信息。">
+    <link rel="canonical" href="https://bor-project.github.io/amneziageo/windows/menu/general.zh-CN.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AmneziaGeo">
+    <meta property="og:title" content="通用 · Windows · AmneziaGeo">
+    <meta property="og:description" content="外观、更新和应用信息。">
+    <meta property="og:url" content="https://bor-project.github.io/amneziageo/windows/menu/general.zh-CN.html">
+    <meta property="og:locale" content="zh_CN">
+    <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo/windows/menu/general.html">
+    <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo/windows/menu/general.html">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo/windows/menu/general.ru.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bor-project.github.io/amneziageo/windows/menu/general.zh-CN.html">
+    <script>
+      (function () {
+        var key = 'amneziageo-language';
+        document.addEventListener('click', function (event) {
+          var link = event.target.closest && event.target.closest('a.language');
+          if (link) {
+            try { localStorage.setItem(key, link.lang); } catch (e) {}
+          }
+        });
+      })();
+    </script>
+    <script>
+      try {
+        var theme = localStorage.getItem('amneziageo-theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      } catch (e) {}
+    </script>
+
+    <link rel="stylesheet" href="/amneziageo/assets/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">跳到正文</a>
+    <header class="site-header">
+      <a class="brand" href="/amneziageo/index.zh-CN.html">AmneziaGeo <span>文档</span></a>
+      <nav class="header-links" aria-label="项目链接">
+        <a href="https://github.com/bor-project/amneziageo/releases">下载</a>
+        <a href="https://github.com/bor-project/amneziageo">GitHub</a>
+        <a href="/amneziageo_server/index.zh-CN.html">服务端</a>
+        <button class="theme" type="button" hidden data-auto="主题：跟随系统" data-light="主题：浅色" data-dark="主题：深色">
+          <svg class="theme-auto" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          <svg class="theme-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="theme-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <script>
+          (function () {
+            var key = 'amneziageo-theme';
+            var order = ['auto', 'light', 'dark'];
+            var root = document.documentElement;
+            var button = document.currentScript.previousElementSibling;
+            function current() {
+              return root.getAttribute('data-theme') || 'auto';
+            }
+            function label() {
+              var text = button.getAttribute('data-' + current());
+              button.title = text;
+              button.setAttribute('aria-label', text);
+            }
+            button.addEventListener('click', function () {
+              var next = order[(order.indexOf(current()) + 1) % order.length];
+              if (next === 'auto') {
+                root.removeAttribute('data-theme');
+              } else {
+                root.setAttribute('data-theme', next);
+              }
+              try {
+                if (next === 'auto') {
+                  localStorage.removeItem(key);
+                } else {
+                  localStorage.setItem(key, next);
+                }
+              } catch (e) {}
+              label();
+            });
+            label();
+            button.hidden = false;
+          })();
+        </script>
+
+        
+        <a class="language" lang="en" hreflang="en" href="/amneziageo/windows/menu/general.html">English</a>
+        <a class="language" lang="ru" hreflang="ru" href="/amneziageo/windows/menu/general.ru.html">Русский</a>
+      </nav>
+    </header>
+    <div class="page-grid">
+      <aside class="sidebar">
+        <nav class="device-switch" aria-label="切换设备">
+  <a href="/amneziageo/windows/menu/general.zh-CN.html" aria-current="page">Windows</a>
+  <a href="/amneziageo/linux/menu/general.zh-CN.html">Linux</a>
+  <a href="/amneziageo/android/menu/general.zh-CN.html">Android</a>
+</nav>
+
+        <details class="toc-details" open>
+  <summary>目录</summary>
+  <nav class="toc" aria-label="目录">
+    <ul>
+      <li>
+        <a href="/amneziageo/windows/index.zh-CN.html">概览</a>
+      </li>
+      <li>
+        <a href="/amneziageo/windows/install.zh-CN.html">安装</a>
+      </li>
+      <li>
+        <a href="/amneziageo/windows/first-config.zh-CN.html">首次配置</a>
+      </li>
+      <li>
+        <a href="/amneziageo/windows/menu/index.zh-CN.html">菜单</a>
+        <ul>
+          <li>
+            <a href="/amneziageo/windows/menu/home.zh-CN.html">主屏幕</a>
+          </li>
+          <li>
+            <a href="/amneziageo/windows/menu/configurations.zh-CN.html">配置</a>
+            <ul>
+              <li><a href="/amneziageo/windows/menu/proxies.zh-CN.html">代理</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/amneziageo/windows/menu/routing.zh-CN.html">路由</a>
+            <ul>
+              <li><a href="/amneziageo/windows/menu/geo-sources.zh-CN.html">地理数据源</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/amneziageo/windows/menu/connections.zh-CN.html">连接</a>
+          </li>
+          <li>
+            <a href="/amneziageo/windows/menu/diagnostics.zh-CN.html">诊断</a>
+          </li>
+          <li>
+            <a href="/amneziageo/windows/menu/general.zh-CN.html" aria-current="page">通用</a>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="/amneziageo/windows/recipes/index.zh-CN.html">使用示例</a>
+        <ul>
+          <li>
+            <a href="/amneziageo/windows/recipes/browser.zh-CN.html">让浏览器通过 VPN 访问网络</a>
+          </li>
+          <li>
+            <a href="/amneziageo/windows/recipes/discord-udp.zh-CN.html">通过 VPN 使用 Discord 文字和语音聊天</a>
+          </li>
+          <li>
+            <a href="/amneziageo/windows/recipes/remote-network.zh-CN.html">访问远程网络</a>
+          </li>
+          <li>
+            <a href="/amneziageo/windows/recipes/lan-proxy.zh-CN.html">让局域网设备通过代理联网</a>
+          </li>
+          <li>
+            <a href="/amneziageo/windows/recipes/multiple-vpn.zh-CN.html">同时连接多个 VPN</a>
+          </li>
+          <li>
+            <a href="/amneziageo/windows/recipes/hotspot.zh-CN.html">通过 Wi-Fi 共享 VPN</a>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="/amneziageo/windows/cli.zh-CN.html">命令行</a>
+      </li>
+    </ul>
+  </nav>
+</details>
+
+        <div class="policy-links">
+          <a href="/amneziageo/build.zh-CN.html">从源码构建</a>
+          <a href="/amneziageo/TERMS.zh-CN.html">使用条款</a>
+          <a href="/amneziageo/PRIVACY.zh-CN.html">隐私政策</a>
+          <a href="/amneziageo/THIRD-PARTY.zh-CN.html">第三方组件</a>
+        </div>
+      </aside>
+      <main id="content" class="article" tabindex="-1">
+        <nav class="breadcrumbs" aria-label="导航路径">
+  <ol>
+    <li><a href="/amneziageo/index.zh-CN.html">AmneziaGeo</a></li>
+    <li><a href="/amneziageo/windows/index.zh-CN.html">Windows</a></li>
+    <li><a href="/amneziageo/windows/menu/index.zh-CN.html">菜单</a></li>
+  </ol>
+</nav>
+
+        <h1 id="通用">通用</h1>
+
+<h2 id="appearance">外观</h2>
+
+<p>“Theme”可选“System”（跟随系统）、“Light”（浅色）或“Dark”（深色）。“Interface language”可选“System”、“Русский”或“English”。控制台语言需单独设置，使用 <code class="language-plaintext highlighter-rouge">--lang</code> 参数或 <code class="language-plaintext highlighter-rouge">AMNEZIAGEO_LANG</code> 环境变量。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo/assets/img/windows/en/general.png" alt="General 分区中的主题、界面语言、路由警告、版本和更新" width="984" height="752" loading="lazy" /><figcaption>常规设置。</figcaption></figure>
+
+<h3 id="routing-warnings">路由警告</h3>
+
+<p>“Routing warnings”默认开启。如果某个列表让所有应用或全部 UDP 流量通过 VPN，卡片上会出现标记，打开列表后也会看到提示，详见<a href="routing.zh-CN.html#full-mode">所有应用通过 VPN</a>。关闭该开关会隐藏标记和提示，不影响列表的工作方式。此设置按设备保存。</p>
+
+<h2 id="about">关于</h2>
+
+<p>“App version”显示应用版本，“Amnezia engine version”显示随应用提供的 AmneziaWG 版本，“Build type”显示构建类型（如已指定），“Project repository”链接到 GitHub 仓库。</p>
+
+<p>“License”为 GNU GPL-3.0 或更高版本。点击“Terms of use”“Privacy”和“Third-party components”可在窗口内查看相应文本。使用条款和隐私政策的标题下方会显示版本和接受日期。首次启动时，窗口会显示使用条款和隐私政策，等待点击“Accept”。点击“Quit”会关闭窗口，不影响隧道。条款或政策更新后，应用会再次显示相应内容。网站上也可查看<a href="/amneziageo/TERMS.zh-CN.html">使用条款</a>、<a href="/amneziageo/PRIVACY.zh-CN.html">隐私政策</a>和<a href="/amneziageo/THIRD-PARTY.zh-CN.html">第三方组件清单</a>。</p>
+
+<h2 id="update">更新</h2>
+
+<p>选择 <strong>Update channel</strong>（更新通道），点击 <strong>Check for updates</strong>。如果有新版本，点击 <strong>Download</strong> 下载，再点击 <strong>Install</strong> 安装。点击 <strong>Cancel</strong> 可停止下载。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>通道</th>
+      <th>应用检查的版本</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Stable</td>
+      <td>稳定版</td>
+    </tr>
+    <tr>
+      <td>Beta</td>
+      <td>稳定版和 Beta 版</td>
+    </tr>
+    <tr>
+      <td>Test</td>
+      <td>仅检查专用测试更新源。<a href="connections.zh-CN.html#update-server">更新服务器</a>设置不适用于此通道。</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>首次启动时，更新通道与已安装的版本一致。手动选择的通道在更新后仍然保留。如果没有手动选择通道，在 Beta 版上覆盖安装稳定版后，应用会切换到 <strong>Stable</strong>。安装过测试版的设备只要保留应用数据，即使回到稳定版，也仍可选择 <strong>Test</strong>。</p>
+
+<p>如果测试更新源为空，应用会显示 <strong>No updates.</strong> 如果某次发布只包含其他设备的安装包，应用不会提供安装选项。若检查失败，请核对网络连接和更新源地址。若仍然失败，请将日志中的消息发给管理员。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo/assets/img/windows/en/general-test-empty.png" alt="选择 Test 后显示 No updates." width="726" height="132" loading="lazy" /><figcaption>测试更新源为空。</figcaption></figure>
+
+<p>如果能访问 Test，可运行 <code class="language-plaintext highlighter-rouge">settings set update-channel test</code>。切换通道时可将通道名换成 <code class="language-plaintext highlighter-rouge">stable</code> 或 <code class="language-plaintext highlighter-rouge">beta</code>。要更改测试更新源，请运行 <code class="language-plaintext highlighter-rouge">settings set test-update-url https://updates.example.org/test/</code>。请填写不含 <code class="language-plaintext highlighter-rouge">client/index.json</code> 的 HTTPS 根地址。运行 <code class="language-plaintext highlighter-rouge">settings set test-update-url auto</code> 可恢复默认值。</p>
+
+<p>应用也会自动检查更新。发现新版本时，窗口顶部会出现“Update available”提示条，系统托盘也会显示通知。下载完成后，应用会将文件与发布时提供的校验值进行比对。</p>
+
+<p>如果已经看到“Update available”，只需点击一次 <strong>Download</strong>。进度条会立即出现。如果后台检查还在进行，检查一结束就会开始下载。</p>
+
+<p>顶部提示条显示下载进度和百分比。选择 <strong>Cancel</strong> 可停止下载，等待期间也能取消。文件就绪后，选择 <strong>Install</strong>。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo/assets/img/windows/en/update-progress.png" alt="顶部提示条显示已下载 42%，进度条下方有 Cancel 按钮" width="798" height="72" loading="lazy" /></figure>
+
+<p>检查完成后可再次选择 <strong>Check for updates</strong>。在 Windows 上，即使窗口已关闭，也可以从托盘菜单执行这项操作。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo/assets/img/windows/en/general-update.png" alt="更新通道和 Check for updates 按钮。" width="984" height="752" loading="lazy" /></figure>
+
+<p>应用的更新流程见安装说明中的<a href="../install.zh-CN.html#update">更新</a>。</p>
+
+<h2 id="network-repair">网络修复</h2>
+
+<p>如果通过 VPN 无法打开某个网站，而其他网站仍正常，请选择 <strong>Repair</strong>。后台服务会重新连接当前使用的 VPN。每个配置下次连接时，服务都会清除为该配置保存的 DNS 应答和动态学习的路由。配置和路由列表保持不变。VPN 重连时网络会短暂中断。</p>
+
+<p>如果后台服务不可用，Windows 会请求管理员授权。此时 <strong>Repair</strong> 会启动辅助程序，将各网络适配器的 DNS 服务器恢复为原来的设置。</p>
+
+<h3 id="when-the-client-refreshes-an-address">客户端何时刷新地址</h3>
+
+<p>连接 VPN 后，首次访问需走隧道的域名时，客户端会查询 DNS，并分别缓存 IPv4 和 IPv6 应答。缓存有效期取 DNS 生存时间（TTL）、路由有效期和五分钟三者中的最短值。即使旧 IP 仍能连接，缓存过期后的下一次请求也会等待新的 DNS 应答。如果某个 IPv4 地址拒绝 TCP 443 端口上的连接，客户端可以提前检查该地址。</p>
+
+<p>如果 DNS 查询超时或返回 <code class="language-plaintext highlighter-rouge">SERVFAIL</code>，客户端可以在过期后最多 60 秒内继续使用本次会话的上一次应答。每次请求都会重新尝试解析。如果 DNS 确认该域名没有对应地址，客户端会丢弃旧 IP。</p>
+
+<p>如果浏览器仍然显示证书警告，请勿跳过警告。请管理员核对 DNS 为该网站返回的 IP 地址和证书适用的域名。</p>
+
+<h2 id="import--export">导入与导出</h2>
+
+<p>可将配置和路由列表放在一个文件中迁移到其他设备。点击“Export…”打开“Export configurations and routing lists”窗口，勾选配置、列表和各列表内需要迁移的规则。本机应用的规则可能不适用于另一台设备。选择“Copy content”、“Save to file…”。导出文件包含配置密钥。导入时点击“Import…”，通过“Choose file…”选择文件或从剪贴板粘贴。在“On name conflict”中选择“Add as new”（新增）、“Replace”（替换）、“Skip”（跳过）或“Merge”（合并），然后点击“Save”。如果文件由更高版本的应用创建，请先更新应用。在控制台中使用 <code class="language-plaintext highlighter-rouge">amneziageo bundle export --all --out &lt;file&gt;</code> 和 <code class="language-plaintext highlighter-rouge">amneziageo bundle import --file &lt;file&gt; [--policy new|replace|skip|merge]</code>。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo/assets/img/windows/en/general-export.png" alt="导出窗口中已勾选一个配置、一个路由列表及其规则" width="984" height="752" loading="lazy" /><figcaption>选择要写入导出文件的内容。服务器地址已隐藏。</figcaption></figure>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo/assets/img/windows/en/general-import.png" alt="导入窗口中的重名处理方式、粘贴区域和文件选择按钮" width="984" height="752" loading="lazy" /><figcaption>导入。</figcaption></figure>
+
+
+        <footer class="article-footer">
+          <a href="https://github.com/bor-project/amneziageo/issues">反馈问题</a>
+          <a href="https://github.com/bor-project/amneziageo/blob/master/LICENSE">GPL-3.0</a>
+        </footer>
+      </main>
+    </div>
+    <script>
+      if (window.matchMedia('(max-width: 800px)').matches) {
+        document.querySelectorAll('.toc-details').forEach(function (toc) { toc.removeAttribute('open'); });
+      }
+      // The window of the AmneziaGeo sign: the mouse resting on the sign opens it, a press holds it.
+      (function () {
+        var marks = document.querySelectorAll('.ag-mark');
+        var open = null;
+        var held = false;
+        var timer = null;
+        function stay() {
+          if (timer !== null) {
+            clearTimeout(timer);
+            timer = null;
+          }
+        }
+        function close() {
+          stay();
+          if (open === null) {
+            return;
+          }
+          open.querySelector('.ag-mark-card').hidden = true;
+          open.querySelector('.ag-mark-sign').setAttribute('aria-expanded', 'false');
+          open = null;
+          held = false;
+        }
+        function show(mark) {
+          if (open === mark) {
+            return;
+          }
+          close();
+          var sign = mark.querySelector('.ag-mark-sign');
+          var card = mark.querySelector('.ag-mark-card');
+          var box = sign.getBoundingClientRect();
+          var room = Math.min(400, window.innerWidth - 16);
+          card.hidden = false;
+          card.style.left = Math.max(8, Math.min(box.left - 8, window.innerWidth - room - 8)) + 'px';
+          card.style.top = (box.bottom + 4) + 'px';
+          var height = card.getBoundingClientRect().height;
+          if (box.bottom + 4 + height > window.innerHeight - 8 && box.top - 4 - height >= 8) {
+            card.style.top = (box.top - 4 - height) + 'px';
+          }
+          sign.setAttribute('aria-expanded', 'true');
+          open = mark;
+        }
+        if (marks.length === 0) {
+          return;
+        }
+        marks.forEach(function (mark) {
+          var sign = mark.querySelector('.ag-mark-sign');
+          mark.addEventListener('pointerenter', function (event) {
+            stay();
+            if (event.pointerType === 'mouse') {
+              show(mark);
+            }
+          });
+          mark.addEventListener('pointerleave', function (event) {
+            if (event.pointerType === 'mouse' && !held && open === mark) {
+              timer = setTimeout(close, 200);
+            }
+          });
+          sign.addEventListener('click', function () {
+            if (held && open === mark) {
+              close();
+              return;
+            }
+            show(mark);
+            held = true;
+          });
+        });
+        document.addEventListener('pointerdown', function (event) {
+          if (open !== null && held && !open.contains(event.target)) {
+            close();
+          }
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key !== 'Escape' || open === null) {
+            return;
+          }
+          var mark = open;
+          close();
+          if (mark.contains(document.activeElement)) {
+            mark.querySelector('.ag-mark-sign').focus();
+          }
+        });
+        document.addEventListener('scroll', close, true);
+        window.addEventListener('resize', close);
+      })();
+    </script>
+  </body>
+</html>

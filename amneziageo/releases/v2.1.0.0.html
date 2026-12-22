@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmneziaGeo Client v2.1.0.0</title>
+<meta name="description" content="AmneziaGeo Client · Release notes · Изменения · 版本说明">
+<link rel="canonical" href="https://bor-project.github.io/amneziageo/releases/v2.1.0.0.html">
+<script>
+(function(){
+  function language(value) {
+    if (/^zh(?:$|-(?:CN|SG|Hans)(?:-|$))/i.test(value)) return "zh-CN";
+    if (/^ru(-|$)/i.test(value)) return "ru";
+    if (/^en(-|$)/i.test(value)) return "en";
+    return "";
+  }
+  const url = new URL(location.href);
+  let pref = language(url.searchParams.get("lang"));
+  if (!pref) {
+    try { pref = language(localStorage.getItem("amneziageo-language")) } catch {}
+  }
+  if (!pref) pref = language(navigator.language) || "en";
+  document.documentElement.lang = pref;
+  document.documentElement.classList.add("localized");
+})();
+</script>
+<style>
+:root{color-scheme:light dark;--paper:#fff;--ink:#17263d;--copy:#32445d;--dim:#536984;--blue:#124fb7;--line:#dce4ef;--tint:#edf4ff;--tag:#f1f5fa;--max:1140px;--gutter:clamp(18px,5vw,68px)}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#101823;--ink:#f2f6fe;--copy:#cdd8ea;--dim:#a2b3c9;--blue:#90c0ff;--line:#2b3c52;--tint:#193455;--tag:#1e2d40}
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:96px}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.localized[lang=en] [data-lang]:not([data-lang=en]),
+.localized[lang=ru] [data-lang]:not([data-lang=ru]),
+.localized[lang=zh-CN] [data-lang]:not([data-lang=zh-CN]){display:none}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{max-width:calc(var(--max) + var(--gutter)*2);padding-inline:var(--gutter);margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.bar,.brand,.langs,.meta,footer{display:flex;align-items:center}
+.bar{min-height:68px;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:730;letter-spacing:-.7px;gap:10px;color:var(--ink)}
+.brand svg{color:var(--blue)}
+.brand span{border-left:1px solid var(--line);padding-left:12px;margin-left:4px;font-size:14px;font-weight:500;letter-spacing:0;color:var(--dim)}
+.langs{gap:2px;border:1px solid var(--line);border-radius:8px;padding:3px}
+.langs a{white-space:nowrap;padding:5px 13px;border-radius:5px;color:var(--dim);font-size:13px;font-weight:650}
+.langs a[aria-current=true]{background:var(--tint);color:var(--blue)}
+.grid{display:grid;grid-template-columns:235px minmax(0,1fr);gap:clamp(32px,6vw,92px);align-items:start;padding-block:46px}
+aside{position:sticky;top:110px;max-height:calc(100vh - 135px);overflow:auto}
+.navtitle{font-size:12px;letter-spacing:.085em;font-weight:650;text-transform:uppercase;color:var(--dim);margin:2px 0 16px 12px}
+aside a{display:block;color:var(--copy);padding:9px 13px;border-radius:7px;line-height:1.45;font-size:14px;margin:2px 0}
+aside a:hover,aside a[aria-current=true]{background:var(--tint);color:var(--blue);text-decoration:none}
+aside a[aria-current=true]{font-weight:600;box-shadow:inset 3px 0 var(--blue)}
+main{min-width:0;max-width:805px;overflow-wrap:anywhere}
+.kicker{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--blue);font-weight:650}
+h1,h2{line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(29px,4vw,43px);letter-spacing:-.04em;margin:10px 0 14px}
+.meta{gap:10px 18px;font-size:14px;color:var(--dim);flex-wrap:wrap}
+.meta span{padding:3px 10px;border-radius:6px;color:var(--copy);background:var(--tag);font-weight:550}
+.intro{padding:0 0 30px}
+section{padding:26px 0 29px;border-top:1px solid var(--line)}
+h2{font-size:clamp(20px,2.1vw,24px);letter-spacing:-.018em;font-weight:670;margin:0 0 18px}
+ul{padding:0 0 0 21px;color:var(--copy);margin:0}
+li{padding-left:5px}
+li+li{margin-top:12px}
+li::marker{color:var(--blue)}
+code{background:var(--tag);border-radius:4px;font: .9em/1.4 ui-monospace,Consolas,monospace;padding:1px 5px}
+footer{padding:20px 0;border-top:1px solid var(--line);font-size:14px;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:850px){
+ .grid{grid-template-columns:minmax(0,1fr);gap:0;padding-block:26px}
+ aside,.brand span{display:none}
+ .bar{min-height:60px}
+ section{padding-block:22px}
+ .intro{padding-bottom:22px}
+ .langs a{padding:5px 10px}
+ li{padding-left:1px}
+ body{font-size:15px}
+}
+@media(max-width:390px){
+ .bar{gap:6px;padding-block:6px}
+ .brand{font-size:16px;gap:5px}
+ .brand svg{display:none}
+ .langs a{padding:5px 7px}
+}
+@media print{header,aside,footer{display:none}.grid{display:block;padding:0}body{font-size:11pt}li{break-inside:avoid}h2{break-after:avoid}.wrap{padding:0}}
+</style>
+</head>
+<body id="top">
+<header>
+ <div class="wrap bar">
+  <div class="brand">
+   <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4"/></svg>
+   AmneziaGeo <span data-lang="ru" lang="ru"><a href="https://bor-project.github.io/amneziageo/index.ru.html">Документация</a></span><span data-lang="en" lang="en"><a href="https://bor-project.github.io/amneziageo/">Documentation</a></span><span data-lang="zh-CN" lang="zh-CN"><a href="https://bor-project.github.io/amneziageo/index.zh-CN.html">文档</a></span>
+  </div>
+  <nav class="langs" aria-label="Language / Язык / 语言"><a lang="ru" hreflang="ru" href="?lang=ru" aria-label="Русский">RU</a><a lang="en" hreflang="en" href="?lang=en" aria-label="English">EN</a><a lang="zh-CN" hreflang="zh-CN" href="?lang=zh-CN">简体中文</a></nav>
+ </div>
+</header>
+<div class="wrap grid" data-lang="ru" lang="ru" data-title="AmneziaGeo Client v2.1.0.0 · Изменения">
+    <aside><div class="navtitle">Разделы</div><nav aria-label="Разделы"><a href="#ru-s1">Подключение и прокси</a><a href="#ru-s2">Подписки и конфигурации</a><a href="#ru-s3">Обновление приложения и интерфейс</a><a href="#ru-s4">Windows и Linux</a><a href="#ru-s5">Windows</a><a href="#ru-s6">Linux</a><a href="#ru-s7">Android</a></nav></aside>
+    <main>
+     <div class="intro"><div class="kicker">Изменения</div><h1>AmneziaGeo Client</h1><div class="meta"><span>v2.1.0.0</span><time datetime="2026-12-22">22.12.2026</time><a href="https://github.com/bor-project/amneziageo/releases/tag/v2.1.0.0">Файлы выпуска ↗</a></div></div>
+     <section id="ru-s1" data-key="s1"><h2>Подключение и прокси</h2><ul><li>Добавлено автоматическое переключение между VPN-серверами одного профиля. Приоритеты сохраняются после перезапуска.</li>
+<li>Добавлен последовательный перебор резервных прокси в порядке списка. Выбор прокси и включение его использования в профиле разделены.</li>
+<li>После трёх неудачных проверок подряд клиент сообщает о недоступности сервера или прокси. При нескольких VPN предупреждение отображается в строке соответствующего подключения.</li>
+<li>Исправлено отображение результата проверки прокси. Запоздалый ответ больше не меняет статус после тайм-аута.</li>
+<li>Добавлена поддержка серверного списка разрешённых входящих подключений.</li>
+</ul></section><section id="ru-s2" data-key="s2"><h2>Подписки и конфигурации</h2><ul><li>Добавлено обновление подписки через резервные адреса при недоступности основного. Отказ в авторизации исключает переход на резерв.</li>
+<li>Обновление одного профиля распространяется на все конфигурации той же подписки.</li>
+<li>При включённом автообновлении клиент обрабатывает уведомления связанных серверов об изменениях подписки. На Android уведомления поступают при открытом приложении. После перерыва клиент проверяет актуальную версию подписки.</li>
+<li>Добавлено обновление открытой части существующего профиля с сохранением локальных приватных ключей. Для нового устройства требуется полная конфигурация.</li>
+<li>При ошибке TLS во время импорта или обновления подписки клиент указывает сервер и причину отказа.</li>
+<li>Каталог связанных серверов сохраняется отдельно для каждого профиля до истечения срока действия.</li>
+<li>После изменения маршрутизации клиент обновляет сведения о сервере в фоне. Если устройство было вне сети, обновление выполняется при следующем подключении.</li>
+<li>Исправлен сброс кэша сервера. Кэш выбранного профиля очищается в памяти и базе данных. Запоздалый ответ не восстанавливает старую запись.</li>
+</ul></section><section id="ru-s3" data-key="s3"><h2>Обновление приложения и интерфейс</h2><ul><li>Добавлена проверка нескольких источников обновлений с выбором последней совместимой версии. Повторяющиеся адреса проверяются один раз. Предупреждение появляется при недоступности всех источников.</li>
+<li>Исправлена ошибка, из-за которой во время фоновой проверки загрузка обновления начиналась только со второго нажатия.</li>
+<li>Исправлено смещение индикатора загрузки при изменении числа цифр в процентах.</li>
+<li>Изменена сортировка конфигураций, списков маршрутизации и прокси. Кнопки перемещения появляются только на выбранной карточке. Прокрутка следует за карточкой. Для единственного элемента кнопка перемещения скрыта.</li>
+</ul></section><section id="ru-s4" data-key="s4"><h2>Windows и Linux</h2><ul><li>Для новых списков в режиме «Только выбранное» установлен шаблон «Недоступные сайты».</li>
+<li>При конфликте DNS клиент указывает имя программы, если её удалось определить. Подробности записываются в журнал DNS при стандартном уровне логирования.</li>
+</ul></section><section id="ru-s5" data-key="s5"><h2>Windows</h2><ul><li>Исправлен перенос доменных правил, адресов /32 и диапазонов между активными VPN. Изменения применяются без перезапуска туннелей.</li>
+<li>Устранён прямой выход к известным IP-адресам VPN-доменов при переключении с основного туннеля на резервный.</li>
+<li>Исправлен приоритет точного доменного правила над категорией и IP-диапазоном, в том числе после восстановления основного VPN.</li>
+<li>Исправлено использование устаревших IP-адресов после истечения TTL. При отказе TCP клиент повторно запрашивает адреса через DNS туннеля и обновляет маршруты.</li>
+<li>Исправлена потеря маршрутов к внутренним службам при запуске резервного туннеля без ответа сервера. После получения настроек DNS и маршруты обновляются без переподключения.</li>
+<li>Исправлена диагностика маршрутов для приложений и папок из раздела «Напрямую» в режиме «Только выбранное».</li>
+</ul></section><section id="ru-s6" data-key="s6"><h2>Linux</h2><ul><li>Добавлена проверка состояния пакетов и плана APT перед установкой графического и консольного клиента. Установка приостанавливается при незавершённых операциях или изменениях ядра, загрузчика либо DKMS.</li>
+<li>Исправлено длительное отображение курсора ожидания после запуска клиента в GNOME.</li>
+</ul></section><section id="ru-s7" data-key="s7"><h2>Android</h2><ul><li>Файлы .conf теперь можно открыть в AmneziaGeo из файлового менеджера Android. Клиент открывает черновик конфигурации без автоматического сохранения и подключения.</li>
+<li>Для новых списков в режиме «Только выбранное» установлен шаблон «Недоступные приложения».</li>
+<li>Отметка на значке приложения отображается только при наличии обновления. Уведомления VPN в шторке сохранены.</li>
+<li>Если Android заблокировал уведомление об обновлении, клиент повторяет попытку после выдачи разрешения или при возврате в приложение. После смахивания уведомление о той же версии повторно не появляется.</li>
+<li>Индикатор загрузки обновления выровнен по центру верхней панели.</li>
+<li>Исправлено получение разрешения на отключение туннеля через прокси. После сброса кэша переключатель обновляется при получении нового ответа сервера.</li>
+<li>Исправлено сохранение пустого поля порта служб. Вместо порта 1 восстанавливается автоматический выбор.</li>
+</ul></section>
+     <footer><a href="https://github.com/bor-project/amneziageo">Репозиторий ↗</a><a href="#top">Наверх ↑</a></footer>
+    </main>
+    </div>
+<div class="wrap grid" data-lang="zh-CN" lang="zh-CN" data-title="AmneziaGeo Client v2.1.0.0 · 版本说明">
+    <aside><div class="navtitle">目录</div><nav aria-label="目录"><a href="#zh-CN-s1">VPN 连接与代理</a><a href="#zh-CN-s2">订阅与配置</a><a href="#zh-CN-s3">应用更新与界面</a><a href="#zh-CN-s4">Windows 和 Linux</a><a href="#zh-CN-s5">Windows</a><a href="#zh-CN-s6">Linux</a><a href="#zh-CN-s7">Android</a></nav></aside>
+    <main>
+     <div class="intro"><div class="kicker">版本说明</div><h1>AmneziaGeo Client</h1><div class="meta"><span>v2.1.0.0</span><time datetime="2026-12-22">2026-12-22</time><a href="https://github.com/bor-project/amneziageo/releases/tag/v2.1.0.0">下载发布文件 ↗</a></div></div>
+     <section id="zh-CN-s1" data-key="s1"><h2>VPN 连接与代理</h2><ul><li>同一配置文件中的 VPN 服务器可在故障时自动切换。重启客户端后，服务器优先级保持不变。</li>
+<li>客户端按列表顺序依次尝试备用代理。可分别选择要使用的代理，以及是否在当前配置文件中启用代理。</li>
+<li>连续三次检查失败后，客户端会提示是服务器不可用还是代理不可用。同时连接多个 VPN 时，警告显示在对应的连接行中。</li>
+<li>修复了代理检查状态显示错误的问题。检查超时后，迟到的响应不会再改变检查结果。</li>
+<li>支持服务器下发的入站连接允许列表。</li>
+</ul></section><section id="zh-CN-s2" data-key="s2"><h2>订阅与配置</h2><ul><li>如果主地址不可用，客户端会尝试通过备用地址更新订阅。如果服务器拒绝授权，客户端不会尝试备用地址。</li>
+<li>更新一个配置文件时，客户端会同时更新同一订阅中的所有配置。</li>
+<li>启用订阅自动刷新后，客户端会处理关联服务器发来的订阅变更通知。在 Android 上，应用仅在打开时接收通知。接收中断后，客户端会检查订阅的最新版本。</li>
+<li>更新现有配置文件的公开部分时，设备上的私钥会保留。在新设备上使用时仍需导入完整配置。</li>
+<li>导入或更新订阅时若发生 TLS 错误，客户端会显示连接失败的服务器及失败原因。</li>
+<li>客户端按配置文件分别缓存关联服务器列表，直至列表过期。</li>
+<li>路由发生变化后，客户端会在后台更新服务器信息。如果设备当时离线，客户端会在下次连接时更新这些信息。</li>
+<li>修复了服务器缓存清理不彻底的问题。清理时会同时删除内存和数据库中所选配置文件的缓存。迟到的响应不会再写回旧记录。</li>
+</ul></section><section id="zh-CN-s3" data-key="s3"><h2>应用更新与界面</h2><ul><li>客户端会检查多个更新源并选择最新的兼容版本。相同地址只检查一次，只有所有更新源均不可用时才会显示警告。</li>
+<li>修复了在后台检查更新期间需要点击两次才能开始下载更新的问题。</li>
+<li>修复了下载进度百分比的位数变化时进度指示器移位的问题。</li>
+<li>调整了配置、路由列表和代理的排序操作。只有选中的卡片显示移动按钮，列表会随卡片一起滚动。列表中只有一项时隐藏排序按钮。</li>
+</ul></section><section id="zh-CN-s4" data-key="s4"><h2>Windows 和 Linux</h2><ul><li>在“仅限所选项”模式下新建列表时，默认使用“无法访问的网站”模板。</li>
+<li>发生 DNS 冲突时，如果能识别引起冲突的应用，客户端会显示其名称。使用默认日志级别即可在 DNS 日志中查看详细信息。</li>
+</ul></section><section id="zh-CN-s5" data-key="s5"><h2>Windows</h2><ul><li>修复了在已连接的 VPN 之间转移域名规则、/32 地址和 IP 地址范围时的问题。无需重启隧道即可应用更改。</li>
+<li>从主隧道切换到备用隧道时，按规则应通过 VPN 访问的域名，其已知 IP 地址的流量不会再绕过隧道。</li>
+<li>精确匹配域名的规则优先于类别规则和 IP 地址范围规则。主 VPN 恢复连接后也会保持这一优先级。</li>
+<li>修复了 DNS 记录的 TTL 到期后客户端仍使用旧 IP 地址的问题。TCP 连接被拒绝时，客户端会重新查询隧道的 DNS 服务器并更新路由。</li>
+<li>修复了备用隧道启动时因服务器未响应而丢失内部服务路由的问题。收到设置后，客户端会直接更新 DNS 和路由，无需重新连接。</li>
+<li>修复了“仅限所选项”模式下“直连”分组中应用和文件夹的路由诊断问题。</li>
+</ul></section><section id="zh-CN-s6" data-key="s6"><h2>Linux</h2><ul><li>安装图形客户端或命令行客户端前，安装程序会检查软件包状态和 APT 操作计划。如果有未完成的软件包操作，或计划涉及更改内核、引导加载程序或 DKMS，安装将暂停。</li>
+<li>修复了在 GNOME 中启动客户端后鼠标指针长时间显示为忙碌状态的问题。</li>
+</ul></section><section id="zh-CN-s7" data-key="s7"><h2>Android</h2><ul><li>在 Android 文件管理器中打开 .conf 文件时，可在“打开方式”中选择 AmneziaGeo。客户端会将配置作为草稿打开，不会自动保存或连接。</li>
+<li>在“仅限所选项”模式下新建列表时，默认使用“无法访问的应用”模板。</li>
+<li>仅在有可用更新时显示应用图标角标。VPN 通知仍会显示在通知栏中。</li>
+<li>如果 Android 拦截了更新通知，客户端会在获得通知权限或用户返回应用时重试。用户划掉通知后，客户端不会再为同一版本发送通知。</li>
+<li>更新下载进度指示器现在居中显示在顶部栏中。</li>
+<li>修复了使用代理时无法正确获取服务器远程断开隧道权限状态的问题。清空缓存后，客户端会在再次收到服务器响应时更新开关状态。</li>
+<li>修复了将“服务端口”字段留空时保存错误的问题。清空该字段后会恢复自动选择端口，端口号不会再被设为 1。</li>
+</ul></section>
+     <footer><a href="https://github.com/bor-project/amneziageo">代码仓库 ↗</a><a href="#top">返回顶部 ↑</a></footer>
+    </main>
+    </div>
+<div class="wrap grid" data-lang="en" lang="en" data-title="AmneziaGeo Client v2.1.0.0 · Release notes">
+    <aside><div class="navtitle">Contents</div><nav aria-label="Contents"><a href="#en-s1">Connections and proxies</a><a href="#en-s2">Subscriptions and configurations</a><a href="#en-s3">App updates and user interface</a><a href="#en-s4">Windows and Linux</a><a href="#en-s5">Windows</a><a href="#en-s6">Linux</a><a href="#en-s7">Android</a></nav></aside>
+    <main>
+     <div class="intro"><div class="kicker">Release notes</div><h1>AmneziaGeo Client</h1><div class="meta"><span>v2.1.0.0</span><time datetime="2026-12-22">2026-12-22</time><a href="https://github.com/bor-project/amneziageo/releases/tag/v2.1.0.0">Release assets ↗</a></div></div>
+     <section id="en-s1" data-key="s1"><h2>Connections and proxies</h2><ul><li>Added automatic failover between VPN servers in the same profile. Server priorities persist across restarts.</li>
+<li>The client now tries backup proxies in the order they appear in the list. Selecting proxies and enabling proxy use in a profile are separate settings.</li>
+<li>After three consecutive failed checks, the client reports whether the server or the proxy is unavailable. With multiple VPNs, the warning appears in the row for the affected connection.</li>
+<li>Fixed the proxy check status display. A late response no longer changes the status after a timeout.</li>
+<li>Added support for server-provided allowlists for incoming connections.</li>
+</ul></section><section id="en-s2" data-key="s2"><h2>Subscriptions and configurations</h2><ul><li>The client can now refresh a subscription using backup addresses if the primary address is unavailable. It does not try a backup if authorization is denied.</li>
+<li>Refreshing one profile updates all configurations in the same subscription.</li>
+<li>When automatic updates are enabled, the client processes subscription change notifications from linked servers. On Android, the app receives notifications while open. After an interruption, the client checks for the latest subscription version.</li>
+<li>The client can now update the public part of an existing profile while keeping private keys on the device. A new device requires the full configuration.</li>
+<li>If a TLS error occurs during subscription import or refresh, the client identifies the server and explains why the connection failed.</li>
+<li>The client stores the linked server directory separately for each profile until the directory expires.</li>
+<li>After a routing change, the client refreshes server information in the background. If the device was offline, the client refreshes this information the next time it connects.</li>
+<li>Fixed server cache clearing. The client clears the selected profile’s cache from both memory and the database. A late response can no longer restore a stale entry.</li>
+</ul></section><section id="en-s3" data-key="s3"><h2>App updates and user interface</h2><ul><li>The client now checks multiple update sources and selects the latest compatible version. It checks each unique address once and displays a warning only if all sources are unavailable.</li>
+<li>Fixed an issue that required a second click or tap to start an update download while a background check was running.</li>
+<li>Fixed the download indicator shifting when the number of digits in the percentage changed.</li>
+<li>Changed reordering in the configuration, routing and proxy lists. Move controls appear only on the selected card. The list scrolls with the card. The move button is hidden when the list contains only one item.</li>
+</ul></section><section id="en-s4" data-key="s4"><h2>Windows and Linux</h2><ul><li>New lists in “Only selected” mode default to the “Unavailable sites” template.</li>
+<li>When a DNS conflict occurs, the client names the conflicting application if it can identify it. The DNS log records details at the default logging level.</li>
+</ul></section><section id="en-s5" data-key="s5"><h2>Windows</h2><ul><li>Fixed issues moving domain rules, /32 addresses and IP ranges between active VPNs. Changes take effect without restarting the tunnels.</li>
+<li>During failover from the primary tunnel to the backup, traffic to known IP addresses of VPN-routed domains can no longer bypass the tunnel.</li>
+<li>Exact domain rules now take precedence over category and IP range rules, including after the primary VPN recovers.</li>
+<li>Fixed the use of stale IP addresses after the DNS TTL expired. If a TCP connection is refused, the client queries the tunnel’s DNS server again and updates the routes.</li>
+<li>Fixed the loss of routes to internal services when the backup tunnel started without a response from the server. Once the settings arrive, the client updates DNS and routes without reconnecting.</li>
+<li>Fixed route diagnostics for apps and folders in the “Direct” section of “Only selected” mode.</li>
+</ul></section><section id="en-s6" data-key="s6"><h2>Linux</h2><ul><li>The installer now checks package status and the APT transaction plan before installing the graphical or command-line client. Installation pauses if package operations are incomplete or the plan includes changes to the kernel, bootloader or DKMS.</li>
+<li>Fixed an issue that left the busy cursor visible after the client started in GNOME.</li>
+</ul></section><section id="en-s7" data-key="s7"><h2>Android</h2><ul><li>Select AmneziaGeo in the Android file manager’s “Open with” menu to open a .conf file as a draft. The client does not save the configuration or connect automatically.</li>
+<li>New lists in “Only selected” mode default to the “Unavailable apps” template.</li>
+<li>The app icon shows a badge only when an update is available. VPN notifications remain in the notification shade.</li>
+<li>If Android blocks an update notification, the client retries when you grant notification permission or return to the app. Once dismissed, the notification does not reappear for that version.</li>
+<li>Centered the update download indicator in the top bar.</li>
+<li>Fixed an issue retrieving permission for the server to disconnect the tunnel when using a proxy. After a cache reset, the switch updates when the server responds again.</li>
+<li>Fixed an issue with saving an empty “Services port” field. Clearing the field now restores automatic port selection instead of setting the port to 1.</li>
+</ul></section>
+     <footer><a href="https://github.com/bor-project/amneziageo">Repository ↗</a><a href="#top">Back to top ↑</a></footer>
+    </main>
+    </div>
+<script>
+const lang=document.documentElement.lang;
+const page=document.querySelector('.grid[data-lang="'+lang+'"]');
+document.title = page.dataset.title;
+const sections=[...page.querySelectorAll('section')];
+const links=[...page.querySelectorAll('aside a')];
+const langs=[...document.querySelectorAll('.langs a')];
+for(const a of langs){
+  a.setAttribute('aria-current',String(a.lang===lang));
+  a.addEventListener('click',()=>{try{localStorage.setItem('amneziageo-language',a.lang)}catch{}});
+}
+function sync(){
+ const index=sections.reduce((i,sec,j)=>sec.getBoundingClientRect().top<=124?j:i,0);
+ links.forEach((a,i)=>a.setAttribute('aria-current',String(i===index)));
+ const suffix=scrollY>120?'-'+sections[index].dataset.key:'';
+ for(const a of langs) a.href='?lang='+a.lang+(suffix?'#'+a.lang+suffix:'');
+}
+sync();
+window.addEventListener('scroll',sync,{passive:true});
+window.addEventListener('resize',sync);
+</script>
+</body>
+</html>

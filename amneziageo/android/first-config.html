@@ -13,20 +13,26 @@
     <meta property="og:url" content="https://bor-project.github.io/amneziageo/android/first-config.html">
     <meta property="og:locale" content="en_US">
     <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo/android/first-config.html">
-    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo/android/first-config.ru.html">
     <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo/android/first-config.html">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo/android/first-config.ru.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bor-project.github.io/amneziageo/android/first-config.zh-CN.html">
     <script>
       (function () {
         var key = 'amneziageo-language';
-        // An English page opens in Russian for a reader who chose Russian or whose browser asks for it first.
-        try {
-          var chosen = localStorage.getItem(key);
-          var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-          if (chosen === 'ru' || (!chosen && /^ru(-|$)/i.test(browser))) {
-            location.replace("/amneziageo/android/first-config.ru.html");
-            return;
+        var chosen;
+        try { chosen = localStorage.getItem(key); } catch (e) {}
+        var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+        var lang = chosen || (/^ru(-|$)/i.test(browser) ? 'ru' : /^zh($|-(Hans|CN|SG)(-|$))/i.test(browser) ? 'zh-CN' : 'en');
+        if (lang !== 'en' && location.protocol !== 'file:') {
+          var links = document.querySelectorAll('link[rel="alternate"][hreflang]');
+          for (var i = 0; i < links.length; i++) {
+            if (links[i].hreflang === lang) {
+              var target = new URL(links[i].href);
+              location.replace(target.pathname + location.search + (lang === 'zh-CN' ? location.hash : ''));
+              return;
+            }
           }
-        } catch (e) {}
+        }
         document.addEventListener('click', function (event) {
           var link = event.target.closest && event.target.closest('a.language');
           if (link) {
@@ -94,8 +100,9 @@
           })();
         </script>
 
+        
         <a class="language" lang="ru" hreflang="ru" href="/amneziageo/android/first-config.ru.html">Русский</a>
-
+        <a class="language" lang="zh-CN" hreflang="zh-CN" href="/amneziageo/android/first-config.zh-CN.html">简体中文</a>
       </nav>
     </header>
     <div class="page-grid">
@@ -190,15 +197,33 @@
         <h1 id="first-configuration">First configuration</h1>
 
 <ol>
-  <li>Open the app and import a configuration.</li>
-  <li>On the first connect Android asks for VPN permission - it has to be granted.</li>
+  <li>Import and save a configuration.</li>
+  <li>The first time you connect, approve the VPN request from Android.</li>
 </ol>
 
 <h2 id="add-a-configuration">Add a configuration</h2>
 
-<p>On the home screen select <strong>Add configuration</strong>, then import a file, paste a configuration or <code class="language-plaintext highlighter-rouge">vpn://</code> link, enter a subscription address, or scan a QR code. Review the imported name and endpoint, then save. On a TV select the same controls with the remote; use a file or link when no camera is available.</p>
+<h3 id="open-a-downloaded-file">Open a downloaded file</h3>
 
-<p>The configuration catalogue: <a href="/amneziageo/android/menu/configurations.html">Configurations</a>.</p>
+<p>In your file manager, open the <code class="language-plaintext highlighter-rouge">.conf</code> file and select <strong>AmneziaGeo</strong> in the <strong>Open with</strong> dialog. The app opens a draft. Check the name and server address, then tap <strong>Save</strong>. Start the VPN from the home screen.</p>
+
+<figure class="shot shot-phone"><img src="/amneziageo/assets/img/android/en/config-open-with.png" alt="AmneziaGeo in the Android list of apps that can open the configuration file" width="360" height="724" loading="lazy" /><figcaption>Select AmneziaGeo to open the .conf file.</figcaption></figure>
+
+<p>If AmneziaGeo is missing from the list, open the app and select <strong>Add configuration → Load file</strong>. If you already have configurations, select <strong>Configurations → Add → Load file</strong>.</p>
+
+<h3 id="scan-a-qr-code">Scan a QR code</h3>
+
+<p>Scan the code with your phone’s camera or the system QR scanner. If the result is a <code class="language-plaintext highlighter-rouge">vpn://</code> link, open it in AmneziaGeo. If the scanner shows the configuration as text and supports sharing it, select <strong>Share → AmneziaGeo</strong>. Review the draft and tap <strong>Save</strong>.</p>
+
+<p>If the scanner does not offer these actions, select <strong>Scan QR code</strong> in the app. To import a saved image of the code, select <strong>Load file</strong>.</p>
+
+<h3 id="import-in-the-app">Import in the app</h3>
+
+<p>Select <strong>Paste</strong> to import configuration text, a <code class="language-plaintext highlighter-rouge">vpn://</code> link or a subscription URL from the clipboard. Select <strong>Create manually</strong> to enter a wg-quick configuration in the editor.</p>
+
+<p>On Android TV, use the remote to select a file or paste a link if no camera is available.</p>
+
+<p>See <a href="/amneziageo/android/menu/configurations.html">Configurations</a>.</p>
 
 <h2 id="background-activity">Background activity</h2>
 

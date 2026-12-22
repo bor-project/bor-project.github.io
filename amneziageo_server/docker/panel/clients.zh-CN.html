@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>客户端 · Docker · AmneziaGeo Server</title>
+    <meta name="description" content="查看、编辑、导出或停用客户端配置，查看流量。">
+    <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/docker/panel/clients.zh-CN.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AmneziaGeo Server">
+    <meta property="og:title" content="客户端 · Docker · AmneziaGeo Server">
+    <meta property="og:description" content="查看、编辑、导出或停用客户端配置，查看流量。">
+    <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/docker/panel/clients.zh-CN.html">
+    <meta property="og:locale" content="zh_CN">
+    <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo_server/docker/panel/clients.html">
+    <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo_server/docker/panel/clients.html">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/docker/panel/clients.ru.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bor-project.github.io/amneziageo_server/docker/panel/clients.zh-CN.html">
+    <script>
+      (function () {
+        var key = 'amneziageo-language';
+        document.addEventListener('click', function (event) {
+          var link = event.target.closest && event.target.closest('a.language');
+          if (link) {
+            try { localStorage.setItem(key, link.lang); } catch (e) {}
+          }
+        });
+      })();
+    </script>
+    <script>
+      try {
+        var theme = localStorage.getItem('amneziageo-theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      } catch (e) {}
+    </script>
+
+    <link rel="stylesheet" href="/amneziageo_server/assets/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">跳到正文</a>
+    <header class="site-header">
+      <a class="brand" href="/amneziageo_server/index.zh-CN.html">AmneziaGeo Server <span>文档</span></a>
+      <nav class="header-links" aria-label="项目链接">
+        <a href="https://github.com/bor-project/amneziageo_server/releases">发布版本</a>
+        <a href="https://github.com/bor-project/amneziageo_server">GitHub</a>
+        <a href="/amneziageo/index.zh-CN.html">客户端</a>
+        <button class="theme" type="button" hidden data-auto="主题：跟随系统" data-light="主题：浅色" data-dark="主题：深色">
+          <svg class="theme-auto" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          <svg class="theme-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="theme-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <script>
+          (function () {
+            var key = 'amneziageo-theme';
+            var order = ['auto', 'light', 'dark'];
+            var root = document.documentElement;
+            var button = document.currentScript.previousElementSibling;
+            function current() {
+              return root.getAttribute('data-theme') || 'auto';
+            }
+            function label() {
+              var text = button.getAttribute('data-' + current());
+              button.title = text;
+              button.setAttribute('aria-label', text);
+            }
+            button.addEventListener('click', function () {
+              var next = order[(order.indexOf(current()) + 1) % order.length];
+              if (next === 'auto') {
+                root.removeAttribute('data-theme');
+              } else {
+                root.setAttribute('data-theme', next);
+              }
+              try {
+                if (next === 'auto') {
+                  localStorage.removeItem(key);
+                } else {
+                  localStorage.setItem(key, next);
+                }
+              } catch (e) {}
+              label();
+            });
+            label();
+            button.hidden = false;
+          })();
+        </script>
+
+        
+        <a class="language" lang="en" hreflang="en" href="/amneziageo_server/docker/panel/clients.html">English</a>
+        <a class="language" lang="ru" hreflang="ru" href="/amneziageo_server/docker/panel/clients.ru.html">Русский</a>
+      </nav>
+    </header>
+    <div class="page-grid">
+      <aside class="sidebar">
+        <nav class="kind-switch" aria-label="切换安装方式">
+  <a href="/amneziageo_server/service/panel/clients.zh-CN.html">系统服务</a>
+  <a href="/amneziageo_server/docker/panel/clients.zh-CN.html" aria-current="page">Docker</a>
+</nav>
+
+        <details class="toc-details" open>
+  <summary>目录</summary>
+  <nav class="toc" aria-label="目录">
+    <ul>
+      <li>
+        <a href="/amneziageo_server/docker/index.zh-CN.html">入门</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/install.zh-CN.html">安装</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/first-run.zh-CN.html">首次启动</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/menu.zh-CN.html">控制台菜单</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/panel/index.zh-CN.html">管理面板</a>
+        <ul>
+          <li>
+            <a href="/amneziageo_server/docker/panel/overview.zh-CN.html">概览</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/interfaces.zh-CN.html">接口</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/clients.zh-CN.html" aria-current="page">客户端</a>
+            <ul>
+              <li><a href="/amneziageo_server/docker/panel/templates.zh-CN.html">模板</a></li>
+              <li><a href="/amneziageo_server/docker/panel/presets.zh-CN.html">路由预设</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/routing.zh-CN.html">路由</a>
+            <ul>
+              <li><a href="/amneziageo_server/docker/panel/rules.zh-CN.html">路由规则</a></li>
+              <li><a href="/amneziageo_server/docker/panel/test.zh-CN.html">路由测试</a></li>
+              <li><a href="/amneziageo_server/docker/panel/channels.zh-CN.html">关联服务器</a></li>
+              <li><a href="/amneziageo_server/docker/panel/balancers.zh-CN.html">负载均衡器</a></li>
+              <li><a href="/amneziageo_server/docker/panel/dns.zh-CN.html">DNS 服务</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/client-updates.zh-CN.html">客户端更新</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/subscriptions.zh-CN.html">订阅</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.zh-CN.html">代理服务器</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/settings.zh-CN.html">设置</a>
+            <ul>
+              <li><a href="/amneziageo_server/docker/panel/server.zh-CN.html">服务器</a></li>
+              <li><a href="/amneziageo_server/docker/panel/linked-servers.zh-CN.html">关联服务器</a></li>
+              <li><a href="/amneziageo_server/docker/panel/geo.zh-CN.html">地理数据</a></li>
+              <li><a href="/amneziageo_server/docker/panel/names.zh-CN.html">命名模板</a></li>
+              <li><a href="/amneziageo_server/docker/panel/certificates.zh-CN.html">证书</a></li>
+              <li><a href="/amneziageo_server/docker/panel/users.zh-CN.html">用户和角色</a></li>
+              <li><a href="/amneziageo_server/docker/panel/diagnostics.zh-CN.html">诊断</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/recipes/index.zh-CN.html">使用示例</a>
+        <ul>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/another-server.zh-CN.html">通过另一台服务器访问网络</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/channel-group.zh-CN.html">带备用线路的线路组</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/websocket.zh-CN.html">通过 WebSocket 传输隧道流量</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/family.zh-CN.html">多台设备共用一个订阅</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/reach-client.zh-CN.html">访问客户端所在网络的设备</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/client-routing.zh-CN.html">客户端设备上的路由</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/move.zh-CN.html">迁移到另一台服务器</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/updates-service.zh-CN.html">独立更新服务器</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/android-certificate.zh-CN.html">让旧版 Android 信任证书</a>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/cli.zh-CN.html">命令行工具</a>
+      </li>
+    </ul>
+  </nav>
+</details>
+
+        <div class="policy-links">
+          <a href="/amneziageo_server/api.zh-CN.html">HTTP API</a>
+          <a href="/amneziageo_server/build.zh-CN.html">开发指南</a>
+          <a href="/amneziageo_server/TERMS.zh-CN.html">使用条款</a>
+          <a href="/amneziageo_server/PRIVACY.zh-CN.html">隐私政策</a>
+          <a href="/amneziageo_server/THIRD-PARTY.zh-CN.html">第三方组件</a>
+        </div>
+      </aside>
+      <main id="content" class="article" tabindex="-1">
+        <nav class="breadcrumbs" aria-label="导航路径">
+  <ol>
+    <li><a href="/amneziageo_server/index.zh-CN.html">AmneziaGeo Server</a></li>
+    <li><a href="/amneziageo_server/docker/index.zh-CN.html">Docker</a></li>
+    <li><a href="/amneziageo_server/docker/panel/index.zh-CN.html">管理面板</a></li>
+  </ol>
+</nav>
+
+        <h1 id="客户端">客户端</h1>
+
+<p>每个客户端对应一个接口上的一个对等端，包含一对密钥、隧道内地址和交给设备的配置文件。“Clients”页面有三个选项卡。“Configs”管理客户端，<a href="templates.zh-CN.html">模板</a>决定客户端配置文件的内容，<a href="presets.zh-CN.html">路由预设</a>为 AmneziaGeo 应用提供列表。每台设备需使用独立配置。服务器为每个密钥只保留一个对等端，两台设备共用同一配置文件会互相抢占会话，详见<a href="#one-configuration-one-device">一台设备一份配置</a>。</p>
+
+<h2 id="list">客户端列表</h2>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/clients.png" alt="awg0 上的 phone 客户端使用 office 模板" width="1440" height="510" loading="lazy" /><figcaption>点击客户端名称即可打开。</figcaption></figure>
+
+<p>在“Configs”选项卡上方通过“Every interface”选择查看全部接口或某个接口的客户端。可按模板筛选（“Every template”表示所有模板，“Default”表示未单独分配模板），也可按名称搜索。启用旁边的“Online only”可只显示当前在线的客户端。各列含义如下。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>列</th>
+      <th>含义</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>On</td>
+      <td>客户端开关。停用后，客户端会从接口上移除</td>
+    </tr>
+    <tr>
+      <td>Name</td>
+      <td>名称及状态，包括“online”（在线）、“off”（已停用）、“not on the interface”（内核中找不到对等端，可能是接口未启动或面板权限不足）、“today’s limit is used up”（今日额度已用完）、“Signal not delivered”（信号未送达）。旁边的图标表示客户端 DNS 设置存在冲突，点击可查看原因，详见<a href="dns.zh-CN.html#contradictions">设置冲突</a></td>
+    </tr>
+    <tr>
+      <td>Interface</td>
+      <td>客户端所属接口，点击可打开接口设置</td>
+    </tr>
+    <tr>
+      <td>Template</td>
+      <td>使用的模板或“Default”</td>
+    </tr>
+    <tr>
+      <td>Address</td>
+      <td>客户端在隧道内的地址</td>
+    </tr>
+    <tr>
+      <td>Speed</td>
+      <td>当前发往客户端和从客户端接收数据的速率</td>
+    </tr>
+    <tr>
+      <td>Traffic</td>
+      <td>累计流量，或设置配额后的配额使用量。点击可切换</td>
+    </tr>
+    <tr>
+      <td>Last online</td>
+      <td>上次握手时间，或“never”（从未握手）</td>
+    </tr>
+    <tr>
+      <td>Actions</td>
+      <td>行菜单，包括“Info”“Export”和“Settings”</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>在首列勾选客户端，点击“Choose every client shown”可选中筛选后的所有客户端。列表上方显示选中数量，并提供“Turn on”（启用）、“Turn off”（停用）和“Remove”（移除）。操作后会显示“Turned on N of M.”（M 个中已启用 N 个）或“Not done: &lt;list&gt;.”及失败原因。若内核未接受对等端变更，还会显示“The interfaces did not take the change: &lt;list&gt;.”。列表每两秒从主机刷新一次数据。</p>
+
+<p>点击“Add”新建客户端。若已有配置文件，请通过 API 或控制台<a href="#import">导入</a>。</p>
+
+<h2 id="client">客户端详情</h2>
+
+<p>根据角色权限，客户端页面可显示 <strong>Info</strong>、<strong>Export</strong> 和 <strong>Settings</strong>。</p>
+
+<h3 id="client-information">客户端信息</h3>
+
+<p><strong>Info</strong> 显示最近一次握手和检测到的活动、流量、限制及实际生效的配置。启用连接日志后还会显示统计数据。面板不记录会话开始时间。重置累计流量需要确认，已用配额和每日历史记录会保留。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/client-info.png" alt="客户端连接、流量和限制" width="1440" height="1381" loading="lazy" /></figure>
+
+<p><strong>Available proxies</strong> 显示模板中的代理数量。若客户端采用自定义列表，请在 <strong>Settings</strong> 选项卡的 <strong>Proxies</strong> 中查看实际条目。</p>
+
+<h3 id="export">导出</h3>
+
+<p>这里有三张二维码卡片。“QR: .conf file”包含客户端配置文件，“QR: vpn:// link”将同一配置编码为 Amnezia 链接，“QR: subscription”<span class="ag-mark"><button class="ag-mark-sign" type="button" aria-label="仅适用于 AmneziaGeo 客户端" aria-expanded="false"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB"></circle><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"></path></svg></button><span class="ag-mark-card" role="dialog" aria-label="仅适用于 AmneziaGeo 客户端" hidden=""><span class="ag-mark-title"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB"></circle><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"></path></svg>仅适用于 AmneziaGeo 客户端</span><span>AmneziaGeo 应用扫描此二维码后会添加订阅中的全部配置，并自动更新这些配置。</span><span class="ag-mark-others">其他 AmneziaWG 客户端仅接收配置文件，无法使用此功能。</span><a href="/amneziageo_server/docker/panel/index.zh-CN.html#amneziageo-mark">了解详情</a></span></span> 在订阅可用时提供订阅地址。否则会提示订阅已关闭、客户端没有订阅地址或没有私钥。每张卡片均提供“Copy the text”“Copy the picture”和“Download”。仅在使用 HTTPS 或通过 <code class="language-plaintext highlighter-rouge">localhost</code> 访问且浏览器允许时才能复制图片，文本始终可复制。若 <code class="language-plaintext highlighter-rouge">AllowedIPs</code> 列表过长，文件无法放入二维码，面板会打开占用空间更小的链接卡片。若链接也放不下，则显示“Does not fit in a QR code”。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/client-export.png" alt="客户端 Export 选项卡中的订阅、.conf 文件和 vpn:// 链接二维码及复制和下载按钮" width="1440" height="980" loading="lazy" /><figcaption>示例配置的二维码。</figcaption></figure>
+
+<p>文件中包含客户端私钥、隧道地址、DNS 服务器、数据包大小和接口的混淆参数。<code class="language-plaintext highlighter-rouge">[Peer]</code> 部分包含接口公钥、预共享密钥、<code class="language-plaintext highlighter-rouge">AllowedIPs</code>、包含接口主机地址的 <code class="language-plaintext highlighter-rouge">Endpoint</code> 和保活间隔。使用模板的客户端从模板获取 <code class="language-plaintext highlighter-rouge">AllowedIPs</code>、DNS 服务器、数据包大小和保活间隔。若接口未设置主机地址，文件将缺少 <code class="language-plaintext highlighter-rouge">Endpoint</code> 行，客户端便无处连接。“DNS”字段决定 <code class="language-plaintext highlighter-rouge">DNS</code> 行中的服务器。使用面板 DNS 时，此行包含客户端所属接口的地址。若 <code class="language-plaintext highlighter-rouge">AllowedIPs</code> 未覆盖该地址，面板也会将它加入其中，详见<a href="dns.zh-CN.html#name-servers-in-the-file">配置文件中的 DNS 服务器</a>。使用<a href="templates.zh-CN.html#route-by-name">按域名路由</a>模板时，客户端只使用面板 DNS，<code class="language-plaintext highlighter-rouge">AllowedIPs</code> 中还会包含 <code class="language-plaintext highlighter-rouge">198.19.0.0/16</code>。</p>
+
+<p>文件、链接和订阅中的配置名称均由<a href="names.zh-CN.html">名称模板</a>生成，默认为 <code class="language-plaintext highlighter-rouge">{HOST}-{INTERFACE}-{CLIENT}</code>。</p>
+
+<h3 id="settings">设置</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>字段</th>
+      <th>用途</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Name</td>
+      <td>最多 64 个字符，整个面板中不可重名，不区分大小写</td>
+    </tr>
+    <tr>
+      <td>Interface</td>
+      <td>新客户端使用默认接口。点击字段上方的 <strong>Open</strong> 可编辑接口</td>
+    </tr>
+    <tr>
+      <td>Address</td>
+      <td>从接口的每个网络中各分配一个地址。面板自动填入首个空闲地址，若地址已占用则显示“Taken by &lt;name&gt;”</td>
+    </tr>
+    <tr>
+      <td>Public key</td>
+      <td>输入设备公钥可复用现有密钥对。留空时，面板在草稿中生成新的密钥对，保存时才写入存储</td>
+    </tr>
+    <tr>
+      <td>Preshared key</td>
+      <td>客户端专用的预共享密钥。留空时使用接口的预共享密钥</td>
+    </tr>
+    <tr>
+      <td>Template</td>
+      <td>客户端使用的模板或 <strong>Default</strong>。点击字段上方的 <strong>Open</strong> 可编辑模板</td>
+    </tr>
+    <tr>
+      <td>DNS</td>
+      <td>选择配置文件中的 DNS 来源。“As the level above”沿用模板设置，无模板时沿用服务器设置，列表会标明实际结果，例如“As in the template: Own servers”。其他选项为“Automatic”（自动）、“Panel DNS server”（始终使用面板 DNS）、“Network DNS”（省略 DNS 行）、“Own servers”（使用“Servers”中的地址）和“Interface DNS”（接口 DNS）。字段下方显示将要写入的内容和冲突提示，详见<a href="dns.zh-CN.html#name-servers-in-the-file">配置文件中的 DNS 服务器</a></td>
+    </tr>
+    <tr>
+      <td>Subscription <span class="ag-mark"><button class="ag-mark-sign" type="button" aria-label="仅适用于 AmneziaGeo 客户端" aria-expanded="false"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB"></circle><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"></path></svg></button><span class="ag-mark-card" role="dialog" aria-label="仅适用于 AmneziaGeo 客户端" hidden=""><span class="ag-mark-title"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB"></circle><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"></path></svg>仅适用于 AmneziaGeo 客户端</span><span>AmneziaGeo 应用会从此地址获取该客户端的配置，并自动更新。</span><span class="ag-mark-others">其他 AmneziaWG 客户端仅接收配置文件，无法使用此功能。</span><a href="/amneziageo_server/docker/panel/index.zh-CN.html#amneziageo-mark">了解详情</a></span></span></td>
+      <td>通过链接分发此客户端配置时使用的订阅名称。多个客户端使用同一名称即可合并到同一订阅。留空会将客户端移出订阅，旁边的按钮可生成新名称。详见<a href="subscriptions.zh-CN.html">订阅</a></td>
+    </tr>
+    <tr>
+      <td>Note</td>
+      <td>备注，最多 255 个字符。可通过 <code class="language-plaintext highlighter-rouge">{NOTE}</code> 占位符写入配置名称</td>
+    </tr>
+    <tr>
+      <td>Enabled</td>
+      <td>是否在接口上启用该客户端</td>
+    </tr>
+    <tr>
+      <td>Allowed sources</td>
+      <td>可主动连接此客户端的设备。详见<a href="#access-to-the-client">客户端访问权限</a></td>
+    </tr>
+    <tr>
+      <td>Allow the server to disconnect the tunnel <span class="ag-mark"><button class="ag-mark-sign" type="button" aria-label="仅适用于 AmneziaGeo 客户端" aria-expanded="false"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB"></circle><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"></path></svg></button><span class="ag-mark-card" role="dialog" aria-label="仅适用于 AmneziaGeo 客户端" hidden=""><span class="ag-mark-title"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB"></circle><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"></path></svg>仅适用于 AmneziaGeo 客户端</span><span>在面板中停用客户端时，服务器会发送信号，AmneziaGeo 应用收到信号后会在设备上断开隧道。</span><span class="ag-mark-others">其他 AmneziaWG 客户端仅接收配置文件，无法使用此功能。</span><a href="/amneziageo_server/docker/panel/index.zh-CN.html#amneziageo-mark">了解详情</a></span></span></td>
+      <td>停用客户端时是否向应用发送断开隧道的信号，默认开启</td>
+    </tr>
+    <tr>
+      <td>Limits</td>
+      <td>默认继承模板设置。可分别指定两个方向的速率，或设置流量配额、周期和用尽配额后的操作</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/client-settings.png" alt="laptop 客户端使用 office 模板，允许来自服务器和 phone 的连接" width="1440" height="1420" loading="lazy" /></figure>
+
+<p>若要迁移客户端，请打开 Settings，选择另一个接口，检查所分配的地址并保存。客户端 ID 和订阅 URL 保持不变。客户端收到更新后的配置后，连接便会采用目标接口的设置。</p>
+
+<h3 id="proxies">代理</h3>
+
+<p>在 <strong>Settings</strong> 选项卡中打开 <strong>Proxy list</strong>。仅安装代理组件后才会显示此区域。</p>
+
+<ul>
+  <li><strong>From template</strong> 采用<a href="templates.zh-CN.html#proxies">客户端模板</a>中的代理和顺序。未分配模板的客户端使用 <strong>Default</strong>。</li>
+  <li><strong>Custom list</strong> 初始包含模板中代理列表的副本。可用箭头调整顺序、添加或移除代理，然后保存。即使模板中已关闭故障切换，客户端仍会随配置收到此列表。</li>
+</ul>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/client-proxies.png" alt="自定义列表中 backup 位于 edge 之前" width="1032" height="190" loading="lazy" /><figcaption>此客户端会先尝试 backup。模板中的顺序保持不变。</figcaption></figure>
+
+<p>保存空的 <strong>Custom list</strong> 即可停止向此客户端发送模板代理。要重新跟随模板变化，选择 <strong>From template</strong> 并保存。</p>
+
+<h3 id="routing">路由</h3>
+
+<p>“Routing”列出明确指定了该客户端的规则。点击规则名称可打开规则。在此字段中选择规则，就会把客户端名称写入规则的“Clients”列表。候选项以灰色显示各规则已有的客户端。点击叉号可移除当前客户端。如果它是规则中最后一个客户端，则不显示叉号。限定在其他接口上的规则会以灰色标注“not on &lt;interface&gt;”。下方的“For every client”列出适用于当前接口且未指定客户端的规则，仅供查看。修改随客户端设置一起保存。没有“Manage routing”权限时只能查看规则。</p>
+
+<p>点击卡片底部的 <strong>Delete</strong>，可查看将被移除的客户端地址和受影响的规则。点击 <strong>Cancel</strong> 继续编辑。点击 <strong>Confirm</strong> 将从接口和规则中移除此客户端。若它是某条规则中的最后一个客户端，面板会停用该规则。</p>
+
+<h2 id="access-to-the-client">客户端访问权限</h2>
+
+<p>打开目标客户端设置，选择 <strong>Allowed sources</strong>。<strong>As the interface says</strong> 表示沿用接口的允许列表。要为某台设备设置例外，请在其卡片上单独选择允许的来源。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>来源</th>
+      <th>哪些设备可以连接</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>未选择任何来源</td>
+      <td>不接受来自 VPN 的新入站连接</td>
+    </tr>
+    <tr>
+      <td>Server</td>
+      <td>服务器本身，例如用于检查客户端上的服务</td>
+    </tr>
+    <tr>
+      <td>Interface</td>
+      <td>同一 VPN 接口上已启用的客户端</td>
+    </tr>
+    <tr>
+      <td>客户端名称</td>
+      <td>指定设备，也可以是此服务器其他接口上的设备</td>
+    </tr>
+    <tr>
+      <td>Everyone</td>
+      <td>服务器本身，以及其所有已启用的 VPN 接口上已启用的客户端</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>可按需组合服务器、接口和指定客户端。选择 <strong>Everyone</strong> 或 <strong>As the interface says</strong> 会替换其他选项。访问授权是单向的，不会将设备暴露到互联网。现有连接仍能接收响应。跨网络通信还需要配置路由和转发。</p>
+
+<p>设备本身也必须允许来自隧道的连接。在 AmneziaGeo 客户端的配置设置中启用“Allow incoming connections from the VPN network”。也可执行 <code class="language-plaintext highlighter-rouge">amneziageo config inbound &lt;name&gt; host</code> 仅允许服务器访问，或将最后一个参数改为 <code class="language-plaintext highlighter-rouge">network</code>，允许整个网络访问。配置文件和 <code class="language-plaintext highlighter-rouge">vpn://</code> 链接不携带此设置。完整示例见<a href="../recipes/reach-client.zh-CN.html">访问客户端后方的设备</a>。</p>
+
+<h2 id="traffic">流量统计</h2>
+
+<p>面板每两秒读取各个对等端的计数器，根据计数器增量计算客户端流量，并根据两秒内的增量计算速率。面板每 30 秒以及停止时将当日流量和最近的计数器读数写入数据库。这样，面板重新启动后也能统计停运期间对等端传输的流量。每日流量按主机时区计算，每晚零点所有客户端的当日流量归零。</p>
+
+<p>客户端默认继承模板中的限制，也可单独设置。可分别指定上传和下载速率、设置上下行共用的配额，并选择按 UTC 计算的日、周或月周期。达到配额后，按所选操作阻止流量或限速。已用配额和累计流量可分别重置。</p>
+
+<p>若对等端在接口的“Client online for”时限内（默认 60 秒）发送过数据，包括保活包，客户端即显示为在线。面板无法读取接口时，以最近一次握手是否在三分钟内作为判断依据。</p>
+
+<h2 id="disabling-a-client">停用客户端</h2>
+
+<p>停用客户端会将对等端从接口上移除，但设备可能仍保留没有响应的隧道。为防止流量绕过隧道，AmneziaGeo 应用会保持此隧道，导致通过该隧道访问的设备无法连接。因此，面板先通知应用断开连接，再从接口上移除客户端。使用列表开关、批量停用客户端或取消勾选“Enabled”后保存设置，都会执行上述操作。</p>
+
+<p>面板只向已启用接口上的已启用且当前在线的客户端发送信号。离线客户端不会收到信号。Windows、Linux 和 Android 上的 AmneziaGeo 应用收到信号后会像用户手动操作一样断开连接，直到用户再次连接。其他应用以及尚不支持此信号的旧版 AmneziaGeo 会保持原状。</p>
+
+<p>发送信号需要双方都允许。面板客户端设置中的“Allow the server to disconnect the tunnel”默认开启。关闭后，hello 不会向应用声明此功能，面板也不会发送信号。面板允许此功能时，应用的配置设置中会显示同名开关。若应用端关闭该开关，下次 hello 时会告知服务器，面板此后不会向该客户端发送信号。</p>
+
+<p>应用未收到信号时，“Last online”列显示“Signal not delivered”。提示中会列出时间和原因，包括应用在三秒内未响应、设备上无程序监听该端口、无法访问设备、响应方并非此客户端的应用，或客户端缺少联系应用所需的地址或密钥。重新启用客户端、移除客户端或重启面板后标记消失。要再次发送信号，请启用客户端，等待连接后再停用。信号的工作原理见仓库中的 <a href="https://github.com/bor-project/amneziageo_server/blob/master/docs/services.md#the-signal-to-disconnect">services.md</a>。</p>
+
+<h2 id="one-configuration-one-device">一台设备一份配置</h2>
+
+<p>一份配置只有一个私钥，服务器为其保留一个对等端，对应一个会话和一个响应地址。两台设备共用同一配置时，每次发包都可能抢占对等端，使另一台设备在下次握手前约 15 秒无法通信。测试中，两台设备共用密钥时丢包率达到 69% 至 77%。应为同一用户的每台设备创建独立客户端，再通过订阅将它们汇总，详见<a href="../recipes/family.zh-CN.html">多台设备共用一个订阅</a>。</p>
+
+<p>默认关闭防止第二台设备抢占的保护功能。可在面板环境中设置 <code class="language-plaintext highlighter-rouge">Guard__IsEnabled=true</code> 启用。检测到两个地址共用同一密钥抢占对等端时，系统保留当前设备，在防火墙的 <code class="language-plaintext highlighter-rouge">inet amneziageo_guard</code> 表中按源地址和端口拦截其他设备。客户端列表显示“Second device cut off: &lt;list&gt;”。只要保留的设备在线，拦截就会持续。该设备停止发送数据超过“Client online for”指定的时长后，拦截解除。此功能需要读取接口和修改防火墙，因此以 root 身份运行。单台设备切换网络不会触发拦截。</p>
+
+<h2 id="import">导入</h2>
+
+<p>面板中没有导入客户端的按钮，请通过控制台或 API 导入现有文件。命令 <code class="language-plaintext highlighter-rouge">amneziageo-server import peers</code> 和 <code class="language-plaintext highlighter-rouge">import clients</code> 读取主机上的文件，详见<a href="interfaces.zh-CN.html#moving-from-awg-quick">从 awg-quick 迁移</a>。具有“Manage clients”权限的角色可向 <code class="language-plaintext highlighter-rouge">POST /api/clients/import</code> 提交 <code class="language-plaintext highlighter-rouge">{ configId, text, prefix }</code>，分别指定接口编号、文件内容和用于第二个地址的 IPv6 前缀。文件可以是 <code class="language-plaintext highlighter-rouge">awg-quick</code> 接口文件，其中的对等端将导入为客户端，也可以是主机上包含客户端和私钥的文件。响应中包含导入数量（<code class="language-plaintext highlighter-rouge">taken</code>）、因公钥已存在而跳过的数量（<code class="language-plaintext highlighter-rouge">held</code>）、被重命名的客户端（<code class="language-plaintext highlighter-rouge">renamed</code>），以及被拒绝的客户端和错误码（<code class="language-plaintext highlighter-rouge">refused</code>）。主机只会应用一次接口配置。若内容中没有属于该接口的客户端，则返回 <code class="language-plaintext highlighter-rouge">bad-client-import</code>。</p>
+
+<h2 id="refusals">常见错误</h2>
+
+<p>若按钮上方的提示提到关联服务器，请对比两个地址。例如，关联服务器的本地隧道地址 <code class="language-plaintext highlighter-rouge">10.8.0.5/32</code> 不能同时分配给本机上的某个客户端。请从接口子网中选择未占用的地址。更改地址后，更新设备上的配置文件。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>错误消息</th>
+      <th>原因</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>客户端名称无效或已存在同名客户端</td>
+      <td>名称为空、超过 64 个字符、包含禁用字符，或与其他名称重复（不区分大小写）</td>
+    </tr>
+    <tr>
+      <td>客户端密钥无效、预共享密钥无效或已有客户端使用此密钥</td>
+      <td>密钥不符合以 Base64 编码的 32 字节格式，或公钥已被另一客户端使用</td>
+    </tr>
+    <tr>
+      <td>客户端地址无效、超出接口地址范围、使用了网络地址、广播地址或接口地址，或该地址已被占用</td>
+      <td>地址设置错误</td>
+    </tr>
+    <tr>
+      <td>备注过长</td>
+      <td>超过 255 个字符</td>
+    </tr>
+    <tr>
+      <td>订阅名只允许拉丁字母、数字、连字符和下划线，最多 64 个字符</td>
+      <td>订阅名称不合要求</td>
+    </tr>
+    <tr>
+      <td>流量限制须大于 0 且不超过 1048576 GB</td>
+      <td>每日限额无效</td>
+    </tr>
+    <tr>
+      <td>访问权限须为禁止访问、仅限服务器、整个隧道网络或沿用接口设置</td>
+      <td>访问设置无效</td>
+    </tr>
+    <tr>
+      <td>需要指定 DNS 服务器地址，列表为空或包含其他内容</td>
+      <td>选择“Own servers”后未在“Servers”中填写有效地址</td>
+    </tr>
+    <tr>
+      <td>客户端、接口或模板不存在</td>
+      <td>面板找不到相应编号</td>
+    </tr>
+    <tr>
+      <td>接口未能应用更改</td>
+      <td>内核未接受对等端设置，可能是接口未启动或权限不足</td>
+    </tr>
+  </tbody>
+</table>
+
+
+        <footer class="article-footer">
+          <a href="https://github.com/bor-project/amneziageo_server/issues">反馈问题</a>
+        </footer>
+      </main>
+    </div>
+    <script>
+      if (window.matchMedia('(max-width: 800px)').matches) {
+        document.querySelectorAll('.toc-details').forEach(function (toc) { toc.removeAttribute('open'); });
+      }
+      // The window of the AmneziaGeo sign: the mouse resting on the sign opens it, a press holds it.
+      (function () {
+        var marks = document.querySelectorAll('.ag-mark');
+        var open = null;
+        var held = false;
+        var timer = null;
+        function stay() {
+          if (timer !== null) {
+            clearTimeout(timer);
+            timer = null;
+          }
+        }
+        function close() {
+          stay();
+          if (open === null) {
+            return;
+          }
+          open.querySelector('.ag-mark-card').hidden = true;
+          open.querySelector('.ag-mark-sign').setAttribute('aria-expanded', 'false');
+          open = null;
+          held = false;
+        }
+        function show(mark) {
+          if (open === mark) {
+            return;
+          }
+          close();
+          var sign = mark.querySelector('.ag-mark-sign');
+          var card = mark.querySelector('.ag-mark-card');
+          var box = sign.getBoundingClientRect();
+          var room = Math.min(400, window.innerWidth - 16);
+          card.hidden = false;
+          card.style.left = Math.max(8, Math.min(box.left - 8, window.innerWidth - room - 8)) + 'px';
+          card.style.top = (box.bottom + 4) + 'px';
+          var height = card.getBoundingClientRect().height;
+          if (box.bottom + 4 + height > window.innerHeight - 8 && box.top - 4 - height >= 8) {
+            card.style.top = (box.top - 4 - height) + 'px';
+          }
+          sign.setAttribute('aria-expanded', 'true');
+          open = mark;
+        }
+        if (marks.length === 0) {
+          return;
+        }
+        marks.forEach(function (mark) {
+          var sign = mark.querySelector('.ag-mark-sign');
+          mark.addEventListener('pointerenter', function (event) {
+            stay();
+            if (event.pointerType === 'mouse') {
+              show(mark);
+            }
+          });
+          mark.addEventListener('pointerleave', function (event) {
+            if (event.pointerType === 'mouse' && !held && open === mark) {
+              timer = setTimeout(close, 200);
+            }
+          });
+          sign.addEventListener('click', function () {
+            if (held && open === mark) {
+              close();
+              return;
+            }
+            show(mark);
+            held = true;
+          });
+        });
+        document.addEventListener('pointerdown', function (event) {
+          if (open !== null && held && !open.contains(event.target)) {
+            close();
+          }
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key !== 'Escape' || open === null) {
+            return;
+          }
+          var mark = open;
+          close();
+          if (mark.contains(document.activeElement)) {
+            mark.querySelector('.ag-mark-sign').focus();
+          }
+        });
+        document.addEventListener('scroll', close, true);
+        window.addEventListener('resize', close);
+      })();
+    </script>
+  </body>
+</html>

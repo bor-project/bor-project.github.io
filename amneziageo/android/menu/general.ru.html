@@ -12,9 +12,10 @@
     <meta property="og:description" content="Оформление и сведения">
     <meta property="og:url" content="https://bor-project.github.io/amneziageo/android/menu/general.ru.html">
     <meta property="og:locale" content="ru_RU">
-    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo/android/menu/general.ru.html">
     <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo/android/menu/general.html">
     <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo/android/menu/general.html">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo/android/menu/general.ru.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bor-project.github.io/amneziageo/android/menu/general.zh-CN.html">
     <script>
       (function () {
         var key = 'amneziageo-language';
@@ -85,8 +86,9 @@
           })();
         </script>
 
+        
         <a class="language" lang="en" hreflang="en" href="/amneziageo/android/menu/general.html">English</a>
-
+        <a class="language" lang="zh-CN" hreflang="zh-CN" href="/amneziageo/android/menu/general.zh-CN.html">简体中文</a>
       </nav>
     </header>
     <div class="page-grid">
@@ -234,7 +236,13 @@
 
 <p>Команда <code class="language-plaintext highlighter-rouge">settings set update-channel test</code> выбирает доступный тестовый канал. Для смены канала укажите <code class="language-plaintext highlighter-rouge">stable</code> или <code class="language-plaintext highlighter-rouge">beta</code>. Адрес каталога Test можно изменить командой <code class="language-plaintext highlighter-rouge">settings set test-update-url https://updates.example.org/test/</code>. Укажите корневой адрес HTTPS без <code class="language-plaintext highlighter-rouge">client/index.json</code>. Чтобы вернуть исходный адрес, выполните <code class="language-plaintext highlighter-rouge">settings set test-update-url auto</code>.</p>
 
-<p>Проверка идёт и сама: о новой версии сообщает полоса «Доступно обновление» вверху окна и уведомление «Доступна версия &lt;версия&gt;». Уведомление о версии приходит один раз, нажатие открывает приложение, и оно держится, пока эта версия не установлена; только оно ставит отметку на значок приложения. Выключается оно в настройках уведомлений приложения, категория «Доступно обновление». Скачанный файл сверяется с опубликованной контрольной суммой. Установка APK требует разрешения ставить приложения из этого источника: система спросит его, и после ответа «Установить» нужно нажать ещё раз.</p>
+<p>Приложение автоматически проверяет обновления. Когда доступна новая версия, вверху окна появляется полоса <strong>Доступно обновление</strong>. Нажмите на уведомление <strong>Доступна версия &lt;версия&gt;</strong>, чтобы открыть приложение.</p>
+
+<p>Отметка на значке приложения появляется только при уведомлении о доступном обновлении. Её видимость зависит от оболочки и настроек Android. Если смахнуть уведомление, приложение повторно не напомнит об этой версии.</p>
+
+<p>Если во время проверки уведомления были запрещены, разрешите их для AmneziaGeo в настройках Android и включите категорию <strong>Доступно обновление</strong>. Когда вы вернётесь в приложение, оно попробует показать пропущенное уведомление. Если Android закрыл приложение, оно проверит наличие обновления заново при следующем запуске.</p>
+
+<p>После загрузки приложение сверяет контрольную сумму файла с опубликованной. Если Android запросит разрешение на установку APK из этого источника, выдайте его и снова нажмите <strong>Установить</strong>.</p>
 
 <p>Если приложение уже показывает «Доступно обновление», нажмите <strong>Скачать</strong> один раз. Индикатор появится сразу. Если ещё идёт фоновая проверка, загрузка начнётся после её завершения.</p>
 

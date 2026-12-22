@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>诊断 · Docker · AmneziaGeo Server</title>
+    <meta name="description" content="查看服务状态、事件日志和连接日志。">
+    <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/docker/panel/diagnostics.zh-CN.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AmneziaGeo Server">
+    <meta property="og:title" content="诊断 · Docker · AmneziaGeo Server">
+    <meta property="og:description" content="查看服务状态、事件日志和连接日志。">
+    <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/docker/panel/diagnostics.zh-CN.html">
+    <meta property="og:locale" content="zh_CN">
+    <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo_server/docker/panel/diagnostics.html">
+    <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo_server/docker/panel/diagnostics.html">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/docker/panel/diagnostics.ru.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bor-project.github.io/amneziageo_server/docker/panel/diagnostics.zh-CN.html">
+    <script>
+      (function () {
+        var key = 'amneziageo-language';
+        document.addEventListener('click', function (event) {
+          var link = event.target.closest && event.target.closest('a.language');
+          if (link) {
+            try { localStorage.setItem(key, link.lang); } catch (e) {}
+          }
+        });
+      })();
+    </script>
+    <script>
+      try {
+        var theme = localStorage.getItem('amneziageo-theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      } catch (e) {}
+    </script>
+
+    <link rel="stylesheet" href="/amneziageo_server/assets/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">跳到正文</a>
+    <header class="site-header">
+      <a class="brand" href="/amneziageo_server/index.zh-CN.html">AmneziaGeo Server <span>文档</span></a>
+      <nav class="header-links" aria-label="项目链接">
+        <a href="https://github.com/bor-project/amneziageo_server/releases">发布版本</a>
+        <a href="https://github.com/bor-project/amneziageo_server">GitHub</a>
+        <a href="/amneziageo/index.zh-CN.html">客户端</a>
+        <button class="theme" type="button" hidden data-auto="主题：跟随系统" data-light="主题：浅色" data-dark="主题：深色">
+          <svg class="theme-auto" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          <svg class="theme-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="theme-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <script>
+          (function () {
+            var key = 'amneziageo-theme';
+            var order = ['auto', 'light', 'dark'];
+            var root = document.documentElement;
+            var button = document.currentScript.previousElementSibling;
+            function current() {
+              return root.getAttribute('data-theme') || 'auto';
+            }
+            function label() {
+              var text = button.getAttribute('data-' + current());
+              button.title = text;
+              button.setAttribute('aria-label', text);
+            }
+            button.addEventListener('click', function () {
+              var next = order[(order.indexOf(current()) + 1) % order.length];
+              if (next === 'auto') {
+                root.removeAttribute('data-theme');
+              } else {
+                root.setAttribute('data-theme', next);
+              }
+              try {
+                if (next === 'auto') {
+                  localStorage.removeItem(key);
+                } else {
+                  localStorage.setItem(key, next);
+                }
+              } catch (e) {}
+              label();
+            });
+            label();
+            button.hidden = false;
+          })();
+        </script>
+
+        
+        <a class="language" lang="en" hreflang="en" href="/amneziageo_server/docker/panel/diagnostics.html">English</a>
+        <a class="language" lang="ru" hreflang="ru" href="/amneziageo_server/docker/panel/diagnostics.ru.html">Русский</a>
+      </nav>
+    </header>
+    <div class="page-grid">
+      <aside class="sidebar">
+        <nav class="kind-switch" aria-label="切换安装方式">
+  <a href="/amneziageo_server/service/panel/diagnostics.zh-CN.html">系统服务</a>
+  <a href="/amneziageo_server/docker/panel/diagnostics.zh-CN.html" aria-current="page">Docker</a>
+</nav>
+
+        <details class="toc-details" open>
+  <summary>目录</summary>
+  <nav class="toc" aria-label="目录">
+    <ul>
+      <li>
+        <a href="/amneziageo_server/docker/index.zh-CN.html">入门</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/install.zh-CN.html">安装</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/first-run.zh-CN.html">首次启动</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/menu.zh-CN.html">控制台菜单</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/panel/index.zh-CN.html">管理面板</a>
+        <ul>
+          <li>
+            <a href="/amneziageo_server/docker/panel/overview.zh-CN.html">概览</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/interfaces.zh-CN.html">接口</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/clients.zh-CN.html">客户端</a>
+            <ul>
+              <li><a href="/amneziageo_server/docker/panel/templates.zh-CN.html">模板</a></li>
+              <li><a href="/amneziageo_server/docker/panel/presets.zh-CN.html">路由预设</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/routing.zh-CN.html">路由</a>
+            <ul>
+              <li><a href="/amneziageo_server/docker/panel/rules.zh-CN.html">路由规则</a></li>
+              <li><a href="/amneziageo_server/docker/panel/test.zh-CN.html">路由测试</a></li>
+              <li><a href="/amneziageo_server/docker/panel/channels.zh-CN.html">关联服务器</a></li>
+              <li><a href="/amneziageo_server/docker/panel/balancers.zh-CN.html">负载均衡器</a></li>
+              <li><a href="/amneziageo_server/docker/panel/dns.zh-CN.html">DNS 服务</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/client-updates.zh-CN.html">客户端更新</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/subscriptions.zh-CN.html">订阅</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.zh-CN.html">代理服务器</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/settings.zh-CN.html">设置</a>
+            <ul>
+              <li><a href="/amneziageo_server/docker/panel/server.zh-CN.html">服务器</a></li>
+              <li><a href="/amneziageo_server/docker/panel/linked-servers.zh-CN.html">关联服务器</a></li>
+              <li><a href="/amneziageo_server/docker/panel/geo.zh-CN.html">地理数据</a></li>
+              <li><a href="/amneziageo_server/docker/panel/names.zh-CN.html">命名模板</a></li>
+              <li><a href="/amneziageo_server/docker/panel/certificates.zh-CN.html">证书</a></li>
+              <li><a href="/amneziageo_server/docker/panel/users.zh-CN.html">用户和角色</a></li>
+              <li><a href="/amneziageo_server/docker/panel/diagnostics.zh-CN.html" aria-current="page">诊断</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/recipes/index.zh-CN.html">使用示例</a>
+        <ul>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/another-server.zh-CN.html">通过另一台服务器访问网络</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/channel-group.zh-CN.html">带备用线路的线路组</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/websocket.zh-CN.html">通过 WebSocket 传输隧道流量</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/family.zh-CN.html">多台设备共用一个订阅</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/reach-client.zh-CN.html">访问客户端所在网络的设备</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/client-routing.zh-CN.html">客户端设备上的路由</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/move.zh-CN.html">迁移到另一台服务器</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/updates-service.zh-CN.html">独立更新服务器</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/android-certificate.zh-CN.html">让旧版 Android 信任证书</a>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/cli.zh-CN.html">命令行工具</a>
+      </li>
+    </ul>
+  </nav>
+</details>
+
+        <div class="policy-links">
+          <a href="/amneziageo_server/api.zh-CN.html">HTTP API</a>
+          <a href="/amneziageo_server/build.zh-CN.html">开发指南</a>
+          <a href="/amneziageo_server/TERMS.zh-CN.html">使用条款</a>
+          <a href="/amneziageo_server/PRIVACY.zh-CN.html">隐私政策</a>
+          <a href="/amneziageo_server/THIRD-PARTY.zh-CN.html">第三方组件</a>
+        </div>
+      </aside>
+      <main id="content" class="article" tabindex="-1">
+        <nav class="breadcrumbs" aria-label="导航路径">
+  <ol>
+    <li><a href="/amneziageo_server/index.zh-CN.html">AmneziaGeo Server</a></li>
+    <li><a href="/amneziageo_server/docker/index.zh-CN.html">Docker</a></li>
+    <li><a href="/amneziageo_server/docker/panel/index.zh-CN.html">管理面板</a></li>
+    <li><a href="/amneziageo_server/docker/panel/settings.zh-CN.html">设置</a></li>
+  </ol>
+</nav>
+
+        <h1 id="诊断">诊断</h1>
+
+<p>打开 <strong>Settings → Diagnostics</strong>。可见的选项卡取决于账号权限和已安装的组件。</p>
+
+<p>若页面加载失败，请先重新加载页面，检查更改是否已保存，再决定是否重复操作。若仍然失败，打开 <strong>Details</strong>，点击 <strong>Copy for administrator</strong>，将报告和触发问题的操作步骤一并发给管理员。调用堆栈可单独展开。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>选项卡</th>
+      <th>显示条件</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Services</td>
+      <td>具有 <strong>Read the state</strong> 权限</td>
+    </tr>
+    <tr>
+      <td>Events</td>
+      <td>具有 <strong>Manage access</strong> 权限</td>
+    </tr>
+    <tr>
+      <td>Connections</td>
+      <td>具有 <strong>Manage access</strong> 权限，且 AmneziaGeo 作为面板内置组件运行</td>
+    </tr>
+    <tr>
+      <td>Server startup</td>
+      <td>具有 <strong>Manage access</strong> 权限</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>要检查组件版本，打开 <strong>Settings → Server and services → About</strong>，或点击侧边栏底部的 <strong>About</strong>。显示内容取决于已安装的组件和账号权限。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/diagnostics-about.png" alt="About 列出了面板、AmneziaWG、.NET、操作系统和内核的版本" width="1180" height="720" loading="lazy" /><figcaption>求助时请附上 About 中相关组件的版本号。</figcaption></figure>
+
+<h2 id="server-startup">服务器启动</h2>
+
+<p>点击 <strong>Check again</strong>。在详情中对比当前运行的内核和下次启动时将使用的内核。如果操作系统正在更新，请等待更新完成后重新检查。</p>
+
+<p>如果有 <strong>Review repair plan</strong> 选项，请打开修复方案，在确认前核对目标内核和拟执行的操作。修复后重新检查。如果无法修复或问题仍然存在，请在重启前将详情发给主机管理员。若容器内无法执行检查，请在宿主机上检查内核。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/boot-check.png" alt="检查发现 AmneziaWG 模块存在问题并提供了修复方案" width="1440" height="525" loading="lazy" /></figure>
+
+<h2 id="services">服务</h2>
+
+<p>选项卡顶部列出已安装的组件及其状态，下方显示监听端口和发现的问题。已安装但已停止的组件仍会显示。未安装的组件不会触发警告。</p>
+
+<p>更改防火墙设置后，可点击 <strong>Check services</strong> 刷新结果。服务报告状态变化时，面板也会刷新列表。若角色权限允许，点击问题中的链接可打开相关设置或查看具体事件。</p>
+
+<p>在概览页点击 <strong>Service alerts</strong> 标题、点击页眉中的警告或访问旧地址 <code class="language-plaintext highlighter-rouge">/settings/services</code>，都会打开此选项卡。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/services.png" alt="Services 选项卡中的组件状态和检查按钮" width="1440" height="760" loading="lazy" /><figcaption>可在 Services 中重新检查或打开服务设置。</figcaption></figure>
+
+<h3 id="check-dns-for-a-route">检查路由的 DNS</h3>
+
+<p>若 <strong>Local DNS</strong> 正常运行，但 <strong>Routing DNS</strong> 报错，请查看对应规则。客户端可能无法打开由面板通过该路由解析域名的网站。点击 <strong>Open settings</strong> 检查 DNS 设置和关联服务器是否可用。点击 <strong>Open log</strong> 查看相关事件。</p>
+
+<p>保存设置后会检查受影响的路由。提示旁的旋转图标表示正在检查。如果再次保存，面板还会检查最新设置。检查结果自动刷新。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/dns-route-check.png" alt="video 规则的错误提示旁显示 DNS 检查进度" width="1152" height="136" loading="lazy" /><figcaption>通过同一路由收到成功响应后，警告会消失，事件仍保留在日志中。</figcaption></figure>
+
+<p>如果在面板外修改了设置，请点击 <strong>Check services</strong>。可打开 <a href="dns.zh-CN.html#state">DNS 服务</a>查看本地服务状态及计数器。</p>
+
+<h2 id="event-log">事件日志</h2>
+
+<p><strong>Events</strong> 选项卡显示时间、级别、来源和消息。严重程度从低到高依次为 <code class="language-plaintext highlighter-rouge">Trace</code>、<code class="language-plaintext highlighter-rouge">Debug</code>、<code class="language-plaintext highlighter-rouge">Information</code>、<code class="language-plaintext highlighter-rouge">Warning</code>、<code class="language-plaintext highlighter-rouge">Error</code> 和 <code class="language-plaintext highlighter-rouge">Critical</code>。</p>
+
+<p><strong>Minimum log level</strong> 决定面板记录哪些新事件。修改立即生效，重启后仍然保留。例如，<code class="language-plaintext highlighter-rouge">Information</code> 不记录例行清理旧连接记录的事件。选择 <code class="language-plaintext highlighter-rouge">Trace</code> 即可查看下一次清理事件。连接记录需在 <strong>Connections</strong> 中单独开启。</p>
+
+<p><strong>Minimum display level</strong> 用于筛选已保存的事件。选择 <code class="language-plaintext highlighter-rouge">Warning</code> 显示警告、错误和严重错误，选择 <strong>All levels</strong> 显示所有已记录的级别。此筛选条件不会改变记录级别。</p>
+
+<p>通过直达链接打开单个事件时不受筛选条件限制。点击 <strong>All entries</strong> 返回完整列表。<strong>Refresh</strong> 最多加载 500 条匹配记录。事件存储在面板数据库旁的 <code class="language-plaintext highlighter-rouge">journal.db</code> 文件中。记录超过 100,000 条或日志超过 32 MB 后会删除最早的记录。可用 <code class="language-plaintext highlighter-rouge">Journal__MostRecords</code> 和 <code class="language-plaintext highlighter-rouge">Journal__MostBytes</code> 调整上限。日志文件与数据库备份分开存储。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/diagnostics.png" alt="Events 选项卡中分别设置记录级别和显示级别" width="1440" height="470" loading="lazy" /><figcaption>记录级别和显示筛选条件相互独立。</figcaption></figure>
+
+<p>进程的输出也会写入容器日志（<code class="language-plaintext highlighter-rouge">compose.yaml</code> 中配置为 <code class="language-plaintext highlighter-rouge">json-file</code>，10 MB，最多 3 个文件），可用 <code class="language-plaintext highlighter-rouge">docker compose logs</code> 查看。控制台菜单第 19 项也会显示相同的日志。</p>
+
+<h2 id="connection-log">连接日志</h2>
+
+<p>打开 <strong>Connections</strong> 选项卡。记录开关与保留期限设置位于筛选条件上方。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/diagnostics-connections.png" alt="Connections 选项卡中的记录设置、筛选条件和汇总" width="1440" height="810" loading="lazy" /><figcaption>在 Connections 中可查看汇总或逐条查看记录。</figcaption></figure>
+
+<p>连接日志默认为关闭状态。启用后，每次客户端建立新连接都会记录路由决策时间、客户端、源地址、接口、协议、目标地址和端口、面板 DNS 服务器为该地址解析过的域名、连接处理方式、从本机直接访问还是转发给其他服务器，以及响应结果。</p>
+
+<p>启用“Record connections to the log”开始记录。“Keep”设置保留天数，默认为 7 天，可选 1 至 90 天。日志最多保留一百万条记录，优先删除最早的记录。状态行显示记录数、最早记录时间和字节数。若队列已满导致记录丢失，还会显示“N lost”。点击“Clear”删除全部记录。日志存放在面板数据库旁的 <code class="language-plaintext highlighter-rouge">access.db</code> 中，备份不包含该文件。</p>
+
+<h3 id="summary-and-connections">汇总与连接明细</h3>
+
+<p>可用的筛选条件包括“Period”（最近 1 小时、6 小时、24 小时、7 天，或通过“From”和“To”自定义起止时间）、“Client”（客户端、源地址或全部）、“How”（本地、转发、通过 &lt;channel&gt;、直连、阻止、暂时拦截、DNS 防护）、“Outcome”（成功、失败、无响应、重置、关闭、无数据、不可达）以及“Name or address”（名称或地址）。</p>
+
+<p>“Summary”统计连接总数、本地连接数、转发数、阻止数、暂时拦截数以及成功和失败次数。可通过“Group by”按域名（取名称最后两段，使用二级域名的国家或地区取最后三段）、完整名称、规则、通道或客户端分组。最多显示连接数最多的 500 个组和各组的成功与失败次数，并提示“The N largest groups are shown”。“Connections”逐条列出时间、客户端、“Where to”（目标名称或地址及端口）、规则（未匹配时为“none”）、“How”和“Outcome”。点击“Show more”加载更多。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>How（处理方式）</th>
+      <th>含义</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>through &lt;channel&gt;</td>
+      <td>通过指定通道转发。使用通道组时显示实际选中的通道</td>
+    </tr>
+    <tr>
+      <td>direct</td>
+      <td>按主机自身的出口路径发送，适用于“Direct”规则、“Direct”列表或未匹配到规则的情况</td>
+    </tr>
+    <tr>
+      <td>block</td>
+      <td>被“Block”规则或列表丢弃</td>
+    </tr>
+    <tr>
+      <td>held</td>
+      <td>规则指定的通道暂时无法传输，数据包被丢弃</td>
+    </tr>
+    <tr>
+      <td>guard</td>
+      <td>由 DNS 服务器的防护机制重置，涉及通过 TLS 或 HTTPS 传输的 DNS</td>
+    </tr>
+    <tr>
+      <td>locally, relayed</td>
+      <td>路径包括从本机出口发送，或通过通道隧道转交其他服务器</td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr>
+      <th>Outcome（结果）</th>
+      <th>含义</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>success</td>
+      <td>对端已响应。TCP 需收到数据，其他协议收到任何数据包即可</td>
+    </tr>
+    <tr>
+      <td>no data</td>
+      <td>对端接受了 TCP 连接，但 10 秒内没有发送数据</td>
+    </tr>
+    <tr>
+      <td>closed</td>
+      <td>TCP 连接未传输数据即正常关闭（FIN）。只计入连接总数，不增加成功或失败次数</td>
+    </tr>
+    <tr>
+      <td>reset</td>
+      <td>对端强制重置 TCP 连接（RST）</td>
+    </tr>
+    <tr>
+      <td>no answer</td>
+      <td>未在规定时间内收到响应。自最后一个请求包起等待 10 秒，最长 30 秒</td>
+    </tr>
+    <tr>
+      <td>unreachable</td>
+      <td>收到 ICMP 错误，地址或端口不可达</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>被丢弃的连接（block、held、guard）没有路径和结果。关闭日志或停止面板导致跟踪中断的连接也没有这些信息。</p>
+
+<h3 id="how-the-records-are-taken">如何采集记录</h3>
+
+<p>内核只在连接的首个数据包到达时，通过规则表的 <code class="language-plaintext highlighter-rouge">decide</code> 链进行一次决策。启用日志后，该链的各条规则在执行判定前将数据包送往 NFLOG 组 7317，并在前缀中标明规则和判定结果。最后一条规则负责未匹配的数据包。面板通过 netlink 读取该组的记录和数据包的前 96 字节。日志也跟踪响应。由 <code class="language-plaintext highlighter-rouge">answer</code> 链上报首个返回包，TCP 则上报首个携带数据、重置或关闭标记的包。NFLOG 不会阻塞数据包转发。面板队列已满时，多余的日志记录会被丢弃并计入“lost”。重传的 SYN 和重复的 UDP 数据包都合并到同一条连接记录。发给面板 DNS 服务器的查询本身不入日志，解析出的域名会显示在后续连接记录中。对于面板接管以识别域名的连接，日志会记录从连接中读取的域名和面板观察到的结果，详见<a href="dns.zh-CN.html#names-from-connections">从连接中识别域名</a>。</p>
+
+<p>如果主机无法加载带有日志规则的规则集，面板会改用不含日志规则的规则集，并记录原因。内核会自动加载 <code class="language-plaintext highlighter-rouge">nfnetlink_log</code> 和 <code class="language-plaintext highlighter-rouge">nft_log</code> 模块。</p>
+
+
+        <footer class="article-footer">
+          <a href="https://github.com/bor-project/amneziageo_server/issues">反馈问题</a>
+        </footer>
+      </main>
+    </div>
+    <script>
+      if (window.matchMedia('(max-width: 800px)').matches) {
+        document.querySelectorAll('.toc-details').forEach(function (toc) { toc.removeAttribute('open'); });
+      }
+      // The window of the AmneziaGeo sign: the mouse resting on the sign opens it, a press holds it.
+      (function () {
+        var marks = document.querySelectorAll('.ag-mark');
+        var open = null;
+        var held = false;
+        var timer = null;
+        function stay() {
+          if (timer !== null) {
+            clearTimeout(timer);
+            timer = null;
+          }
+        }
+        function close() {
+          stay();
+          if (open === null) {
+            return;
+          }
+          open.querySelector('.ag-mark-card').hidden = true;
+          open.querySelector('.ag-mark-sign').setAttribute('aria-expanded', 'false');
+          open = null;
+          held = false;
+        }
+        function show(mark) {
+          if (open === mark) {
+            return;
+          }
+          close();
+          var sign = mark.querySelector('.ag-mark-sign');
+          var card = mark.querySelector('.ag-mark-card');
+          var box = sign.getBoundingClientRect();
+          var room = Math.min(400, window.innerWidth - 16);
+          card.hidden = false;
+          card.style.left = Math.max(8, Math.min(box.left - 8, window.innerWidth - room - 8)) + 'px';
+          card.style.top = (box.bottom + 4) + 'px';
+          var height = card.getBoundingClientRect().height;
+          if (box.bottom + 4 + height > window.innerHeight - 8 && box.top - 4 - height >= 8) {
+            card.style.top = (box.top - 4 - height) + 'px';
+          }
+          sign.setAttribute('aria-expanded', 'true');
+          open = mark;
+        }
+        if (marks.length === 0) {
+          return;
+        }
+        marks.forEach(function (mark) {
+          var sign = mark.querySelector('.ag-mark-sign');
+          mark.addEventListener('pointerenter', function (event) {
+            stay();
+            if (event.pointerType === 'mouse') {
+              show(mark);
+            }
+          });
+          mark.addEventListener('pointerleave', function (event) {
+            if (event.pointerType === 'mouse' && !held && open === mark) {
+              timer = setTimeout(close, 200);
+            }
+          });
+          sign.addEventListener('click', function () {
+            if (held && open === mark) {
+              close();
+              return;
+            }
+            show(mark);
+            held = true;
+          });
+        });
+        document.addEventListener('pointerdown', function (event) {
+          if (open !== null && held && !open.contains(event.target)) {
+            close();
+          }
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key !== 'Escape' || open === null) {
+            return;
+          }
+          var mark = open;
+          close();
+          if (mark.contains(document.activeElement)) {
+            mark.querySelector('.ag-mark-sign').focus();
+          }
+        });
+        document.addEventListener('scroll', close, true);
+        window.addEventListener('resize', close);
+      })();
+    </script>
+  </body>
+</html>

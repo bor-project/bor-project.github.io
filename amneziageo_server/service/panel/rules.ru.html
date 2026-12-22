@@ -12,9 +12,10 @@
     <meta property="og:description" content="Условия и направления трафика: через канал, напрямую или в блок.">
     <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/service/panel/rules.ru.html">
     <meta property="og:locale" content="ru_RU">
-    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/service/panel/rules.ru.html">
     <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo_server/service/panel/rules.html">
     <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo_server/service/panel/rules.html">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/service/panel/rules.ru.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bor-project.github.io/amneziageo_server/service/panel/rules.zh-CN.html">
     <script>
       (function () {
         var key = 'amneziageo-language';
@@ -85,8 +86,9 @@
           })();
         </script>
 
+        
         <a class="language" lang="en" hreflang="en" href="/amneziageo_server/service/panel/rules.html">English</a>
-
+        <a class="language" lang="zh-CN" hreflang="zh-CN" href="/amneziageo_server/service/panel/rules.zh-CN.html">简体中文</a>
       </nav>
     </header>
     <div class="page-grid">
@@ -266,7 +268,9 @@
 
 <p>Чтобы блокировать и трафик, и запросы имён, выберите <strong>Отклонять DNS</strong>. Выбор <strong>Следующее правило</strong> передаёт запрос следующему подходящему правилу и сохраняет блокировку трафика. Для BitTorrent и новых блокировок по порту или протоколу панель сама выбирает <strong>Следующее правило</strong>, поскольку DNS-запрос не содержит этих сведений.</p>
 
-<p>Панель выбирает DNS по домену, клиенту и входному интерфейсу. Фильтры портов и протокола применяются только к трафику. Если связанный сервер недоступен, трафик не пойдёт напрямую, даже когда системный DNS уже вернул адрес.</p>
+<p>Панель выбирает DNS по домену, клиенту и входному интерфейсу. Фильтры портов и протокола применяются только к трафику. Если в правиле выбран вариант <strong>Любой адрес</strong> и задан протокол, порт источника или порт назначения, при выборе DNS панель пропускает это правило и проверяет следующие по порядку. Например, если вы направили весь UDP через связанный сервер, DNS по-прежнему определяют остальные правила. Если домен указан явно, для него действует настройка DNS этого правила.</p>
+
+<p>Если связанный сервер недоступен, трафик не пойдёт напрямую, даже когда системный DNS уже вернул адрес.</p>
 
 <h2 id="стандартные-правила">Стандартные правила</h2>
 

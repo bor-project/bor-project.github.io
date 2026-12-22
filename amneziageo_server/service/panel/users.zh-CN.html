@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>用户和角色 · 系统服务 · AmneziaGeo Server</title>
+    <meta name="description" content="管理账户、角色权限和脚本令牌。">
+    <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/service/panel/users.zh-CN.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AmneziaGeo Server">
+    <meta property="og:title" content="用户和角色 · 系统服务 · AmneziaGeo Server">
+    <meta property="og:description" content="管理账户、角色权限和脚本令牌。">
+    <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/service/panel/users.zh-CN.html">
+    <meta property="og:locale" content="zh_CN">
+    <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo_server/service/panel/users.html">
+    <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo_server/service/panel/users.html">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/service/panel/users.ru.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bor-project.github.io/amneziageo_server/service/panel/users.zh-CN.html">
+    <script>
+      (function () {
+        var key = 'amneziageo-language';
+        document.addEventListener('click', function (event) {
+          var link = event.target.closest && event.target.closest('a.language');
+          if (link) {
+            try { localStorage.setItem(key, link.lang); } catch (e) {}
+          }
+        });
+      })();
+    </script>
+    <script>
+      try {
+        var theme = localStorage.getItem('amneziageo-theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      } catch (e) {}
+    </script>
+
+    <link rel="stylesheet" href="/amneziageo_server/assets/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">跳到正文</a>
+    <header class="site-header">
+      <a class="brand" href="/amneziageo_server/index.zh-CN.html">AmneziaGeo Server <span>文档</span></a>
+      <nav class="header-links" aria-label="项目链接">
+        <a href="https://github.com/bor-project/amneziageo_server/releases">发布版本</a>
+        <a href="https://github.com/bor-project/amneziageo_server">GitHub</a>
+        <a href="/amneziageo/index.zh-CN.html">客户端</a>
+        <button class="theme" type="button" hidden data-auto="主题：跟随系统" data-light="主题：浅色" data-dark="主题：深色">
+          <svg class="theme-auto" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          <svg class="theme-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="theme-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <script>
+          (function () {
+            var key = 'amneziageo-theme';
+            var order = ['auto', 'light', 'dark'];
+            var root = document.documentElement;
+            var button = document.currentScript.previousElementSibling;
+            function current() {
+              return root.getAttribute('data-theme') || 'auto';
+            }
+            function label() {
+              var text = button.getAttribute('data-' + current());
+              button.title = text;
+              button.setAttribute('aria-label', text);
+            }
+            button.addEventListener('click', function () {
+              var next = order[(order.indexOf(current()) + 1) % order.length];
+              if (next === 'auto') {
+                root.removeAttribute('data-theme');
+              } else {
+                root.setAttribute('data-theme', next);
+              }
+              try {
+                if (next === 'auto') {
+                  localStorage.removeItem(key);
+                } else {
+                  localStorage.setItem(key, next);
+                }
+              } catch (e) {}
+              label();
+            });
+            label();
+            button.hidden = false;
+          })();
+        </script>
+
+        
+        <a class="language" lang="en" hreflang="en" href="/amneziageo_server/service/panel/users.html">English</a>
+        <a class="language" lang="ru" hreflang="ru" href="/amneziageo_server/service/panel/users.ru.html">Русский</a>
+      </nav>
+    </header>
+    <div class="page-grid">
+      <aside class="sidebar">
+        <nav class="kind-switch" aria-label="切换安装方式">
+  <a href="/amneziageo_server/service/panel/users.zh-CN.html" aria-current="page">系统服务</a>
+  <a href="/amneziageo_server/docker/panel/users.zh-CN.html">Docker</a>
+</nav>
+
+        <details class="toc-details" open>
+  <summary>目录</summary>
+  <nav class="toc" aria-label="目录">
+    <ul>
+      <li>
+        <a href="/amneziageo_server/service/index.zh-CN.html">入门</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/service/install.zh-CN.html">安装</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/service/first-run.zh-CN.html">首次启动</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/service/menu.zh-CN.html">控制台菜单</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/service/panel/index.zh-CN.html">管理面板</a>
+        <ul>
+          <li>
+            <a href="/amneziageo_server/service/panel/overview.zh-CN.html">概览</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/interfaces.zh-CN.html">接口</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/clients.zh-CN.html">客户端</a>
+            <ul>
+              <li><a href="/amneziageo_server/service/panel/templates.zh-CN.html">模板</a></li>
+              <li><a href="/amneziageo_server/service/panel/presets.zh-CN.html">路由预设</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/routing.zh-CN.html">路由</a>
+            <ul>
+              <li><a href="/amneziageo_server/service/panel/rules.zh-CN.html">路由规则</a></li>
+              <li><a href="/amneziageo_server/service/panel/test.zh-CN.html">路由测试</a></li>
+              <li><a href="/amneziageo_server/service/panel/channels.zh-CN.html">关联服务器</a></li>
+              <li><a href="/amneziageo_server/service/panel/balancers.zh-CN.html">负载均衡器</a></li>
+              <li><a href="/amneziageo_server/service/panel/dns.zh-CN.html">DNS 服务</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/client-updates.zh-CN.html">客户端更新</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/subscriptions.zh-CN.html">订阅</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.zh-CN.html">代理服务器</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/settings.zh-CN.html">设置</a>
+            <ul>
+              <li><a href="/amneziageo_server/service/panel/server.zh-CN.html">服务器</a></li>
+              <li><a href="/amneziageo_server/service/panel/linked-servers.zh-CN.html">关联服务器</a></li>
+              <li><a href="/amneziageo_server/service/panel/geo.zh-CN.html">地理数据</a></li>
+              <li><a href="/amneziageo_server/service/panel/names.zh-CN.html">命名模板</a></li>
+              <li><a href="/amneziageo_server/service/panel/certificates.zh-CN.html">证书</a></li>
+              <li><a href="/amneziageo_server/service/panel/users.zh-CN.html" aria-current="page">用户和角色</a></li>
+              <li><a href="/amneziageo_server/service/panel/diagnostics.zh-CN.html">诊断</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="/amneziageo_server/service/recipes/index.zh-CN.html">使用示例</a>
+        <ul>
+          <li>
+            <a href="/amneziageo_server/service/recipes/another-server.zh-CN.html">通过另一台服务器访问网络</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/channel-group.zh-CN.html">带备用线路的线路组</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/websocket.zh-CN.html">通过 WebSocket 传输隧道流量</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/family.zh-CN.html">多台设备共用一个订阅</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/reach-client.zh-CN.html">访问客户端所在网络的设备</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/client-routing.zh-CN.html">客户端设备上的路由</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/move.zh-CN.html">迁移到另一台服务器</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/updates-service.zh-CN.html">独立更新服务器</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/android-certificate.zh-CN.html">让旧版 Android 信任证书</a>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="/amneziageo_server/service/cli.zh-CN.html">命令行工具</a>
+      </li>
+    </ul>
+  </nav>
+</details>
+
+        <div class="policy-links">
+          <a href="/amneziageo_server/api.zh-CN.html">HTTP API</a>
+          <a href="/amneziageo_server/build.zh-CN.html">开发指南</a>
+          <a href="/amneziageo_server/TERMS.zh-CN.html">使用条款</a>
+          <a href="/amneziageo_server/PRIVACY.zh-CN.html">隐私政策</a>
+          <a href="/amneziageo_server/THIRD-PARTY.zh-CN.html">第三方组件</a>
+        </div>
+      </aside>
+      <main id="content" class="article" tabindex="-1">
+        <nav class="breadcrumbs" aria-label="导航路径">
+  <ol>
+    <li><a href="/amneziageo_server/index.zh-CN.html">AmneziaGeo Server</a></li>
+    <li><a href="/amneziageo_server/service/index.zh-CN.html">系统服务</a></li>
+    <li><a href="/amneziageo_server/service/panel/index.zh-CN.html">管理面板</a></li>
+    <li><a href="/amneziageo_server/service/panel/settings.zh-CN.html">设置</a></li>
+  </ol>
+</nav>
+
+        <h1 id="用户和角色">用户和角色</h1>
+
+<p><strong>Users and roles</strong> 选项卡包含 <strong>Users</strong>、<strong>Roles</strong> 和 <strong>Tokens</strong> 三个表格。用户通过面板账号和密码登录。脚本使用代表某个角色的长期令牌访问面板。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/users.png" alt="用户与角色页面列出 admin、root、内置 Administrator 角色和一个令牌" width="1440" height="980" loading="lazy" /><figcaption>管理员、系统用户及脚本使用的令牌。</figcaption></figure>
+
+<h2 id="users">用户</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>列</th>
+      <th>内容</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Name</td>
+      <td>登录名。</td>
+    </tr>
+    <tr>
+      <td>Display name</td>
+      <td>账号的显示名称。</td>
+    </tr>
+    <tr>
+      <td>Account type</td>
+      <td>Panel 为面板账号，System 还对应主机上的系统用户。</td>
+    </tr>
+    <tr>
+      <td>Role</td>
+      <td>当前角色或 no role。点击角色进入其设置。</td>
+    </tr>
+    <tr>
+      <td>Status</td>
+      <td>enabled 表示已启用，disabled 表示已停用。</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>点击 <strong>Add</strong> 创建账号。登录名以字母开头，只允许小写字母、数字、点、连字符和下划线。填写显示名称、角色和密码，也可点击 <strong>Generate</strong> 生成密码。勾选 <strong>Require a password change</strong> 后，新用户首次登录时必须修改初始密码。勾选 <strong>User of the system</strong> 时还可填写 <strong>Public ssh key</strong>，详见下文。</p>
+
+<p>账号页面可以修改角色和状态。<strong>Change password</strong> 打开密码修改页面，<strong>Remove</strong> 删除账号及其会话。每个用户也可通过页首的账号菜单修改自己的密码。密码至少需要 8 个字符，可用环境变量 <code class="language-plaintext highlighter-rouge">AMNEZIAGEO_MIN_PASSWORD</code> 调整下限。连续 10 次登录失败后，账号锁定 15 分钟。不能降低最后一个已启用且具有 <strong>Manage access</strong> 权限的账号的权限，也不能停用或删除该账号。你同样不能对自己的账号执行这些操作。</p>
+
+<p>如果主机已有同名用户，面板账号不能使用该名称，会显示 “The host carries a user with this name, that name is left to it”。</p>
+
+<h3 id="system-users">系统用户</h3>
+
+<p>勾选 <strong>User of the system</strong> 后，账号还对应主机上的系统用户。面板通过 <code class="language-plaintext highlighter-rouge">useradd</code> 创建带主目录和 <code class="language-plaintext highlighter-rouge">/bin/bash</code> 的用户，或补齐现有用户的设置。用户会加入可访问面板文件的 <code class="language-plaintext highlighter-rouge">amneziageo</code> 组及对应角色的 <code class="language-plaintext highlighter-rouge">amneziageo-&lt;role&gt;</code> 组。面板将填写的公钥写入该用户的 <code class="language-plaintext highlighter-rouge">~/.ssh/authorized_keys</code>，不设置主机密码，用户通过密钥登录主机。</p>
+
+<p>面板文件的所属组为 <code class="language-plaintext highlighter-rouge">amneziageo</code>，权限为 <code class="language-plaintext highlighter-rouge">0660</code>。组成员运行 <code class="language-plaintext highlighter-rouge">AmneziaGeo.Server.Cli</code> 时无需 <code class="language-plaintext highlighter-rouge">sudo</code>，但启动接口仍需 root 权限。停用账号会禁止登录主机并将用户移出上述组，重新启用时恢复。删除账号会移除组成员资格，保留主机用户及其主目录。更改角色会将用户移至相应角色组。</p>
+
+<p>通过浏览器登录面板时，系统用户仍须使用面板密码，因为浏览器请求不携带运行它的本地账号。控制台中的 <code class="language-plaintext highlighter-rouge">whoami</code> 可查看面板如何识别运行工具的主机账号。从主机登录时，<code class="language-plaintext highlighter-rouge">amneziageo-admin</code> 组授予 <code class="language-plaintext highlighter-rouge">admin</code> 角色（<code class="language-plaintext highlighter-rouge">Auth__HostGroups</code>），root 也视为管理员。控制台菜单第 7 项可将主机用户设为面板管理员。安装时，如果首个管理员的登录名与主机用户相同，也会提供该选项。</p>
+
+<h2 id="roles">角色</h2>
+
+<p>权限决定可执行哪些操作。每个角色包含一组权限，每个账号对应一个角色。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>权限</th>
+      <th>可访问的内容</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Read the state</td>
+      <td>查看概览、各类列表、路由测试以及 <strong>Diagnostics → Services</strong>。</td>
+    </tr>
+    <tr>
+      <td>Manage clients</td>
+      <td>客户端、模板及路由预设。</td>
+    </tr>
+    <tr>
+      <td>Manage interfaces</td>
+      <td>接口及其端口。</td>
+    </tr>
+    <tr>
+      <td>Manage routing</td>
+      <td>规则、基础列表、连接、Geo 数据及 DNS。</td>
+    </tr>
+    <tr>
+      <td>Manage access</td>
+      <td>设置中的服务器、证书、订阅、用户、角色、令牌、诊断和备份恢复。</td>
+    </tr>
+    <tr>
+      <td>Update the panel</td>
+      <td>概览页的 Update 操作。</td>
+    </tr>
+    <tr>
+      <td>Client updates</td>
+      <td>Settings → Client updates 中的客户端更新分发和发布版本。还需 Manage access 权限才能打开设置。</td>
+    </tr>
+    <tr>
+      <td>Download backups</td>
+      <td>概览页的 Download a copy 操作。</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Roles</strong> 表格列出角色代码、名称、权限、账号数和令牌数。内置角色 <code class="language-plaintext highlighter-rouge">admin</code> 拥有全部权限，不能删除或缩减权限。每次启动时，面板会根据当前版本更新该角色，因此新增权限会自动授予管理员。</p>
+
+<p>点击 <strong>Add</strong> 创建自定义角色。输入代码（规则与账号名相同）和名称，勾选所需权限。角色设置中列出使用该角色的账号和令牌。<strong>Give the role to an account</strong> 将账号的原角色替换为当前角色，候选项旁以灰字显示原角色。每个账号只分配一个角色，因此没有移除按钮。请在另一角色的设置中重新分配，或在账号设置中修改。</p>
+
+<p>不能移除自己的权限，也必须保留最后一名管理员。仍有账号或令牌使用的角色无法删除。点击 <strong>Delete</strong>，可在卡片底部查看相关账号和令牌。</p>
+
+<h2 id="tokens">令牌</h2>
+
+<p>脚本和其他服务使用的令牌按角色签发。每次调用都使用角色当前的权限，角色权限变更会立即生效。令牌不属于账号，停用或删除账号不会让令牌失效。只有撤销或到期才能使其失效。令牌以 <code class="language-plaintext highlighter-rouge">agt_</code> 开头，与会话令牌一样放在 <code class="language-plaintext highlighter-rouge">Authorization: Bearer</code> 请求头中。面板仅保存其哈希值。签发时令牌值只显示一次，请及时复制。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>列</th>
+      <th>内容</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Name</td>
+      <td>名称，最多 64 个字符，在面板内唯一。</td>
+    </tr>
+    <tr>
+      <td>Role</td>
+      <td>令牌代表的角色，可点击进入角色设置。</td>
+    </tr>
+    <tr>
+      <td>Created、Valid until</td>
+      <td>创建时间及到期时间。有效期为 1 至 3650 天，也可选择 no end（永久有效）。</td>
+    </tr>
+    <tr>
+      <td>Last used</td>
+      <td>上次使用时间和来源地址，never 表示从未使用。</td>
+    </tr>
+    <tr>
+      <td>Status</td>
+      <td>active 表示有效，expired 表示已过期。</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>点击 <strong>Add</strong> 填写名称、角色和有效天数。在行菜单中点击 <strong>Revoke</strong> 撤销令牌。控制台中可使用 <code class="language-plaintext highlighter-rouge">amneziageo-server token list</code>、<code class="language-plaintext highlighter-rouge">token add &lt;name&gt; --role &lt;role&gt; [--days &lt;n&gt;]</code> 和 <code class="language-plaintext highlighter-rouge">token revoke &lt;id&gt;</code>。接口调用方法详见 <a href="../../api.zh-CN.html">HTTP API</a>。</p>
+
+<h2 id="refusals">操作被拒绝</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>提示</th>
+      <th>检查项</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>名称须以字母开头，只允许小写字母、数字、点、连字符和下划线，或名称已被占用、与主机用户名重复</td>
+      <td>账号名或角色代码。</td>
+    </tr>
+    <tr>
+      <td>密码少于 8 个字符</td>
+      <td>密码长度。</td>
+    </tr>
+    <tr>
+      <td>角色或权限不存在、角色由服务器保留，或仍有账号或令牌使用该角色</td>
+      <td>角色及其关联。</td>
+    </tr>
+    <tr>
+      <td>最后一位管理员，或不能对自己执行此操作</td>
+      <td>防止失去面板访问权限的限制。</td>
+    </tr>
+    <tr>
+      <td>主机不接受该公钥</td>
+      <td>系统用户的 SSH 公钥。</td>
+    </tr>
+    <tr>
+      <td>令牌名称须为 1 至 64 个字符、名称重复、有效期不是 1 至 3650 的整数天数，或令牌不存在</td>
+      <td>令牌设置。</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/user-form.png" alt="用户编辑器中的修改密码操作" width="1440" height="1012" loading="lazy" /></figure>
+
+
+        <footer class="article-footer">
+          <a href="https://github.com/bor-project/amneziageo_server/issues">反馈问题</a>
+        </footer>
+      </main>
+    </div>
+    <script>
+      if (window.matchMedia('(max-width: 800px)').matches) {
+        document.querySelectorAll('.toc-details').forEach(function (toc) { toc.removeAttribute('open'); });
+      }
+      // The window of the AmneziaGeo sign: the mouse resting on the sign opens it, a press holds it.
+      (function () {
+        var marks = document.querySelectorAll('.ag-mark');
+        var open = null;
+        var held = false;
+        var timer = null;
+        function stay() {
+          if (timer !== null) {
+            clearTimeout(timer);
+            timer = null;
+          }
+        }
+        function close() {
+          stay();
+          if (open === null) {
+            return;
+          }
+          open.querySelector('.ag-mark-card').hidden = true;
+          open.querySelector('.ag-mark-sign').setAttribute('aria-expanded', 'false');
+          open = null;
+          held = false;
+        }
+        function show(mark) {
+          if (open === mark) {
+            return;
+          }
+          close();
+          var sign = mark.querySelector('.ag-mark-sign');
+          var card = mark.querySelector('.ag-mark-card');
+          var box = sign.getBoundingClientRect();
+          var room = Math.min(400, window.innerWidth - 16);
+          card.hidden = false;
+          card.style.left = Math.max(8, Math.min(box.left - 8, window.innerWidth - room - 8)) + 'px';
+          card.style.top = (box.bottom + 4) + 'px';
+          var height = card.getBoundingClientRect().height;
+          if (box.bottom + 4 + height > window.innerHeight - 8 && box.top - 4 - height >= 8) {
+            card.style.top = (box.top - 4 - height) + 'px';
+          }
+          sign.setAttribute('aria-expanded', 'true');
+          open = mark;
+        }
+        if (marks.length === 0) {
+          return;
+        }
+        marks.forEach(function (mark) {
+          var sign = mark.querySelector('.ag-mark-sign');
+          mark.addEventListener('pointerenter', function (event) {
+            stay();
+            if (event.pointerType === 'mouse') {
+              show(mark);
+            }
+          });
+          mark.addEventListener('pointerleave', function (event) {
+            if (event.pointerType === 'mouse' && !held && open === mark) {
+              timer = setTimeout(close, 200);
+            }
+          });
+          sign.addEventListener('click', function () {
+            if (held && open === mark) {
+              close();
+              return;
+            }
+            show(mark);
+            held = true;
+          });
+        });
+        document.addEventListener('pointerdown', function (event) {
+          if (open !== null && held && !open.contains(event.target)) {
+            close();
+          }
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key !== 'Escape' || open === null) {
+            return;
+          }
+          var mark = open;
+          close();
+          if (mark.contains(document.activeElement)) {
+            mark.querySelector('.ag-mark-sign').focus();
+          }
+        });
+        document.addEventListener('scroll', close, true);
+        window.addEventListener('resize', close);
+      })();
+    </script>
+  </body>
+</html>

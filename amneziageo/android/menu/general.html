@@ -13,20 +13,26 @@
     <meta property="og:url" content="https://bor-project.github.io/amneziageo/android/menu/general.html">
     <meta property="og:locale" content="en_US">
     <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo/android/menu/general.html">
-    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo/android/menu/general.ru.html">
     <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo/android/menu/general.html">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo/android/menu/general.ru.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bor-project.github.io/amneziageo/android/menu/general.zh-CN.html">
     <script>
       (function () {
         var key = 'amneziageo-language';
-        // An English page opens in Russian for a reader who chose Russian or whose browser asks for it first.
-        try {
-          var chosen = localStorage.getItem(key);
-          var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-          if (chosen === 'ru' || (!chosen && /^ru(-|$)/i.test(browser))) {
-            location.replace("/amneziageo/android/menu/general.ru.html");
-            return;
+        var chosen;
+        try { chosen = localStorage.getItem(key); } catch (e) {}
+        var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+        var lang = chosen || (/^ru(-|$)/i.test(browser) ? 'ru' : /^zh($|-(Hans|CN|SG)(-|$))/i.test(browser) ? 'zh-CN' : 'en');
+        if (lang !== 'en' && location.protocol !== 'file:') {
+          var links = document.querySelectorAll('link[rel="alternate"][hreflang]');
+          for (var i = 0; i < links.length; i++) {
+            if (links[i].hreflang === lang) {
+              var target = new URL(links[i].href);
+              location.replace(target.pathname + location.search + (lang === 'zh-CN' ? location.hash : ''));
+              return;
+            }
           }
-        } catch (e) {}
+        }
         document.addEventListener('click', function (event) {
           var link = event.target.closest && event.target.closest('a.language');
           if (link) {
@@ -94,8 +100,9 @@
           })();
         </script>
 
+        
         <a class="language" lang="ru" hreflang="ru" href="/amneziageo/android/menu/general.ru.html">Русский</a>
-
+        <a class="language" lang="zh-CN" hreflang="zh-CN" href="/amneziageo/android/menu/general.zh-CN.html">简体中文</a>
       </nav>
     </header>
     <div class="page-grid">
@@ -241,7 +248,13 @@
 
 <p>Use <code class="language-plaintext highlighter-rouge">settings set update-channel test</code> when Test is available. To switch channels, use <code class="language-plaintext highlighter-rouge">stable</code> or <code class="language-plaintext highlighter-rouge">beta</code>. To change the Test feed, run <code class="language-plaintext highlighter-rouge">settings set test-update-url https://updates.example.org/test/</code>. Enter the HTTPS root without <code class="language-plaintext highlighter-rouge">client/index.json</code>. Run <code class="language-plaintext highlighter-rouge">settings set test-update-url auto</code> to restore the default.</p>
 
-<p>The check also runs by itself: a new version is announced by the “Update available” bar at the top of the window and by the notification “Version &lt;version&gt; is available”. The version notification comes once, a tap opens the application, and it stays until that version is installed; it is the only notification that puts a mark on the icon of the application. It is turned off in the notification settings of the application, the “Update available” category. The downloaded file is checked against the published checksum. Installing an APK needs the permission to install apps from this source: the system asks for it, and after the answer “Install” has to be pressed again.</p>
+<p>The app checks for updates automatically. When a new version is available, the <strong>Update available</strong> bar appears at the top of the screen. Tap the <strong>Version &lt;version&gt; is available</strong> notification to open the app.</p>
+
+<p>Only the notification for an available update can trigger an app icon badge. Badge visibility depends on the launcher and Android notification settings. If you swipe the notification away, checking for updates again will not show it for the same version.</p>
+
+<p>If notifications were blocked during the check, allow notifications for AmneziaGeo in Android settings and enable the <strong>Update available</strong> category. When you return to the app, it will try to show the missed notification. If Android closed the app, AmneziaGeo will check for updates again on startup.</p>
+
+<p>After the download, the app checks the file against the published checksum. If Android requests permission to install APKs from this source, grant it and tap <strong>Install</strong> again.</p>
 
 <p>If you already see “Update available”, select <strong>Download</strong> once. The progress bar appears immediately. If a background check is still running, the download starts as soon as the check finishes.</p>
 

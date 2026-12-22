@@ -4,29 +4,35 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>AmneziaGeo Server - AmneziaWG VPN server panel for Linux</title>
-    <meta name="description" content="Panel for your own AmneziaWG VPN server on Debian and Ubuntu - the Amnezia VPN protocol, a WireGuard fork: clients with configurations, QR codes and subscriptions, templates, routing by geo databases and domains, a DNS server for the clients, updates and backups. As a service or in Docker.">
+    <meta name="description" content="Manage an AmneziaWG VPN on Debian and Ubuntu as a service or in Docker. Link servers, share proxies, distribute subscriptions and client updates, and configure templates, routing and DNS.">
     <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AmneziaGeo Server">
     <meta property="og:title" content="AmneziaGeo Server - AmneziaWG VPN server panel for Linux">
-    <meta property="og:description" content="Panel for your own AmneziaWG VPN server on Debian and Ubuntu - the Amnezia VPN protocol, a WireGuard fork: clients with configurations, QR codes and subscriptions, templates, routing by geo databases and domains, a DNS server for the clients, updates and backups. As a service or in Docker.">
+    <meta property="og:description" content="Manage an AmneziaWG VPN on Debian and Ubuntu as a service or in Docker. Link servers, share proxies, distribute subscriptions and client updates, and configure templates, routing and DNS.">
     <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/">
     <meta property="og:locale" content="en_US">
     <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo_server/">
-    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/index.ru.html">
     <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo_server/">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/index.ru.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bor-project.github.io/amneziageo_server/index.zh-CN.html">
     <script>
       (function () {
         var key = 'amneziageo-language';
-        // An English page opens in Russian for a reader who chose Russian or whose browser asks for it first.
-        try {
-          var chosen = localStorage.getItem(key);
-          var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-          if (chosen === 'ru' || (!chosen && /^ru(-|$)/i.test(browser))) {
-            location.replace("/amneziageo_server/index.ru.html");
-            return;
+        var chosen;
+        try { chosen = localStorage.getItem(key); } catch (e) {}
+        var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+        var lang = chosen || (/^ru(-|$)/i.test(browser) ? 'ru' : /^zh($|-(Hans|CN|SG)(-|$))/i.test(browser) ? 'zh-CN' : 'en');
+        if (lang !== 'en' && location.protocol !== 'file:') {
+          var links = document.querySelectorAll('link[rel="alternate"][hreflang]');
+          for (var i = 0; i < links.length; i++) {
+            if (links[i].hreflang === lang) {
+              var target = new URL(links[i].href);
+              location.replace(target.pathname + location.search + (lang === 'zh-CN' ? location.hash : ''));
+              return;
+            }
           }
-        } catch (e) {}
+        }
         document.addEventListener('click', function (event) {
           var link = event.target.closest && event.target.closest('a.language');
           if (link) {
@@ -45,11 +51,12 @@
     </script>
 
     <link rel="stylesheet" href="/amneziageo_server/assets/style.css">
+    <link rel="stylesheet" href="/amneziageo_server/assets/overview.css">
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="/amneziageo_server/">AmneziaGeo Server <span>Documentation</span></a>
+      <a class="brand" href="/">AmneziaGeo Server <span>Documentation</span></a>
       <nav class="header-links" aria-label="Project links">
         <a href="https://github.com/bor-project/amneziageo_server/releases">Releases</a>
         <a href="https://github.com/bor-project/amneziageo_server">GitHub</a>
@@ -94,8 +101,9 @@
           })();
         </script>
 
+        
         <a class="language" lang="ru" hreflang="ru" href="/amneziageo_server/index.ru.html">Русский</a>
-
+        <a class="language" lang="zh-CN" hreflang="zh-CN" href="/amneziageo_server/index.zh-CN.html">简体中文</a>
       </nav>
     </header>
     <div class="page-grid">
@@ -116,7 +124,13 @@
       <main id="content" class="article" tabindex="-1">
         <h1 id="amneziageo-server">AmneziaGeo Server</h1>
 
-<p>AmneziaGeo Server is a panel for an AmneziaWG server on Linux. It raises the tunnel interfaces in the kernel itself, keeps the clients and hands them their configurations as a file, a QR code, a <code class="language-plaintext highlighter-rouge">vpn://</code> link and a subscription, counts their traffic, and can send that traffic further: by geo databases and domains through other servers, through the host itself or into a block. It runs on Debian and Ubuntu with the <code class="language-plaintext highlighter-rouge">amneziawg</code> kernel module, as a service or in Docker, on amd64 and arm64.</p>
+<p>AmneziaGeo Server manages an AmneziaWG VPN on Linux. You can install proxy, subscription and update servers alongside the VPN or run them separately and share them across multiple VPN nodes.</p>
+
+<div class="ov-release-row">
+<a class="ov-release" href="/amneziageo_server/releases/v2.1.0.0.html?lang=en"><svg class="ov-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H5V3h1Zm8 0v5h5m-10 4h6m-6 4h5" />
+</svg>
+Release notes</a>
+</div>
 
 <h2 id="choose-how-to-install">Choose how to install</h2>
 
@@ -133,40 +147,61 @@
   </li>
 </ul>
 
-<p>Both ways give the same server: the container runs in the network of the host, so its interfaces, firewall rules and ports are the same as those of the service. One command puts either of them on the host: the console menu <code class="language-plaintext highlighter-rouge">amneziageo-server</code>, which then keeps the server running: updates and rollback, database backups, certificates, the firewall, users and tokens.</p>
+<h2 id="data-exchange-between-linked-servers">Data exchange between linked servers</h2>
+
+<p>On the node that hosts the component, open Settings → Linked servers and select “Create invitation”. Choose the role and direction of exchange. On the second node, select “Apply invitation” and review the link settings.</p>
+
+<ul>
+  <li>If only one node has the component, select “From us” on that node. The corresponding direction on the second node is “To us”.</li>
+  <li>If both nodes have the component, you can enable two-way exchange for that role.</li>
+</ul>
+
+<p>To share the service address with clients, turn on “Publish to clients” on the node providing the service.</p>
+
+<p>See how to link servers for a <a href="service/panel/linked-servers.html#pair-two-servers">system service</a> or <a href="docker/panel/linked-servers.html#pair-two-servers">Docker</a>.</p>
+
+<h2 id="installing-components">Installing components</h2>
+
+<p>Use the <code class="language-plaintext highlighter-rouge">amneziageo-server</code> menu to choose an installation method and select components. In Docker, the panel uses the host network, so it has access to the same interfaces, firewall rules and ports as a system service.</p>
+
+<p>Proxy, subscription and update servers can run without the VPN or panel. Run the installer again to add components, update the panel or create a separate instance with Docker Compose.</p>
 
 <h2 id="what-it-does">What it does</h2>
 
 <ul>
-  <li><strong>Interfaces.</strong> AmneziaWG server interfaces with keys, a port, addresses and all the obfuscation of profile 3.1. The panel puts them into the kernel itself, without <code class="language-plaintext highlighter-rouge">awg</code> and <code class="language-plaintext highlighter-rouge">awg-quick</code>, watches them and raises them again if the host loses them. Interfaces raised by <code class="language-plaintext highlighter-rouge">awg-quick</code> move into the panel whole, together with their clients.</li>
-  <li><strong>Clients.</strong> A key pair, addresses in the tunnel, enabling and disabling, a note, a daily traffic limit, access to the client from the tunnel. The configuration comes as a <code class="language-plaintext highlighter-rouge">.conf</code> file, a QR code and a <code class="language-plaintext highlighter-rouge">vpn://</code> link, and its name is built from a template. The list shows who is online, the speed and the traffic of the day. When a client is disabled, the AmneziaGeo app takes its tunnel down by itself on a signal from the server.</li>
-  <li><strong>Templates and subscriptions.</strong> A template gives its clients <code class="language-plaintext highlighter-rouge">AllowedIPs</code> built from geo keys, networks and domains, DNS, MTU and keepalive, and routes services behind a CDN by name through stand-in addresses of the DNS server; editing the template changes the files of all its clients. A subscription serves the configurations of several devices at one address, and client apps reload it by themselves.</li>
-  <li><strong>Routing on the server.</strong> Rules by countries and site categories from geo databases, by domains, addresses, ports and clients. Traffic goes through a channel (an AmneziaWG tunnel to another server, inside WebSocket as well), through the host, or is blocked. Channel groups: by priority, round robin or per client. A route test by name and port.</li>
-  <li><strong>A DNS server for the clients.</strong> The server answers the DNS queries of the clients itself, asks upstream servers over HTTPS or TLS and puts the addresses it sees into the sets of the rules: this is how rules by domains work at the kernel level.</li>
-  <li><strong>VPN transports.</strong> A catalog of WebSocket, HTTP GET/POST and QUIC proxies with mandatory TLS, access tokens and destination restrictions. A proxy can run on a separate host; direct UDP remains an independent option. See <a href="service/panel/proxies.html">Proxies</a> for details and limitations.</li>
-  <li><strong>For the AmneziaGeo app.</strong> The server hands the client app its geo sources, routing lists (presets), the subscription address and a speed test; the AmneziaGeo client for Windows, Linux and Android reads all of this by itself. Any other AmneziaWG app works with the server as with a plain AmneziaWG server.</li>
-  <li><strong>Maintenance.</strong> Updates from the panel with a rollback on failure, a database backup in one click and a move to another server from it, the event log and the connection log, and the console menu for everything done on the host.</li>
+  <li><strong>Linked servers.</strong> Both servers show the link status. Each role has separate permissions. AmneziaGeo Server shares VPN endpoints and selected configurations. The subscription server shares authorized copies of subscriptions, the update server synchronizes releases, and the proxy server provides addresses and connection methods.</li>
+  <li><strong>Interfaces.</strong> The panel creates and restores AmneziaWG interfaces in the kernel without <code class="language-plaintext highlighter-rouge">awg</code> or <code class="language-plaintext highlighter-rouge">awg-quick</code>. You can import existing <code class="language-plaintext highlighter-rouge">awg-quick</code> interfaces along with their clients. The panel checks for address conflicts and supports the obfuscation settings in profile 3.1, including QUIC, STUN, SIP/UDP and DNS signature packets.</li>
+  <li><strong>Clients.</strong> Configure keys, tunnel addresses, daily traffic limits and inbound access rules. The client list shows who is online, current speeds and daily traffic. Share a configuration as a <code class="language-plaintext highlighter-rouge">.conf</code> file, QR code or <code class="language-plaintext highlighter-rouge">vpn://</code> link. To prepare a backup VPN node, create a client on that node using the public key of the existing profile.</li>
+  <li><strong>Templates and Fake DNS.</strong> A template sets the configuration name, <code class="language-plaintext highlighter-rouge">AllowedIPs</code>, DNS, MTU and keepalive. Changes apply to every client using the template. With Fake DNS enabled, the client queries the panel’s DNS server for a domain and receives a virtual address. With Fake DNS disabled, the panel calculates static <code class="language-plaintext highlighter-rouge">AllowedIPs</code> using the DNS server configured for the template or individual entry.</li>
+  <li><strong>Subscriptions.</strong> One subscription link can deliver multiple configurations. You can share an entire subscription or selected profiles with a linked server. In partial trust mode, the server shares only public profile settings and excludes private keys. Restoring a full copy requires separate permission.</li>
+  <li><strong>Routing on the server.</strong> Rules match countries, site categories, domains, addresses, ports and clients. They route traffic through the host or a tunnel to another server, or block it. A load balancer selects a connection by priority, round robin or client. You can test a route by hostname and port.</li>
+  <li><strong>DNS for clients.</strong> The server handles client DNS queries, contacts upstream resolvers over HTTPS or TLS and adds the resulting addresses to the sets used by kernel routing rules. A route through a linked node can use the current server’s system DNS.</li>
+  <li><strong>VPN transports.</strong> Clients can connect directly over UDP or through a WebSocket, HTTP GET/POST or QUIC <a href="service/panel/proxies.html">proxy</a>. Proxies require TLS. You can enable token authentication, restrict destinations and provide clients with a list of backup proxies.</li>
+  <li><strong>Client updates.</strong> The server downloads releases from GitHub Releases or other AmneziaGeo servers. You can set an access token and enable automatic synchronization for each source. Update distribution is off by default. You can enable it for clients or restrict it to linked servers.</li>
+  <li><strong>For the AmneziaGeo app.</strong> The <code class="language-plaintext highlighter-rouge">hello</code> response lists the VPN nodes, proxies, subscription servers and update servers available to the profile. The server also provides geo data sources, routing lists and a speed test. If both the panel and the app allow remote disconnection, disabling a client in the panel signals the app to close its tunnel. Other compatible AmneziaWG clients can connect using a standard configuration file.</li>
+  <li><strong>Maintenance.</strong> Select a backup in Overview to roll back a panel update. Use a database backup to move your settings to another server. Diagnostics includes service checks, event and connection logs, a boot readiness check and a recovery plan. The console menu manages certificates, firewall rules, users and tokens.</li>
 </ul>
 
 <h2 id="what-you-need">What you need</h2>
 
 <ul>
-  <li>Linux with the <code class="language-plaintext highlighter-rouge">amneziawg</code> kernel module on amd64 or arm64: Debian 12 or newer, Ubuntu. The console menu puts the module on from the Amnezia PPA when the kernel lacks it.</li>
-  <li>A public address or name at which the clients find the server. The panel over HTTPS needs a name and a Let’s Encrypt certificate, which the menu also gets.</li>
-  <li>Root on the server.</li>
+  <li>Ubuntu or Debian 12 and later on amd64 or arm64. The panel package requires glibc 2.34 or later. On Ubuntu 20.04, upgrade the OS or choose Docker.</li>
+  <li>VPN tunnels require the <code class="language-plaintext highlighter-rouge">amneziawg</code> kernel module. If the module is missing, the installer offers to install it from the Amnezia PPA.</li>
+  <li>A public address or domain name for clients to connect to. You can obtain a Let’s Encrypt certificate for HTTPS access to the panel. For a test server, you can issue a self-signed certificate and configure each device to trust it.</li>
+  <li>Root access to the server.</li>
 </ul>
 
 <h2 id="client">Client</h2>
 
-<p>The AmneziaGeo client for Windows, Linux and Android has a site of its own: <a href="https://bor-project.github.io/amneziageo/">client documentation</a>. What the server offers the client is told there in the section on what the server offers.</p>
+<p>The <a href="https://bor-project.github.io/amneziageo/">client documentation</a> for Windows, Linux and Android covers configuration imports, subscriptions and the services the server offers to the app.</p>
 
 <h2 id="for-developers">For developers</h2>
 
-<p><a href="/amneziageo_server/build.html">Building and the layout of the repository</a>, <a href="/amneziageo_server/api.html">HTTP API</a>.</p>
+<p><a href="/amneziageo_server/build.html">Build instructions and repository layout</a>, <a href="/amneziageo_server/api.html">HTTP API</a>.</p>
 
 <h2 id="license-and-credits">License and credits</h2>
 
-<p>The server is built on the <a href="https://github.com/amnezia-vpn">Amnezia VPN</a> ecosystem: the AmneziaWG kernel module. The tunnel inside WebSocket is carried by <a href="https://github.com/erebe/wstunnel">wstunnel</a>. Default geo databases: <a href="https://github.com/Loyalsoldier/v2ray-rules-dat">Loyalsoldier/v2ray-rules-dat</a>, <a href="https://github.com/runetfreedom">runetfreedom</a>, <a href="https://github.com/jameszeroX/zkeen-ip">zkeen-ip</a> and our own <a href="https://github.com/bor-project/amneziageo-geo">amneziageo-geo</a>.</p>
+<p>The server uses the AmneziaWG kernel module from the <a href="https://github.com/amnezia-vpn">Amnezia VPN</a> ecosystem. <a href="https://github.com/erebe/wstunnel">wstunnel</a> carries tunnel traffic over WebSocket. The default geo databases are <a href="https://github.com/Loyalsoldier/v2ray-rules-dat">Loyalsoldier/v2ray-rules-dat</a>, <a href="https://github.com/runetfreedom">runetfreedom</a>, <a href="https://github.com/jameszeroX/zkeen-ip">zkeen-ip</a> and <a href="https://github.com/bor-project/amneziageo-geo">amneziageo-geo</a>.</p>
 
         <footer class="article-footer">
           <a href="https://github.com/bor-project/amneziageo_server/issues">Report an issue</a>

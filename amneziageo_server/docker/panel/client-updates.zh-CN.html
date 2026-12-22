@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>客户端更新 · Docker · AmneziaGeo Server</title>
+    <meta name="description" content="从关联服务器和 GitHub 同步安装包，手动上传文件或压缩包并向客户端提供更新。">
+    <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/docker/panel/client-updates.zh-CN.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AmneziaGeo Server">
+    <meta property="og:title" content="客户端更新 · Docker · AmneziaGeo Server">
+    <meta property="og:description" content="从关联服务器和 GitHub 同步安装包，手动上传文件或压缩包并向客户端提供更新。">
+    <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/docker/panel/client-updates.zh-CN.html">
+    <meta property="og:locale" content="zh_CN">
+    <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo_server/docker/panel/client-updates.html">
+    <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo_server/docker/panel/client-updates.html">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/docker/panel/client-updates.ru.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bor-project.github.io/amneziageo_server/docker/panel/client-updates.zh-CN.html">
+    <script>
+      (function () {
+        var key = 'amneziageo-language';
+        document.addEventListener('click', function (event) {
+          var link = event.target.closest && event.target.closest('a.language');
+          if (link) {
+            try { localStorage.setItem(key, link.lang); } catch (e) {}
+          }
+        });
+      })();
+    </script>
+    <script>
+      try {
+        var theme = localStorage.getItem('amneziageo-theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      } catch (e) {}
+    </script>
+
+    <link rel="stylesheet" href="/amneziageo_server/assets/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">跳到正文</a>
+    <header class="site-header">
+      <a class="brand" href="/amneziageo_server/index.zh-CN.html">AmneziaGeo Server <span>文档</span></a>
+      <nav class="header-links" aria-label="项目链接">
+        <a href="https://github.com/bor-project/amneziageo_server/releases">发布版本</a>
+        <a href="https://github.com/bor-project/amneziageo_server">GitHub</a>
+        <a href="/amneziageo/index.zh-CN.html">客户端</a>
+        <button class="theme" type="button" hidden data-auto="主题：跟随系统" data-light="主题：浅色" data-dark="主题：深色">
+          <svg class="theme-auto" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          <svg class="theme-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="theme-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <script>
+          (function () {
+            var key = 'amneziageo-theme';
+            var order = ['auto', 'light', 'dark'];
+            var root = document.documentElement;
+            var button = document.currentScript.previousElementSibling;
+            function current() {
+              return root.getAttribute('data-theme') || 'auto';
+            }
+            function label() {
+              var text = button.getAttribute('data-' + current());
+              button.title = text;
+              button.setAttribute('aria-label', text);
+            }
+            button.addEventListener('click', function () {
+              var next = order[(order.indexOf(current()) + 1) % order.length];
+              if (next === 'auto') {
+                root.removeAttribute('data-theme');
+              } else {
+                root.setAttribute('data-theme', next);
+              }
+              try {
+                if (next === 'auto') {
+                  localStorage.removeItem(key);
+                } else {
+                  localStorage.setItem(key, next);
+                }
+              } catch (e) {}
+              label();
+            });
+            label();
+            button.hidden = false;
+          })();
+        </script>
+
+        
+        <a class="language" lang="en" hreflang="en" href="/amneziageo_server/docker/panel/client-updates.html">English</a>
+        <a class="language" lang="ru" hreflang="ru" href="/amneziageo_server/docker/panel/client-updates.ru.html">Русский</a>
+      </nav>
+    </header>
+    <div class="page-grid">
+      <aside class="sidebar">
+        <nav class="kind-switch" aria-label="切换安装方式">
+  <a href="/amneziageo_server/service/panel/client-updates.zh-CN.html">系统服务</a>
+  <a href="/amneziageo_server/docker/panel/client-updates.zh-CN.html" aria-current="page">Docker</a>
+</nav>
+
+        <details class="toc-details" open>
+  <summary>目录</summary>
+  <nav class="toc" aria-label="目录">
+    <ul>
+      <li>
+        <a href="/amneziageo_server/docker/index.zh-CN.html">入门</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/install.zh-CN.html">安装</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/first-run.zh-CN.html">首次启动</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/menu.zh-CN.html">控制台菜单</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/panel/index.zh-CN.html">管理面板</a>
+        <ul>
+          <li>
+            <a href="/amneziageo_server/docker/panel/overview.zh-CN.html">概览</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/interfaces.zh-CN.html">接口</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/clients.zh-CN.html">客户端</a>
+            <ul>
+              <li><a href="/amneziageo_server/docker/panel/templates.zh-CN.html">模板</a></li>
+              <li><a href="/amneziageo_server/docker/panel/presets.zh-CN.html">路由预设</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/routing.zh-CN.html">路由</a>
+            <ul>
+              <li><a href="/amneziageo_server/docker/panel/rules.zh-CN.html">路由规则</a></li>
+              <li><a href="/amneziageo_server/docker/panel/test.zh-CN.html">路由测试</a></li>
+              <li><a href="/amneziageo_server/docker/panel/channels.zh-CN.html">关联服务器</a></li>
+              <li><a href="/amneziageo_server/docker/panel/balancers.zh-CN.html">负载均衡器</a></li>
+              <li><a href="/amneziageo_server/docker/panel/dns.zh-CN.html">DNS 服务</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/client-updates.zh-CN.html" aria-current="page">客户端更新</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/subscriptions.zh-CN.html">订阅</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.zh-CN.html">代理服务器</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/settings.zh-CN.html">设置</a>
+            <ul>
+              <li><a href="/amneziageo_server/docker/panel/server.zh-CN.html">服务器</a></li>
+              <li><a href="/amneziageo_server/docker/panel/linked-servers.zh-CN.html">关联服务器</a></li>
+              <li><a href="/amneziageo_server/docker/panel/geo.zh-CN.html">地理数据</a></li>
+              <li><a href="/amneziageo_server/docker/panel/names.zh-CN.html">命名模板</a></li>
+              <li><a href="/amneziageo_server/docker/panel/certificates.zh-CN.html">证书</a></li>
+              <li><a href="/amneziageo_server/docker/panel/users.zh-CN.html">用户和角色</a></li>
+              <li><a href="/amneziageo_server/docker/panel/diagnostics.zh-CN.html">诊断</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/recipes/index.zh-CN.html">使用示例</a>
+        <ul>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/another-server.zh-CN.html">通过另一台服务器访问网络</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/channel-group.zh-CN.html">带备用线路的线路组</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/websocket.zh-CN.html">通过 WebSocket 传输隧道流量</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/family.zh-CN.html">多台设备共用一个订阅</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/reach-client.zh-CN.html">访问客户端所在网络的设备</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/client-routing.zh-CN.html">客户端设备上的路由</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/move.zh-CN.html">迁移到另一台服务器</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/updates-service.zh-CN.html">独立更新服务器</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/android-certificate.zh-CN.html">让旧版 Android 信任证书</a>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/cli.zh-CN.html">命令行工具</a>
+      </li>
+    </ul>
+  </nav>
+</details>
+
+        <div class="policy-links">
+          <a href="/amneziageo_server/api.zh-CN.html">HTTP API</a>
+          <a href="/amneziageo_server/build.zh-CN.html">开发指南</a>
+          <a href="/amneziageo_server/TERMS.zh-CN.html">使用条款</a>
+          <a href="/amneziageo_server/PRIVACY.zh-CN.html">隐私政策</a>
+          <a href="/amneziageo_server/THIRD-PARTY.zh-CN.html">第三方组件</a>
+        </div>
+      </aside>
+      <main id="content" class="article" tabindex="-1">
+        <nav class="breadcrumbs" aria-label="导航路径">
+  <ol>
+    <li><a href="/amneziageo_server/index.zh-CN.html">AmneziaGeo Server</a></li>
+    <li><a href="/amneziageo_server/docker/index.zh-CN.html">Docker</a></li>
+    <li><a href="/amneziageo_server/docker/panel/index.zh-CN.html">管理面板</a></li>
+    <li><a href="/amneziageo_server/docker/panel/settings.zh-CN.html">设置</a></li>
+  </ol>
+</nav>
+
+        <h1 id="客户端更新">客户端更新 <span class="ag-mark ag-mark-large"><button class="ag-mark-sign" type="button" aria-label="仅适用于 AmneziaGeo 客户端" aria-expanded="false"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB" /><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z" /></svg></button><span class="ag-mark-card" role="dialog" aria-label="仅适用于 AmneziaGeo 客户端" hidden=""><span class="ag-mark-title"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#2A6FDB" /><path fill="#fff" transform="translate(4.5 4.5) scale(0.625)" d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z" /></svg>仅适用于 AmneziaGeo 客户端</span><span>服务器告知 AmneziaGeo 应用从哪里下载更新。应用使用服务器的证书在该地址检查新版本。</span><span class="ag-mark-others">其他 AmneziaWG 客户端仅接收配置文件，无法使用此功能。</span><a href="/amneziageo_server/docker/panel/index.zh-CN.html#amneziageo-mark">了解详情</a></span></span></h1>
+
+<p>若本机已安装更新组件，从侧边栏打开 <strong>Updates</strong>。使用 <strong>This server</strong> 下的开关可立即启动或停止服务。下方列表显示<a href="linked-servers.zh-CN.html#check-link-status">关联的更新服务器</a>。对于内置组件，需要 <strong>Manage access</strong> 和 <strong>Client updates</strong> 权限才能配置 AmneziaGeo 客户端的版本分发。可在面板本地保存安装包（<strong>Own</strong>），也可通过其他地址提供下载。详见<a href="../recipes/updates-service.zh-CN.html">独立更新服务器</a>。</p>
+
+<h2 id="serving">分发更新</h2>
+
+<p>全新安装后默认关闭更新分发。使用本地更新目录时选择 <strong>Own</strong>，使用独立服务器时选择 <strong>Address</strong>。保存设置后启用服务。如果端口已被占用，面板会提示冲突。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/client-updates.png" alt="Updates 页面中的本机服务状态、关联服务器和 Own 分发设置" width="1440" height="1190" loading="lazy" /><figcaption>由内置更新服务器分发客户端版本。</figcaption></figure>
+
+<h3 id="own">本地分发（Own）</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>字段</th>
+      <th>用途</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Directory</td>
+      <td>保存发布文件的目录。留空时使用面板数据库旁的 <code class="language-plaintext highlighter-rouge">client-updates</code> 目录。下方显示剩余空间，若面板可写入该目录，还会显示“reads and writes”</td>
+    </tr>
+    <tr>
+      <td>Port</td>
+      <td>留空时共用面板端口和证书。指定其他端口时单独监听该端口，仍使用面板证书。防火墙阻止访问时，可在<a href="diagnostics.zh-CN.html#services">设置 → 诊断 → 服务</a>中查看提示</td>
+    </tr>
+    <tr>
+      <td>Path</td>
+      <td>端口号之后的路径。默认随机生成，点击“New path”可重新生成。共用面板端口时，路径不能以 <code class="language-plaintext highlighter-rouge">api</code>、<code class="language-plaintext highlighter-rouge">assets</code>、面板路径或订阅路径开头</td>
+    </tr>
+    <tr>
+      <td>Management token</td>
+      <td>用于通过 API 管理发布版本。请勿写入客户端配置文件</td>
+    </tr>
+    <tr>
+      <td>Download token</td>
+      <td>设置后，需在接收方服务器的更新源设置中填写此令牌。对于没有令牌的应用，可用另一台服务器镜像这些文件</td>
+    </tr>
+    <tr>
+      <td>Address for clients</td>
+      <td>应用从 <code class="language-plaintext highlighter-rouge">https://&lt;host&gt;:&lt;port&gt;/&lt;path&gt;/</code> 获取更新</td>
+    </tr>
+    <tr>
+      <td>Default source for clients</td>
+      <td>如果用户未选择其他更新源，应用将使用此服务器</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>要仅向关联服务器分发版本，请启用 <strong>Linked servers only</strong> 并保存。此时客户端地址和 <strong>Default source for clients</strong> 控件不可用。关闭该模式并保存后，即可恢复向应用分发更新。</p>
+
+<h3 id="address">独立服务器地址（Address）</h3>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/client-updates-address.png" alt="Updates 页面配置独立服务器地址" width="1440" height="1060" loading="lazy" /><figcaption>通过独立更新服务器分发版本。</figcaption></figure>
+
+<p>输入独立服务器的 HTTPS 地址和令牌。安装程序仅显示一次令牌。保存设置后点击 <strong>Check</strong>。检查成功后，面板会显示版本数量和总大小。此后面板每五分钟检查一次，并将服务器的证书指纹发送给客户端。</p>
+
+<p>可在面板中创建和编辑独立服务器上的发布版本。要从其他更新源下载新版本，请打开<a href="../recipes/updates-service.zh-CN.html#the-window-of-the-server">服务器管理窗口</a>。</p>
+
+<h2 id="release-synchronization">同步发布版本</h2>
+
+<p>服务器下载 AmneziaGeo 安装包后，通过自己的地址向客户端提供下载。即使某个更新源离线，服务器上的现有文件仍可下载。客户端负责在设备上安装更新。</p>
+
+<p>选择 <strong>Own</strong> 时在此处配置下载，选择 <strong>Address</strong> 时则在<a href="../recipes/updates-service.zh-CN.html#the-window-of-the-server">独立服务器管理窗口</a>中配置。</p>
+
+<h3 id="choose-sources">选择更新源</h3>
+
+<ul>
+  <li><strong>关联服务器</strong>。选择 <strong>Update server</strong> 角色并<a href="linked-servers.zh-CN.html#pair-two-servers">关联两台服务器</a>。在源端启用 <strong>From us</strong>，接收端启用 <strong>To us</strong>。源地址会显示在 <strong>Release synchronization</strong> 下。双向交换要求两台服务器都安装更新组件。</li>
+  <li><strong>GitHub Releases</strong>。在 <strong>Release synchronization</strong> 下点击 <strong>Add</strong>，选择 GitHub，输入 <code class="language-plaintext highlighter-rouge">https://github.com/owner/repository</code>。可选择 Stable、Beta 或同时选择两个渠道。</li>
+  <li><strong>AmneziaGeo 服务器</strong>。在同一对话框中选择服务器类型，输入其发布目录的 HTTPS 地址，例如 <code class="language-plaintext highlighter-rouge">https://updates.example.org/releases/</code>。管理窗口使用另一个地址。</li>
+</ul>
+
+<p>如更新源要求身份验证，请填写 <strong>Access token</strong>。对 GitHub 使用有权读取发布版本的令牌，对 AmneziaGeo 服务器使用其 <strong>Download token</strong>。请勿在 URL 中包含令牌。允许公开下载时将此字段留空。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/release-add.png" alt="添加 GitHub 更新源时的渠道、默认服务器链接和可选令牌" width="448" height="394" loading="lazy" /></figure>
+
+<p>要使用预设，请点击仓库地址上方的 <strong>Default server</strong>，核对地址、渠道和同步方式后点击 <strong>Add</strong>。该链接只在尚未添加默认源时出现。移除更新源不会删除已有版本或其他更新源。</p>
+
+<p>在服务器终端查看或设置下次添加时使用的预设。第二条命令选择官方仓库、稳定渠道和自动同步。</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>amneziageo-server updates defaults show
+<span class="nb">sudo </span>amneziageo-server updates defaults <span class="nb">set </span>https://github.com/bor-project/amneziageo stable auto
+</code></pre></div></div>
+
+<p>渠道可选 <code class="language-plaintext highlighter-rouge">stable</code>、<code class="language-plaintext highlighter-rouge">beta</code> 或 <code class="language-plaintext highlighter-rouge">both</code>，同步方式可选 <code class="language-plaintext highlighter-rouge">auto</code> 或 <code class="language-plaintext highlighter-rouge">manual</code>。要让现有默认源采用修改后的预设，请在面板中移除该源并重新添加。</p>
+
+<p><strong>Additional update sources</strong> 列出供客户端应用使用的地址。若要让服务器从 GitHub 下载文件，请在 <strong>Release synchronization</strong> 下添加仓库。</p>
+
+<h3 id="run-and-check-the-result">启动同步并检查结果</h3>
+
+<p>点击更新源所在行的 <strong>Sync now</strong> 开始同步。点击 <strong>Cancel</strong> 可中断下载。更新源必须已启用并允许接收发布版本。仅启用 <strong>From us</strong> 的关联无法下载或自动同步。若按钮不可用，请结束编辑，并检查是否已有同步任务在运行。</p>
+
+<p>每个更新源都有独立的 <strong>Automatic sync</strong> 开关。打开更新源即可编辑设置、暂停下载或移除该源。点击所在行的错误图标或打开更新源卡片可查看详情和排查建议。开始新的同步时会清除上一次的错误。完成后请检查上次成功同步的时间和版本列表。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/client-updates-sync.png" alt="GitHub 已启用自动同步，第二台服务器采用手动检查" width="1176" height="265" loading="lazy" /></figure>
+
+<p>服务器按渠道、平台、架构和安装包类型分别选择最新版本。例如，某个版本已有 Windows x64 安装包，仅缺 Windows ARM64 时，服务器只会下载 ARM64 安装包。重复执行同步或多个镜像提供相同文件都不会导致重复下载。即使手动同步也会跳过旧版本。可<a href="#new-update">手动上传补丁</a>。</p>
+
+<p>发布前，服务器会检查文件大小、SHA-256 校验和与安装包格式。如果传输失败且另一镜像提供文件信息一致的副本，服务器会尝试从该镜像下载。校验期间原有版本仍可下载。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>结果</th>
+      <th>处理方法</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Files skipped（已跳过文件）</td>
+      <td>在 <strong>Releases</strong> 下检查版本和文件。若所需安装包已存在，无需再次下载。</td>
+    </tr>
+    <tr>
+      <td>File mismatches for the same version（同一版本的文件不一致）</td>
+      <td>文件大小或 SHA-256 校验和不同，服务器已跳过该版本。打开 <strong>Details</strong>，与原始发布文件进行比较，修正更新源后重新同步。</td>
+    </tr>
+    <tr>
+      <td>Sync errors（同步错误）</td>
+      <td>部分文件可能暂时不可用。检查能否访问更新源以及发布目录的剩余空间。点击 <strong>Copy for administrator</strong> 复制详情，交给技术支持。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="releases">发布版本</h2>
+
+<p>“Releases”表格分页显示版本号、渠道、日期、文件数量（共 20 项）和大小。每行菜单提供“Change”和“Delete”。确认删除后，版本及其文件会一并移除。未删除的版本会一直保留。</p>
+
+<p>应用中的 <strong>Stable</strong> 仅包括稳定版，<strong>Beta</strong> 还包括测试版（Beta）。<strong>Test</strong> 使用独立的更新源。应用会验证发布清单的签名。在此表中上传标记为 test 的文件不会将它发布到 Test 更新源。应用只提示安装兼容的更新，若已安装的版本更新，则保留现有版本。</p>
+
+<h3 id="new-update">创建更新</h3>
+
+<p>点击“Create update”打开“New update”窗口。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/client-release.png" alt="Updates 区域的新建更新窗口中已选安装包和补丁" width="1440" height="1100" loading="lazy" /><figcaption>新版本包含一个 Windows 安装包和一个补丁。</figcaption></figure>
+
+<ul>
+  <li>“Version”为四段数字，例如 1.10.16.0。“Channel”可选 stable、beta 或 test。“Description”限一行，最多 256 个字符。</li>
+  <li>“Release files”列出对应版本的 20 个文件名，包括 Windows x64 和 arm64 安装包（内置 .NET 或不内置 .NET 的 <code class="language-plaintext highlighter-rouge">-fdd</code> 版本）、amd64 和 arm64 的 <code class="language-plaintext highlighter-rouge">amneziageo</code> 与 <code class="language-plaintext highlighter-rouge">amneziageo-gui</code> 软件包、Android APK（通用版和各架构专用版），以及安装包和软件包的补丁。每项都有“Choose file”和“Clear”。补丁另有“from version”，指定从哪个版本升级。</li>
+  <li>至少选择一个文件且所有文件均无错误时，“Confirm”可用。文件依次上传，每一行显示“sending N%”进度。</li>
+</ul>
+
+<p>每个文件都会经过两次检查。浏览器立即检查文件名是否与所在行的名称和“from version”匹配。上传时服务器检查文件内容。Windows 安装包必须是对应架构的程序，Debian 软件包的名称和架构必须正确，APK 必须包含对应架构的库，补丁必须适用于同名的安装包或软件包。若文件被拒绝，对应行会显示原因，例如“built for x64, not arm64”。该文件保持选中，其他文件继续上传。服务器计算文件大小和 SHA-256 校验和，生成该版本的 <code class="language-plaintext highlighter-rouge">update.json</code>，其中包含版本、渠道、说明、文件及其补丁。</p>
+
+<p>点击“Change”打开同一窗口，可修改渠道和说明、上传或替换文件、移除文件（确认前标记为“to be removed”），也可更正“from version”。</p>
+
+<h3 id="archive">压缩包</h3>
+
+<p>点击“Upload archive”打开同一窗口，选择“Zip archive instead of files”。发布文件需位于 ZIP 根目录或同一个文件夹内。压缩包中可选含 <code class="language-plaintext highlighter-rouge">update.json</code>。若存在，服务器会据此检查文件名、大小和 SHA-256 校验和。若不存在，则由服务器生成。版本和渠道以窗口中的设置为准，文件名必须与其匹配。</p>
+
+<h2 id="how-the-app-finds-the-releases">应用如何找到更新</h2>
+
+<p>开启分发后，服务器的 hello 响应会包含发布目录地址、默认源标记和证书的 SHA-256 指纹。“Own”使用提供下载的证书，“Address”使用独立服务响应时出示的证书。“Own”地址根据应用连接时使用的主机名生成。应用通过系统信任的证书或指纹匹配的证书读取 <code class="language-plaintext highlighter-rouge">&lt;address&gt;/&lt;channel&gt;/update.json</code> 和同目录下的文件。该服务器会显示在应用的“Connections → Update server”中，参见<a href="https://bor-project.github.io/amneziageo/windows/menu/connections.zh-CN.html#update-server">客户端文档</a>。</p>
+
+<p>如果应用中缺少内置更新目录，请打开 <strong>Overview → Service alerts</strong>，检查接口、地址族和 TCP 端口。若 UFW 阻止访问或共享端口未在 VPN 地址上监听，面板会从配置和 <code class="language-plaintext highlighter-rouge">hello</code> 响应中移除该地址。请允许所需接口读取更新目录，检查监听地址并重新连接客户端。仍可限制管理权限。如果无法执行检查，地址会保留在列表中。</p>
+
+<p>旧版服务器的响应不含发布信息，对应客户端从 GitHub 获取更新。</p>
+
+<h2 id="refusals">常见错误</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>错误消息</th>
+      <th>检查项</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>来源必须为 own 或 address</td>
+      <td>来源类型</td>
+    </tr>
+    <tr>
+      <td>目录须为不含 .. 的绝对路径，或发布目录无法读写</td>
+      <td>目录</td>
+    </tr>
+    <tr>
+      <td>端口超出 1 至 65535 范围、被其他服务占用，或更新服务无法监听该端口（原因见日志）</td>
+      <td>端口</td>
+    </tr>
+    <tr>
+      <td>路径只允许字母、数字、-、_、. 和 /，或该端口上的路径已被占用</td>
+      <td>路径</td>
+    </tr>
+    <tr>
+      <td>地址须使用 HTTPS 且不含查询参数，令牌不得超过 128 个字符或包含空格，或尚未填写服务令牌</td>
+      <td>服务地址和令牌</td>
+    </tr>
+    <tr>
+      <td>更新服务无响应或令牌被拒绝</td>
+      <td>指定地址的服务</td>
+    </tr>
+    <tr>
+      <td>版本号应为四段数字（如 1.10.16.0），渠道应为 stable、beta 或 test，说明限一行且不超过 256 个字符，或该版本已存在或不存在</td>
+      <td>发布版本</td>
+    </tr>
+    <tr>
+      <td>文件名不在版本清单中、内容不符、文件超过 2 GB 或该版本中找不到此文件</td>
+      <td>发布文件</td>
+    </tr>
+    <tr>
+      <td>压缩包无法识别为发布版本，或其中的 update.json 与实际文件不符</td>
+      <td>压缩包</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><a href="diagnostics.zh-CN.html#services">服务选项卡</a>中的 <strong>Client updates</strong> 行会显示能否访问发布目录以及更新服务是否响应。</p>
+
+
+        <footer class="article-footer">
+          <a href="https://github.com/bor-project/amneziageo_server/issues">反馈问题</a>
+        </footer>
+      </main>
+    </div>
+    <script>
+      if (window.matchMedia('(max-width: 800px)').matches) {
+        document.querySelectorAll('.toc-details').forEach(function (toc) { toc.removeAttribute('open'); });
+      }
+      // The window of the AmneziaGeo sign: the mouse resting on the sign opens it, a press holds it.
+      (function () {
+        var marks = document.querySelectorAll('.ag-mark');
+        var open = null;
+        var held = false;
+        var timer = null;
+        function stay() {
+          if (timer !== null) {
+            clearTimeout(timer);
+            timer = null;
+          }
+        }
+        function close() {
+          stay();
+          if (open === null) {
+            return;
+          }
+          open.querySelector('.ag-mark-card').hidden = true;
+          open.querySelector('.ag-mark-sign').setAttribute('aria-expanded', 'false');
+          open = null;
+          held = false;
+        }
+        function show(mark) {
+          if (open === mark) {
+            return;
+          }
+          close();
+          var sign = mark.querySelector('.ag-mark-sign');
+          var card = mark.querySelector('.ag-mark-card');
+          var box = sign.getBoundingClientRect();
+          var room = Math.min(400, window.innerWidth - 16);
+          card.hidden = false;
+          card.style.left = Math.max(8, Math.min(box.left - 8, window.innerWidth - room - 8)) + 'px';
+          card.style.top = (box.bottom + 4) + 'px';
+          var height = card.getBoundingClientRect().height;
+          if (box.bottom + 4 + height > window.innerHeight - 8 && box.top - 4 - height >= 8) {
+            card.style.top = (box.top - 4 - height) + 'px';
+          }
+          sign.setAttribute('aria-expanded', 'true');
+          open = mark;
+        }
+        if (marks.length === 0) {
+          return;
+        }
+        marks.forEach(function (mark) {
+          var sign = mark.querySelector('.ag-mark-sign');
+          mark.addEventListener('pointerenter', function (event) {
+            stay();
+            if (event.pointerType === 'mouse') {
+              show(mark);
+            }
+          });
+          mark.addEventListener('pointerleave', function (event) {
+            if (event.pointerType === 'mouse' && !held && open === mark) {
+              timer = setTimeout(close, 200);
+            }
+          });
+          sign.addEventListener('click', function () {
+            if (held && open === mark) {
+              close();
+              return;
+            }
+            show(mark);
+            held = true;
+          });
+        });
+        document.addEventListener('pointerdown', function (event) {
+          if (open !== null && held && !open.contains(event.target)) {
+            close();
+          }
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key !== 'Escape' || open === null) {
+            return;
+          }
+          var mark = open;
+          close();
+          if (mark.contains(document.activeElement)) {
+            mark.querySelector('.ag-mark-sign').focus();
+          }
+        });
+        document.addEventListener('scroll', close, true);
+        window.addEventListener('resize', close);
+      })();
+    </script>
+  </body>
+</html>

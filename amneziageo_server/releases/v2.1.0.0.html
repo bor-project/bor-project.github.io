@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmneziaGeo Server v2.1.0.0</title>
+<meta name="description" content="AmneziaGeo Server · Release notes · Изменения · 版本说明">
+<link rel="canonical" href="https://bor-project.github.io/amneziageo_server/releases/v2.1.0.0.html">
+<script>
+(function(){
+  function language(value) {
+    if (/^zh(?:$|-(?:CN|SG|Hans)(?:-|$))/i.test(value)) return "zh-CN";
+    if (/^ru(-|$)/i.test(value)) return "ru";
+    if (/^en(-|$)/i.test(value)) return "en";
+    return "";
+  }
+  const url = new URL(location.href);
+  let pref = language(url.searchParams.get("lang"));
+  if (!pref) {
+    try { pref = language(localStorage.getItem("amneziageo-language")) } catch {}
+  }
+  if (!pref) pref = language(navigator.language) || "en";
+  document.documentElement.lang = pref;
+  document.documentElement.classList.add("localized");
+})();
+</script>
+<style>
+:root{color-scheme:light dark;--paper:#fff;--ink:#17263d;--copy:#32445d;--dim:#536984;--blue:#124fb7;--line:#dce4ef;--tint:#edf4ff;--tag:#f1f5fa;--max:1140px;--gutter:clamp(18px,5vw,68px)}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#101823;--ink:#f2f6fe;--copy:#cdd8ea;--dim:#a2b3c9;--blue:#90c0ff;--line:#2b3c52;--tint:#193455;--tag:#1e2d40}
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:96px}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.localized[lang=en] [data-lang]:not([data-lang=en]),
+.localized[lang=ru] [data-lang]:not([data-lang=ru]),
+.localized[lang=zh-CN] [data-lang]:not([data-lang=zh-CN]){display:none}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{max-width:calc(var(--max) + var(--gutter)*2);padding-inline:var(--gutter);margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.bar,.brand,.langs,.meta,footer{display:flex;align-items:center}
+.bar{min-height:68px;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:730;letter-spacing:-.7px;gap:10px;color:var(--ink)}
+.brand svg{color:var(--blue)}
+.brand span{border-left:1px solid var(--line);padding-left:12px;margin-left:4px;font-size:14px;font-weight:500;letter-spacing:0;color:var(--dim)}
+.langs{gap:2px;border:1px solid var(--line);border-radius:8px;padding:3px}
+.langs a{white-space:nowrap;padding:5px 13px;border-radius:5px;color:var(--dim);font-size:13px;font-weight:650}
+.langs a[aria-current=true]{background:var(--tint);color:var(--blue)}
+.grid{display:grid;grid-template-columns:235px minmax(0,1fr);gap:clamp(32px,6vw,92px);align-items:start;padding-block:46px}
+aside{position:sticky;top:110px;max-height:calc(100vh - 135px);overflow:auto}
+.navtitle{font-size:12px;letter-spacing:.085em;font-weight:650;text-transform:uppercase;color:var(--dim);margin:2px 0 16px 12px}
+aside a{display:block;color:var(--copy);padding:9px 13px;border-radius:7px;line-height:1.45;font-size:14px;margin:2px 0}
+aside a:hover,aside a[aria-current=true]{background:var(--tint);color:var(--blue);text-decoration:none}
+aside a[aria-current=true]{font-weight:600;box-shadow:inset 3px 0 var(--blue)}
+main{min-width:0;max-width:805px;overflow-wrap:anywhere}
+.kicker{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--blue);font-weight:650}
+h1,h2{line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(29px,4vw,43px);letter-spacing:-.04em;margin:10px 0 14px}
+.meta{gap:10px 18px;font-size:14px;color:var(--dim);flex-wrap:wrap}
+.meta span{padding:3px 10px;border-radius:6px;color:var(--copy);background:var(--tag);font-weight:550}
+.intro{padding:0 0 30px}
+section{padding:26px 0 29px;border-top:1px solid var(--line)}
+h2{font-size:clamp(20px,2.1vw,24px);letter-spacing:-.018em;font-weight:670;margin:0 0 18px}
+ul{padding:0 0 0 21px;color:var(--copy);margin:0}
+li{padding-left:5px}
+li+li{margin-top:12px}
+li::marker{color:var(--blue)}
+code{background:var(--tag);border-radius:4px;font: .9em/1.4 ui-monospace,Consolas,monospace;padding:1px 5px}
+footer{padding:20px 0;border-top:1px solid var(--line);font-size:14px;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:850px){
+ .grid{grid-template-columns:minmax(0,1fr);gap:0;padding-block:26px}
+ aside,.brand span{display:none}
+ .bar{min-height:60px}
+ section{padding-block:22px}
+ .intro{padding-bottom:22px}
+ .langs a{padding:5px 10px}
+ li{padding-left:1px}
+ body{font-size:15px}
+}
+@media(max-width:390px){
+ .bar{gap:6px;padding-block:6px}
+ .brand{font-size:16px;gap:5px}
+ .brand svg{display:none}
+ .langs a{padding:5px 7px}
+}
+@media print{header,aside,footer{display:none}.grid{display:block;padding:0}body{font-size:11pt}li{break-inside:avoid}h2{break-after:avoid}.wrap{padding:0}}
+</style>
+</head>
+<body id="top">
+<header>
+ <div class="wrap bar">
+  <div class="brand">
+   <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4"/></svg>
+   AmneziaGeo <span data-lang="ru" lang="ru"><a href="https://bor-project.github.io/amneziageo_server/index.ru.html">Документация</a></span><span data-lang="en" lang="en"><a href="https://bor-project.github.io/amneziageo_server/">Documentation</a></span><span data-lang="zh-CN" lang="zh-CN"><a href="https://bor-project.github.io/amneziageo_server/index.zh-CN.html">文档</a></span>
+  </div>
+  <nav class="langs" aria-label="Language / Язык / 语言"><a lang="ru" hreflang="ru" href="?lang=ru" aria-label="Русский">RU</a><a lang="en" hreflang="en" href="?lang=en" aria-label="English">EN</a><a lang="zh-CN" hreflang="zh-CN" href="?lang=zh-CN">简体中文</a></nav>
+ </div>
+</header>
+<div class="wrap grid" data-lang="ru" lang="ru" data-title="AmneziaGeo Server v2.1.0.0 · Изменения">
+    <aside><div class="navtitle">Разделы</div><nav aria-label="Разделы"><a href="#ru-s1">Установка и управление компонентами</a><a href="#ru-s2">Связанные серверы и подписки</a><a href="#ru-s3">VPN и прокси</a><a href="#ru-s4">Маршрутизация и DNS</a><a href="#ru-s5">Сервер обновлений</a><a href="#ru-s6">Ubuntu и загрузка ОС</a><a href="#ru-s7">Панель и диагностика</a></nav></aside>
+    <main>
+     <div class="intro"><div class="kicker">Изменения</div><h1>AmneziaGeo Server</h1><div class="meta"><span>v2.1.0.0</span><time datetime="2026-12-22">22.12.2026</time><a href="https://github.com/bor-project/amneziageo_server/releases/tag/v2.1.0.0">Файлы выпуска ↗</a></div></div>
+     <section id="ru-s1" data-key="s1"><h2>Установка и управление компонентами</h2><ul><li>Добавлена выборочная установка серверов прокси, подписок и обновлений отдельно от VPN. При обновлении сохраняются данные, права доступа и адреса служб.</li>
+<li>В установщик добавлен выбор между обновлением панели, установкой дополнительных компонентов и созданием отдельного экземпляра через Docker Compose.</li>
+<li>В разделе «Настройки → Связанные серверы» добавлены установка и удаление локальных компонентов. Боковое меню учитывает состав установки.</li>
+<li>Унифицированы переключатели VPN, прокси, подписок и обновлений. Изменения применяются сразу. Остановка VPN требует подтверждения. После перезапуска панели VPN остаётся выключенным.</li>
+<li>В «Обзоре» для каждой резервной копии обновления указаны дата создания, версия для восстановления и размер. Откат и удаление копии требуют подтверждения.</li>
+</ul></section><section id="ru-s2" data-key="s2"><h2>Связанные серверы и подписки</h2><ul><li>Для каждой роли добавлены настройки направления обмена и публикации для клиентов. Обе стороны видят состояние связи независимо от направления.</li>
+<li>В список связанных серверов добавлены сортировка, фильтры, направление обмена и отдельные действия для создания и применения приглашений.</li>
+<li>Проверка связанных сервисов объединена в одну команду. Сохранение изменений запускает синхронизацию.</li>
+<li>Исправлен сброс параметра «Публиковать для клиентов» при повторном включении направления «От нас».</li>
+<li>Добавлен выбор подписок и отдельных профилей для распространения. В частичном режиме приватные ключи не передаются. Восстановление полной копии требует отдельного разрешения.</li>
+<li>Добавлены уведомления клиентов об изменении подписки на связанном сервере и проверка версии без загрузки профилей.</li>
+<li>В ответ <code>hello</code> добавлен список доступных профилю VPN-узлов, прокси, серверов подписок и обновлений с учётом прав публикации.</li>
+<li>Для создания клиента на резервном VPN-узле добавлен ввод публичного ключа существующего профиля.</li>
+</ul></section><section id="ru-s3" data-key="s3"><h2>VPN и прокси</h2><ul><li>Для новых интерфейсов автоматически подбирается свободная IPv4-подсеть /24. Добавлена проверка пересечений адресов интерфейсов, клиентов и связанных серверов.</li>
+<li>Добавлены односторонние правила входящего доступа к VPN-клиентам с сервера, с интерфейса или от отдельных устройств. Настройки интерфейса можно переопределить для клиента.</li>
+<li>Разделены проверки доступа к DNS и выхода в интернет через UFW для IPv4 и IPv6. Действие «Разрешить» применяется к выбранной проблеме с повторной проверкой.</li>
+<li>Добавлена передача списка резервных прокси через файл конфигурации, ссылку <code>vpn://</code> и подписку. Для внешних прокси добавлена авторизация по токену.</li>
+<li>В настройках интерфейса и связанного сервера добавлены профили сигнатурных пакетов QUIC, STUN, SIP/UDP и DNS. Сохранён ручной ввод <code>I1&#8211;I5</code>.</li>
+</ul></section><section id="ru-s4" data-key="s4"><h2>Маршрутизация и DNS</h2><ul><li>Режим «Маршрутизация по именам» в шаблонах переименован в Fake DNS. При его отключении панель рассчитывает статические <code>AllowedIPs</code> через DNS шаблона или отдельной записи.</li>
+<li>Добавлены настройки DNS для отдельных доменов и записей GeoSite, предпросмотр адресов и ручной пересчёт шаблона.</li>
+<li>Исправлена отмена всего пересчёта шаблона при тайм-ауте DNS. Прежние адреса сохраняются только для имён без ответа.</li>
+<li>В правила маршрутизации добавлен вариант «Системный DNS текущего сервера», в том числе для маршрутов через связанный узел.</li>
+<li>Исправлен выбор DNS для правил без адресов и доменов. Если задан протокол, порт источника или порт назначения, сервер пропускает такое правило при выборе DNS и проверяет следующие по порядку. Маршрутизация трафика по этому правилу сохраняется.</li>
+<li>Добавлены отдельные списки IP-сетей и доменов Google, включая Gemini и Chrome. Список сетей YouTube сохранён отдельно.</li>
+<li>В балансировщике основное подключение и прокси объединены в одном списке. Исправлен конфликт с правилами без явно заданного способа подключения.</li>
+<li>При удалении балансировщика добавлен перенос зависимых правил на другие маршруты с сохранением DNS, порядка и фильтров.</li>
+<li>Добавлена отправка уведомлений клиентам при изменении маршрутизации. Она не зависит от разрешения на удалённое отключение туннеля.</li>
+<li>Исправлен расчёт TTL в кэше DNS. Учитывается минимальный TTL в цепочке имён. Ответы с TTL 0 не кэшируются. При тайм-ауте или <code>SERVFAIL</code> прежний положительный ответ того же маршрута может выдаваться ещё до 60 секунд с TTL 0.</li>
+</ul></section><section id="ru-s5" data-key="s5"><h2>Сервер обновлений</h2><ul><li>На новых установках раздача обновлений по умолчанию выключена. Добавлен режим «Только связанным серверам» без прямой раздачи клиентам.</li>
+<li>Добавлены источники GitHub Releases и AmneziaGeo. Токен доступа и автоматическая синхронизация задаются отдельно для каждого источника. Для GitHub доступны каналы Stable и Beta.</li>
+<li>Ручной запуск, отмена синхронизации и просмотр ошибок перенесены на уровень отдельного источника.</li>
+<li>В <code>amneziageo-server</code> добавлены настройки репозитория, каналов и режима синхронизации по умолчанию. Удаление источника сохраняет загруженные выпуски.</li>
+<li>Сервер блокирует повторную загрузку одного выпуска из разных источников и замену новой версии более старой.</li>
+<li>Добавлена передача клиентам нескольких источников обновлений. Адрес встроенного каталога исключается при подтверждённой блокировке UFW или отсутствии слушателя на VPN-адресе.</li>
+</ul></section><section id="ru-s6" data-key="s6"><h2>Ubuntu и загрузка ОС</h2><ul><li>В установщик добавлены проверки совместимости <code>glibc</code>, выпуска Ubuntu, подписи PPA и наличия пакета. На Ubuntu 20.04 установщик останавливается при обнаружении несовместимой версии <code>glibc</code>.</li>
+<li>Добавлены независимые настройки проверки обновлений <code>amneziawg-dkms</code> перед обновлением ОС и возврата GRUB к рабочему ядру при сбое загрузки. Обе включаются явно.</li>
+<li>Добавлены команды <code>amneziageo-server boot-check</code> для проверки готовности ОС к перезагрузке и <code>amneziageo-server boot-repair</code> для восстановления загрузки ядра и модуля AmneziaWG. Применение плана требует подтверждения.</li>
+<li>В «Обзоре» отображаются только подтверждённые риски потери доступа по SSH или отказа VPN после перезагрузки. Остальные результаты доступны в диагностике.</li>
+</ul></section><section id="ru-s7" data-key="s7"><h2>Панель и диагностика</h2><ul><li>Убран повторный запрос временного пароля при обязательной смене сразу после входа.</li>
+<li>В «Обзоре» отображаются публичные адреса панели IPv4 и IPv6. При их отсутствии выводятся локальные адреса.</li>
+<li>Добавлены каталог TLS-сертификатов, выпуск самоподписанных сертификатов и выбор сертификата по SNI. В «Обзоре» отображается срок действия сертификата. При пакетной установке доступно продление Let&#x27;s Encrypt.</li>
+<li>Раздел «Службы» перенесён в диагностику. Проверка затронутых служб запускается после сохранения настроек и по запросу.</li>
+<li>Разделены состояние локального DNS и ошибки DNS маршрутов. При временном сбое или ошибке внешнего DNS ссылка ведёт в журнал, при подтверждённой блокировке локального порта &#8212; в настройки.</li>
+<li>Разделены минимальный уровень записи событий и фильтр отображения. Ранее сохранённые события доступны независимо от текущего уровня записи.</li>
+<li>Исправлена классификация TCP-соединений в журнале. Штатное закрытие без данных по FIN учитывается отдельно от сброса по RST и не увеличивает счётчик ошибок.</li>
+<li>Ошибки валидации выводятся по одной над закреплёнными кнопками формы. У полей сохраняются все сообщения. Добавлено копирование диагностических данных и команд с <code>sudo</code>.</li>
+<li>В списке интерфейсов метка «По умолчанию» заменена звездой. Имя интерфейса остаётся ссылкой на настройки. Подтверждение удаления перенесено в нижнюю часть карточки.</li>
+</ul></section>
+     <footer><a href="https://github.com/bor-project/amneziageo_server">Репозиторий ↗</a><a href="#top">Наверх ↑</a></footer>
+    </main>
+    </div>
+<div class="wrap grid" data-lang="zh-CN" lang="zh-CN" data-title="AmneziaGeo Server v2.1.0.0 · 版本说明">
+    <aside><div class="navtitle">目录</div><nav aria-label="目录"><a href="#zh-CN-s1">安装与组件管理</a><a href="#zh-CN-s2">关联服务器与订阅</a><a href="#zh-CN-s3">VPN 与代理</a><a href="#zh-CN-s4">路由与 DNS</a><a href="#zh-CN-s5">更新服务器</a><a href="#zh-CN-s6">Ubuntu 与系统引导</a><a href="#zh-CN-s7">面板与诊断</a></nav></aside>
+    <main>
+     <div class="intro"><div class="kicker">版本说明</div><h1>AmneziaGeo Server</h1><div class="meta"><span>v2.1.0.0</span><time datetime="2026-12-22">2026-12-22</time><a href="https://github.com/bor-project/amneziageo_server/releases/tag/v2.1.0.0">下载发布文件 ↗</a></div></div>
+     <section id="zh-CN-s1" data-key="s1"><h2>安装与组件管理</h2><ul><li>可按需安装代理服务器、订阅服务器和更新服务器，无需安装 VPN。升级会保留数据、访问权限和服务地址。</li>
+<li>安装程序支持升级面板、安装其他组件，以及通过 Docker Compose 创建独立的面板实例。</li>
+<li>可在“设置 → 关联服务器”中安装和移除本机组件。侧边栏会根据已安装的组件显示相应的菜单项。</li>
+<li>VPN、代理、订阅和更新服务使用统一的开关，更改后立即生效。停止 VPN 需要确认。停止后，即使重启面板，VPN 也会保持关闭。</li>
+<li>“概览”页会列出每份更新备份的创建时间、可恢复的版本和大小。回滚到备份或删除备份前需要确认。</li>
+</ul></section><section id="zh-CN-s2" data-key="s2"><h2>关联服务器与订阅</h2><ul><li>可按服务器角色分别设置数据交换方向以及是否向客户端发布。无论交换方向如何，双方都能查看关联状态。</li>
+<li>关联服务器列表支持排序和筛选，可显示数据交换方向。创建邀请和应用邀请各有独立的操作入口。</li>
+<li>一次操作即可检查所有关联服务。保存设置后会触发同步。</li>
+<li>修复了重新启用出站同步（“从本机发送”）时，“向客户端发布”设置被重置的问题。</li>
+<li>可选择分发整个订阅，也可只分发其中的配置文件。在部分信任模式下不会传输私钥，恢复完整副本需要单独授权。</li>
+<li>关联服务器上的订阅发生变化时，客户端会收到通知。无需下载配置文件即可检查订阅版本。</li>
+<li><code>hello</code> 响应会根据发布权限列出当前配置文件可用的 VPN 节点、代理、订阅服务器和更新服务器。</li>
+<li>在备用 VPN 节点上创建客户端时，可以输入现有配置文件的公钥。</li>
+</ul></section><section id="zh-CN-s3" data-key="s3"><h2>VPN 与代理</h2><ul><li>面板会为每个新接口自动选择未占用的 IPv4 /24 子网，并检查接口、客户端和关联服务器之间是否存在地址冲突。</li>
+<li>新增针对 VPN 客户端的单向入站访问规则。可允许服务器、某个接口上的所有客户端或指定设备访问。单个客户端的设置优先于接口规则。</li>
+<li>面板会分别检查 IPv4 和 IPv6 下 UFW 是否允许访问 DNS 和互联网。点击“允许”只会处理选中的问题，随后会重新检查。</li>
+<li>配置文件、<code>vpn://</code> 链接和订阅均可携带备用代理列表。外部代理支持令牌认证。</li>
+<li>接口和关联服务器设置新增 QUIC、STUN、SIP/UDP 和 DNS 特征数据包预设。仍可手动输入 <code>I1-I5</code>。</li>
+</ul></section><section id="zh-CN-s4" data-key="s4"><h2>路由与 DNS</h2><ul><li>模板中的“按域名路由”选项已更名为 Fake DNS。关闭该选项后，面板会使用为模板或单个条目指定的 DNS 服务器计算静态 <code>AllowedIPs</code>。</li>
+<li>可分别为域名和 GeoSite 条目配置 DNS、预览地址并手动重新计算模板。</li>
+<li>DNS 查询超时不会再中止整个模板的重新计算。面板只为未收到响应的域名保留原有地址。</li>
+<li>路由规则可选择“当前服务器的系统 DNS”，即使流量经过关联节点也可使用。</li>
+<li>修复了未指定地址和域名的规则影响 DNS 选择的问题。如果这类规则设置了协议、源端口或目标端口限制，服务器在选择 DNS 时会跳过该规则，按顺序继续检查后续规则。该规则仍用于流量路由。</li>
+<li>Google 的 IP 网段和域名现已分开列出，其中包括 Gemini 和 Chrome 的域名。YouTube 网段仍有独立列表。</li>
+<li>负载均衡器将主连接和代理放在同一个选择列表中。修复了与未明确指定连接方式的规则发生冲突的问题。</li>
+<li>删除负载均衡器时，可以将依赖它的规则转移至其他路由。原有 DNS 设置、规则顺序和筛选条件均会保留。</li>
+<li>路由发生变化时，服务器会通知客户端，即使客户端没有授予服务器远程断开隧道的权限。</li>
+<li>修复了 DNS 缓存的 TTL 计算问题。缓存采用域名解析链中最短的 TTL，且不缓存 TTL 为 0 的响应。查询超时或返回 <code>SERVFAIL</code> 时，服务器可在缓存过期后的 60 秒内返回同一路由上先前成功的解析结果，此时 TTL 为 0。</li>
+</ul></section><section id="zh-CN-s5" data-key="s5"><h2>更新服务器</h2><ul><li>新安装的服务器默认关闭更新分发。新增“仅向关联服务器分发”模式，启用后客户端无法直接从该服务器下载更新。</li>
+<li>支持将 GitHub Releases 和 AmneziaGeo 服务器用作更新源。每个源都可单独设置访问令牌和自动同步。GitHub 源支持 Stable 和 Beta 渠道。</li>
+<li>每个更新源均可单独手动启动同步、取消同步和查看错误详情。</li>
+<li>可在 <code>amneziageo-server</code> 中设置默认仓库、渠道和同步方式。移除更新源时会保留已下载的版本。</li>
+<li>服务器会防止从不同更新源重复下载同一版本，并阻止旧版本覆盖新版本。</li>
+<li>服务器可向客户端提供多个更新源。如果已确认 UFW 阻止访问，或 VPN 地址上没有服务在监听，服务器会从列表中排除内置更新目录的地址。</li>
+</ul></section><section id="zh-CN-s6" data-key="s6"><h2>Ubuntu 与系统引导</h2><ul><li>安装程序会检查 <code>glibc</code> 兼容性、Ubuntu 版本、PPA 签名以及软件包是否可用。在 Ubuntu 20.04 上检测到不兼容的 <code>glibc</code> 版本时，安装将停止。</li>
+<li>可分别设置在升级操作系统前检查 <code>amneziawg-dkms</code> 更新，以及在引导失败后让 GRUB 回退到可正常启动的内核。这两个选项默认均关闭。</li>
+<li>新增 <code>amneziageo-server boot-check</code> 命令，用于在重启前检查系统能否正常引导。新增 <code>amneziageo-server boot-repair</code> 命令，用于恢复内核引导文件和 AmneziaWG 模块。执行修复方案前需要确认。</li>
+<li>“概览”页仅在确认重启后存在 SSH 无法访问或 VPN 服务不可用的风险时显示警告。其他检查结果可在“诊断”中查看。</li>
+</ul></section><section id="zh-CN-s7" data-key="s7"><h2>面板与诊断</h2><ul><li>登录后必须立即更改临时密码时，无需再次输入临时密码。</li>
+<li>“概览”页显示面板的公网 IPv4 和 IPv6 地址。没有可用公网地址时显示本地地址。</li>
+<li>新增 TLS 证书列表，支持签发自签名证书和根据 SNI 选择证书。“概览”页会显示证书到期时间。通过软件包安装时，可续订 Let&#x27;s Encrypt 证书。</li>
+<li>“服务”选项卡已移至“诊断”。保存设置后会检查受影响的服务，也可手动发起检查。</li>
+<li>面板分别显示本地 DNS 状态和各路由的 DNS 错误。短暂故障或外部 DNS 错误的链接指向日志。确认本地端口被阻止后，链接会指向对应的设置。</li>
+<li>最低日志记录级别和显示筛选条件可分别设置。无论当前记录级别如何，都可查看先前记录的事件。</li>
+<li>修复了日志中 TCP 连接分类错误的问题。未传输数据即正常关闭的连接（FIN）与被重置的连接（RST）分开记录，前者不计入错误次数。</li>
+<li>表单底部的固定按钮上方每次只显示一条验证错误。各字段旁仍显示对应的全部错误消息。诊断详情和带 <code>sudo</code> 的命令均可复制到剪贴板。</li>
+<li>接口列表改用星标标记默认接口。点击接口名称仍可打开设置。删除确认提示已移至卡片底部。</li>
+</ul></section>
+     <footer><a href="https://github.com/bor-project/amneziageo_server">代码仓库 ↗</a><a href="#top">返回顶部 ↑</a></footer>
+    </main>
+    </div>
+<div class="wrap grid" data-lang="en" lang="en" data-title="AmneziaGeo Server v2.1.0.0 · Release notes">
+    <aside><div class="navtitle">Contents</div><nav aria-label="Contents"><a href="#en-s1">Installation and component management</a><a href="#en-s2">Linked servers and subscriptions</a><a href="#en-s3">VPN and proxies</a><a href="#en-s4">Routing and DNS</a><a href="#en-s5">Update server</a><a href="#en-s6">Ubuntu and system boot</a><a href="#en-s7">Panel and diagnostics</a></nav></aside>
+    <main>
+     <div class="intro"><div class="kicker">Release notes</div><h1>AmneziaGeo Server</h1><div class="meta"><span>v2.1.0.0</span><time datetime="2026-12-22">2026-12-22</time><a href="https://github.com/bor-project/amneziageo_server/releases/tag/v2.1.0.0">Release assets ↗</a></div></div>
+     <section id="en-s1" data-key="s1"><h2>Installation and component management</h2><ul><li>Added selective installation of proxy, subscription and update servers independently of the VPN. Upgrades preserve data, access permissions and service addresses.</li>
+<li>The installer supports panel upgrades, component installation and additional panel instances through Docker Compose.</li>
+<li>Settings → Linked servers now supports installing and removing local components. The sidebar reflects which components are installed.</li>
+<li>The VPN, proxy, subscription and update services now use the same on/off controls. Changes take effect immediately. Stopping the VPN requires confirmation. Once stopped, the VPN stays off when the panel restarts.</li>
+<li>Overview now lists the creation date, version to restore and size of each update backup. Rolling back to a backup or deleting it requires confirmation.</li>
+</ul></section><section id="en-s2" data-key="s2"><h2>Linked servers and subscriptions</h2><ul><li>Exchange direction and publication to clients are configured per role. Both servers display the link status regardless of the direction of exchange.</li>
+<li>The linked server list now supports sorting and filtering, shows the direction of exchange and provides separate actions for creating and applying invitations.</li>
+<li>A single command checks all linked services. Saving changes triggers synchronization.</li>
+<li>Fixed an issue that reset the Publish to clients setting when outbound synchronization (From us) resumed.</li>
+<li>Added selection of entire subscriptions or individual profiles for distribution. Partial trust mode excludes private keys from transfers. Restoring a full copy requires separate permission.</li>
+<li>Clients now receive notifications when a subscription changes on a linked server and can check its version without downloading the profiles.</li>
+<li>The <code>hello</code> response now lists the VPN nodes, proxies, subscription servers and update servers available to the profile, subject to publication permissions.</li>
+<li>Client creation on a backup VPN node now accepts the public key of an existing profile.</li>
+</ul></section><section id="en-s3" data-key="s3"><h2>VPN and proxies</h2><ul><li>The panel automatically selects an unused IPv4 /24 subnet for each new interface. It checks for address conflicts between interfaces, clients and linked servers.</li>
+<li>Added one-way inbound access rules for VPN clients. Allowed sources include the server, all clients on an interface or individual devices. Per-client settings override interface rules.</li>
+<li>The panel now checks UFW rules for DNS access and internet access separately for IPv4 and IPv6. The Allow action addresses only the selected issue and runs the check again.</li>
+<li>Configuration files, <code>vpn://</code> links and subscriptions can now include a list of backup proxies. External proxies support token authentication.</li>
+<li>Interface and linked server settings now include QUIC, STUN, SIP/UDP and DNS signature packet profiles. Manual entry of <code>I1&#8211;I5</code> remains available.</li>
+</ul></section><section id="en-s4" data-key="s4"><h2>Routing and DNS</h2><ul><li>The name-based routing option in templates is now called Fake DNS. When it is off, the panel calculates static <code>AllowedIPs</code> using the DNS server configured for the template or the individual entry.</li>
+<li>Added per-domain and per-GeoSite DNS settings, address previews and manual template recalculation.</li>
+<li>A DNS timeout no longer cancels the entire template recalculation. The panel retains previous addresses only for names that received no response.</li>
+<li>Routing rules can now use the current server’s system DNS, including when traffic goes through a linked node.</li>
+<li>Fixed DNS selection for rules without destination addresses or domains. If such a rule filters by protocol, source port or destination port, the server skips it during DNS selection and checks the remaining rules in order. The rule still applies to traffic.</li>
+<li>Added separate lists of Google IP networks and domains, including Gemini and Chrome. The YouTube network list remains available separately.</li>
+<li>The load balancer now lists the primary connection and proxies in a single selector. Fixed a conflict with rules that did not explicitly specify a connection method.</li>
+<li>Dependent rules can be reassigned to other routes during load balancer deletion. DNS settings, rule order and filters are preserved.</li>
+<li>The server now notifies clients of routing changes even when clients have not granted it permission to disconnect the tunnel remotely.</li>
+<li>Fixed DNS cache TTL calculation. The cache uses the shortest TTL in the chain of names and skips responses with a TTL of 0. On a timeout or <code>SERVFAIL</code>, the server may return a previous positive response for the same route for up to 60 seconds after expiry, with a TTL of 0.</li>
+</ul></section><section id="en-s5" data-key="s5"><h2>Update server</h2><ul><li>Serving updates is off by default on new installations. Added a mode that restricts distribution to linked servers and disables direct client downloads.</li>
+<li>Added support for GitHub Releases and AmneziaGeo as update sources. Access tokens and automatic synchronization are configured per source. GitHub sources support Stable and Beta channels.</li>
+<li>Manual synchronization, cancellation and error reports are now available per source.</li>
+<li>Added default repository, channel and synchronization settings to <code>amneziageo-server</code>. Removing a source preserves downloaded releases.</li>
+<li>The server prevents duplicate downloads of the same release from different sources and blocks attempts to replace a newer version with an older one.</li>
+<li>The server can now provide clients with multiple update sources. It omits the built-in catalog address if a check confirms that UFW blocks access or that no service is listening on the VPN address.</li>
+</ul></section><section id="en-s6" data-key="s6"><h2>Ubuntu and system boot</h2><ul><li>The installer now checks <code>glibc</code> compatibility, the Ubuntu release, the PPA signature and package availability. On Ubuntu 20.04, installation stops if the installer detects an incompatible <code>glibc</code> version.</li>
+<li>Added independent options to check for <code>amneziawg-dkms</code> updates before OS upgrades and to configure GRUB to fall back to a working kernel after a boot failure. Both options are off by default.</li>
+<li>Added <code>amneziageo-server boot-check</code> to verify boot readiness and <code>amneziageo-server boot-repair</code> to restore kernel boot files and the AmneziaWG module. Applying the recovery plan requires confirmation.</li>
+<li>Overview shows only confirmed risks of losing SSH access or VPN service after a reboot. Other check results are available under Diagnostics.</li>
+</ul></section><section id="en-s7" data-key="s7"><h2>Panel and diagnostics</h2><ul><li>Removed the second prompt for the temporary password during a mandatory password change at sign-in.</li>
+<li>Overview displays the panel’s public IPv4 and IPv6 addresses. If none are available, it shows local addresses.</li>
+<li>Added a TLS certificate catalog, self-signed certificate issuance and certificate selection by SNI. Overview shows when the certificate expires. Package installations support Let’s Encrypt certificate renewal.</li>
+<li>Moved the Services tab to Diagnostics. Checks run on affected services after settings are saved or on demand.</li>
+<li>The panel now reports local DNS status separately from DNS errors on routes. Transient failures and external DNS errors link to the log. A confirmed block on a local port links to the relevant settings.</li>
+<li>The minimum log level and the display filter are now independent. Previously recorded events remain available regardless of the current log level.</li>
+<li>Fixed TCP connection classification in the log. An orderly close with no data (FIN) is recorded separately from a reset (RST) and does not increase the error count.</li>
+<li>Validation errors appear one at a time above the fixed form buttons. All messages remain visible next to their fields. Added clipboard support for diagnostic details and <code>sudo</code> commands.</li>
+<li>A star now marks the default interface in the list. The interface name remains a link to its settings. Deletion confirmation now appears at the bottom of the card.</li>
+</ul></section>
+     <footer><a href="https://github.com/bor-project/amneziageo_server">Repository ↗</a><a href="#top">Back to top ↑</a></footer>
+    </main>
+    </div>
+<script>
+const lang=document.documentElement.lang;
+const page=document.querySelector('.grid[data-lang="'+lang+'"]');
+document.title = page.dataset.title;
+const sections=[...page.querySelectorAll('section')];
+const links=[...page.querySelectorAll('aside a')];
+const langs=[...document.querySelectorAll('.langs a')];
+for(const a of langs){
+  a.setAttribute('aria-current',String(a.lang===lang));
+  a.addEventListener('click',()=>{try{localStorage.setItem('amneziageo-language',a.lang)}catch{}});
+}
+function sync(){
+ const index=sections.reduce((i,sec,j)=>sec.getBoundingClientRect().top<=124?j:i,0);
+ links.forEach((a,i)=>a.setAttribute('aria-current',String(i===index)));
+ const suffix=scrollY>120?'-'+sections[index].dataset.key:'';
+ for(const a of langs) a.href='?lang='+a.lang+(suffix?'#'+a.lang+suffix:'');
+}
+sync();
+window.addEventListener('scroll',sync,{passive:true});
+window.addEventListener('resize',sync);
+</script>
+</body>
+</html>

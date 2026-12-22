@@ -4,17 +4,18 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>AmneziaGeo Server - панель VPN-сервера AmneziaWG для Linux</title>
-    <meta name="description" content="Панель своего VPN-сервера (ВПН) AmneziaWG на Debian и Ubuntu - протокол Amnezia VPN, доработанный WireGuard: клиенты с конфигурациями, QR-кодами и подписками, шаблоны, маршрутизация по гео-базам и доменам, DNS-сервер для клиентов, обновления и резервные копии. Службой или в Docker.">
+    <meta name="description" content="Управление VPN AmneziaWG на Debian и Ubuntu. Установка в виде службы или в Docker. Связанные серверы, прокси, подписки, обновления клиентов, шаблоны, маршрутизация и DNS.">
     <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/index.ru.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AmneziaGeo Server">
     <meta property="og:title" content="AmneziaGeo Server - панель VPN-сервера AmneziaWG для Linux">
-    <meta property="og:description" content="Панель своего VPN-сервера (ВПН) AmneziaWG на Debian и Ubuntu - протокол Amnezia VPN, доработанный WireGuard: клиенты с конфигурациями, QR-кодами и подписками, шаблоны, маршрутизация по гео-базам и доменам, DNS-сервер для клиентов, обновления и резервные копии. Службой или в Docker.">
+    <meta property="og:description" content="Управление VPN AmneziaWG на Debian и Ubuntu. Установка в виде службы или в Docker. Связанные серверы, прокси, подписки, обновления клиентов, шаблоны, маршрутизация и DNS.">
     <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/index.ru.html">
     <meta property="og:locale" content="ru_RU">
-    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/index.ru.html">
     <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo_server/">
     <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo_server/">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/index.ru.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bor-project.github.io/amneziageo_server/index.zh-CN.html">
     <script>
       (function () {
         var key = 'amneziageo-language';
@@ -36,11 +37,12 @@
     </script>
 
     <link rel="stylesheet" href="/amneziageo_server/assets/style.css">
+    <link rel="stylesheet" href="/amneziageo_server/assets/overview.css">
   </head>
   <body>
     <a class="skip-link" href="#content">Перейти к содержимому</a>
     <header class="site-header">
-      <a class="brand" href="/amneziageo_server/index.ru.html">AmneziaGeo Server <span>Документация</span></a>
+      <a class="brand" href="/index.ru.html">AmneziaGeo Server <span>Документация</span></a>
       <nav class="header-links" aria-label="Ссылки проекта">
         <a href="https://github.com/bor-project/amneziageo_server/releases">Релизы</a>
         <a href="https://github.com/bor-project/amneziageo_server">GitHub</a>
@@ -85,8 +87,9 @@
           })();
         </script>
 
+        
         <a class="language" lang="en" hreflang="en" href="/amneziageo_server/">English</a>
-
+        <a class="language" lang="zh-CN" hreflang="zh-CN" href="/amneziageo_server/index.zh-CN.html">简体中文</a>
       </nav>
     </header>
     <div class="page-grid">
@@ -107,7 +110,13 @@
       <main id="content" class="article" tabindex="-1">
         <h1 id="amneziageo-server">AmneziaGeo Server</h1>
 
-<p>Сервер AmneziaGeo - панель управления сервером AmneziaWG на Linux. Она сама поднимает интерфейсы туннеля в ядре, ведёт клиентов и выдаёт им конфигурации файлом, QR-кодом, ссылкой <code class="language-plaintext highlighter-rouge">vpn://</code> и подпиской, считает трафик, а трафик клиентов умеет направлять дальше: по гео-базам и доменам через другие серверы, через сам хост или в блок. Работает на Debian и Ubuntu с модулем <code class="language-plaintext highlighter-rouge">amneziawg</code> в ядре, службой или в Docker, на amd64 и arm64.</p>
+<p>AmneziaGeo Server управляет VPN на базе AmneziaWG в Linux. Прокси, подписки и обновления можно установить вместе с VPN или вынести на отдельные серверы и подключить к ним несколько VPN-узлов.</p>
+
+<div class="ov-release-row">
+<a class="ov-release" href="/amneziageo_server/releases/v2.1.0.0.html?lang=ru"><svg class="ov-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H5V3h1Zm8 0v5h5m-10 4h6m-6 4h5" />
+</svg>
+Изменения в выпуске</a>
+</div>
 
 <h2 id="выберите-способ-установки">Выберите способ установки</h2>
 
@@ -124,32 +133,53 @@
   </li>
 </ul>
 
-<p>Оба способа делают одно и то же: контейнер работает в сети хоста, и интерфейсы, правила брандмауэра и порты у него те же, что у службы. Поставить любой из них умеет одна команда - консольное меню <code class="language-plaintext highlighter-rouge">amneziageo-server</code>, оно же потом обслуживает сервер: обновления и откат, копии базы, сертификаты, брандмауэр, пользователи и токены.</p>
+<h2 id="обмен-между-связанными-серверами">Обмен между связанными серверами</h2>
+
+<p>На узле, где установлен нужный компонент, откройте «Настройки → Связанные серверы» и нажмите «Создать приглашение». Выберите роль и направление обмена. На втором узле нажмите «Применить приглашение» и проверьте параметры связи.</p>
+
+<ul>
+  <li>Если компонент установлен только на одном узле, выберите на нём «От нас». На втором узле этому направлению соответствует «К нам».</li>
+  <li>Если компонент установлен на обоих узлах, для этой роли можно выбрать обмен в обе стороны.</li>
+</ul>
+
+<p>Чтобы клиенты получили адрес сервиса, включите «Публиковать для клиентов» на узле, который предоставляет сервис.</p>
+
+<p>Инструкции по связыванию серверов для <a href="service/panel/linked-servers.ru.html#связать-серверы">службы</a> и <a href="docker/panel/linked-servers.ru.html#связать-серверы">Docker</a>.</p>
+
+<h2 id="установка-компонентов">Установка компонентов</h2>
+
+<p>В меню <code class="language-plaintext highlighter-rouge">amneziageo-server</code> выберите, как установить панель и какие компоненты нужны. В Docker панель использует сеть хоста. Ей доступны те же интерфейсы, правила брандмауэра и порты, что и при установке в виде службы.</p>
+
+<p>Серверы прокси, подписок и обновлений могут работать без VPN и панели. При повторном запуске установщика можно добавить компоненты, обновить панель или создать отдельный экземпляр через Docker Compose.</p>
 
 <h2 id="что-умеет">Что умеет</h2>
 
 <ul>
-  <li><strong>Интерфейсы.</strong> Серверные интерфейсы AmneziaWG с ключами, портом, адресами и всей обфускацией профиля 3.1. Панель кладёт их в ядро сама, без <code class="language-plaintext highlighter-rouge">awg</code> и <code class="language-plaintext highlighter-rouge">awg-quick</code>, следит за ними и поднимает заново, если хост их потерял. Интерфейсы, поднятые <code class="language-plaintext highlighter-rouge">awg-quick</code>, переезжают в панель целиком, вместе с клиентами.</li>
-  <li><strong>Клиенты.</strong> Пара ключей, адреса в туннеле, включение и выключение, заметка, ограничение трафика в день, доступ к клиенту из туннеля. Конфигурация выдаётся файлом <code class="language-plaintext highlighter-rouge">.conf</code>, QR-кодом и ссылкой <code class="language-plaintext highlighter-rouge">vpn://</code>, имя конфигурации собирается по шаблону. Список показывает, кто в сети, скорость и трафик за день. Выключенному клиенту приложение AmneziaGeo само опускает туннель по сигналу сервера.</li>
-  <li><strong>Шаблоны и подписки.</strong> Шаблон задаёт клиентам <code class="language-plaintext highlighter-rouge">AllowedIPs</code> из гео-ключей, сетей и доменов, DNS, MTU и keepalive, а сервисы за CDN ведёт по именам через подставные адреса DNS-сервера; правка шаблона меняет файлы всех его клиентов. Подписка отдаёт конфигурации нескольких устройств по одному адресу, клиентские приложения перечитывают её сами.</li>
-  <li><strong>Маршрутизация на сервере.</strong> Правила по странам и категориям сайтов из гео-баз, доменам, адресам, портам и клиентам. Трафик уходит через канал (туннель AmneziaWG к другому серверу, в том числе внутри WebSocket), через хост или блокируется. Группы каналов: по приоритету, по кругу или по клиенту. Проверка маршрута по имени и порту.</li>
-  <li><strong>DNS-сервер для клиентов.</strong> Сервер отвечает клиентам на DNS-запросы сам, спрашивает внешние серверы по HTTPS или TLS и кладёт увиденные адреса в наборы правил: так правила по доменам работают на уровне ядра.</li>
-  <li><strong>Транспорты VPN.</strong> Каталог прокси WebSocket, HTTP GET/POST и QUIC с обязательным TLS, токенами доступа и ограничениями назначений. Прокси может работать на отдельном хосте; прямое UDP-подключение остаётся самостоятельным вариантом. Подробности и ограничения - <a href="service/panel/proxies.ru.html">Прокси</a>.</li>
-  <li><strong>Для приложения AmneziaGeo.</strong> Клиентскому приложению сервер отдаёт свои гео-источники, списки маршрутизации (пресеты), адрес подписки и замер скорости; клиент AmneziaGeo для Windows, Linux и Android читает всё это сам. Любое другое приложение AmneziaWG работает с сервером как с обычным сервером AmneziaWG.</li>
-  <li><strong>Обслуживание.</strong> Обновления из панели с откатом при сбое, резервная копия базы одной кнопкой и перенос на другой сервер из неё, журнал событий и журнал подключений, консольное меню для всего, что делается на хосте.</li>
+  <li><strong>Связанные серверы.</strong> Панель показывает статус связи на обоих серверах. Права задаются отдельно для каждой роли. Сервер AmneziaGeo передаёт адреса VPN и выбранные конфигурации, сервер подписок передаёт разрешённые копии подписок, сервер обновлений синхронизирует выпуски, а сервер прокси сообщает адреса и способы подключения.</li>
+  <li><strong>Интерфейсы.</strong> Панель создаёт и восстанавливает интерфейсы AmneziaWG в ядре без <code class="language-plaintext highlighter-rouge">awg</code> и <code class="language-plaintext highlighter-rouge">awg-quick</code>. Существующие интерфейсы <code class="language-plaintext highlighter-rouge">awg-quick</code> можно перенести вместе с клиентами. Панель проверяет пересечения адресов и поддерживает параметры обфускации профиля 3.1, включая сигнатурные пакеты QUIC, STUN, SIP/UDP и DNS.</li>
+  <li><strong>Клиенты.</strong> Задайте ключи, адреса в туннеле, дневной лимит трафика и правила входящего доступа. В списке видны активные клиенты, скорость и трафик за день. Конфигурацию можно передать файлом <code class="language-plaintext highlighter-rouge">.conf</code>, QR-кодом или ссылкой <code class="language-plaintext highlighter-rouge">vpn://</code>. Для подключения к резервному VPN-узлу создайте на нём клиента с публичным ключом существующего профиля.</li>
+  <li><strong>Шаблоны и Fake DNS.</strong> Шаблон задаёт имя конфигурации, <code class="language-plaintext highlighter-rouge">AllowedIPs</code>, DNS, MTU и keepalive. Изменения применяются ко всем клиентам шаблона. При включённом Fake DNS клиент запрашивает домен у DNS-сервера панели и получает виртуальный адрес. Если отключить Fake DNS, панель рассчитывает статические <code class="language-plaintext highlighter-rouge">AllowedIPs</code> через DNS шаблона или отдельной записи.</li>
+  <li><strong>Подписки.</strong> По одной ссылке можно получать несколько конфигураций. На связанный сервер можно передать всю подписку или выбранные профили. В частичном режиме сервер передаёт только открытые параметры профилей без приватных ключей. Для восстановления полной копии требуется отдельное разрешение.</li>
+  <li><strong>Маршрутизация на сервере.</strong> Правила по странам, категориям сайтов, доменам, адресам, портам и клиентам направляют трафик через хост или туннель к другому серверу либо блокируют его. Балансировщик выбирает подключение по приоритету, по кругу или по клиенту. Маршрут можно проверить по имени и порту.</li>
+  <li><strong>DNS-сервер для клиентов.</strong> Сервер принимает DNS-запросы клиентов, обращается к внешним DNS-серверам по HTTPS или TLS и добавляет полученные адреса в наборы правил ядра. Для маршрута через связанный узел можно выбрать системный DNS текущего сервера.</li>
+  <li><strong>Транспорты VPN.</strong> Клиент может подключиться напрямую по UDP или через <a href="service/panel/proxies.ru.html">прокси</a> WebSocket, HTTP GET/POST или QUIC. Для прокси обязателен TLS. Можно настроить доступ по токену, ограничить адреса назначения и передать клиенту список резервных прокси.</li>
+  <li><strong>Обновления клиентов.</strong> Сервер загружает выпуски из GitHub Releases или с других серверов AmneziaGeo. Для каждого источника можно задать токен и включить автоматическую синхронизацию. По умолчанию раздача выключена. Её можно включить для клиентов или ограничить связанными серверами.</li>
+  <li><strong>Для приложения AmneziaGeo.</strong> В ответе <code class="language-plaintext highlighter-rouge">hello</code> приложение получает доступные профилю VPN-узлы, прокси, серверы подписок и обновлений. Сервер также предоставляет источники геоданных, списки маршрутизации и проверку скорости. Если удалённое отключение разрешено и в панели, и в приложении, при отключении клиента в панели приложение закроет туннель по сигналу сервера. Другие совместимые клиенты AmneziaWG могут подключаться по обычному файлу конфигурации.</li>
+  <li><strong>Обслуживание.</strong> В «Обзоре» можно выбрать резервную копию для отката обновления панели. Копия базы позволяет перенести настройки на другой сервер. В диагностике доступны проверка служб, журналы событий и подключений, проверка загрузки ОС перед перезагрузкой и план восстановления. Консольное меню управляет сертификатами, брандмауэром, пользователями и токенами.</li>
 </ul>
 
 <h2 id="что-потребуется">Что потребуется</h2>
 
 <ul>
-  <li>Linux с модулем <code class="language-plaintext highlighter-rouge">amneziawg</code> в ядре на amd64 или arm64: Debian 12 и новее, Ubuntu. Консольное меню ставит модуль из PPA Amnezia, если ядро его не несёт.</li>
-  <li>Публичный адрес или имя, по которому клиенты найдут сервер. Для панели по HTTPS нужны имя и сертификат Let’s Encrypt, его тоже выпускает меню.</li>
+  <li>Ubuntu или Debian 12 и новее на amd64 или arm64. Для пакетной установки панели нужна glibc 2.34 или новее. На Ubuntu 20.04 обновите ОС или выберите Docker.</li>
+  <li>Для VPN-туннелей нужен модуль ядра <code class="language-plaintext highlighter-rouge">amneziawg</code>. Если его нет, установщик предложит установить модуль из PPA Amnezia.</li>
+  <li>Публичный адрес или доменное имя для подключения клиентов. Для панели по HTTPS можно выпустить сертификат Let’s Encrypt. Для тестового сервера можно создать самоподписанный сертификат и настроить доверие к нему на каждом устройстве.</li>
   <li>Права root на сервере.</li>
 </ul>
 
 <h2 id="клиент">Клиент</h2>
 
-<p>Клиент AmneziaGeo для Windows, Linux и Android описан на своём сайте: <a href="https://bor-project.github.io/amneziageo/index.ru.html">документация клиента</a>. Что сервер предлагает клиенту, рассказано там в разделе «Что предлагает сервер».</p>
+<p>В <a href="https://bor-project.github.io/amneziageo/index.ru.html">документации клиента</a> для Windows, Linux и Android описаны импорт конфигураций и работа с подписками. Доступные приложению сервисы перечислены в разделе «Что предлагает сервер».</p>
 
 <h2 id="разработчикам">Разработчикам</h2>
 
@@ -157,7 +187,7 @@
 
 <h2 id="лицензия-и-благодарности">Лицензия и благодарности</h2>
 
-<p>Сервер построен на экосистеме <a href="https://github.com/amnezia-vpn">Amnezia VPN</a>: модуль ядра AmneziaWG. Туннель внутри WebSocket несёт <a href="https://github.com/erebe/wstunnel">wstunnel</a>. Гео-базы по умолчанию: <a href="https://github.com/Loyalsoldier/v2ray-rules-dat">Loyalsoldier/v2ray-rules-dat</a>, <a href="https://github.com/runetfreedom">runetfreedom</a>, <a href="https://github.com/jameszeroX/zkeen-ip">zkeen-ip</a> и собственная <a href="https://github.com/bor-project/amneziageo-geo">amneziageo-geo</a>.</p>
+<p>Сервер использует модуль ядра AmneziaWG из экосистемы <a href="https://github.com/amnezia-vpn">Amnezia VPN</a>. За передачу трафика туннеля через WebSocket отвечает <a href="https://github.com/erebe/wstunnel">wstunnel</a>. По умолчанию используются гео-базы <a href="https://github.com/Loyalsoldier/v2ray-rules-dat">Loyalsoldier/v2ray-rules-dat</a>, <a href="https://github.com/runetfreedom">runetfreedom</a>, <a href="https://github.com/jameszeroX/zkeen-ip">zkeen-ip</a> и <a href="https://github.com/bor-project/amneziageo-geo">amneziageo-geo</a>.</p>
 
         <footer class="article-footer">
           <a href="https://github.com/bor-project/amneziageo_server/issues">Сообщить о проблеме</a>

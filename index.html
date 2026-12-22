@@ -4,29 +4,35 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>AmneziaGeo - AmneziaWG VPN client and VPN server panel</title>
-    <meta name="description" content="AmneziaGeo is a VPN client for Windows, Linux and Android and a panel for your own VPN server, both on AmneziaWG - the Amnezia VPN protocol, a WireGuard fork that resists blocking. Split tunneling by geo databases, domains and apps.">
+    <meta name="description" content="A VPN client for Windows, Linux and Android and an AmneziaWG server for Linux. Linked servers can share proxies, subscriptions and update sources.">
     <link rel="canonical" href="https://bor-project.github.io/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AmneziaGeo">
     <meta property="og:title" content="AmneziaGeo - AmneziaWG VPN client and VPN server panel">
-    <meta property="og:description" content="AmneziaGeo is a VPN client for Windows, Linux and Android and a panel for your own VPN server, both on AmneziaWG - the Amnezia VPN protocol, a WireGuard fork that resists blocking. Split tunneling by geo databases, domains and apps.">
+    <meta property="og:description" content="A VPN client for Windows, Linux and Android and an AmneziaWG server for Linux. Linked servers can share proxies, subscriptions and update sources.">
     <meta property="og:url" content="https://bor-project.github.io/">
     <meta property="og:locale" content="en_US">
     <link rel="alternate" hreflang="en" href="https://bor-project.github.io/">
-    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/index.ru.html">
     <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/index.ru.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bor-project.github.io/index.zh-CN.html">
     <script>
       (function () {
         var key = 'amneziageo-language';
-        // An English page opens in Russian for a reader who chose Russian or whose browser asks for it first.
-        try {
-          var chosen = localStorage.getItem(key);
-          var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-          if (chosen === 'ru' || (!chosen && /^ru(-|$)/i.test(browser))) {
-            location.replace("/index.ru.html");
-            return;
+        var chosen;
+        try { chosen = localStorage.getItem(key); } catch (e) {}
+        var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+        var lang = chosen || (/^ru(-|$)/i.test(browser) ? 'ru' : /^zh($|-(Hans|CN|SG)(-|$))/i.test(browser) ? 'zh-CN' : 'en');
+        if (lang !== 'en' && location.protocol !== 'file:') {
+          var links = document.querySelectorAll('link[rel="alternate"][hreflang]');
+          for (var i = 0; i < links.length; i++) {
+            if (links[i].hreflang === lang) {
+              var target = new URL(links[i].href);
+              location.replace(target.pathname + location.search + (lang === 'zh-CN' ? location.hash : ''));
+              return;
+            }
           }
-        } catch (e) {}
+        }
         document.addEventListener('click', function (event) {
           var link = event.target.closest && event.target.closest('a.language');
           if (link) {
@@ -45,6 +51,7 @@
     </script>
 
     <link rel="stylesheet" href="/assets/style.css">
+    <link rel="stylesheet" href="/assets/overview.css">
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
@@ -93,8 +100,9 @@
           })();
         </script>
 
+        
         <a class="language" lang="ru" hreflang="ru" href="/index.ru.html">Русский</a>
-
+        <a class="language" lang="zh-CN" hreflang="zh-CN" href="/index.zh-CN.html">简体中文</a>
       </nav>
     </header>
     <div class="page-grid">
@@ -113,23 +121,83 @@
       <main id="content" class="article" tabindex="-1">
         <h1 id="amneziageo">AmneziaGeo</h1>
 
-<p>AmneziaGeo is a VPN client and a VPN server panel on AmneziaWG, the Amnezia VPN protocol (a WireGuard fork that resists blocking).</p>
+<p>An AmneziaWG client and server. You can set routing rules on the device and on the VPN server.</p>
 
-<p>The AmneziaGeo client brings up AmneziaWG tunnels on Windows, Linux and Android and decides by rules what goes through them. AmneziaGeo Server runs your own AmneziaWG server: it hands the clients their configurations and sends their traffic on by the same rules.</p>
+<ul class="ov-products">
+  
+  <li>
+    <a class="ov-title" href="/amneziageo/">
+      <span class="ov-symbol"><svg class="ov-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="12" rx="2" /><path d="M2 19h20M10 19h4" />
+</svg>
+</span>AmneziaGeo Client
+      <svg class="ov-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6" />
+</svg>
 
-<ul class="product-cards">
-  <li>
-    <a class="product-card-title" href="/amneziageo/">AmneziaGeo</a>
-    <span>VPN client for Windows, Linux and Android on the AmneziaWG engine. Routes by geo databases, domains, address ranges and applications; multiple simultaneous VPN connections on Windows.</span>
-    <span class="product-card-links"><a href="/amneziageo/windows/">Windows</a> · <a href="/amneziageo/linux/">Linux</a> · <a href="/amneziageo/android/">Android</a></span>
+    </a>
+    <p>Route traffic by domain, IP address or app. On Windows, you can connect to several VPNs at once.</p>
+    <div class="ov-actions">
+      <div class="ov-parts">
+        
+        <a href="/amneziageo/windows/">Windows</a>
+        
+        <a href="/amneziageo/linux/">Linux</a>
+        
+        <a href="/amneziageo/android/">Android</a>
+        
+      </div>
+      
+
+
+
+
+
+<a class="ov-release" href="/amneziageo/releases/v2.1.0.0.html?lang=en"><svg class="ov-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H5V3h1Zm8 0v5h5m-10 4h6m-6 4h5" />
+</svg>
+Release notes</a>
+
+
+    </div>
   </li>
+  
   <li>
-    <a class="product-card-title" href="/amneziageo_server/">AmneziaGeo Server</a>
-    <span>Panel for your own AmneziaWG server on Debian and Ubuntu - clients, templates and subscriptions, routing by geo databases and domains through other servers, a DNS server for the clients, updates and backups.</span>
-    <span class="product-card-links"><a href="/amneziageo_server/service/">Service</a> · <a href="/amneziageo_server/docker/">Docker</a></span>
+    <a class="ov-title" href="/amneziageo_server/">
+      <span class="ov-symbol"><svg class="ov-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2" /><rect x="3" y="14" width="18" height="7" rx="2" /><path d="M7 6.5h.3M7 17.5h.3M14 6.5h3M14 17.5h3" />
+</svg>
+</span>AmneziaGeo Server
+      <svg class="ov-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6" />
+</svg>
+
+    </a>
+    <p>Manage VPN interfaces, issue configurations and link servers to share services on Debian or Ubuntu.</p>
+    <div class="ov-actions">
+      <div class="ov-parts">
+        
+        <a href="/amneziageo_server/service/">Service</a>
+        
+        <a href="/amneziageo_server/docker/">Docker</a>
+        
+      </div>
+      
+
+
+
+
+
+<a class="ov-release" href="/amneziageo_server/releases/v2.1.0.0.html?lang=en"><svg class="ov-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H5V3h1Zm8 0v5h5m-10 4h6m-6 4h5" />
+</svg>
+Release notes</a>
+
+
+    </div>
   </li>
+  
 </ul>
 
+<h2 id="shared-services-and-linked-servers">Shared services and linked servers</h2>
+
+<p>You can install proxy, subscription and update servers alongside the VPN or separately. Several VPN nodes can share a service. For example, install the update server on one node and link the other nodes to it.</p>
+
+<p>For each service, the administrator chooses the direction of exchange and whether to publish the service to clients. VPN traffic follows separate routing rules.</p>
 
         <footer class="article-footer">
           <a href="https://github.com/bor-project/amneziageo">Client on GitHub</a>

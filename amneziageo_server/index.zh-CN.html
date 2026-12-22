@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AmneziaGeo Server - 适用于 Linux 的 AmneziaWG VPN 服务器管理面板</title>
+    <meta name="description" content="在 Debian 和 Ubuntu 上管理 AmneziaWG VPN。支持以系统服务或 Docker 容器的方式部署。可关联服务器、共享代理、分发订阅和客户端更新，并设置模板、路由和 DNS。">
+    <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/index.zh-CN.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AmneziaGeo Server">
+    <meta property="og:title" content="AmneziaGeo Server - 适用于 Linux 的 AmneziaWG VPN 服务器管理面板">
+    <meta property="og:description" content="在 Debian 和 Ubuntu 上管理 AmneziaWG VPN。支持以系统服务或 Docker 容器的方式部署。可关联服务器、共享代理、分发订阅和客户端更新，并设置模板、路由和 DNS。">
+    <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/index.zh-CN.html">
+    <meta property="og:locale" content="zh_CN">
+    <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo_server/">
+    <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo_server/">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/index.ru.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bor-project.github.io/amneziageo_server/index.zh-CN.html">
+    <script>
+      (function () {
+        var key = 'amneziageo-language';
+        document.addEventListener('click', function (event) {
+          var link = event.target.closest && event.target.closest('a.language');
+          if (link) {
+            try { localStorage.setItem(key, link.lang); } catch (e) {}
+          }
+        });
+      })();
+    </script>
+    <script>
+      try {
+        var theme = localStorage.getItem('amneziageo-theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      } catch (e) {}
+    </script>
+
+    <link rel="stylesheet" href="/amneziageo_server/assets/style.css">
+    <link rel="stylesheet" href="/amneziageo_server/assets/overview.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">跳到正文</a>
+    <header class="site-header">
+      <a class="brand" href="/index.zh-CN.html">AmneziaGeo Server <span>文档</span></a>
+      <nav class="header-links" aria-label="项目链接">
+        <a href="https://github.com/bor-project/amneziageo_server/releases">发布版本</a>
+        <a href="https://github.com/bor-project/amneziageo_server">GitHub</a>
+        <a href="/amneziageo/index.zh-CN.html">客户端</a>
+        <button class="theme" type="button" hidden data-auto="主题：跟随系统" data-light="主题：浅色" data-dark="主题：深色">
+          <svg class="theme-auto" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          <svg class="theme-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="theme-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <script>
+          (function () {
+            var key = 'amneziageo-theme';
+            var order = ['auto', 'light', 'dark'];
+            var root = document.documentElement;
+            var button = document.currentScript.previousElementSibling;
+            function current() {
+              return root.getAttribute('data-theme') || 'auto';
+            }
+            function label() {
+              var text = button.getAttribute('data-' + current());
+              button.title = text;
+              button.setAttribute('aria-label', text);
+            }
+            button.addEventListener('click', function () {
+              var next = order[(order.indexOf(current()) + 1) % order.length];
+              if (next === 'auto') {
+                root.removeAttribute('data-theme');
+              } else {
+                root.setAttribute('data-theme', next);
+              }
+              try {
+                if (next === 'auto') {
+                  localStorage.removeItem(key);
+                } else {
+                  localStorage.setItem(key, next);
+                }
+              } catch (e) {}
+              label();
+            });
+            label();
+            button.hidden = false;
+          })();
+        </script>
+
+        
+        <a class="language" lang="en" hreflang="en" href="/amneziageo_server/">English</a>
+        <a class="language" lang="ru" hreflang="ru" href="/amneziageo_server/index.ru.html">Русский</a>
+      </nav>
+    </header>
+    <div class="page-grid">
+      <aside class="sidebar">
+        <nav class="kind-nav" aria-label="安装方式">
+  <p class="sidebar-label">安装方式</p>
+  <a href="/amneziageo_server/service/index.zh-CN.html">系统服务</a>
+  <a href="/amneziageo_server/docker/index.zh-CN.html">Docker</a></nav>
+
+        <div class="policy-links">
+          <a href="/amneziageo_server/api.zh-CN.html">HTTP API</a>
+          <a href="/amneziageo_server/build.zh-CN.html">开发指南</a>
+          <a href="/amneziageo_server/TERMS.zh-CN.html">使用条款</a>
+          <a href="/amneziageo_server/PRIVACY.zh-CN.html">隐私政策</a>
+          <a href="/amneziageo_server/THIRD-PARTY.zh-CN.html">第三方组件</a>
+        </div>
+      </aside>
+      <main id="content" class="article" tabindex="-1">
+        <h1 id="amneziageo-server">AmneziaGeo Server</h1>
+
+<p>AmneziaGeo Server 用于在 Linux 上管理 AmneziaWG VPN。代理服务器、订阅服务器和更新服务器既可以与 VPN 一起安装，也可以单独部署，供多个 VPN 节点共用。</p>
+
+<div class="ov-release-row">
+<a class="ov-release" href="/amneziageo_server/releases/v2.1.0.0.html?lang=zh-CN"><svg class="ov-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H5V3h1Zm8 0v5h5m-10 4h6m-6 4h5" />
+</svg>
+版本说明</a>
+</div>
+
+<h2 id="选择安装方式">选择安装方式</h2>
+
+<ul class="kind-cards">
+  <li>
+    <a class="kind-card-title" href="/amneziageo_server/service/index.zh-CN.html">系统服务</a>
+    <span>在 Debian 12 或 Ubuntu 主机上通过 systemd 运行，支持 amd64 和 arm64</span>
+    <span class="kind-card-links"><a href="/amneziageo_server/service/install.zh-CN.html">安装</a> · <a href="/amneziageo_server/service/first-run.zh-CN.html">首次启动</a></span>
+  </li>
+  <li>
+    <a class="kind-card-title" href="/amneziageo_server/docker/index.zh-CN.html">Docker</a>
+    <span>容器使用主机网络，提供 amd64 和 arm64 镜像</span>
+    <span class="kind-card-links"><a href="/amneziageo_server/docker/install.zh-CN.html">安装</a> · <a href="/amneziageo_server/docker/first-run.zh-CN.html">首次启动</a></span>
+  </li>
+</ul>
+
+<h2 id="关联服务器之间的数据交换">关联服务器之间的数据交换</h2>
+
+<p>在已安装所需组件的节点上，打开“设置 → 关联服务器”（Settings → Linked servers），点击“创建邀请”（Create invitation），然后选择角色和数据交换方向。在另一个节点上点击“应用邀请”（Apply invitation），并检查关联设置。</p>
+
+<ul>
+  <li>如果只有一个节点安装了该组件，请在该节点上选择“从本机发送”（From us）。另一个节点对应的方向是“接收到本机”（To us）。</li>
+  <li>如果两个节点都安装了该组件，可为该角色启用双向交换。</li>
+</ul>
+
+<p>要让客户端获取服务地址，请在提供服务的节点上启用“发布给客户端”（Publish to clients）。</p>
+
+<p>根据部署方式，查看<a href="service/panel/linked-servers.zh-CN.html#pair-two-servers">系统服务</a>或 <a href="docker/panel/linked-servers.zh-CN.html#pair-two-servers">Docker</a> 的服务器关联指南。</p>
+
+<h2 id="安装组件">安装组件</h2>
+
+<p>在 <code class="language-plaintext highlighter-rouge">amneziageo-server</code> 菜单中选择安装方式和所需组件。面板在 Docker 中使用主机网络，因此能访问与系统服务相同的网络接口、防火墙规则和端口。</p>
+
+<p>代理服务器、订阅服务器和更新服务器均可独立运行，无需安装 VPN 或面板。再次运行安装程序即可添加组件、更新面板，或通过 Docker Compose 创建独立实例。</p>
+
+<h2 id="功能">功能</h2>
+
+<ul>
+  <li><strong>关联服务器</strong>。两端都能查看关联状态。每个角色的权限单独设置。AmneziaGeo Server 共享 VPN 节点地址和选定的配置，订阅服务器分发已获授权的订阅副本，更新服务器同步发布版本，代理服务器提供地址和连接方式。</li>
+  <li><strong>接口管理</strong>。面板可以直接在内核中创建和恢复 AmneziaWG 接口，无需使用 <code class="language-plaintext highlighter-rouge">awg</code> 或 <code class="language-plaintext highlighter-rouge">awg-quick</code>。现有的 <code class="language-plaintext highlighter-rouge">awg-quick</code> 接口可以连同客户端一起导入。面板会检查地址冲突，并支持 3.1 版配置的混淆参数，包括 QUIC、STUN、SIP/UDP 和 DNS 特征包。</li>
+  <li><strong>客户端管理</strong>。可设置密钥、隧道地址、每日流量上限和入站访问规则。客户端列表显示在线状态、当前速率和当日流量。配置可以通过 <code class="language-plaintext highlighter-rouge">.conf</code> 文件、二维码或 <code class="language-plaintext highlighter-rouge">vpn://</code> 链接分发。要添加备用 VPN 节点，请使用现有配置文件中的公钥在备用节点上创建客户端。</li>
+  <li><strong>模板与 Fake DNS</strong>。模板指定配置名称、<code class="language-plaintext highlighter-rouge">AllowedIPs</code>、DNS、MTU 和保活间隔。修改模板后，所有使用该模板的客户端都会应用更改。启用 Fake DNS 后，客户端向面板的 DNS 服务器查询域名时会得到虚拟地址。关闭后，面板使用模板或单个条目指定的 DNS 服务器计算静态 <code class="language-plaintext highlighter-rouge">AllowedIPs</code> 列表。</li>
+  <li><strong>订阅</strong>。一个订阅链接可以提供多份配置。你可以向关联服务器共享整个订阅或选定的配置文件。在部分信任模式下，服务器只共享公开参数，不传输私钥。恢复完整副本需要单独授权。</li>
+  <li><strong>服务器端路由</strong>。规则可匹配国家或地区、网站类别、域名、地址、端口和客户端。匹配的流量可以从本机直接发出、通过隧道转发到另一台服务器，或被阻止。负载均衡器可以按优先级、轮询或客户端选择连接。可使用主机名和端口测试路由。</li>
+  <li><strong>客户端 DNS 服务</strong>。服务器接收客户端的 DNS 查询，通过 HTTPS 或 TLS 请求上游 DNS 解析器，并将解析结果加入内核路由规则使用的地址集。经由关联节点的路由也可以使用当前服务器的系统 DNS。</li>
+  <li><strong>VPN 传输方式</strong>。客户端可以通过 UDP 直连，也可以使用 WebSocket、HTTP GET/POST 或 QUIC <a href="service/panel/proxies.zh-CN.html">代理</a>。代理必须使用 TLS。可启用令牌认证、限制目标地址，并向客户端提供备用代理列表。</li>
+  <li><strong>客户端更新</strong>。服务器从 GitHub Releases 或其他 AmneziaGeo 服务器下载发布版本。每个更新源都可单独设置访问令牌和自动同步。默认关闭更新分发。启用后可以向客户端分发更新，也可以仅向关联服务器分发。</li>
+  <li><strong>与 AmneziaGeo 应用配合使用</strong>。<code class="language-plaintext highlighter-rouge">hello</code> 响应列出当前配置文件可用的 VPN 节点、代理、订阅服务器和更新服务器。服务器还提供 Geo 数据源、路由列表和测速功能。如果面板和应用都允许远程断开连接，在面板中停用客户端后，应用会根据服务器发出的信号关闭隧道。其他兼容 AmneziaWG 的客户端可以使用标准配置文件连接。</li>
+  <li><strong>维护</strong>。在“概览”（Overview）中选择备份即可回滚面板更新。使用数据库备份可以将设置迁移到另一台服务器。“诊断”（Diagnostics）提供服务检查、事件和连接日志、重启前的系统引导检查以及恢复方案。控制台菜单可用于管理证书、防火墙规则、用户和令牌。</li>
+</ul>
+
+<h2 id="系统要求">系统要求</h2>
+
+<ul>
+  <li>amd64 或 arm64 架构的 Ubuntu，或 Debian 12 及以上版本。使用软件包安装面板需要 glibc 2.34 或更高版本。若使用 Ubuntu 20.04，请升级操作系统或选择 Docker。</li>
+  <li>VPN 隧道需要 <code class="language-plaintext highlighter-rouge">amneziawg</code> 内核模块。如果系统缺少该模块，安装程序会提示你从 Amnezia PPA 安装。</li>
+  <li>供客户端连接的公网地址或域名。要通过 HTTPS 访问面板，可以申请 Let’s Encrypt 证书。测试服务器也可以使用自签名证书，并在每台设备上将证书设为受信任。</li>
+  <li>服务器的 root 权限。</li>
+</ul>
+
+<h2 id="客户端">客户端</h2>
+
+<p>适用于 Windows、Linux 和 Android 的<a href="/amneziageo/index.zh-CN.html">客户端文档</a>介绍了如何导入配置、使用订阅，以及服务器向应用提供哪些服务。</p>
+
+<h2 id="开发者文档">开发者文档</h2>
+
+<p><a href="build.zh-CN.html">编译说明和仓库结构</a>、<a href="api.zh-CN.html">HTTP API</a>。</p>
+
+<h2 id="许可与致谢">许可与致谢</h2>
+
+<p>服务器使用 <a href="https://github.com/amnezia-vpn">Amnezia VPN</a> 生态系统中的 AmneziaWG 内核模块。隧道流量通过 <a href="https://github.com/erebe/wstunnel">wstunnel</a> 在 WebSocket 上传输。默认使用的 Geo 数据库包括 <a href="https://github.com/Loyalsoldier/v2ray-rules-dat">Loyalsoldier/v2ray-rules-dat</a>、<a href="https://github.com/runetfreedom">runetfreedom</a>、<a href="https://github.com/jameszeroX/zkeen-ip">zkeen-ip</a> 和 <a href="https://github.com/bor-project/amneziageo-geo">amneziageo-geo</a>。</p>
+
+        <footer class="article-footer">
+          <a href="https://github.com/bor-project/amneziageo_server/issues">反馈问题</a>
+        </footer>
+      </main>
+    </div>
+    <script>
+      if (window.matchMedia('(max-width: 800px)').matches) {
+        document.querySelectorAll('.toc-details').forEach(function (toc) { toc.removeAttribute('open'); });
+      }
+      // The window of the AmneziaGeo sign: the mouse resting on the sign opens it, a press holds it.
+      (function () {
+        var marks = document.querySelectorAll('.ag-mark');
+        var open = null;
+        var held = false;
+        var timer = null;
+        function stay() {
+          if (timer !== null) {
+            clearTimeout(timer);
+            timer = null;
+          }
+        }
+        function close() {
+          stay();
+          if (open === null) {
+            return;
+          }
+          open.querySelector('.ag-mark-card').hidden = true;
+          open.querySelector('.ag-mark-sign').setAttribute('aria-expanded', 'false');
+          open = null;
+          held = false;
+        }
+        function show(mark) {
+          if (open === mark) {
+            return;
+          }
+          close();
+          var sign = mark.querySelector('.ag-mark-sign');
+          var card = mark.querySelector('.ag-mark-card');
+          var box = sign.getBoundingClientRect();
+          var room = Math.min(400, window.innerWidth - 16);
+          card.hidden = false;
+          card.style.left = Math.max(8, Math.min(box.left - 8, window.innerWidth - room - 8)) + 'px';
+          card.style.top = (box.bottom + 4) + 'px';
+          var height = card.getBoundingClientRect().height;
+          if (box.bottom + 4 + height > window.innerHeight - 8 && box.top - 4 - height >= 8) {
+            card.style.top = (box.top - 4 - height) + 'px';
+          }
+          sign.setAttribute('aria-expanded', 'true');
+          open = mark;
+        }
+        if (marks.length === 0) {
+          return;
+        }
+        marks.forEach(function (mark) {
+          var sign = mark.querySelector('.ag-mark-sign');
+          mark.addEventListener('pointerenter', function (event) {
+            stay();
+            if (event.pointerType === 'mouse') {
+              show(mark);
+            }
+          });
+          mark.addEventListener('pointerleave', function (event) {
+            if (event.pointerType === 'mouse' && !held && open === mark) {
+              timer = setTimeout(close, 200);
+            }
+          });
+          sign.addEventListener('click', function () {
+            if (held && open === mark) {
+              close();
+              return;
+            }
+            show(mark);
+            held = true;
+          });
+        });
+        document.addEventListener('pointerdown', function (event) {
+          if (open !== null && held && !open.contains(event.target)) {
+            close();
+          }
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key !== 'Escape' || open === null) {
+            return;
+          }
+          var mark = open;
+          close();
+          if (mark.contains(document.activeElement)) {
+            mark.querySelector('.ag-mark-sign').focus();
+          }
+        });
+        document.addEventListener('scroll', close, true);
+        window.addEventListener('resize', close);
+      })();
+    </script>
+  </body>
+</html>

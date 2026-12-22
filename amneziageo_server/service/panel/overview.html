@@ -13,20 +13,26 @@
     <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/service/panel/overview.html">
     <meta property="og:locale" content="en_US">
     <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo_server/service/panel/overview.html">
-    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/service/panel/overview.ru.html">
     <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo_server/service/panel/overview.html">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/service/panel/overview.ru.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bor-project.github.io/amneziageo_server/service/panel/overview.zh-CN.html">
     <script>
       (function () {
         var key = 'amneziageo-language';
-        // An English page opens in Russian for a reader who chose Russian or whose browser asks for it first.
-        try {
-          var chosen = localStorage.getItem(key);
-          var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-          if (chosen === 'ru' || (!chosen && /^ru(-|$)/i.test(browser))) {
-            location.replace("/amneziageo_server/service/panel/overview.ru.html");
-            return;
+        var chosen;
+        try { chosen = localStorage.getItem(key); } catch (e) {}
+        var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+        var lang = chosen || (/^ru(-|$)/i.test(browser) ? 'ru' : /^zh($|-(Hans|CN|SG)(-|$))/i.test(browser) ? 'zh-CN' : 'en');
+        if (lang !== 'en' && location.protocol !== 'file:') {
+          var links = document.querySelectorAll('link[rel="alternate"][hreflang]');
+          for (var i = 0; i < links.length; i++) {
+            if (links[i].hreflang === lang) {
+              var target = new URL(links[i].href);
+              location.replace(target.pathname + location.search + (lang === 'zh-CN' ? location.hash : ''));
+              return;
+            }
           }
-        } catch (e) {}
+        }
         document.addEventListener('click', function (event) {
           var link = event.target.closest && event.target.closest('a.language');
           if (link) {
@@ -94,8 +100,9 @@
           })();
         </script>
 
+        
         <a class="language" lang="ru" hreflang="ru" href="/amneziageo_server/service/panel/overview.ru.html">Русский</a>
-
+        <a class="language" lang="zh-CN" hreflang="zh-CN" href="/amneziageo_server/service/panel/overview.zh-CN.html">简体中文</a>
       </nav>
     </header>
     <div class="page-grid">
@@ -356,12 +363,12 @@
 
 <h2 id="roll-back-an-update">Roll back an update</h2>
 
-<p><strong>Update backups</strong> lists the newest copy first. Check the date, previous version, installed version and size. You need <strong>Update the panel</strong> permission to roll back an update or delete a copy.</p>
+<p><strong>Update backups</strong> lists the newest backups first. Each row shows when the backup was created, the version to restore and the backup size. If the panel cannot identify the version of an older backup, it shows <strong>Unknown</strong> and disables <strong>Roll back</strong> for that row. You need <strong>Update the panel</strong> permission to roll back an update or delete a backup.</p>
 
-<figure class="shot"><img src="/amneziageo_server/assets/img/en/overview-backups.png" alt="Panel addresses, database backup controls and two update backups" width="1194" height="325" loading="lazy" /><figcaption>To return from 2.0.2.0 to 2.0.1.0, select Roll back in the first row.</figcaption></figure>
+<figure class="shot"><img src="/amneziageo_server/assets/img/en/overview-backups.png" alt="Two update backups with their creation dates, versions to restore and sizes" width="1194" height="180" loading="lazy" /><figcaption>Choose a backup by its creation date and check the version to restore before rolling back.</figcaption></figure>
 
 <ol>
-  <li><a href="#backup">Download a copy of the current database</a>. A rollback restores both the previous version and the database saved before that update. Later changes will be lost.</li>
+  <li><a href="#backup">Download a copy of the current database</a>. Rolling back restores the selected version and the database saved in that backup. Later changes will be lost.</li>
   <li>Select <strong>Roll back</strong> in the matching row and confirm. The server must still have the package for that version.</li>
   <li>When the panel opens again, check the version at the top and review the settings.</li>
 </ol>

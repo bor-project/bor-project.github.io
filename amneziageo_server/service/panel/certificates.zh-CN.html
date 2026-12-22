@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>证书 · 系统服务 · AmneziaGeo Server</title>
+    <meta name="description" content="为面板申请 Let&#39;s Encrypt 证书或导入自己的证书文件。">
+    <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/service/panel/certificates.zh-CN.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AmneziaGeo Server">
+    <meta property="og:title" content="证书 · 系统服务 · AmneziaGeo Server">
+    <meta property="og:description" content="为面板申请 Let&#39;s Encrypt 证书或导入自己的证书文件。">
+    <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/service/panel/certificates.zh-CN.html">
+    <meta property="og:locale" content="zh_CN">
+    <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo_server/service/panel/certificates.html">
+    <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo_server/service/panel/certificates.html">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/service/panel/certificates.ru.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bor-project.github.io/amneziageo_server/service/panel/certificates.zh-CN.html">
+    <script>
+      (function () {
+        var key = 'amneziageo-language';
+        document.addEventListener('click', function (event) {
+          var link = event.target.closest && event.target.closest('a.language');
+          if (link) {
+            try { localStorage.setItem(key, link.lang); } catch (e) {}
+          }
+        });
+      })();
+    </script>
+    <script>
+      try {
+        var theme = localStorage.getItem('amneziageo-theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      } catch (e) {}
+    </script>
+
+    <link rel="stylesheet" href="/amneziageo_server/assets/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">跳到正文</a>
+    <header class="site-header">
+      <a class="brand" href="/amneziageo_server/index.zh-CN.html">AmneziaGeo Server <span>文档</span></a>
+      <nav class="header-links" aria-label="项目链接">
+        <a href="https://github.com/bor-project/amneziageo_server/releases">发布版本</a>
+        <a href="https://github.com/bor-project/amneziageo_server">GitHub</a>
+        <a href="/amneziageo/index.zh-CN.html">客户端</a>
+        <button class="theme" type="button" hidden data-auto="主题：跟随系统" data-light="主题：浅色" data-dark="主题：深色">
+          <svg class="theme-auto" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          <svg class="theme-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="theme-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <script>
+          (function () {
+            var key = 'amneziageo-theme';
+            var order = ['auto', 'light', 'dark'];
+            var root = document.documentElement;
+            var button = document.currentScript.previousElementSibling;
+            function current() {
+              return root.getAttribute('data-theme') || 'auto';
+            }
+            function label() {
+              var text = button.getAttribute('data-' + current());
+              button.title = text;
+              button.setAttribute('aria-label', text);
+            }
+            button.addEventListener('click', function () {
+              var next = order[(order.indexOf(current()) + 1) % order.length];
+              if (next === 'auto') {
+                root.removeAttribute('data-theme');
+              } else {
+                root.setAttribute('data-theme', next);
+              }
+              try {
+                if (next === 'auto') {
+                  localStorage.removeItem(key);
+                } else {
+                  localStorage.setItem(key, next);
+                }
+              } catch (e) {}
+              label();
+            });
+            label();
+            button.hidden = false;
+          })();
+        </script>
+
+        
+        <a class="language" lang="en" hreflang="en" href="/amneziageo_server/service/panel/certificates.html">English</a>
+        <a class="language" lang="ru" hreflang="ru" href="/amneziageo_server/service/panel/certificates.ru.html">Русский</a>
+      </nav>
+    </header>
+    <div class="page-grid">
+      <aside class="sidebar">
+        <nav class="kind-switch" aria-label="切换安装方式">
+  <a href="/amneziageo_server/service/panel/certificates.zh-CN.html" aria-current="page">系统服务</a>
+  <a href="/amneziageo_server/docker/panel/certificates.zh-CN.html">Docker</a>
+</nav>
+
+        <details class="toc-details" open>
+  <summary>目录</summary>
+  <nav class="toc" aria-label="目录">
+    <ul>
+      <li>
+        <a href="/amneziageo_server/service/index.zh-CN.html">入门</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/service/install.zh-CN.html">安装</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/service/first-run.zh-CN.html">首次启动</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/service/menu.zh-CN.html">控制台菜单</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/service/panel/index.zh-CN.html">管理面板</a>
+        <ul>
+          <li>
+            <a href="/amneziageo_server/service/panel/overview.zh-CN.html">概览</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/interfaces.zh-CN.html">接口</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/clients.zh-CN.html">客户端</a>
+            <ul>
+              <li><a href="/amneziageo_server/service/panel/templates.zh-CN.html">模板</a></li>
+              <li><a href="/amneziageo_server/service/panel/presets.zh-CN.html">路由预设</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/routing.zh-CN.html">路由</a>
+            <ul>
+              <li><a href="/amneziageo_server/service/panel/rules.zh-CN.html">路由规则</a></li>
+              <li><a href="/amneziageo_server/service/panel/test.zh-CN.html">路由测试</a></li>
+              <li><a href="/amneziageo_server/service/panel/channels.zh-CN.html">关联服务器</a></li>
+              <li><a href="/amneziageo_server/service/panel/balancers.zh-CN.html">负载均衡器</a></li>
+              <li><a href="/amneziageo_server/service/panel/dns.zh-CN.html">DNS 服务</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/client-updates.zh-CN.html">客户端更新</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/subscriptions.zh-CN.html">订阅</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.zh-CN.html">代理服务器</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/settings.zh-CN.html">设置</a>
+            <ul>
+              <li><a href="/amneziageo_server/service/panel/server.zh-CN.html">服务器</a></li>
+              <li><a href="/amneziageo_server/service/panel/linked-servers.zh-CN.html">关联服务器</a></li>
+              <li><a href="/amneziageo_server/service/panel/geo.zh-CN.html">地理数据</a></li>
+              <li><a href="/amneziageo_server/service/panel/names.zh-CN.html">命名模板</a></li>
+              <li><a href="/amneziageo_server/service/panel/certificates.zh-CN.html" aria-current="page">证书</a></li>
+              <li><a href="/amneziageo_server/service/panel/users.zh-CN.html">用户和角色</a></li>
+              <li><a href="/amneziageo_server/service/panel/diagnostics.zh-CN.html">诊断</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="/amneziageo_server/service/recipes/index.zh-CN.html">使用示例</a>
+        <ul>
+          <li>
+            <a href="/amneziageo_server/service/recipes/another-server.zh-CN.html">通过另一台服务器访问网络</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/channel-group.zh-CN.html">带备用线路的线路组</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/websocket.zh-CN.html">通过 WebSocket 传输隧道流量</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/family.zh-CN.html">多台设备共用一个订阅</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/reach-client.zh-CN.html">访问客户端所在网络的设备</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/client-routing.zh-CN.html">客户端设备上的路由</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/move.zh-CN.html">迁移到另一台服务器</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/updates-service.zh-CN.html">独立更新服务器</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/android-certificate.zh-CN.html">让旧版 Android 信任证书</a>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="/amneziageo_server/service/cli.zh-CN.html">命令行工具</a>
+      </li>
+    </ul>
+  </nav>
+</details>
+
+        <div class="policy-links">
+          <a href="/amneziageo_server/api.zh-CN.html">HTTP API</a>
+          <a href="/amneziageo_server/build.zh-CN.html">开发指南</a>
+          <a href="/amneziageo_server/TERMS.zh-CN.html">使用条款</a>
+          <a href="/amneziageo_server/PRIVACY.zh-CN.html">隐私政策</a>
+          <a href="/amneziageo_server/THIRD-PARTY.zh-CN.html">第三方组件</a>
+        </div>
+      </aside>
+      <main id="content" class="article" tabindex="-1">
+        <nav class="breadcrumbs" aria-label="导航路径">
+  <ol>
+    <li><a href="/amneziageo_server/index.zh-CN.html">AmneziaGeo Server</a></li>
+    <li><a href="/amneziageo_server/service/index.zh-CN.html">系统服务</a></li>
+    <li><a href="/amneziageo_server/service/panel/index.zh-CN.html">管理面板</a></li>
+    <li><a href="/amneziageo_server/service/panel/settings.zh-CN.html">设置</a></li>
+  </ol>
+</nav>
+
+        <h1 id="证书">证书</h1>
+
+<p>使用具有 <strong>Manage access</strong> 权限的账号打开 <strong>Settings → Certificates</strong>。选择面板主证书，并为各项服务或域名分配其他证书。可在<a href="overview.zh-CN.html">概览</a>查看主证书的到期日期和续订选项。</p>
+
+<p>主证书用于面板的 HTTPS、通过面板端口提供的订阅以及各接口 TCP 服务端口的 TLS。未配置主证书时，面板使用 HTTP，并在启动时为服务端口生成证书。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/certificates.png" alt="面板主证书、证书列表以及按地址、端口和名称设置的分配规则" width="1440" height="1030" loading="lazy" /><figcaption>可在列表中保存多张证书，分别为各个域名选择证书。</figcaption></figure>
+
+<h2 id="main-panel-certificate">面板主证书</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>字段</th>
+      <th>用途</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Certificate domain</td>
+      <td>从 <code class="language-plaintext highlighter-rouge">/etc/letsencrypt/live</code> 下选择域名目录。面板将该目录中的 <code class="language-plaintext highlighter-rouge">fullchain.pem</code> 和 <code class="language-plaintext highlighter-rouge">privkey.pem</code> 路径填入下面两个字段。选择“No certificate”停用证书，选择“A certificate of its own”可填写自己的文件路径</td>
+    </tr>
+    <tr>
+      <td>Certificate path</td>
+      <td>PEM 格式的证书链路径</td>
+    </tr>
+    <tr>
+      <td>Certificate key path</td>
+      <td>与证书链配套的私钥路径</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>保存时，面板会读取两个文件。若无法加载，则拒绝保存并返回指明出错文件的错误码。点击“Restart”后新设置生效。域名目录由 <code class="language-plaintext highlighter-rouge">Web__CertificateRoot</code> 指定，默认为 <code class="language-plaintext highlighter-rouge">/etc/letsencrypt/live</code>。磁盘上的文件发生变化时面板会自动重新读取，因此续订证书后无需重启。若启动时找不到已配置的证书，服务器将停止运行。</p>
+
+<h2 id="add-a-certificate-to-the-catalog">向证书列表添加证书</h2>
+
+<p>如果文件已在服务器上，选择 <strong>Add certificate files</strong>。输入条目名称，以及 PEM 格式的证书链和私钥路径。若同一个 PEM 文件同时包含证书链和私钥，私钥路径留空即可。</p>
+
+<p>测试服务器可选择 <strong>Issue self-signed certificate</strong>。为条目命名，填写客户端连接时使用的 DNS 名称和 IP 地址，各项用逗号分隔。设置有效天数后点击 <strong>Issue</strong>。需在每台客户端上单独将此证书设为受信任证书。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/certificate-issue.png" alt="为 lab.example.org 和 192.168.10.20 签发有效期为 90 天的证书" width="448" height="342" loading="lazy" /><figcaption>客户端既使用域名也使用 IP 地址时，请将两者都加入 SAN 列表。</figcaption></figure>
+
+<h2 id="assign-a-certificate-to-a-service">为服务分配证书</h2>
+
+<ol>
+  <li>在 <strong>TLS listener assignments</strong> 下选择 <strong>Add assignment</strong>。</li>
+  <li>选择证书和服务。检查面板自动填写的传输协议和端口。填写监听地址，也可保留 <code class="language-plaintext highlighter-rouge">*</code> 以监听所有地址。</li>
+  <li>在 <strong>SNI</strong> 中填写客户端连接时发送的域名。留空时，该证书将作为默认值，供未发送域名或所发域名没有单独分配证书的客户端使用。</li>
+  <li>点击 <strong>Save</strong>，使用指定的域名访问服务。</li>
+</ol>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/certificate-assign.png" alt="为 lab.example.org 的 TCP 443 端口分配面板证书" width="448" height="414" loading="lazy" /><figcaption>星号 * 匹配所有监听地址。SNI 名称将这条规则限定到一个域名。</figcaption></figure>
+
+<p>面板在收到 HTTP 路径之前就会选择证书。面板与 WebSocket 共用同一 TCP 地址和端口时，请使用不同的域名。为 QUIC 单独添加分配规则。要更换证书，点击 <strong>Change certificate</strong>。要从列表中删除证书，先逐一点击 <strong>Remove assignment</strong> 移除其所有分配规则。</p>
+
+<p>点击 <strong>Details</strong> 查看证书的到期日期和名称。点击 <strong>Replace files</strong> 替换条目的证书文件，所有引用它的分配规则都会使用新文件。</p>
+
+<p>迁移到另一台服务器时，请另行复制 PEM 文件和数据库旁的 <code class="language-plaintext highlighter-rouge">tls-certificates</code> 目录。数据库备份中只保存文件路径。</p>
+
+<h2 id="lets-encrypt">Let’s Encrypt</h2>
+
+<p>在控制台<a href="../menu.zh-CN.html">菜单</a>中选择第 22 项 <code class="language-plaintext highlighter-rouge">SSL Certificate Management</code>，即可为服务器域名申请证书。程序会检查域名能否解析以及 TCP 80 端口是否空闲，安装 <code class="language-plaintext highlighter-rouge">certbot</code>，在 UFW 中放行 80 端口，然后通过 HTTP-01 验证申请使用 2048 位 RSA 密钥的证书。它还会启用续订定时器 <code class="language-plaintext highlighter-rouge">certbot.timer</code>，将证书应用于面板，并询问是否在主机的所有地址上开放面板。安装时填写服务器域名也会执行这些操作。面板直接读取 <code class="language-plaintext highlighter-rouge">live</code> 中的文件路径。续订时 <code class="language-plaintext highlighter-rouge">certbot</code> 更新 <code class="language-plaintext highlighter-rouge">live</code> 中的链接，面板会自动重新读取文件。要使续订成功，域名必须指向此服务器，TCP 80 端口必须保持对外可达。<code class="language-plaintext highlighter-rouge">certbot</code> 仅在验证期间监听该端口。</p>
+
+<p>使用 RSA 密钥可让证书链追溯到 ISRG Root X1 根证书，Android 7.1 及以上版本均内置该根证书。检查证书链及改用 RSA 的方法见<a href="../recipes/android-certificate.zh-CN.html">让旧版 Android 信任证书</a>。</p>
+
+<p><a href="diagnostics.zh-CN.html#services">设置 → 诊断 → 服务</a>列出各证书文件和到期日期，并提前 14 天显示“Runs out in N d.”（还剩 N 天）的提醒。</p>
+
+<p>也可通过面板环境变量 <code class="language-plaintext highlighter-rouge">Web__Certificate</code> 和 <code class="language-plaintext highlighter-rouge">Web__CertificateKey</code> 指定路径。面板保存自己的路径后将以保存的值为准，详见<a href="server.zh-CN.html#first-start">首次启动</a>。</p>
+
+<h2 id="a-certificate-not-every-client-takes">部分客户端不信任证书</h2>
+
+<p><span class="ag-mark"><button class="ag-mark-sign" type="button" aria-label="订阅已停用" aria-expanded="false"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#F5D9A8"></circle><path fill="#8A4B00" d="M10.75 5.5h2.5l-.45 8.5h-1.6zM12 15.7a1.55 1.55 0 1 1 0 3.1 1.55 1.55 0 0 1 0-3.1z"></path></svg></button><span class="ag-mark-card" role="dialog" aria-label="订阅已停用" hidden=""><span class="ag-mark-title"><svg class="ag-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.6" fill="#F5D9A8"></circle><path fill="#8A4B00" d="M10.75 5.5h2.5l-.45 8.5h-1.6zM12 15.7a1.55 1.55 0 1 1 0 3.1 1.55 1.55 0 0 1 0-3.1z"></path></svg>订阅已停用</span><span>证书未能满足所有客户端的信任要求时，订阅将停用，客户端无法读取订阅。</span></span></span>
+ 只有满足所有客户端信任要求的证书才能用于提供订阅。以下情况不符合要求。</p>
+
+<ul>
+  <li>未配置证书。接口的服务端口使用面板自行生成的证书，独立订阅端口只能使用明文 HTTP。</li>
+  <li>证书文件无法读取或证书已过期。</li>
+  <li>证书未覆盖订阅地址中的域名。</li>
+  <li>使用了自签名证书。</li>
+  <li>文件中缺少签发此证书的上级证书。应使用 <code class="language-plaintext highlighter-rouge">fullchain.pem</code>，而非 <code class="language-plaintext highlighter-rouge">cert.pem</code>。</li>
+  <li>证书链的根证书不受主机信任。</li>
+  <li>证书链的根证书为 ISRG Root X2，Android 14 之前的版本未内置该证书。详见<a href="../recipes/android-certificate.zh-CN.html">让旧版 Android 信任证书</a>。</li>
+</ul>
+
+<p>在上述情况下，订阅请求返回 404。独立订阅端口未配置证书时不会开启。Hello 可使用任何证书，并会告知 AmneziaGeo 应用订阅已停用。应用会显示“!”且不再读取该订阅。客户端“Export”选项卡的“QR: subscription”页面保持只读，显示“!”和原因提示。<a href="diagnostics.zh-CN.html#services">服务选项卡</a>的“Subscriptions”行和证书行也会显示原因。面板仍可提供带“!”标记的 <code class="language-plaintext highlighter-rouge">.conf</code> 文件和 <code class="language-plaintext highlighter-rouge">vpn://</code> 链接。对没有域名的服务器而言，这是分发它们的唯一方式。</p>
+
+<h2 id="refusals">保存失败</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>错误消息</th>
+      <th>原因</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>需同时指定证书链和私钥的路径</td>
+      <td>只填写了其中一个路径</td>
+    </tr>
+    <tr>
+      <td>证书文件目录不存在、找不到文件、路径指向目录、面板无访问权限、文件无法读取、文件为空或文件不含有效证书</td>
+      <td>证书链有问题</td>
+    </tr>
+    <tr>
+      <td>私钥文件目录不存在、找不到文件、路径指向目录、面板无访问权限、文件无法读取、文件为空、文件不含有效私钥、私钥受密码保护或私钥与证书不匹配</td>
+      <td>私钥有问题</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="current-certificate">当前证书</h2>
+
+<p>卡片显示证书主体、签发者、主体备用名称（SAN）、有效期、密钥类型、指纹和证书链。选择 <strong>Certificate (PEM)</strong> 只下载证书，选择 <strong>Chain (PEM)</strong> 可同时下载文件中包含的上级证书。两种下载均不包含私钥。</p>
+
+
+        <footer class="article-footer">
+          <a href="https://github.com/bor-project/amneziageo_server/issues">反馈问题</a>
+        </footer>
+      </main>
+    </div>
+    <script>
+      if (window.matchMedia('(max-width: 800px)').matches) {
+        document.querySelectorAll('.toc-details').forEach(function (toc) { toc.removeAttribute('open'); });
+      }
+      // The window of the AmneziaGeo sign: the mouse resting on the sign opens it, a press holds it.
+      (function () {
+        var marks = document.querySelectorAll('.ag-mark');
+        var open = null;
+        var held = false;
+        var timer = null;
+        function stay() {
+          if (timer !== null) {
+            clearTimeout(timer);
+            timer = null;
+          }
+        }
+        function close() {
+          stay();
+          if (open === null) {
+            return;
+          }
+          open.querySelector('.ag-mark-card').hidden = true;
+          open.querySelector('.ag-mark-sign').setAttribute('aria-expanded', 'false');
+          open = null;
+          held = false;
+        }
+        function show(mark) {
+          if (open === mark) {
+            return;
+          }
+          close();
+          var sign = mark.querySelector('.ag-mark-sign');
+          var card = mark.querySelector('.ag-mark-card');
+          var box = sign.getBoundingClientRect();
+          var room = Math.min(400, window.innerWidth - 16);
+          card.hidden = false;
+          card.style.left = Math.max(8, Math.min(box.left - 8, window.innerWidth - room - 8)) + 'px';
+          card.style.top = (box.bottom + 4) + 'px';
+          var height = card.getBoundingClientRect().height;
+          if (box.bottom + 4 + height > window.innerHeight - 8 && box.top - 4 - height >= 8) {
+            card.style.top = (box.top - 4 - height) + 'px';
+          }
+          sign.setAttribute('aria-expanded', 'true');
+          open = mark;
+        }
+        if (marks.length === 0) {
+          return;
+        }
+        marks.forEach(function (mark) {
+          var sign = mark.querySelector('.ag-mark-sign');
+          mark.addEventListener('pointerenter', function (event) {
+            stay();
+            if (event.pointerType === 'mouse') {
+              show(mark);
+            }
+          });
+          mark.addEventListener('pointerleave', function (event) {
+            if (event.pointerType === 'mouse' && !held && open === mark) {
+              timer = setTimeout(close, 200);
+            }
+          });
+          sign.addEventListener('click', function () {
+            if (held && open === mark) {
+              close();
+              return;
+            }
+            show(mark);
+            held = true;
+          });
+        });
+        document.addEventListener('pointerdown', function (event) {
+          if (open !== null && held && !open.contains(event.target)) {
+            close();
+          }
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key !== 'Escape' || open === null) {
+            return;
+          }
+          var mark = open;
+          close();
+          if (mark.contains(document.activeElement)) {
+            mark.querySelector('.ag-mark-sign').focus();
+          }
+        });
+        document.addEventListener('scroll', close, true);
+        window.addEventListener('resize', close);
+      })();
+    </script>
+  </body>
+</html>

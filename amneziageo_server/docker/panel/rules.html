@@ -13,20 +13,26 @@
     <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/docker/panel/rules.html">
     <meta property="og:locale" content="en_US">
     <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo_server/docker/panel/rules.html">
-    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/docker/panel/rules.ru.html">
     <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo_server/docker/panel/rules.html">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/docker/panel/rules.ru.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bor-project.github.io/amneziageo_server/docker/panel/rules.zh-CN.html">
     <script>
       (function () {
         var key = 'amneziageo-language';
-        // An English page opens in Russian for a reader who chose Russian or whose browser asks for it first.
-        try {
-          var chosen = localStorage.getItem(key);
-          var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-          if (chosen === 'ru' || (!chosen && /^ru(-|$)/i.test(browser))) {
-            location.replace("/amneziageo_server/docker/panel/rules.ru.html");
-            return;
+        var chosen;
+        try { chosen = localStorage.getItem(key); } catch (e) {}
+        var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+        var lang = chosen || (/^ru(-|$)/i.test(browser) ? 'ru' : /^zh($|-(Hans|CN|SG)(-|$))/i.test(browser) ? 'zh-CN' : 'en');
+        if (lang !== 'en' && location.protocol !== 'file:') {
+          var links = document.querySelectorAll('link[rel="alternate"][hreflang]');
+          for (var i = 0; i < links.length; i++) {
+            if (links[i].hreflang === lang) {
+              var target = new URL(links[i].href);
+              location.replace(target.pathname + location.search + (lang === 'zh-CN' ? location.hash : ''));
+              return;
+            }
           }
-        } catch (e) {}
+        }
         document.addEventListener('click', function (event) {
           var link = event.target.closest && event.target.closest('a.language');
           if (link) {
@@ -94,8 +100,9 @@
           })();
         </script>
 
+        
         <a class="language" lang="ru" hreflang="ru" href="/amneziageo_server/docker/panel/rules.ru.html">Русский</a>
-
+        <a class="language" lang="zh-CN" hreflang="zh-CN" href="/amneziageo_server/docker/panel/rules.zh-CN.html">简体中文</a>
       </nav>
     </header>
     <div class="page-grid">
@@ -275,7 +282,9 @@
 
 <p>Choose <strong>Reject DNS</strong> to block both traffic and name resolution. <strong>Next rule</strong> passes the DNS query to the next matching rule while keeping the traffic block. For BitTorrent and new blocks based on ports or protocols, the panel selects <strong>Next rule</strong> automatically because DNS queries do not include these details.</p>
 
-<p>The panel selects DNS by domain, client and incoming interface. Port and protocol filters apply only to traffic. If the linked server is unavailable, the panel holds the traffic even when the system resolver has returned an address.</p>
+<p>The panel selects DNS by domain, client and incoming interface. Port and protocol filters apply only to traffic. When a rule for <strong>Any address</strong> specifies a protocol, source port or destination port, the panel skips that rule when selecting DNS and checks the remaining rules in order. For example, routing all UDP traffic through a linked server leaves DNS selection to the remaining rules. For a domain listed explicitly in a rule, the panel uses the DNS setting of that rule.</p>
+
+<p>If the linked server is unavailable, traffic cannot go directly to the destination even when the system resolver has returned an address.</p>
 
 <h2 id="standard-rules">Standard rules</h2>
 

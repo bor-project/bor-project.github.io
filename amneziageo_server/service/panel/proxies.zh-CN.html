@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>代理服务器 · 系统服务 · AmneziaGeo Server</title>
+    <meta name="description" content="设置传输协议、TLS、访问令牌和允许的 UDP 目标。">
+    <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/service/panel/proxies.zh-CN.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AmneziaGeo Server">
+    <meta property="og:title" content="代理服务器 · 系统服务 · AmneziaGeo Server">
+    <meta property="og:description" content="设置传输协议、TLS、访问令牌和允许的 UDP 目标。">
+    <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/service/panel/proxies.zh-CN.html">
+    <meta property="og:locale" content="zh_CN">
+    <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo_server/service/panel/proxies.html">
+    <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo_server/service/panel/proxies.html">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/service/panel/proxies.ru.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bor-project.github.io/amneziageo_server/service/panel/proxies.zh-CN.html">
+    <script>
+      (function () {
+        var key = 'amneziageo-language';
+        document.addEventListener('click', function (event) {
+          var link = event.target.closest && event.target.closest('a.language');
+          if (link) {
+            try { localStorage.setItem(key, link.lang); } catch (e) {}
+          }
+        });
+      })();
+    </script>
+    <script>
+      try {
+        var theme = localStorage.getItem('amneziageo-theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      } catch (e) {}
+    </script>
+
+    <link rel="stylesheet" href="/amneziageo_server/assets/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">跳到正文</a>
+    <header class="site-header">
+      <a class="brand" href="/amneziageo_server/index.zh-CN.html">AmneziaGeo Server <span>文档</span></a>
+      <nav class="header-links" aria-label="项目链接">
+        <a href="https://github.com/bor-project/amneziageo_server/releases">发布版本</a>
+        <a href="https://github.com/bor-project/amneziageo_server">GitHub</a>
+        <a href="/amneziageo/index.zh-CN.html">客户端</a>
+        <button class="theme" type="button" hidden data-auto="主题：跟随系统" data-light="主题：浅色" data-dark="主题：深色">
+          <svg class="theme-auto" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          <svg class="theme-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="theme-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <script>
+          (function () {
+            var key = 'amneziageo-theme';
+            var order = ['auto', 'light', 'dark'];
+            var root = document.documentElement;
+            var button = document.currentScript.previousElementSibling;
+            function current() {
+              return root.getAttribute('data-theme') || 'auto';
+            }
+            function label() {
+              var text = button.getAttribute('data-' + current());
+              button.title = text;
+              button.setAttribute('aria-label', text);
+            }
+            button.addEventListener('click', function () {
+              var next = order[(order.indexOf(current()) + 1) % order.length];
+              if (next === 'auto') {
+                root.removeAttribute('data-theme');
+              } else {
+                root.setAttribute('data-theme', next);
+              }
+              try {
+                if (next === 'auto') {
+                  localStorage.removeItem(key);
+                } else {
+                  localStorage.setItem(key, next);
+                }
+              } catch (e) {}
+              label();
+            });
+            label();
+            button.hidden = false;
+          })();
+        </script>
+
+        
+        <a class="language" lang="en" hreflang="en" href="/amneziageo_server/service/panel/proxies.html">English</a>
+        <a class="language" lang="ru" hreflang="ru" href="/amneziageo_server/service/panel/proxies.ru.html">Русский</a>
+      </nav>
+    </header>
+    <div class="page-grid">
+      <aside class="sidebar">
+        <nav class="kind-switch" aria-label="切换安装方式">
+  <a href="/amneziageo_server/service/panel/proxies.zh-CN.html" aria-current="page">系统服务</a>
+  <a href="/amneziageo_server/docker/panel/proxies.zh-CN.html">Docker</a>
+</nav>
+
+        <details class="toc-details" open>
+  <summary>目录</summary>
+  <nav class="toc" aria-label="目录">
+    <ul>
+      <li>
+        <a href="/amneziageo_server/service/index.zh-CN.html">入门</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/service/install.zh-CN.html">安装</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/service/first-run.zh-CN.html">首次启动</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/service/menu.zh-CN.html">控制台菜单</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/service/panel/index.zh-CN.html">管理面板</a>
+        <ul>
+          <li>
+            <a href="/amneziageo_server/service/panel/overview.zh-CN.html">概览</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/interfaces.zh-CN.html">接口</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/clients.zh-CN.html">客户端</a>
+            <ul>
+              <li><a href="/amneziageo_server/service/panel/templates.zh-CN.html">模板</a></li>
+              <li><a href="/amneziageo_server/service/panel/presets.zh-CN.html">路由预设</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/routing.zh-CN.html">路由</a>
+            <ul>
+              <li><a href="/amneziageo_server/service/panel/rules.zh-CN.html">路由规则</a></li>
+              <li><a href="/amneziageo_server/service/panel/test.zh-CN.html">路由测试</a></li>
+              <li><a href="/amneziageo_server/service/panel/channels.zh-CN.html">关联服务器</a></li>
+              <li><a href="/amneziageo_server/service/panel/balancers.zh-CN.html">负载均衡器</a></li>
+              <li><a href="/amneziageo_server/service/panel/dns.zh-CN.html">DNS 服务</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/client-updates.zh-CN.html">客户端更新</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/subscriptions.zh-CN.html">订阅</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/proxies.zh-CN.html" aria-current="page">代理服务器</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/panel/settings.zh-CN.html">设置</a>
+            <ul>
+              <li><a href="/amneziageo_server/service/panel/server.zh-CN.html">服务器</a></li>
+              <li><a href="/amneziageo_server/service/panel/linked-servers.zh-CN.html">关联服务器</a></li>
+              <li><a href="/amneziageo_server/service/panel/geo.zh-CN.html">地理数据</a></li>
+              <li><a href="/amneziageo_server/service/panel/names.zh-CN.html">命名模板</a></li>
+              <li><a href="/amneziageo_server/service/panel/certificates.zh-CN.html">证书</a></li>
+              <li><a href="/amneziageo_server/service/panel/users.zh-CN.html">用户和角色</a></li>
+              <li><a href="/amneziageo_server/service/panel/diagnostics.zh-CN.html">诊断</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="/amneziageo_server/service/recipes/index.zh-CN.html">使用示例</a>
+        <ul>
+          <li>
+            <a href="/amneziageo_server/service/recipes/another-server.zh-CN.html">通过另一台服务器访问网络</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/channel-group.zh-CN.html">带备用线路的线路组</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/websocket.zh-CN.html">通过 WebSocket 传输隧道流量</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/family.zh-CN.html">多台设备共用一个订阅</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/reach-client.zh-CN.html">访问客户端所在网络的设备</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/client-routing.zh-CN.html">客户端设备上的路由</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/move.zh-CN.html">迁移到另一台服务器</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/updates-service.zh-CN.html">独立更新服务器</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/service/recipes/android-certificate.zh-CN.html">让旧版 Android 信任证书</a>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="/amneziageo_server/service/cli.zh-CN.html">命令行工具</a>
+      </li>
+    </ul>
+  </nav>
+</details>
+
+        <div class="policy-links">
+          <a href="/amneziageo_server/api.zh-CN.html">HTTP API</a>
+          <a href="/amneziageo_server/build.zh-CN.html">开发指南</a>
+          <a href="/amneziageo_server/TERMS.zh-CN.html">使用条款</a>
+          <a href="/amneziageo_server/PRIVACY.zh-CN.html">隐私政策</a>
+          <a href="/amneziageo_server/THIRD-PARTY.zh-CN.html">第三方组件</a>
+        </div>
+      </aside>
+      <main id="content" class="article" tabindex="-1">
+        <nav class="breadcrumbs" aria-label="导航路径">
+  <ol>
+    <li><a href="/amneziageo_server/index.zh-CN.html">AmneziaGeo Server</a></li>
+    <li><a href="/amneziageo_server/service/index.zh-CN.html">系统服务</a></li>
+    <li><a href="/amneziageo_server/service/panel/index.zh-CN.html">管理面板</a></li>
+    <li><a href="/amneziageo_server/service/panel/index.zh-CN.html">管理面板</a></li>
+  </ol>
+</nav>
+
+        <h1 id="代理服务器">代理服务器</h1>
+
+<p>本机安装代理组件后，侧栏会出现 <strong>Proxy server</strong>。传输代理接受客户端的加密连接，将 UDP 流量转发到允许的 VPN 目标。一个代理可以为多个本地接口和外部 VPN 服务器提供服务。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/proxies.png" alt="代理服务器页面中的本地开关、关联服务器和代理目录" width="1440" height="640" loading="lazy" /><figcaption>本地代理正在运行。关联服务器列表和本地代理目录分开显示。</figcaption></figure>
+
+<h2 id="start-or-stop-the-proxy">启动或停止代理</h2>
+
+<p>使用 <strong>This server</strong> 下的开关立即启动或停止服务。如果显示 <strong>Not configured</strong>，请添加并启用在本机运行的代理。停止服务会保留目录中的条目。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/proxy-not-configured.png" alt="配置本地代理后开关才可用" width="1176" height="78" loading="lazy" /></figure>
+
+<h2 id="creating-a-proxy">创建代理</h2>
+
+<p>点击 <strong>Add</strong> 打开编辑器。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>字段</th>
+      <th>含义</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Name、Enabled</td>
+      <td>目录中的名称和启用状态。新条目初始名称为 <code class="language-plaintext highlighter-rouge">proxy</code>。名称不能为空，同一传输方式下必须唯一。</td>
+    </tr>
+    <tr>
+      <td>Transport</td>
+      <td>WebSocket、HTTP 或 QUIC。选择 HTTP 后还要指定 GET 或 POST。</td>
+    </tr>
+    <tr>
+      <td>Host、Port、Path</td>
+      <td>分发给客户端的公网地址。主机名可指向 CDN。</td>
+    </tr>
+    <tr>
+      <td>Server port</td>
+      <td>在本机运行时面板监听的 TCP 或 UDP 端口。留空时使用公网端口。如果使用 Nginx 等反向代理接收公网连接并转发给面板，可在此指定不同的端口。</td>
+    </tr>
+    <tr>
+      <td>Hosted on this server</td>
+      <td>在本机运行代理。外部代理实例需单独部署。</td>
+    </tr>
+    <tr>
+      <td>Certificate</td>
+      <td>可使用面板证书、所选域名的证书，或指定证书和密钥路径。</td>
+    </tr>
+    <tr>
+      <td>TLS server name、Fingerprint</td>
+      <td>客户端预期的服务器身份。SHA-256 指纹应与客户端实际收到的证书匹配。</td>
+    </tr>
+    <tr>
+      <td>Open port</td>
+      <td>在服务器拥有相应权限时管理防火墙规则。</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/proxy-form.png" alt="代理编辑器中的公网端口、监听端口、目标和证书" width="1440" height="1944" loading="lazy" /><figcaption>公网地址与监听端口分别设置。</figcaption></figure>
+
+<p>支持共享监听时，代理可与面板及其他服务共用端口。HTTP 服务按路径共享 TCP 端口。路径与监听地址的组合发生冲突时，面板拒绝保存并指出占用者。QUIC 使用 UDP。受支持的 WG/AWG 接口可与 QUIC 共用其公网 UDP 端口。如果该端口已被无关进程占用，则无法共用，面板会在对应字段显示错误。</p>
+
+<p>所有传输方式都需要 TLS。面板不支持创建明文 WS/HTTP 代理或仅使用 HTTP 的源站。证书、密钥、身份信息或 TLS 设置无效都会导致代理不可用。请修正旧配置中的错误，并保留客户端的证书验证。</p>
+
+<h2 id="allowed-destinations">允许的目标</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>选项</th>
+      <th>UDP 转发范围</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Local interfaces only</td>
+      <td>本服务器上已启用的 VPN 接口。新代理默认使用此选项。</td>
+    </tr>
+    <tr>
+      <td>Specified addresses and domains</td>
+      <td>仅允许指定的主机与 UDP 端口组合。不会自动包含本地接口。</td>
+    </tr>
+    <tr>
+      <td>Any destination</td>
+      <td>任意 UDP 目标。</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>服务器在转发前检查策略，并将策略发布给客户端，以便针对每个配置列出兼容的代理。合并后的目录也适用于获取 hello 时所用配置以外的其他配置。</p>
+
+<h2 id="tokens-and-anonymous-access">令牌与匿名访问</h2>
+
+<p>保存代理后，在令牌列表中创建命名令牌。创建页面只显示一次令牌值，离开前请复制。此后仅能查看名称、创建日期并执行撤销操作。令牌丢失时请创建新令牌。每个令牌独立生效，名称在本代理内唯一。撤销一个令牌无需更换其他令牌。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/proxy-tokens.png" alt="已命名的代理令牌列表，不显示令牌值" width="1176" height="308" loading="lazy" /><figcaption>创建后只能查看令牌元数据或撤销令牌。</figcaption></figure>
+
+<p>请求头格式为 <code class="language-plaintext highlighter-rouge">Authorization: Bearer &lt;token&gt;</code>。直接使用签发的凭据，无需自行构造 JWT。HTTP GET/POST v2 还需对请求签名，请求头不能替代签名。反向代理或 CDN 必须将 Authorization 转发到源站。不要记录此请求头，也不要将经过认证的响应存入共享缓存。</p>
+
+<p><strong>Allow anonymous access</strong> 默认关闭。启用后无需私有令牌即可访问，TLS 和目标检查仍然有效。只要匿名访问开启，令牌被撤销的用户仍可匿名访问。经过认证的 hello 下发的凭据与手动创建的令牌相互独立。</p>
+
+<h2 id="publishing-and-cdn">发布代理与使用 CDN</h2>
+
+<p>设置<a href="templates.zh-CN.html#proxies">模板中的代理顺序</a>，或<a href="clients.zh-CN.html#proxies">为单个客户端自定义列表</a>。启用故障切换后，服务器会将兼容条目写入配置。用户在设备上选择要尝试的代理及其顺序。</p>
+
+<p>若外部代理需要认证，请在 <strong>Access</strong> 中填写 <strong>Upstream proxy token</strong>。缺少令牌时，服务器不会将该代理加入备用列表。还需检查 TLS 以及允许访问的 VPN 地址和 UDP 端口。</p>
+
+<p>CDN 将请求发送到指定源站，源站代理再选择允许的 UDP 目标。CDN 地址与 VPN 目标相互独立，指定 CDN 地址本身不会授予转发权限。请配置公网 TLS、HTTPS 回源、匹配的 Host/SNI 和 Authorization 转发，并关闭共享缓存。GET 上传通过请求头传输数据，不含请求体。系统不会自动改用 POST、WebSocket Upgrade 或 QUIC。不支持仅提供 HTTP 的源站。</p>
+
+<h2 id="separate-process-and-docker">独立进程与 Docker</h2>
+
+<p>要在没有 VPN 或 Web 面板的主机上运行代理，请打开标准 AmneziaGeo Server 安装程序，选择 <strong>Selected components</strong>，只勾选代理，再选择 systemd 软件包或 Docker。无人值守安装使用 <code class="language-plaintext highlighter-rouge">role=components</code> 和 <code class="language-plaintext highlighter-rouge">components=proxy</code>。在该主机上配置私有代理目录，通过 systemd 或 Docker Compose 管理服务。</p>
+
+<p>使用 systemd 安装时，服务单元为 <code class="language-plaintext highlighter-rouge">amneziageo-proxy.service</code>。目录文件为 <code class="language-plaintext highlighter-rouge">/etc/amneziageo-proxy/proxies.json</code>，运行状态文件为 <code class="language-plaintext highlighter-rouge">/var/lib/amneziageo-proxy/status.json</code>。通过 <code class="language-plaintext highlighter-rouge">journalctl -u amneziageo-proxy.service</code> 查看日志。导出的目录包含凭据，请通过私密渠道传输。变更客户端权限或允许的目标后，请重新导出。</p>
+
+<h2 id="share-a-proxy-with-a-linked-server">向关联服务器共享代理</h2>
+
+<ol>
+  <li>在代理主机上配置 TLS 监听，允许目标 VPN 主机及其 UDP 端口。<strong>Local interfaces only</strong> 只涵盖代理主机上的接口。</li>
+  <li>在代理主机上启用 HTTPS 目录交换。独立部署所需的服务器互联监听、证书和命令行操作见<a href="https://github.com/bor-project/amneziageo_server/blob/dev/docs/proxy-service.md">代理服务参考</a>。</li>
+  <li>在提供代理的主机上创建代理邀请。如果只有该主机提供代理，请选择 <strong>From us</strong>。在 VPN 面板的 <a href="linked-servers.zh-CN.html">Settings → Linked servers</a> 中应用邀请。只有两台主机都安装了代理组件时才选择双向交换。</li>
+  <li>在代理提供端的关联设置中启用 <strong>Publish to clients</strong>。VPN 面板在 hello 响应中列出允许访问该客户端 VPN 目标的可用代理。共享目录包含连接参数和认证要求，令牌不会共享。如果独立代理需要令牌，请将令牌单独提供给获授权的客户端。</li>
+</ol>
+
+<p>代理停止或关联被撤销后，接收服务器会在下次刷新目录时移除相应条目。其他已授权的来源仍可使用。</p>
+
+<h2 id="known-http-get-limitation">HTTP GET 的已知限制</h2>
+
+<p>服务器 v1.0.3.3-beta.1 与客户端 v1.11.4.1-beta.1 配合使用时，携带私有令牌的 HTTP GET 可能在质询阶段收到 HTTP 404（<code class="language-plaintext highlighter-rouge">proxy-bad-answer</code>，AG-787）。这两个版本尚未包含修复。Docker 镜像验证未覆盖此模式，请保持 TLS 和访问限制开启。</p>
+
+
+        <footer class="article-footer">
+          <a href="https://github.com/bor-project/amneziageo_server/issues">反馈问题</a>
+        </footer>
+      </main>
+    </div>
+    <script>
+      if (window.matchMedia('(max-width: 800px)').matches) {
+        document.querySelectorAll('.toc-details').forEach(function (toc) { toc.removeAttribute('open'); });
+      }
+      // The window of the AmneziaGeo sign: the mouse resting on the sign opens it, a press holds it.
+      (function () {
+        var marks = document.querySelectorAll('.ag-mark');
+        var open = null;
+        var held = false;
+        var timer = null;
+        function stay() {
+          if (timer !== null) {
+            clearTimeout(timer);
+            timer = null;
+          }
+        }
+        function close() {
+          stay();
+          if (open === null) {
+            return;
+          }
+          open.querySelector('.ag-mark-card').hidden = true;
+          open.querySelector('.ag-mark-sign').setAttribute('aria-expanded', 'false');
+          open = null;
+          held = false;
+        }
+        function show(mark) {
+          if (open === mark) {
+            return;
+          }
+          close();
+          var sign = mark.querySelector('.ag-mark-sign');
+          var card = mark.querySelector('.ag-mark-card');
+          var box = sign.getBoundingClientRect();
+          var room = Math.min(400, window.innerWidth - 16);
+          card.hidden = false;
+          card.style.left = Math.max(8, Math.min(box.left - 8, window.innerWidth - room - 8)) + 'px';
+          card.style.top = (box.bottom + 4) + 'px';
+          var height = card.getBoundingClientRect().height;
+          if (box.bottom + 4 + height > window.innerHeight - 8 && box.top - 4 - height >= 8) {
+            card.style.top = (box.top - 4 - height) + 'px';
+          }
+          sign.setAttribute('aria-expanded', 'true');
+          open = mark;
+        }
+        if (marks.length === 0) {
+          return;
+        }
+        marks.forEach(function (mark) {
+          var sign = mark.querySelector('.ag-mark-sign');
+          mark.addEventListener('pointerenter', function (event) {
+            stay();
+            if (event.pointerType === 'mouse') {
+              show(mark);
+            }
+          });
+          mark.addEventListener('pointerleave', function (event) {
+            if (event.pointerType === 'mouse' && !held && open === mark) {
+              timer = setTimeout(close, 200);
+            }
+          });
+          sign.addEventListener('click', function () {
+            if (held && open === mark) {
+              close();
+              return;
+            }
+            show(mark);
+            held = true;
+          });
+        });
+        document.addEventListener('pointerdown', function (event) {
+          if (open !== null && held && !open.contains(event.target)) {
+            close();
+          }
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key !== 'Escape' || open === null) {
+            return;
+          }
+          var mark = open;
+          close();
+          if (mark.contains(document.activeElement)) {
+            mark.querySelector('.ag-mark-sign').focus();
+          }
+        });
+        document.addEventListener('scroll', close, true);
+        window.addEventListener('resize', close);
+      })();
+    </script>
+  </body>
+</html>

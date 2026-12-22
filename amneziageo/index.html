@@ -13,20 +13,26 @@
     <meta property="og:url" content="https://bor-project.github.io/amneziageo/">
     <meta property="og:locale" content="en_US">
     <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo/">
-    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo/index.ru.html">
     <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo/">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo/index.ru.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bor-project.github.io/amneziageo/index.zh-CN.html">
     <script>
       (function () {
         var key = 'amneziageo-language';
-        // An English page opens in Russian for a reader who chose Russian or whose browser asks for it first.
-        try {
-          var chosen = localStorage.getItem(key);
-          var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-          if (chosen === 'ru' || (!chosen && /^ru(-|$)/i.test(browser))) {
-            location.replace("/amneziageo/index.ru.html");
-            return;
+        var chosen;
+        try { chosen = localStorage.getItem(key); } catch (e) {}
+        var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+        var lang = chosen || (/^ru(-|$)/i.test(browser) ? 'ru' : /^zh($|-(Hans|CN|SG)(-|$))/i.test(browser) ? 'zh-CN' : 'en');
+        if (lang !== 'en' && location.protocol !== 'file:') {
+          var links = document.querySelectorAll('link[rel="alternate"][hreflang]');
+          for (var i = 0; i < links.length; i++) {
+            if (links[i].hreflang === lang) {
+              var target = new URL(links[i].href);
+              location.replace(target.pathname + location.search + (lang === 'zh-CN' ? location.hash : ''));
+              return;
+            }
           }
-        } catch (e) {}
+        }
         document.addEventListener('click', function (event) {
           var link = event.target.closest && event.target.closest('a.language');
           if (link) {
@@ -45,11 +51,12 @@
     </script>
 
     <link rel="stylesheet" href="/amneziageo/assets/style.css">
+    <link rel="stylesheet" href="/amneziageo/assets/overview.css">
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="/amneziageo/">AmneziaGeo <span>Documentation</span></a>
+      <a class="brand" href="/">AmneziaGeo <span>Documentation</span></a>
       <nav class="header-links" aria-label="Project links">
         <a href="https://github.com/bor-project/amneziageo/releases">Download</a>
         <a href="https://github.com/bor-project/amneziageo">GitHub</a>
@@ -94,8 +101,9 @@
           })();
         </script>
 
+        
         <a class="language" lang="ru" hreflang="ru" href="/amneziageo/index.ru.html">Русский</a>
-
+        <a class="language" lang="zh-CN" hreflang="zh-CN" href="/amneziageo/index.zh-CN.html">简体中文</a>
       </nav>
     </header>
     <div class="page-grid">
@@ -115,11 +123,15 @@
         </div>
       </aside>
       <main id="content" class="article" tabindex="-1">
-        <h1 id="amneziageo">AmneziaGeo</h1>
+        <h1 id="amneziageo">AmneziaGeo Client</h1>
 
-<p>A cross-platform VPN client for Windows, Linux and Android on the WireGuard-based AmneziaWG engine. It connects to your own server, brings up a network interface, installs routes and applies the DNS from the configuration: everything behind the server is reachable as if you were on its network.</p>
+<p>An AmneziaWG VPN client for Windows, Linux and Android. Routing rules let you choose which sites and apps use the VPN, which connect directly and which connections to block.</p>
 
-<p>Split tunneling decides what goes through the VPN: site categories and countries from the geo databases, individual domains, address ranges or applications. The rest keeps going direct. On Windows, you can connect to multiple VPN servers simultaneously and send different routing rules through different servers.</p>
+<div class="ov-release-row">
+<a class="ov-release" href="/amneziageo/releases/v2.1.0.0.html?lang=en"><svg class="ov-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H5V3h1Zm8 0v5h5m-10 4h6m-6 4h5" />
+</svg>
+Release notes</a>
+</div>
 
 <h2 id="choose-your-device">Choose your device</h2>
 
@@ -141,96 +153,104 @@
   </li>
 </ul>
 
+<h2 id="how-the-client-finds-services">How the client finds services</h2>
+
+<p>When the client connects to AmneziaGeo Server, the <code class="language-plaintext highlighter-rouge">hello</code> response lists the VPN nodes, proxies, subscription servers and update servers available to the current profile. The client stores a separate list for each profile.</p>
+
+<p>For example, the client uses the update server addresses to check for new releases. If an administrator changes access to a service, the change takes effect the next time the client successfully refreshes the list.</p>
+
 <h2 id="geo-databases">Geo databases</h2>
 
-<p>A geo database is a <code class="language-plaintext highlighter-rouge">geosite.dat</code> or <code class="language-plaintext highlighter-rouge">geoip.dat</code> file in the v2ray and Xray format. <code class="language-plaintext highlighter-rouge">geosite</code> holds domain categories: services and topics such as <code class="language-plaintext highlighter-rouge">youtube</code>, <code class="language-plaintext highlighter-rouge">telegram</code> or <code class="language-plaintext highlighter-rouge">category-ads-all</code>. <code class="language-plaintext highlighter-rouge">geoip</code> holds the address ranges of countries and networks: <code class="language-plaintext highlighter-rouge">ru</code>, <code class="language-plaintext highlighter-rouge">telegram</code>. A rule names a category, and one line in the list stands for thousands of domains and addresses.</p>
+<p>A single rule can cover thousands of domains or IP addresses using a geo database. The <code class="language-plaintext highlighter-rouge">geosite.dat</code> file groups domains by service or topic, such as <code class="language-plaintext highlighter-rouge">youtube</code>, <code class="language-plaintext highlighter-rouge">telegram</code> or <code class="language-plaintext highlighter-rouge">category-ads-all</code>. The <code class="language-plaintext highlighter-rouge">geoip.dat</code> file contains IP ranges for countries and networks, such as <code class="language-plaintext highlighter-rouge">ru</code> and <code class="language-plaintext highlighter-rouge">telegram</code>. AmneziaGeo reads both formats used by v2ray and Xray.</p>
 
 <ul>
-  <li><strong>Ready databases from the first launch</strong> - the install adds <a href="https://github.com/Loyalsoldier/v2ray-rules-dat">Loyalsoldier/v2ray-rules-dat</a>, the <a href="https://github.com/runetfreedom/russia-blocked-geosite">runetfreedom</a> databases, <a href="https://github.com/jameszeroX/zkeen-ip">zkeen-ip</a> and our own <a href="https://github.com/bor-project/amneziageo-geo">amneziageo-geo</a>. The runetfreedom databases ship with the app, so the rules work before the first download.</li>
-  <li><strong>Your own databases</strong> - any <code class="language-plaintext highlighter-rouge">geosite.dat</code> or <code class="language-plaintext highlighter-rouge">geoip.dat</code> is added by its direct link. Databases stack: a category comes from the last database in the list that has it, so your own database adds to the common ones instead of replacing them.</li>
-  <li><strong>Updates</strong> - auto-update checks the databases on a schedule and tells you when new versions are out. The check compares the checksum and headers without downloading the file, and the download fetches only the databases that changed. The Windows installer updates the databases during setup.</li>
-  <li><strong>Domains and addresses in one rule</strong> - a category name expands across all databases at once: <code class="language-plaintext highlighter-rouge">geosite:telegram</code> takes both the Telegram domains and its networks from <code class="language-plaintext highlighter-rouge">geoip</code>. A country also takes its own domain zones: <code class="language-plaintext highlighter-rouge">geoip:ru</code> covers the addresses of Russia and sites under <code class="language-plaintext highlighter-rouge">.ru</code>, <code class="language-plaintext highlighter-rouge">.su</code> and <code class="language-plaintext highlighter-rouge">.рф</code>.</li>
-  <li><strong>See what is inside</strong> - the rule editor suggests categories as you type and shows the contents of any of them. In the console, <code class="language-plaintext highlighter-rouge">amneziageo geo list --filter &lt;text&gt;</code> and <code class="language-plaintext highlighter-rouge">amneziageo geo show &lt;rule&gt;</code> do the same.</li>
-  <li><strong>Databases from the server</strong> - an AmneziaGeo server sends its geo databases with the configuration answer, and the client adds and downloads them itself.</li>
+  <li><strong>Built-in sources</strong> include <a href="https://github.com/Loyalsoldier/v2ray-rules-dat">Loyalsoldier/v2ray-rules-dat</a>, <a href="https://github.com/runetfreedom/russia-blocked-geosite">runetfreedom</a>, <a href="https://github.com/jameszeroX/zkeen-ip">zkeen-ip</a> and <a href="https://github.com/bor-project/amneziageo-geo">amneziageo-geo</a>. The runetfreedom databases ship with the app, so you can use rules before the first download.</li>
+  <li><strong>Custom databases</strong> can be added using a direct link to the file. If several databases contain the same category, the client uses the last matching database in the list. Other categories remain available.</li>
+  <li><strong>Database updates</strong> run on a schedule. The client checks file headers and checksums, reports new versions and downloads only changed databases. The Windows installer also updates the databases during setup.</li>
+  <li><strong>Domains and addresses</strong> can share a rule. For example, <code class="language-plaintext highlighter-rouge">geosite:telegram</code> covers Telegram domains and the corresponding networks in <code class="language-plaintext highlighter-rouge">geoip</code>. The <code class="language-plaintext highlighter-rouge">geoip:ru</code> rule includes Russian IP addresses and sites under <code class="language-plaintext highlighter-rouge">.ru</code>, <code class="language-plaintext highlighter-rouge">.su</code> and <code class="language-plaintext highlighter-rouge">.рф</code>.</li>
+  <li><strong>Category preview</strong> is available in the rule editor. Start typing a category name and select a suggestion to see its contents. In the console, use <code class="language-plaintext highlighter-rouge">amneziageo geo list --filter &lt;text&gt;</code> and <code class="language-plaintext highlighter-rouge">amneziageo geo show &lt;rule&gt;</code>.</li>
+  <li><strong>Server databases</strong> are added and downloaded automatically when an AmneziaGeo server sends a list of sources with the profile settings.</li>
 </ul>
 
-<p>Our own database fills gaps in the common ones: <code class="language-plaintext highlighter-rouge">geoip:ag-youtube</code> - YouTube addresses together with video caches, <code class="language-plaintext highlighter-rouge">geoip:ag-discord-voice</code> - Discord voice servers, <code class="language-plaintext highlighter-rouge">geoip:ag-tiktok</code> and <code class="language-plaintext highlighter-rouge">geosite:ag-tiktok</code> - TikTok.</p>
+<p>The project’s <code class="language-plaintext highlighter-rouge">geoip:ag-youtube</code> category includes YouTube addresses and video caches. The <code class="language-plaintext highlighter-rouge">geoip:ag-discord-voice</code> category covers Discord voice servers. TikTok has both a network category, <code class="language-plaintext highlighter-rouge">geoip:ag-tiktok</code>, and a domain category, <code class="language-plaintext highlighter-rouge">geosite:ag-tiktok</code>.</p>
 
-<p>See Geo sources: <a href="/amneziageo/windows/menu/geo-sources.html">Windows</a>, <a href="/amneziageo/linux/menu/geo-sources.html">Linux</a>, <a href="/amneziageo/android/menu/geo-sources.html">Android</a>.</p>
+<p>Learn how to configure geo sources on <a href="/amneziageo/windows/menu/geo-sources.html">Windows</a>, <a href="/amneziageo/linux/menu/geo-sources.html">Linux</a> and <a href="/amneziageo/android/menu/geo-sources.html">Android</a>.</p>
 
 <h2 id="how-the-traffic-is-chosen">How the traffic is chosen</h2>
 
-<p>Plain WireGuard routes by IP address and knows nothing about domain names. Expanding a list of domains into addresses once is not enough: large sites live on CDNs and their addresses change constantly. The app reaches an address that is not in the routes yet, and the connection leaks past the VPN.</p>
+<p>WireGuard routes traffic by IP address. Sites that use a content delivery network (CDN) often change addresses. If the client looks up addresses only when the tunnel starts, later connections may bypass the VPN.</p>
 
-<p>AmneziaGeo watches the DNS answers. The moment the system learns the address of a domain from the rules - named on its own or from a <code class="language-plaintext highlighter-rouge">geosite</code> category - the client adds it to the tunnel before the app opens the connection. <code class="language-plaintext highlighter-rouge">geoip</code> ranges and address rules apply at connect time.</p>
+<p>AmneziaGeo monitors DNS responses. When the system receives a new address for a domain in a rule or a <code class="language-plaintext highlighter-rouge">geosite</code> category, the client adds a route before the app connects. IP address rules and <code class="language-plaintext highlighter-rouge">geoip</code> ranges take effect as soon as the tunnel starts.</p>
 
-<p>Every rule has one of three roles: through the tunnel, direct or block. Rules are grouped into lists, and lists attach to VPN configurations.</p>
+<p>Each rule can send traffic through the VPN, allow a direct connection or block the connection. Group rules into lists and assign each list to the configurations that need it.</p>
 
 <h2 id="ready-made-lists">Ready-made lists</h2>
 
-<p>A list does not have to be built from scratch: creating one starts from a template.</p>
+<p>When you create a list in “Only selected” mode, Windows and Linux preselect “Unavailable sites”. Android preselects “Unavailable apps”. You can change the template before saving.</p>
 
 <ul>
-  <li><strong>Ready application set</strong> - all traffic from the applications in the set goes through the VPN; the rest goes direct.</li>
-  <li><strong>Ready site set</strong> - the sites in the set go through the VPN; the rest goes direct.</li>
-  <li><strong>Everything except the chosen region</strong> - everything takes the VPN except the sites and addresses of the countries you mark.</li>
-  <li><strong>Everything through VPN</strong> - all traffic through the tunnel except the home network.</li>
-  <li><strong>Block ads</strong> - adds to any template and blocks the ad domains of <code class="language-plaintext highlighter-rouge">geosite:category-ads-all</code>.</li>
+  <li><strong>Ready application set</strong> routes only traffic from the selected apps through the VPN.</li>
+  <li><strong>Ready site set</strong> routes only requests to sites in the set through the VPN.</li>
+  <li><strong>Everything except the chosen region</strong> keeps connections to sites and addresses in the selected countries direct. All other traffic goes through the VPN.</li>
+  <li><strong>Everything through VPN</strong> sends all traffic through the tunnel except traffic on your home network.</li>
+  <li><strong>Block ads</strong> works with any template and blocks the domains in <code class="language-plaintext highlighter-rouge">geosite:category-ads-all</code>.</li>
 </ul>
 
 <h2 id="features">Features</h2>
 
 <ul>
-  <li><strong>Split tunnel</strong> - traffic goes direct by default, and only connections that match your rules take the VPN.</li>
-  <li><strong>Full tunnel</strong> - all traffic through the VPN, with the local network still reachable direct. The kill switch cuts internet access if the tunnel stops working.</li>
-  <li><strong>Application routing</strong> - all traffic of a chosen program and its child processes takes the tunnel, whatever addresses it reaches for; in a full tunnel a program can instead be kept direct. See Routing: <a href="/amneziageo/windows/menu/routing.html#application-routing">Windows</a>, <a href="/amneziageo/linux/menu/routing.html#application-routing">Linux</a>, <a href="/amneziageo/android/menu/routing.html#application-routing">Android</a>.</li>
-  <li><strong>Multiple simultaneous VPN connections (Windows)</strong> - keep several tunnels up, choose a main server and reserve servers, and select a server and fallback for each routing rule. See <a href="/amneziageo/windows/recipes/multiple-vpn.html">Multiple VPN connections</a>.</li>
-  <li><strong>Holding traffic when the tunnel drops</strong> - while the tunnel reconnects, what the rules send to the VPN waits instead of going direct. See <a href="/amneziageo/windows/menu/home.html#holding-traffic-when-the-tunnel-drops">Windows</a>, <a href="/amneziageo/linux/menu/home.html#holding-traffic-when-the-tunnel-drops">Linux</a>, <a href="/amneziageo/android/menu/home.html#holding-traffic-when-the-tunnel-drops">Android</a>.</li>
-  <li><strong>Rules without reconnecting</strong> - domain and country list edits take effect on the fly.</li>
-  <li><strong>All UDP through the tunnel</strong> - for calls, voice chats and games that may learn server addresses without DNS.</li>
-  <li><strong>VPN transports</strong> - direct UDP or a selected WebSocket, HTTP GET/POST or QUIC proxy. Proxies require TLS; see <a href="windows/menu/proxies.html">Proxies</a> for compatibility and limitations.</li>
-  <li><strong>Subscriptions and import</strong> - a configuration is added as a <code class="language-plaintext highlighter-rouge">.conf</code> file, pasted text, a <code class="language-plaintext highlighter-rouge">vpn://</code> link, a subscription address or a QR code, and subscriptions refresh themselves. Configurations and routing lists move between devices in one file.</li>
-  <li><strong>AmneziaGeo server</strong> - the client works with any AmneziaWG server, and from an AmneziaGeo server it also gets geo databases, routing lists and a WebSocket entry; a client switched off in the panel is disconnected by the server. See <a href="/amneziageo/windows/menu/configurations.html#what-the-server-offers">What the server offers</a>.</li>
-  <li><strong>Access to a remote network</strong> - the office network, a home NAS, cameras and a printer behind the server are reachable through the full tunnel or through an address-range rule, and the DNS from the configuration resolves internal names.</li>
-  <li><strong>Proxy for the local network</strong> - built-in SOCKS5 and HTTP proxies let TVs, phones, consoles and other devices use the tunnel without a VPN client. Ports, accounts or password-free access are configurable, and connected clients are listed.</li>
-  <li><strong>Wi-Fi hotspot (Windows, Linux)</strong> - the computer shares Wi-Fi, and connected devices reach the internet through the tunnel. See <a href="/amneziageo/windows/recipes/hotspot.html">Windows</a>, <a href="/amneziageo/linux/recipes/hotspot.html">Linux</a>.</li>
-  <li><strong>Route and speed check</strong> - a probe by domain or address shows whether the traffic takes the tunnel or goes direct and which rule applied. It also measures latency, jitter, packet loss, download and upload speed.</li>
-  <li><strong>Console</strong> - the <code class="language-plaintext highlighter-rouge">amneziageo</code> command manages configurations, lists, geo databases and diagnostics on all three platforms. See <a href="/amneziageo/windows/cli.html">Windows</a>, <a href="/amneziageo/linux/cli.html">Linux</a>, <a href="/amneziageo/android/cli.html">Android</a>.</li>
+  <li><strong>VPN failover within a profile.</strong> If the AmneziaGeo server provides several VPN endpoints, choose a primary one in the profile settings. If it becomes unavailable, the client tries the backups in order. Priorities persist across restarts. Only one tunnel is active in this mode.</li>
+  <li><strong><a href="/amneziageo/windows/recipes/multiple-vpn.html">Multiple VPN connections</a> on Windows.</strong> Keep several tunnels active at once and choose a primary and fallback route for each rule. You can move rules for domains, individual IP addresses and IP ranges between active VPNs without reconnecting.</li>
+  <li><strong>Split tunneling.</strong> Connections go directly to their destination by default. Only traffic that matches a VPN rule goes through the tunnel.</li>
+  <li><strong>Full tunnel.</strong> Traffic goes through the VPN while your local network remains directly accessible. The kill switch blocks internet access if the tunnel drops.</li>
+  <li><strong>Application routing.</strong> Route traffic from an app and its child processes through the tunnel regardless of the destination. In full tunnel mode, you can let individual apps connect directly. See the guides for <a href="/amneziageo/windows/menu/routing.html#application-routing">Windows</a>, <a href="/amneziageo/linux/menu/routing.html#application-routing">Linux</a> and <a href="/amneziageo/android/menu/routing.html#application-routing">Android</a>.</li>
+  <li><strong>Holding traffic when the tunnel drops.</strong> The client holds traffic assigned to the VPN while the tunnel reconnects. See the settings for <a href="/amneziageo/windows/menu/home.html#holding-traffic-when-the-tunnel-drops">Windows</a>, <a href="/amneziageo/linux/menu/home.html#holding-traffic-when-the-tunnel-drops">Linux</a> and <a href="/amneziageo/android/menu/home.html#holding-traffic-when-the-tunnel-drops">Android</a>.</li>
+  <li><strong>Live rule changes.</strong> Edits to domains and country lists take effect without reconnecting. On Windows, an exact domain rule takes precedence over a matching category or IP range.</li>
+  <li><strong>All UDP through the tunnel.</strong> This mode supports calls, voice chats and games that obtain server addresses without DNS.</li>
+  <li><strong>VPN transports.</strong> Connect directly over UDP or use a WebSocket, HTTP GET/POST or QUIC <a href="windows/menu/proxies.html">proxy</a>. Proxies require TLS. Select proxies, arrange them in order of preference and enable proxy use in the profile. If one proxy does not respond, the client tries the next selected proxy in the list.</li>
+  <li><strong>Import and transfer.</strong> Add a configuration from a <code class="language-plaintext highlighter-rouge">.conf</code> file, pasted text, a <code class="language-plaintext highlighter-rouge">vpn://</code> link, a subscription URL or a QR code. You can transfer configurations and routing lists between devices in one file.</li>
+  <li><strong>Subscriptions.</strong> Refreshing one profile updates all configurations in the same subscription. With automatic updates enabled, the client receives change notifications from linked servers. On Android, the app receives notifications while open. After an interruption, the client checks for the latest version.</li>
+  <li><strong>Backup subscription addresses.</strong> If the primary address is unavailable, the client tries authorized backup addresses. If authorization is denied, the client stops. A public copy can update an existing profile while keeping private keys on the device. A new device requires the full configuration.</li>
+  <li><strong>AmneziaGeo server.</strong> The client works with AmneziaWG servers. An AmneziaGeo server also supplies routing lists, WebSocket settings and details of available services. After a routing change, the client refreshes server information in the background or the next time it connects. The client honors the server’s allowlist for incoming connections. The server can disconnect the tunnel if the profile allows it. See <a href="/amneziageo/windows/menu/configurations.html#what-the-server-offers">What the server offers</a>.</li>
+  <li><strong>App updates.</strong> The client checks each source address once and offers the latest compatible version. A warning appears only if all sources are unavailable.</li>
+  <li><strong>Remote network access.</strong> Use a full tunnel or an IP range rule to reach an office network, home NAS, cameras or a printer behind the server. The DNS server in the configuration resolves internal names.</li>
+  <li><strong>Local network proxies.</strong> Built-in SOCKS5 and HTTP proxies let TVs, phones and other devices use the tunnel without installing the client. Configure ports and accounts, allow access without a password or view connected devices.</li>
+  <li><strong>Wi-Fi hotspot.</strong> Share the VPN connection with devices that join your computer’s Wi-Fi hotspot. See the guides for <a href="/amneziageo/windows/recipes/hotspot.html">Windows</a> and <a href="/amneziageo/linux/recipes/hotspot.html">Linux</a>.</li>
+  <li><strong>Route and speed checks.</strong> Enter a domain or address to see which rule matched and where the traffic went. Diagnostics measure latency, jitter, packet loss, and download and upload speeds.</li>
+  <li><strong>Console.</strong> The <code class="language-plaintext highlighter-rouge">amneziageo</code> command manages configurations, lists, geo databases and diagnostics on <a href="/amneziageo/windows/cli.html">Windows</a>, <a href="/amneziageo/linux/cli.html">Linux</a> and <a href="/amneziageo/android/cli.html">Android</a>.</li>
 </ul>
 
 <h2 id="supported-platforms">Supported platforms</h2>
 
 <ul>
-  <li>Windows 7, 10 and 11 - x64 and ARM64</li>
-  <li>Linux - deb packages for amd64 and arm64</li>
-  <li>Android</li>
+  <li>Windows 7, 10 and 11 on x64 and ARM64.</li>
+  <li>Linux with deb packages for amd64 and arm64.</li>
+  <li>Android 7.0 or later on phones, tablets and TVs.</li>
 </ul>
 
-<p>The multiple-VPN mode is currently available on Windows, the Wi-Fi hotspot on Windows and Linux. Linux and Android use one active VPN connection; the client, the geo databases and routing are available on all three platforms.</p>
+<p>Linux and Android support one active VPN connection at a time. Windows supports multiple simultaneous VPN connections. Geo databases and routing are available on all three platforms.</p>
 
-<p>Ready-made builds are on the <a href="https://github.com/bor-project/amneziageo/releases">Releases</a> page.</p>
+<p>Download the app from <a href="https://github.com/bor-project/amneziageo/releases">Releases</a>.</p>
 
 <h2 id="for-developers">For developers</h2>
 
-<p>Windows, Linux and Android: <a href="/amneziageo/build.html">Building from source</a>.</p>
+<p><a href="/amneziageo/build.html">Build from source</a> for Windows, Linux and Android.</p>
 
 <h2 id="support-the-project">Support the project</h2>
 
-<p>If AmneziaGeo is useful to you and you would like to support its development, you can donate in one of the crypto networks:</p>
+<p>If you would like to support AmneziaGeo development, you can donate via TRON (TRC20).</p>
 
-<ul>
-  <li><strong>TRON (TRC20):</strong> <code class="language-plaintext highlighter-rouge">TNHcrYqUv2pUfW7BEzYJyXfVk9wEJrs4FR</code></li>
-</ul>
+<p><code class="language-plaintext highlighter-rouge">TNHcrYqUv2pUfW7BEzYJyXfVk9wEJrs4FR</code></p>
 
 <p>Thank you for your support!</p>
 
 <h2 id="license">License</h2>
 
-<p>GPL-3.0 or later, see <a href="https://github.com/bor-project/amneziageo/blob/master/LICENSE">LICENSE</a>. The project uses the AmneziaWG engine under its authors’ license.</p>
+<p>AmneziaGeo is licensed under GPL-3.0 or later. See <a href="https://github.com/bor-project/amneziageo/blob/master/LICENSE">LICENSE</a>. The AmneziaWG engine is used under the terms of its authors’ license.</p>
 
 <h2 id="code-signing">Code signing</h2>
 
-<p>Windows builds are not signed yet: the code signing certificate is being issued. Until then SmartScreen warns about an unknown publisher.</p>
+<p>Windows builds are currently unsigned. SmartScreen will warn about an unknown publisher until the code signing certificate is issued.</p>
 
 <!--
 Windows builds are signed through SignPath.io, see [code signing policy](/amneziageo/CODE_SIGNING.html).
@@ -240,13 +260,13 @@ Free code signing provided by [SignPath.io](https://signpath.io/), certificate b
 
 <h2 id="privacy">Privacy</h2>
 
-<p>AmneziaGeo collects no user data, see <a href="/amneziageo/PRIVACY.html">privacy policy</a>.</p>
+<p>AmneziaGeo collects no user data. See the <a href="/amneziageo/PRIVACY.html">privacy policy</a>.</p>
 
 <h2 id="credits">Credits</h2>
 
-<p>Built on the <a href="https://github.com/amnezia-vpn">Amnezia VPN</a> ecosystem: the AmneziaWG protocol and engines. AmneziaGeo adds choosing traffic by geo databases.</p>
+<p>The project uses the AmneziaWG protocol and engines from the <a href="https://github.com/amnezia-vpn">Amnezia VPN</a> ecosystem. AmneziaGeo adds traffic routing based on geo databases.</p>
 
-<p>Default geo databases: <a href="https://github.com/Loyalsoldier/v2ray-rules-dat">Loyalsoldier/v2ray-rules-dat</a>, <a href="https://github.com/runetfreedom">runetfreedom</a>, <a href="https://github.com/jameszeroX/zkeen-ip">zkeen-ip</a>.</p>
+<p>Thanks to <a href="https://github.com/Loyalsoldier/v2ray-rules-dat">Loyalsoldier/v2ray-rules-dat</a>, <a href="https://github.com/runetfreedom">runetfreedom</a> and <a href="https://github.com/jameszeroX/zkeen-ip">zkeen-ip</a> for the geo databases.</p>
 
         <footer class="article-footer">
           <a href="https://github.com/bor-project/amneziageo/issues">Report an issue</a>

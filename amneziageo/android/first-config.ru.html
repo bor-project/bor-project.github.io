@@ -12,9 +12,10 @@
     <meta property="og:description" content="Добавить конфигурацию, дать разрешение на VPN, выбрать маршрутизацию и подключиться.">
     <meta property="og:url" content="https://bor-project.github.io/amneziageo/android/first-config.ru.html">
     <meta property="og:locale" content="ru_RU">
-    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo/android/first-config.ru.html">
     <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo/android/first-config.html">
     <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo/android/first-config.html">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo/android/first-config.ru.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bor-project.github.io/amneziageo/android/first-config.zh-CN.html">
     <script>
       (function () {
         var key = 'amneziageo-language';
@@ -85,8 +86,9 @@
           })();
         </script>
 
+        
         <a class="language" lang="en" hreflang="en" href="/amneziageo/android/first-config.html">English</a>
-
+        <a class="language" lang="zh-CN" hreflang="zh-CN" href="/amneziageo/android/first-config.zh-CN.html">简体中文</a>
       </nav>
     </header>
     <div class="page-grid">
@@ -181,17 +183,37 @@
         <h1 id="первая-конфигурация">Первая конфигурация</h1>
 
 <ol>
-  <li>Откройте приложение и импортируйте конфигурацию.</li>
-  <li>При первом подключении Android спросит разрешение на VPN - его нужно выдать.</li>
+  <li>Импортируйте и сохраните конфигурацию.</li>
+  <li>При первом запуске VPN подтвердите запрос Android на подключение.</li>
 </ol>
 
 <h2 id="добавить-конфигурацию">Добавить конфигурацию</h2>
 
-<p>Пока конфигураций нет, на главном экране стоит кнопка «Добавить конфигурацию», потом - «Добавить» в разделе «Конфигурации». Способы: «Загрузить файл» - файл <code class="language-plaintext highlighter-rouge">.conf</code> или картинка с QR-кодом через системный выбор файлов, «Вставить» - текст конфигурации, ссылка <code class="language-plaintext highlighter-rouge">vpn://</code> или адрес подписки из буфера обмена, «Сканировать QR-код» - камерой, «Создать вручную» - текст wg-quick в редакторе. На телевизоре камеры, как правило, нет, а файл выбирается встроенным обозревателем: «Папка приложения» или «Общее хранилище»; файлы вне папки приложения видны после «Разрешить доступ ко всем файлам…». Общий файл настроек с другого устройства - конфигурации и списки маршрутизации вместе - импортируется через «Импорт / экспорт» в разделе «Общие».</p>
+<h3 id="как-открыть-файл-конфигурации">Как открыть файл конфигурации</h3>
 
-<figure class="shot shot-phone"><img src="/amneziageo/assets/img/android/ru/config-add.png" alt="«Добавить конфигурацию»: загрузить файл, вставить, сканировать QR-код, создать вручную" width="360" height="724" loading="lazy" /><figcaption>Способы добавить конфигурацию.</figcaption></figure>
+<p>В файловом менеджере откройте файл <code class="language-plaintext highlighter-rouge">.conf</code>. В окне <strong>Открыть в приложении</strong> или <strong>Открыть с помощью</strong> выберите <strong>AmneziaGeo</strong>. Приложение откроет черновик. Проверьте имя и адрес сервера, затем нажмите <strong>Сохранить</strong>. Для подключения нажмите кнопку на главном экране.</p>
 
-<p>Каталог конфигураций - в разделе <a href="/amneziageo/android/menu/configurations.ru.html">Конфигурации</a>.</p>
+<figure class="shot shot-phone"><img src="/amneziageo/assets/img/android/ru/config-open-with.png" alt="AmneziaGeo в списке приложений Android для открытия файла конфигурации" width="360" height="724" loading="lazy" /><figcaption>Выбор AmneziaGeo для открытия файла .conf.</figcaption></figure>
+
+<p>Если AmneziaGeo нет в списке, откройте приложение и выберите <strong>Добавить конфигурацию → Загрузить файл</strong>. Если конфигурации уже есть, нажмите <strong>Конфигурации → Добавить → Загрузить файл</strong>.</p>
+
+<h3 id="qr-код">QR-код</h3>
+
+<p>Отсканируйте код камерой телефона или системным сканером. Если появилась ссылка <code class="language-plaintext highlighter-rouge">vpn://</code>, откройте её в AmneziaGeo. Если сканер распознал текст конфигурации и позволяет им поделиться, выберите <strong>Поделиться → AmneziaGeo</strong>. Проверьте черновик и нажмите <strong>Сохранить</strong>.</p>
+
+<p>Если сканер не предлагает эти действия, выберите <strong>Сканировать QR-код</strong> в приложении. Готовое изображение с кодом можно открыть через <strong>Загрузить файл</strong>.</p>
+
+<h3 id="импорт-в-приложении">Импорт в приложении</h3>
+
+<p>Чтобы импортировать текст конфигурации, ссылку <code class="language-plaintext highlighter-rouge">vpn://</code> или адрес подписки из буфера обмена, нажмите <strong>Вставить</strong>. Чтобы ввести текст wg-quick в редакторе, выберите <strong>Создать вручную</strong>.</p>
+
+<figure class="shot shot-phone"><img src="/amneziageo/assets/img/android/ru/config-add.png" alt="Загрузка файла, вставка, сканирование QR-кода и ручной ввод в меню добавления конфигурации" width="360" height="724" loading="lazy" /><figcaption>Способы добавить конфигурацию в приложении.</figcaption></figure>
+
+<p>На Android TV выберите пультом <strong>Папка приложения</strong> или <strong>Общее хранилище</strong> в обозревателе файлов. Для доступа к другим папкам может потребоваться <strong>Разрешить доступ ко всем файлам…</strong>.</p>
+
+<p>Чтобы перенести конфигурации и списки маршрутизации с другого устройства одним файлом, откройте <strong>Общие → Импорт / экспорт</strong>.</p>
+
+<p>См. также <a href="/amneziageo/android/menu/configurations.ru.html">Конфигурации</a>.</p>
 
 <h2 id="работа-в-фоне">Работа в фоне</h2>
 

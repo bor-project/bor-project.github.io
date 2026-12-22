@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>负载均衡器 · Docker · AmneziaGeo Server</title>
+    <meta name="description" content="选择线路，设置优先级和故障切换。">
+    <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/docker/panel/balancers.zh-CN.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AmneziaGeo Server">
+    <meta property="og:title" content="负载均衡器 · Docker · AmneziaGeo Server">
+    <meta property="og:description" content="选择线路，设置优先级和故障切换。">
+    <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/docker/panel/balancers.zh-CN.html">
+    <meta property="og:locale" content="zh_CN">
+    <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo_server/docker/panel/balancers.html">
+    <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo_server/docker/panel/balancers.html">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/docker/panel/balancers.ru.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bor-project.github.io/amneziageo_server/docker/panel/balancers.zh-CN.html">
+    <script>
+      (function () {
+        var key = 'amneziageo-language';
+        document.addEventListener('click', function (event) {
+          var link = event.target.closest && event.target.closest('a.language');
+          if (link) {
+            try { localStorage.setItem(key, link.lang); } catch (e) {}
+          }
+        });
+      })();
+    </script>
+    <script>
+      try {
+        var theme = localStorage.getItem('amneziageo-theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      } catch (e) {}
+    </script>
+
+    <link rel="stylesheet" href="/amneziageo_server/assets/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">跳到正文</a>
+    <header class="site-header">
+      <a class="brand" href="/amneziageo_server/index.zh-CN.html">AmneziaGeo Server <span>文档</span></a>
+      <nav class="header-links" aria-label="项目链接">
+        <a href="https://github.com/bor-project/amneziageo_server/releases">发布版本</a>
+        <a href="https://github.com/bor-project/amneziageo_server">GitHub</a>
+        <a href="/amneziageo/index.zh-CN.html">客户端</a>
+        <button class="theme" type="button" hidden data-auto="主题：跟随系统" data-light="主题：浅色" data-dark="主题：深色">
+          <svg class="theme-auto" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          <svg class="theme-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="theme-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <script>
+          (function () {
+            var key = 'amneziageo-theme';
+            var order = ['auto', 'light', 'dark'];
+            var root = document.documentElement;
+            var button = document.currentScript.previousElementSibling;
+            function current() {
+              return root.getAttribute('data-theme') || 'auto';
+            }
+            function label() {
+              var text = button.getAttribute('data-' + current());
+              button.title = text;
+              button.setAttribute('aria-label', text);
+            }
+            button.addEventListener('click', function () {
+              var next = order[(order.indexOf(current()) + 1) % order.length];
+              if (next === 'auto') {
+                root.removeAttribute('data-theme');
+              } else {
+                root.setAttribute('data-theme', next);
+              }
+              try {
+                if (next === 'auto') {
+                  localStorage.removeItem(key);
+                } else {
+                  localStorage.setItem(key, next);
+                }
+              } catch (e) {}
+              label();
+            });
+            label();
+            button.hidden = false;
+          })();
+        </script>
+
+        
+        <a class="language" lang="en" hreflang="en" href="/amneziageo_server/docker/panel/balancers.html">English</a>
+        <a class="language" lang="ru" hreflang="ru" href="/amneziageo_server/docker/panel/balancers.ru.html">Русский</a>
+      </nav>
+    </header>
+    <div class="page-grid">
+      <aside class="sidebar">
+        <nav class="kind-switch" aria-label="切换安装方式">
+  <a href="/amneziageo_server/service/panel/balancers.zh-CN.html">系统服务</a>
+  <a href="/amneziageo_server/docker/panel/balancers.zh-CN.html" aria-current="page">Docker</a>
+</nav>
+
+        <details class="toc-details" open>
+  <summary>目录</summary>
+  <nav class="toc" aria-label="目录">
+    <ul>
+      <li>
+        <a href="/amneziageo_server/docker/index.zh-CN.html">入门</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/install.zh-CN.html">安装</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/first-run.zh-CN.html">首次启动</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/menu.zh-CN.html">控制台菜单</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/panel/index.zh-CN.html">管理面板</a>
+        <ul>
+          <li>
+            <a href="/amneziageo_server/docker/panel/overview.zh-CN.html">概览</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/interfaces.zh-CN.html">接口</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/clients.zh-CN.html">客户端</a>
+            <ul>
+              <li><a href="/amneziageo_server/docker/panel/templates.zh-CN.html">模板</a></li>
+              <li><a href="/amneziageo_server/docker/panel/presets.zh-CN.html">路由预设</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/routing.zh-CN.html">路由</a>
+            <ul>
+              <li><a href="/amneziageo_server/docker/panel/rules.zh-CN.html">路由规则</a></li>
+              <li><a href="/amneziageo_server/docker/panel/test.zh-CN.html">路由测试</a></li>
+              <li><a href="/amneziageo_server/docker/panel/channels.zh-CN.html">关联服务器</a></li>
+              <li><a href="/amneziageo_server/docker/panel/balancers.zh-CN.html" aria-current="page">负载均衡器</a></li>
+              <li><a href="/amneziageo_server/docker/panel/dns.zh-CN.html">DNS 服务</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/client-updates.zh-CN.html">客户端更新</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/subscriptions.zh-CN.html">订阅</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.zh-CN.html">代理服务器</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/settings.zh-CN.html">设置</a>
+            <ul>
+              <li><a href="/amneziageo_server/docker/panel/server.zh-CN.html">服务器</a></li>
+              <li><a href="/amneziageo_server/docker/panel/linked-servers.zh-CN.html">关联服务器</a></li>
+              <li><a href="/amneziageo_server/docker/panel/geo.zh-CN.html">地理数据</a></li>
+              <li><a href="/amneziageo_server/docker/panel/names.zh-CN.html">命名模板</a></li>
+              <li><a href="/amneziageo_server/docker/panel/certificates.zh-CN.html">证书</a></li>
+              <li><a href="/amneziageo_server/docker/panel/users.zh-CN.html">用户和角色</a></li>
+              <li><a href="/amneziageo_server/docker/panel/diagnostics.zh-CN.html">诊断</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/recipes/index.zh-CN.html">使用示例</a>
+        <ul>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/another-server.zh-CN.html">通过另一台服务器访问网络</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/channel-group.zh-CN.html">带备用线路的线路组</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/websocket.zh-CN.html">通过 WebSocket 传输隧道流量</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/family.zh-CN.html">多台设备共用一个订阅</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/reach-client.zh-CN.html">访问客户端所在网络的设备</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/client-routing.zh-CN.html">客户端设备上的路由</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/move.zh-CN.html">迁移到另一台服务器</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/updates-service.zh-CN.html">独立更新服务器</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/android-certificate.zh-CN.html">让旧版 Android 信任证书</a>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/cli.zh-CN.html">命令行工具</a>
+      </li>
+    </ul>
+  </nav>
+</details>
+
+        <div class="policy-links">
+          <a href="/amneziageo_server/api.zh-CN.html">HTTP API</a>
+          <a href="/amneziageo_server/build.zh-CN.html">开发指南</a>
+          <a href="/amneziageo_server/TERMS.zh-CN.html">使用条款</a>
+          <a href="/amneziageo_server/PRIVACY.zh-CN.html">隐私政策</a>
+          <a href="/amneziageo_server/THIRD-PARTY.zh-CN.html">第三方组件</a>
+        </div>
+      </aside>
+      <main id="content" class="article" tabindex="-1">
+        <nav class="breadcrumbs" aria-label="导航路径">
+  <ol>
+    <li><a href="/amneziageo_server/index.zh-CN.html">AmneziaGeo Server</a></li>
+    <li><a href="/amneziageo_server/docker/index.zh-CN.html">Docker</a></li>
+    <li><a href="/amneziageo_server/docker/panel/index.zh-CN.html">管理面板</a></li>
+    <li><a href="/amneziageo_server/docker/panel/routing.zh-CN.html">路由</a></li>
+  </ol>
+</nav>
+
+        <h1 id="负载均衡器">负载均衡器</h1>
+
+<p>负载均衡器为每个新连接选择一条路由。例如，邮件和视频通话可优先使用 <code class="language-plaintext highlighter-rouge">north</code>，当 <code class="language-plaintext highlighter-rouge">north</code> 不可用时，再通过代理连接 <code class="language-plaintext highlighter-rouge">west</code>。这两条<a href="rules.zh-CN.html">规则</a>共用负载均衡器 <code class="language-plaintext highlighter-rouge">office</code>。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/balancers.png" alt="office 负载均衡器列出了两个可用成员 north 和 west" width="1296" height="514" loading="lazy" /><figcaption>点击负载均衡器名称可调整服务器顺序或连接方式。</figcaption></figure>
+
+<h2 id="set-up-a-primary-route-and-a-fallback">设置主路由和备用路由</h2>
+
+<ol>
+  <li>在 <strong>Routing</strong> 中添加<a href="channels.zh-CN.html">关联服务器</a>。逐一打开各服务器，检查可用连接。</li>
+  <li>前往 <strong>Routing → Balancers</strong>，点击 <strong>Add</strong>。输入名称，选择 <strong>Priority</strong>（按优先级）。</li>
+  <li>在 <strong>Add a member</strong> 中，选择 <code class="language-plaintext highlighter-rouge">north</code> 下的 <strong>Primary</strong>。再次打开列表，选择 <code class="language-plaintext highlighter-rouge">west</code> 下的 <strong>Proxy edge.example.org:443 WebSocket</strong>。</li>
+  <li>用箭头将 <code class="language-plaintext highlighter-rouge">north</code> 移到 <code class="language-plaintext highlighter-rouge">west</code> 上方，点击 <strong>Save</strong>。</li>
+  <li>在 <strong>Use → Rules</strong> 中添加规则并保存。也可打开某条规则，选择 <strong>Through a balancer</strong>，再选择 <code class="language-plaintext highlighter-rouge">office</code>。</li>
+</ol>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/balancer-form.png" alt="north 使用主连接，west 使用 WebSocket 代理。邮件和视频通话均使用此负载均衡器" width="1296" height="1024" loading="lazy" /><figcaption>在成员所在行打开列表即可更换连接，无需将服务器移出组。</figcaption></figure>
+
+<h3 id="choose-a-connection">选择连接</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>选项</th>
+      <th>流量去向</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Primary</td>
+      <td>通过所选 VPN 服务器，无需代理</td>
+    </tr>
+    <tr>
+      <td>Proxy</td>
+      <td>经所选代理连接同一 VPN 服务器。列表显示主机、端口和协议，隐藏连接路径</td>
+    </tr>
+    <tr>
+      <td>Direct</td>
+      <td>通过当前服务器直接访问互联网，绕过关联的 VPN 服务器</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>如果列表中缺少某个代理，请打开关联服务器，在 <strong>Connections</strong> 下点击 <strong>Check now</strong>。只有兼容的选项可供选择。已选代理变为不可用时，请检查其访问设置或改选其他连接。</p>
+
+<p>一个 VPN 连接同一时间只能使用一条路径。面板提示冲突时，请对比已启用的规则和负载均衡器中的设置。可统一使用同一路径，或在直接使用关联服务器的规则中选择 <strong>Follow shared path</strong>（沿用共享路径）。需要两条独立路径时，请使用两份不同的客户端配置。</p>
+
+<h2 id="strategy-and-dns">策略与 DNS</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>策略</th>
+      <th>负载均衡器如何选择成员</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Priority</td>
+      <td>从上到下选择首个可用成员</td>
+    </tr>
+    <tr>
+      <td>Random</td>
+      <td>为每个新连接随机选择一个可用成员</td>
+    </tr>
+    <tr>
+      <td>Best</td>
+      <td>如果所有可用成员都有针对同一 DNS 服务器的延迟测量结果，则选择延迟最低的成员。否则按优先级选择</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>所有成员都不可用时，负载均衡器会阻止匹配的流量，直到有成员恢复。只有将直连路径加入列表后，负载均衡器才会使用它。</p>
+
+<p>对于使用 <strong>Route DNS</strong> 的规则，可在 <strong>Balancer DNS</strong> 中填写共用的 DNS 服务器，也可留空以使用所选成员的 DNS。本例中，首个可用成员为 <code class="language-plaintext highlighter-rouge">north</code>，因此字段下方显示它的 DNS 地址 <code class="language-plaintext highlighter-rouge">10.11.0.1</code>。</p>
+
+<h2 id="move-a-single-rule">迁移单条规则</h2>
+
+<p>在 <strong>Use → Rules</strong> 中，点击规则名称旁的 <strong>×</strong>。在 <strong>New route</strong> 中选择另一个负载均衡器、关联服务器、<strong>Direct</strong>（直连）或 <strong>Block</strong>（阻止）。为所有移出的规则指定新路由后，点击 <strong>Save</strong>。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/balancer-rule.png" alt="Mail 的新路由经过 south，Video calls 规则仍在列表中" width="1044" height="220" loading="lazy" /><figcaption>保存后，Mail 通过 south 转发，Video calls 仍使用 office。</figcaption></figure>
+
+<p>规则保留原有地址、筛选条件、顺序和 DNS 模式。<strong>Route DNS</strong> 随新路由变化。自定义 DNS 地址和 <strong>System DNS of this server</strong> 保持原设置。如果新连接需要特定代理，请在规则中选择该代理。</p>
+
+<h2 id="delete-a-balancer-and-keep-its-rules">删除负载均衡器并保留规则</h2>
+
+<p>在编辑器底部点击 <strong>Delete</strong>。为所有使用该负载均衡器的规则选择新路由，包括已停用的规则和使用此负载均衡器的默认规则。核对路由后点击 <strong>Confirm</strong>。面板会一次性迁移规则并删除负载均衡器。</p>
+
+<figure class="shot" data-shot-fallback="zh-CN"><img src="/amneziageo_server/assets/img/en/balancer-remove.png" alt="确认删除 office，分别为 Mail 和 Video calls 指定路由" width="1044" height="190" loading="lazy" /><figcaption>删除 office 时，可让 Mail 通过 south 转发，Video calls 通过 north 转发。</figcaption></figure>
+
+
+        <footer class="article-footer">
+          <a href="https://github.com/bor-project/amneziageo_server/issues">反馈问题</a>
+        </footer>
+      </main>
+    </div>
+    <script>
+      if (window.matchMedia('(max-width: 800px)').matches) {
+        document.querySelectorAll('.toc-details').forEach(function (toc) { toc.removeAttribute('open'); });
+      }
+      // The window of the AmneziaGeo sign: the mouse resting on the sign opens it, a press holds it.
+      (function () {
+        var marks = document.querySelectorAll('.ag-mark');
+        var open = null;
+        var held = false;
+        var timer = null;
+        function stay() {
+          if (timer !== null) {
+            clearTimeout(timer);
+            timer = null;
+          }
+        }
+        function close() {
+          stay();
+          if (open === null) {
+            return;
+          }
+          open.querySelector('.ag-mark-card').hidden = true;
+          open.querySelector('.ag-mark-sign').setAttribute('aria-expanded', 'false');
+          open = null;
+          held = false;
+        }
+        function show(mark) {
+          if (open === mark) {
+            return;
+          }
+          close();
+          var sign = mark.querySelector('.ag-mark-sign');
+          var card = mark.querySelector('.ag-mark-card');
+          var box = sign.getBoundingClientRect();
+          var room = Math.min(400, window.innerWidth - 16);
+          card.hidden = false;
+          card.style.left = Math.max(8, Math.min(box.left - 8, window.innerWidth - room - 8)) + 'px';
+          card.style.top = (box.bottom + 4) + 'px';
+          var height = card.getBoundingClientRect().height;
+          if (box.bottom + 4 + height > window.innerHeight - 8 && box.top - 4 - height >= 8) {
+            card.style.top = (box.top - 4 - height) + 'px';
+          }
+          sign.setAttribute('aria-expanded', 'true');
+          open = mark;
+        }
+        if (marks.length === 0) {
+          return;
+        }
+        marks.forEach(function (mark) {
+          var sign = mark.querySelector('.ag-mark-sign');
+          mark.addEventListener('pointerenter', function (event) {
+            stay();
+            if (event.pointerType === 'mouse') {
+              show(mark);
+            }
+          });
+          mark.addEventListener('pointerleave', function (event) {
+            if (event.pointerType === 'mouse' && !held && open === mark) {
+              timer = setTimeout(close, 200);
+            }
+          });
+          sign.addEventListener('click', function () {
+            if (held && open === mark) {
+              close();
+              return;
+            }
+            show(mark);
+            held = true;
+          });
+        });
+        document.addEventListener('pointerdown', function (event) {
+          if (open !== null && held && !open.contains(event.target)) {
+            close();
+          }
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key !== 'Escape' || open === null) {
+            return;
+          }
+          var mark = open;
+          close();
+          if (mark.contains(document.activeElement)) {
+            mark.querySelector('.ag-mark-sign').focus();
+          }
+        });
+        document.addEventListener('scroll', close, true);
+        window.addEventListener('resize', close);
+      })();
+    </script>
+  </body>
+</html>

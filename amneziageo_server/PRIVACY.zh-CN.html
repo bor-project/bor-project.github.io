@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AmneziaGeo 服务端隐私政策 · AmneziaGeo Server</title>
+    <meta name="description" content="Panel for an AmneziaWG server - interfaces, clients, templates and subscriptions, routing by geo databases and domains through other servers, a DNS server for the clients, updates and backups. Debian and Ubuntu, as a service or in Docker.">
+    <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/PRIVACY.zh-CN.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AmneziaGeo Server">
+    <meta property="og:title" content="AmneziaGeo 服务端隐私政策 · AmneziaGeo Server">
+    <meta property="og:description" content="Panel for an AmneziaWG server - interfaces, clients, templates and subscriptions, routing by geo databases and domains through other servers, a DNS server for the clients, updates and backups. Debian and Ubuntu, as a service or in Docker.">
+    <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/PRIVACY.zh-CN.html">
+    <meta property="og:locale" content="zh_CN">
+    <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo_server/PRIVACY.html">
+    <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo_server/PRIVACY.html">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/PRIVACY.ru.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bor-project.github.io/amneziageo_server/PRIVACY.zh-CN.html">
+    <script>
+      (function () {
+        var key = 'amneziageo-language';
+        document.addEventListener('click', function (event) {
+          var link = event.target.closest && event.target.closest('a.language');
+          if (link) {
+            try { localStorage.setItem(key, link.lang); } catch (e) {}
+          }
+        });
+      })();
+    </script>
+    <script>
+      try {
+        var theme = localStorage.getItem('amneziageo-theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      } catch (e) {}
+    </script>
+
+    <link rel="stylesheet" href="/amneziageo_server/assets/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">跳到正文</a>
+    <header class="site-header">
+      <a class="brand" href="/amneziageo_server/index.zh-CN.html">AmneziaGeo Server <span>文档</span></a>
+      <nav class="header-links" aria-label="项目链接">
+        <a href="https://github.com/bor-project/amneziageo_server/releases">发布版本</a>
+        <a href="https://github.com/bor-project/amneziageo_server">GitHub</a>
+        <a href="/amneziageo/index.zh-CN.html">客户端</a>
+        <button class="theme" type="button" hidden data-auto="主题：跟随系统" data-light="主题：浅色" data-dark="主题：深色">
+          <svg class="theme-auto" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          <svg class="theme-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="theme-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <script>
+          (function () {
+            var key = 'amneziageo-theme';
+            var order = ['auto', 'light', 'dark'];
+            var root = document.documentElement;
+            var button = document.currentScript.previousElementSibling;
+            function current() {
+              return root.getAttribute('data-theme') || 'auto';
+            }
+            function label() {
+              var text = button.getAttribute('data-' + current());
+              button.title = text;
+              button.setAttribute('aria-label', text);
+            }
+            button.addEventListener('click', function () {
+              var next = order[(order.indexOf(current()) + 1) % order.length];
+              if (next === 'auto') {
+                root.removeAttribute('data-theme');
+              } else {
+                root.setAttribute('data-theme', next);
+              }
+              try {
+                if (next === 'auto') {
+                  localStorage.removeItem(key);
+                } else {
+                  localStorage.setItem(key, next);
+                }
+              } catch (e) {}
+              label();
+            });
+            label();
+            button.hidden = false;
+          })();
+        </script>
+
+        
+        <a class="language" lang="en" hreflang="en" href="/amneziageo_server/PRIVACY.html">English</a>
+        <a class="language" lang="ru" hreflang="ru" href="/amneziageo_server/PRIVACY.ru.html">Русский</a>
+      </nav>
+    </header>
+    <div class="page-grid">
+      <aside class="sidebar">
+        <nav class="kind-nav" aria-label="安装方式">
+  <p class="sidebar-label">安装方式</p>
+  <a href="/amneziageo_server/service/index.zh-CN.html">系统服务</a>
+  <a href="/amneziageo_server/docker/index.zh-CN.html">Docker</a></nav>
+
+        <div class="policy-links">
+          <a href="/amneziageo_server/api.zh-CN.html">HTTP API</a>
+          <a href="/amneziageo_server/build.zh-CN.html">开发指南</a>
+          <a href="/amneziageo_server/TERMS.zh-CN.html">使用条款</a>
+          <a href="/amneziageo_server/PRIVACY.zh-CN.html" aria-current="page">隐私政策</a>
+          <a href="/amneziageo_server/THIRD-PARTY.zh-CN.html">第三方组件</a>
+        </div>
+      </aside>
+      <main id="content" class="article" tabindex="-1">
+        <h1 id="amneziageo-服务端隐私政策">AmneziaGeo 服务端隐私政策</h1>
+
+<blockquote>
+  <p>本文为<a href="https://github.com/bor-project/amneziageo_server/blob/master/PRIVACY.md">英文原文</a>的简体中文译文，仅供参考。</p>
+</blockquote>
+
+<p>第 2 版，2026 年 10 月 25 日</p>
+
+<p>AmneziaGeo 服务端不收集遥测数据，也不进行数据分析。作者不会收到有关你的服务器或客户端的任何信息。程序代码不包含遥测或崩溃报告库。</p>
+
+<h2 id="服务端与哪些对象交换数据">服务端与哪些对象交换数据</h2>
+
+<ul>
+  <li>你的客户端。客户端流量经过服务器，面板向其提供配置和订阅。开启“Client updates”时，面板还会分发客户端版本。</li>
+  <li>独立部署的客户端版本分发服务。如果“Client updates”通过地址使用此服务，面板会每 5 分钟向其查询一次服务信息，并将你上传的版本发送给该服务。</li>
+  <li>GitHub（api.github.com、github.com）。服务端每 12 小时检查一次新版本，在你启动或允许更新时下载。Docker 镜像来自 ghcr.io。</li>
+  <li>Geo 数据库来源。默认来源是 github.com（Loyalsoldier、runetfreedom 和 jameszeroX 的数据集）和 raw.githubusercontent.com/bor-project/amneziageo-geo。服务端每 24 小时检查并下载一次数据库。可在面板中更改这些来源。</li>
+  <li>面板解析器的上游 DNS 服务器。仅在启用解析器后访问，且只使用你设置的地址（如 1.1.1.1 或 8.8.4.4）。</li>
+  <li>Let’s Encrypt。仅在你通过菜单同意获取证书后访问。</li>
+  <li>安装期间，菜单从系统软件源下载软件包，安装 Docker，并从 GitHub 下载服务端发布版本。</li>
+</ul>
+
+<h2 id="服务器上保留的数据">服务器上保留的数据</h2>
+
+<p>你服务器上的面板数据库保存以下内容。</p>
+
+<ul>
+  <li>接口、客户端及其密钥、模板和规则。</li>
+  <li>面板账号、操作日志和登录来源地址。</li>
+  <li>客户端每日流量统计及最近一次连接时间。</li>
+  <li>连接日志，仅在你启用后记录。客户端每次新建连接时会记录时间、客户端、目标地址和名称，以及路由系统对该连接的处理方式。日志按你设置的天数保留。</li>
+  <li>接受条款的记录。</li>
+</ul>
+
+<p>如果“Client updates”将版本保存在本机，你上传的版本会保留在客户端版本目录中，直到你将其删除。</p>
+
+<p>服务器不会将这些数据发送到其他地方。你自行负责备份并决定备份的保留方式。</p>
+
+<h2 id="卸载">卸载</h2>
+
+<p>可使用 amneziageo-server 菜单从服务器移除面板。只有经你确认后，才会删除数据库和设置。</p>
+
+        <footer class="article-footer">
+          <a href="https://github.com/bor-project/amneziageo_server/issues">反馈问题</a>
+        </footer>
+      </main>
+    </div>
+    <script>
+      if (window.matchMedia('(max-width: 800px)').matches) {
+        document.querySelectorAll('.toc-details').forEach(function (toc) { toc.removeAttribute('open'); });
+      }
+      // The window of the AmneziaGeo sign: the mouse resting on the sign opens it, a press holds it.
+      (function () {
+        var marks = document.querySelectorAll('.ag-mark');
+        var open = null;
+        var held = false;
+        var timer = null;
+        function stay() {
+          if (timer !== null) {
+            clearTimeout(timer);
+            timer = null;
+          }
+        }
+        function close() {
+          stay();
+          if (open === null) {
+            return;
+          }
+          open.querySelector('.ag-mark-card').hidden = true;
+          open.querySelector('.ag-mark-sign').setAttribute('aria-expanded', 'false');
+          open = null;
+          held = false;
+        }
+        function show(mark) {
+          if (open === mark) {
+            return;
+          }
+          close();
+          var sign = mark.querySelector('.ag-mark-sign');
+          var card = mark.querySelector('.ag-mark-card');
+          var box = sign.getBoundingClientRect();
+          var room = Math.min(400, window.innerWidth - 16);
+          card.hidden = false;
+          card.style.left = Math.max(8, Math.min(box.left - 8, window.innerWidth - room - 8)) + 'px';
+          card.style.top = (box.bottom + 4) + 'px';
+          var height = card.getBoundingClientRect().height;
+          if (box.bottom + 4 + height > window.innerHeight - 8 && box.top - 4 - height >= 8) {
+            card.style.top = (box.top - 4 - height) + 'px';
+          }
+          sign.setAttribute('aria-expanded', 'true');
+          open = mark;
+        }
+        if (marks.length === 0) {
+          return;
+        }
+        marks.forEach(function (mark) {
+          var sign = mark.querySelector('.ag-mark-sign');
+          mark.addEventListener('pointerenter', function (event) {
+            stay();
+            if (event.pointerType === 'mouse') {
+              show(mark);
+            }
+          });
+          mark.addEventListener('pointerleave', function (event) {
+            if (event.pointerType === 'mouse' && !held && open === mark) {
+              timer = setTimeout(close, 200);
+            }
+          });
+          sign.addEventListener('click', function () {
+            if (held && open === mark) {
+              close();
+              return;
+            }
+            show(mark);
+            held = true;
+          });
+        });
+        document.addEventListener('pointerdown', function (event) {
+          if (open !== null && held && !open.contains(event.target)) {
+            close();
+          }
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key !== 'Escape' || open === null) {
+            return;
+          }
+          var mark = open;
+          close();
+          if (mark.contains(document.activeElement)) {
+            mark.querySelector('.ag-mark-sign').focus();
+          }
+        });
+        document.addEventListener('scroll', close, true);
+        window.addEventListener('resize', close);
+      })();
+    </script>
+  </body>
+</html>

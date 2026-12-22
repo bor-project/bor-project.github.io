@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>让旧版 Android 信任证书 · Docker · AmneziaGeo Server</title>
+    <meta name="description" content="解决 Android 14 之前的版本无法打开面板或订阅的问题。">
+    <link rel="canonical" href="https://bor-project.github.io/amneziageo_server/docker/recipes/android-certificate.zh-CN.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AmneziaGeo Server">
+    <meta property="og:title" content="让旧版 Android 信任证书 · Docker · AmneziaGeo Server">
+    <meta property="og:description" content="解决 Android 14 之前的版本无法打开面板或订阅的问题。">
+    <meta property="og:url" content="https://bor-project.github.io/amneziageo_server/docker/recipes/android-certificate.zh-CN.html">
+    <meta property="og:locale" content="zh_CN">
+    <link rel="alternate" hreflang="en" href="https://bor-project.github.io/amneziageo_server/docker/recipes/android-certificate.html">
+    <link rel="alternate" hreflang="x-default" href="https://bor-project.github.io/amneziageo_server/docker/recipes/android-certificate.html">
+    <link rel="alternate" hreflang="ru" href="https://bor-project.github.io/amneziageo_server/docker/recipes/android-certificate.ru.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://bor-project.github.io/amneziageo_server/docker/recipes/android-certificate.zh-CN.html">
+    <script>
+      (function () {
+        var key = 'amneziageo-language';
+        document.addEventListener('click', function (event) {
+          var link = event.target.closest && event.target.closest('a.language');
+          if (link) {
+            try { localStorage.setItem(key, link.lang); } catch (e) {}
+          }
+        });
+      })();
+    </script>
+    <script>
+      try {
+        var theme = localStorage.getItem('amneziageo-theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      } catch (e) {}
+    </script>
+
+    <link rel="stylesheet" href="/amneziageo_server/assets/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">跳到正文</a>
+    <header class="site-header">
+      <a class="brand" href="/amneziageo_server/index.zh-CN.html">AmneziaGeo Server <span>文档</span></a>
+      <nav class="header-links" aria-label="项目链接">
+        <a href="https://github.com/bor-project/amneziageo_server/releases">发布版本</a>
+        <a href="https://github.com/bor-project/amneziageo_server">GitHub</a>
+        <a href="/amneziageo/index.zh-CN.html">客户端</a>
+        <button class="theme" type="button" hidden data-auto="主题：跟随系统" data-light="主题：浅色" data-dark="主题：深色">
+          <svg class="theme-auto" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          <svg class="theme-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="theme-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <script>
+          (function () {
+            var key = 'amneziageo-theme';
+            var order = ['auto', 'light', 'dark'];
+            var root = document.documentElement;
+            var button = document.currentScript.previousElementSibling;
+            function current() {
+              return root.getAttribute('data-theme') || 'auto';
+            }
+            function label() {
+              var text = button.getAttribute('data-' + current());
+              button.title = text;
+              button.setAttribute('aria-label', text);
+            }
+            button.addEventListener('click', function () {
+              var next = order[(order.indexOf(current()) + 1) % order.length];
+              if (next === 'auto') {
+                root.removeAttribute('data-theme');
+              } else {
+                root.setAttribute('data-theme', next);
+              }
+              try {
+                if (next === 'auto') {
+                  localStorage.removeItem(key);
+                } else {
+                  localStorage.setItem(key, next);
+                }
+              } catch (e) {}
+              label();
+            });
+            label();
+            button.hidden = false;
+          })();
+        </script>
+
+        
+        <a class="language" lang="en" hreflang="en" href="/amneziageo_server/docker/recipes/android-certificate.html">English</a>
+        <a class="language" lang="ru" hreflang="ru" href="/amneziageo_server/docker/recipes/android-certificate.ru.html">Русский</a>
+      </nav>
+    </header>
+    <div class="page-grid">
+      <aside class="sidebar">
+        <nav class="kind-switch" aria-label="切换安装方式">
+  <a href="/amneziageo_server/service/recipes/android-certificate.zh-CN.html">系统服务</a>
+  <a href="/amneziageo_server/docker/recipes/android-certificate.zh-CN.html" aria-current="page">Docker</a>
+</nav>
+
+        <details class="toc-details" open>
+  <summary>目录</summary>
+  <nav class="toc" aria-label="目录">
+    <ul>
+      <li>
+        <a href="/amneziageo_server/docker/index.zh-CN.html">入门</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/install.zh-CN.html">安装</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/first-run.zh-CN.html">首次启动</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/menu.zh-CN.html">控制台菜单</a>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/panel/index.zh-CN.html">管理面板</a>
+        <ul>
+          <li>
+            <a href="/amneziageo_server/docker/panel/overview.zh-CN.html">概览</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/interfaces.zh-CN.html">接口</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/clients.zh-CN.html">客户端</a>
+            <ul>
+              <li><a href="/amneziageo_server/docker/panel/templates.zh-CN.html">模板</a></li>
+              <li><a href="/amneziageo_server/docker/panel/presets.zh-CN.html">路由预设</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/routing.zh-CN.html">路由</a>
+            <ul>
+              <li><a href="/amneziageo_server/docker/panel/rules.zh-CN.html">路由规则</a></li>
+              <li><a href="/amneziageo_server/docker/panel/test.zh-CN.html">路由测试</a></li>
+              <li><a href="/amneziageo_server/docker/panel/channels.zh-CN.html">关联服务器</a></li>
+              <li><a href="/amneziageo_server/docker/panel/balancers.zh-CN.html">负载均衡器</a></li>
+              <li><a href="/amneziageo_server/docker/panel/dns.zh-CN.html">DNS 服务</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/client-updates.zh-CN.html">客户端更新</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/subscriptions.zh-CN.html">订阅</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/proxies.zh-CN.html">代理服务器</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/panel/settings.zh-CN.html">设置</a>
+            <ul>
+              <li><a href="/amneziageo_server/docker/panel/server.zh-CN.html">服务器</a></li>
+              <li><a href="/amneziageo_server/docker/panel/linked-servers.zh-CN.html">关联服务器</a></li>
+              <li><a href="/amneziageo_server/docker/panel/geo.zh-CN.html">地理数据</a></li>
+              <li><a href="/amneziageo_server/docker/panel/names.zh-CN.html">命名模板</a></li>
+              <li><a href="/amneziageo_server/docker/panel/certificates.zh-CN.html">证书</a></li>
+              <li><a href="/amneziageo_server/docker/panel/users.zh-CN.html">用户和角色</a></li>
+              <li><a href="/amneziageo_server/docker/panel/diagnostics.zh-CN.html">诊断</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/recipes/index.zh-CN.html">使用示例</a>
+        <ul>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/another-server.zh-CN.html">通过另一台服务器访问网络</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/channel-group.zh-CN.html">带备用线路的线路组</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/websocket.zh-CN.html">通过 WebSocket 传输隧道流量</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/family.zh-CN.html">多台设备共用一个订阅</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/reach-client.zh-CN.html">访问客户端所在网络的设备</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/client-routing.zh-CN.html">客户端设备上的路由</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/move.zh-CN.html">迁移到另一台服务器</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/updates-service.zh-CN.html">独立更新服务器</a>
+          </li>
+          <li>
+            <a href="/amneziageo_server/docker/recipes/android-certificate.zh-CN.html" aria-current="page">让旧版 Android 信任证书</a>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="/amneziageo_server/docker/cli.zh-CN.html">命令行工具</a>
+      </li>
+    </ul>
+  </nav>
+</details>
+
+        <div class="policy-links">
+          <a href="/amneziageo_server/api.zh-CN.html">HTTP API</a>
+          <a href="/amneziageo_server/build.zh-CN.html">开发指南</a>
+          <a href="/amneziageo_server/TERMS.zh-CN.html">使用条款</a>
+          <a href="/amneziageo_server/PRIVACY.zh-CN.html">隐私政策</a>
+          <a href="/amneziageo_server/THIRD-PARTY.zh-CN.html">第三方组件</a>
+        </div>
+      </aside>
+      <main id="content" class="article" tabindex="-1">
+        <nav class="breadcrumbs" aria-label="导航路径">
+  <ol>
+    <li><a href="/amneziageo_server/index.zh-CN.html">AmneziaGeo Server</a></li>
+    <li><a href="/amneziageo_server/docker/index.zh-CN.html">Docker</a></li>
+    <li><a href="/amneziageo_server/docker/recipes/index.zh-CN.html">使用示例</a></li>
+  </ol>
+</nav>
+
+        <h1 id="让旧版-android-信任证书">让旧版 Android 信任证书</h1>
+
+<p>电脑和较新的手机能打开面板或订阅，而 Android 14 之前的设备无法打开时，先检查证书链。常见原因是证书链终止于这些手机没有的 ISRG Root X2 根证书。它们信任 ISRG Root X1，因此证书链需要追溯至该根证书。</p>
+
+<h2 id="1-判断症状">1. 判断症状</h2>
+
+<ul>
+  <li>Android 14 之前的浏览器提示连接不安全，无法打开面板或订阅页。</li>
+  <li>自动下载订阅的应用报告连接错误。</li>
+  <li>在 <a href="../panel/diagnostics.zh-CN.html#services">Settings → Diagnostics → Services</a> 的 Subscriptions 行和证书行中，面板提示证书链终止于 ISRG Root X2，Android 14 之前的设备无法读取订阅。</li>
+</ul>
+
+<p>使用此类证书链时，所有客户端的订阅都会停用，AmneziaGeo 应用会在订阅旁显示“!”。详见<a href="../panel/certificates.zh-CN.html#a-certificate-not-every-client-takes">部分客户端不信任的证书</a>。</p>
+
+<h2 id="2-检查证书链">2. 检查证书链</h2>
+
+<p>在任何安装了 OpenSSL 的主机上都可以执行以下命令，包括服务器本身。将 <code class="language-plaintext highlighter-rouge">&lt;name&gt;</code> 替换为服务器域名，<code class="language-plaintext highlighter-rouge">&lt;port&gt;</code> 替换为面板端口或订阅地址中的端口。</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openssl s_client -connect &lt;name&gt;:&lt;port&gt; -servername &lt;name&gt; &lt; /dev/null 2&gt; /dev/null | grep -E '^ +[0-9]+ s:|^ +i:'
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">s:</code> 行显示证书主体，<code class="language-plaintext highlighter-rouge">i:</code> 行显示颁发者。请查看最后一行 <code class="language-plaintext highlighter-rouge">i:</code>。</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">ISRG Root X1</code> 表示兼容，Android 7.1 及以上版本均内置此根证书。</li>
+  <li><code class="language-plaintext highlighter-rouge">ISRG Root X2</code> 或 <code class="language-plaintext highlighter-rouge">Root YE</code> 表示 Android 14 之前的设备不信任该证书链。</li>
+</ul>
+
+<p>使用 RSA 密钥时的兼容示例。</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code> 0 s:CN=vpn.example.org
+   i:C=US, O=Let's Encrypt, CN=YR1
+ 1 s:C=US, O=Let's Encrypt, CN=YR1
+   i:C=US, O=ISRG, CN=Root YR
+ 2 s:C=US, O=ISRG, CN=Root YR
+   i:C=US, O=Internet Security Research Group, CN=ISRG Root X1
+</code></pre></div></div>
+
+<p>使用 ECDSA 密钥和短证书链时的不兼容示例。</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code> 0 s:CN=vpn.example.org
+   i:C=US, O=Let's Encrypt, CN=YE1
+ 1 s:C=US, O=Let's Encrypt, CN=YE1
+   i:C=US, O=ISRG, CN=Root YE
+ 2 s:C=US, O=ISRG, CN=Root YE
+   i:C=US, O=Internet Security Research Group, CN=ISRG Root X2
+</code></pre></div></div>
+
+<p>Let’s Encrypt 的 RSA 和 ECDSA 默认证书链均可追溯至 ISRG Root X1。ECDSA 的证书链会多一层，在 ISRG Root X2 之后还有一张由 ISRG Root X1 签发的 ISRG Root X2 证书。签发时选择了短证书链（通过 <code class="language-plaintext highlighter-rouge">--preferred-chain</code> 参数指定 <code class="language-plaintext highlighter-rouge">certbot</code> 的证书链），或其他程序自行选择证书链，都可能导致不兼容。RSA 证书链无需经过 ISRG Root X2，因此菜单默认签发 RSA 证书。</p>
+
+<p>若端口实际由 nginx、3x-ui 或其他代理响应，命令显示的是代理证书，需要更换该证书。</p>
+
+<p><code class="language-plaintext highlighter-rouge">Key Type</code> 一行显示本机证书的密钥类型，可运行 <code class="language-plaintext highlighter-rouge">certbot certificates</code> 查看。控制台<a href="../menu.zh-CN.html">菜单</a>第 22 项下的 Certificates 也会显示密钥类型。</p>
+
+<h2 id="3-使用-certbot-签发-rsa-证书">3. 使用 certbot 签发 RSA 证书</h2>
+
+<p>在菜单第 22 项 <code class="language-plaintext highlighter-rouge">SSL Certificate Management</code> 中选择 <strong>get a Let’s Encrypt certificate</strong>，即可获取使用 RSA 2048 密钥的证书。若已存在同名 ECDSA 证书，菜单会重新签发。菜单在宿主机运行 <code class="language-plaintext highlighter-rouge">certbot</code>。也可以直接在主机上执行以下命令。</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>certbot certonly --standalone --preferred-challenges http --key-type rsa --rsa-key-size 2048 --cert-name &lt;name&gt; -d &lt;name&gt;
+</code></pre></div></div>
+
+<p>要将已签发的 ECDSA 证书换为 RSA 证书，请在上述命令中加上 <code class="language-plaintext highlighter-rouge">--force-renewal</code>。<code class="language-plaintext highlighter-rouge">certbot</code> 会将密钥类型写入 <code class="language-plaintext highlighter-rouge">/etc/letsencrypt/renewal/&lt;name&gt;.conf</code>（<code class="language-plaintext highlighter-rouge">key_type = rsa</code>），续签时沿用该类型。1.10 之前的 <code class="language-plaintext highlighter-rouge">certbot</code> 不支持 <code class="language-plaintext highlighter-rouge">--key-type</code>，默认签发 RSA 证书。</p>
+
+<p>无需重启。磁盘文件变化时，面板会重新加载证书。如果证书不在 <code class="language-plaintext highlighter-rouge">/etc/letsencrypt/live</code> 下，请在<a href="../panel/certificates.zh-CN.html">证书</a>选项卡中指定。</p>
+
+<h2 id="4-使用其他程序签发证书">4. 使用其他程序签发证书</h2>
+
+<ul>
+  <li><strong>acme.sh</strong> 也供 3x-ui 申请证书，默认生成 ECDSA <code class="language-plaintext highlighter-rouge">ec-256</code> 密钥。加入 <code class="language-plaintext highlighter-rouge">--keylength 2048</code> 可生成 RSA 密钥。ECDSA 证书位于 <code class="language-plaintext highlighter-rouge">&lt;name&gt;_ecc</code> 目录，RSA 证书位于 <code class="language-plaintext highlighter-rouge">&lt;name&gt;</code> 目录。重新签发后，请使用 <code class="language-plaintext highlighter-rouge">--install-cert</code> 将新文件部署到服务器。</li>
+  <li><strong>Caddy</strong> 默认生成 ECDSA P-256 密钥。设置 <code class="language-plaintext highlighter-rouge">key_type rsa2048</code> 可改用 RSA。可将此项写入全局选项或 <code class="language-plaintext highlighter-rouge">tls</code> 配置块。</li>
+  <li><strong>其他程序</strong>可签发 RSA 2048 证书，或按第 2 节检查最后的 <code class="language-plaintext highlighter-rouge">i:</code> 行是否为 ISRG Root X1。</li>
+</ul>
+
+<h2 id="5-验证">5. 验证</h2>
+
+<p>对服务器上每个提供 TLS 的端口执行第 2 节的命令，确认最后一行 <code class="language-plaintext highlighter-rouge">i:</code> 都指向 ISRG Root X1。下次检查后，<a href="../panel/diagnostics.zh-CN.html#services">服务选项卡</a>中订阅和证书的证书链警告应当消失。</p>
+
+
+        <footer class="article-footer">
+          <a href="https://github.com/bor-project/amneziageo_server/issues">反馈问题</a>
+        </footer>
+      </main>
+    </div>
+    <script>
+      if (window.matchMedia('(max-width: 800px)').matches) {
+        document.querySelectorAll('.toc-details').forEach(function (toc) { toc.removeAttribute('open'); });
+      }
+      // The window of the AmneziaGeo sign: the mouse resting on the sign opens it, a press holds it.
+      (function () {
+        var marks = document.querySelectorAll('.ag-mark');
+        var open = null;
+        var held = false;
+        var timer = null;
+        function stay() {
+          if (timer !== null) {
+            clearTimeout(timer);
+            timer = null;
+          }
+        }
+        function close() {
+          stay();
+          if (open === null) {
+            return;
+          }
+          open.querySelector('.ag-mark-card').hidden = true;
+          open.querySelector('.ag-mark-sign').setAttribute('aria-expanded', 'false');
+          open = null;
+          held = false;
+        }
+        function show(mark) {
+          if (open === mark) {
+            return;
+          }
+          close();
+          var sign = mark.querySelector('.ag-mark-sign');
+          var card = mark.querySelector('.ag-mark-card');
+          var box = sign.getBoundingClientRect();
+          var room = Math.min(400, window.innerWidth - 16);
+          card.hidden = false;
+          card.style.left = Math.max(8, Math.min(box.left - 8, window.innerWidth - room - 8)) + 'px';
+          card.style.top = (box.bottom + 4) + 'px';
+          var height = card.getBoundingClientRect().height;
+          if (box.bottom + 4 + height > window.innerHeight - 8 && box.top - 4 - height >= 8) {
+            card.style.top = (box.top - 4 - height) + 'px';
+          }
+          sign.setAttribute('aria-expanded', 'true');
+          open = mark;
+        }
+        if (marks.length === 0) {
+          return;
+        }
+        marks.forEach(function (mark) {
+          var sign = mark.querySelector('.ag-mark-sign');
+          mark.addEventListener('pointerenter', function (event) {
+            stay();
+            if (event.pointerType === 'mouse') {
+              show(mark);
+            }
+          });
+          mark.addEventListener('pointerleave', function (event) {
+            if (event.pointerType === 'mouse' && !held && open === mark) {
+              timer = setTimeout(close, 200);
+            }
+          });
+          sign.addEventListener('click', function () {
+            if (held && open === mark) {
+              close();
+              return;
+            }
+            show(mark);
+            held = true;
+          });
+        });
+        document.addEventListener('pointerdown', function (event) {
+          if (open !== null && held && !open.contains(event.target)) {
+            close();
+          }
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key !== 'Escape' || open === null) {
+            return;
+          }
+          var mark = open;
+          close();
+          if (mark.contains(document.activeElement)) {
+            mark.querySelector('.ag-mark-sign').focus();
+          }
+        });
+        document.addEventListener('scroll', close, true);
+        window.addEventListener('resize', close);
+      })();
+    </script>
+  </body>
+</html>
