@@ -1,0 +1,10 @@
+.locale-picker{position:relative;font:500 14px/1.4 system-ui,sans-serif;color:var(--text,var(--ink));--edge:var(--border,var(--line));--highlight:var(--accent,var(--blue))}
+.locale-picker summary{display:flex;align-items:center;justify-content:center;gap:8px;list-style:none;border:1px solid var(--edge);border-radius:8px;cursor:pointer;width:132px;height:36px;color:var(--highlight)}
+.locale-picker summary::-webkit-details-marker{display:none}
+.locale-picker summary i{width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin-left:3px}
+.locale-picker[open] summary i{transform:translateY(2px) rotate(225deg)}
+.locale-picker div{position:absolute;z-index:10;right:0;top:calc(100% + 6px);width:166px;background:var(--background,var(--paper));border:1px solid var(--edge);border-radius:10px;padding:5px;box-shadow:0 6px 22px #1228491c}
+.locale-picker div a{display:flex;align-items:center;justify-content:space-between;padding:9px 11px;text-decoration:none;border:none;color:inherit;border-radius:6px;white-space:nowrap}
+.locale-picker div a:hover,.locale-picker div a[aria-current=true],.locale-picker summary:hover{background:var(--active,var(--tint));color:var(--highlight)}
+.locale-picker a[aria-current=true]::after{content:"✓"}
+@media(max-width:720px){.header-links .locale-picker{margin-left:auto}.header-links{width:100%}.site-header{flex-wrap:wrap}.bar .locale-picker{margin-left:auto}}

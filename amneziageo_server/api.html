@@ -28,7 +28,7 @@
           for (var i = 0; i < links.length; i++) {
             if (links[i].hreflang === lang) {
               var target = new URL(links[i].href);
-              location.replace(target.pathname + location.search + (lang === 'zh-CN' ? location.hash : ''));
+              location.replace(target.pathname + location.search + location.hash);
               return;
             }
           }
@@ -51,6 +51,7 @@
     </script>
 
     <link rel="stylesheet" href="/amneziageo_server/assets/style.css">
+    <link rel="stylesheet" href="/amneziageo_server/assets/language.css">
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
@@ -480,5 +481,6 @@ curl -s -H "Authorization: Bearer agt_..." "$API/clients/7/config"
         window.addEventListener('resize', close);
       })();
     </script>
+    <script src="/amneziageo_server/assets/language.js"></script>
   </body>
 </html>

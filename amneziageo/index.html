@@ -28,7 +28,7 @@
           for (var i = 0; i < links.length; i++) {
             if (links[i].hreflang === lang) {
               var target = new URL(links[i].href);
-              location.replace(target.pathname + location.search + (lang === 'zh-CN' ? location.hash : ''));
+              location.replace(target.pathname + location.search + location.hash);
               return;
             }
           }
@@ -52,6 +52,7 @@
 
     <link rel="stylesheet" href="/amneziageo/assets/style.css">
     <link rel="stylesheet" href="/amneziageo/assets/overview.css">
+    <link rel="stylesheet" href="/amneziageo/assets/language.css">
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
@@ -363,5 +364,6 @@ Free code signing provided by [SignPath.io](https://signpath.io/), certificate b
         window.addEventListener('resize', close);
       })();
     </script>
+    <script src="/amneziageo/assets/language.js"></script>
   </body>
 </html>
