@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmneziaGeo Server v2.2.2.2</title>
+<meta name="description" content="AmneziaGeo Server · Release notes · Изменения · 版本说明">
+<link rel="canonical" href="https://bor-project.github.io/amneziageo_server/releases/v2.2.2.2.html">
+<script>
+(function(){
+  function language(value) {
+    if (/^zh(?:$|-(?:CN|SG|Hans)(?:-|$))/i.test(value)) return "zh-CN";
+    if (/^ru(-|$)/i.test(value)) return "ru";
+    if (/^en(-|$)/i.test(value)) return "en";
+    return "";
+  }
+  const url = new URL(location.href);
+  let pref = language(url.searchParams.get("lang"));
+  if (!pref) {
+    try { pref = language(localStorage.getItem("amneziageo-language")) } catch {}
+  }
+  if (!pref) pref = language(navigator.language) || "en";
+  document.documentElement.lang = pref;
+  document.documentElement.classList.add("localized");
+})();
+</script>
+<style>
+:root{color-scheme:light dark;--paper:#fff;--ink:#17263d;--copy:#32445d;--dim:#536984;--blue:#124fb7;--line:#dce4ef;--tint:#edf4ff;--tag:#f1f5fa;--max:1140px;--gutter:clamp(18px,5vw,68px)}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#101823;--ink:#f2f6fe;--copy:#cdd8ea;--dim:#a2b3c9;--blue:#90c0ff;--line:#2b3c52;--tint:#193455;--tag:#1e2d40}
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:96px}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.localized[lang=en] [data-lang]:not([data-lang=en]),
+.localized[lang=ru] [data-lang]:not([data-lang=ru]),
+.localized[lang=zh-CN] [data-lang]:not([data-lang=zh-CN]){display:none}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{max-width:calc(var(--max) + var(--gutter)*2);padding-inline:var(--gutter);margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.bar,.brand,.langs,.meta,footer{display:flex;align-items:center}
+.bar{min-height:68px;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:730;letter-spacing:-.7px;gap:10px;color:var(--ink)}
+.brand svg{color:var(--blue)}
+.brand span{border-left:1px solid var(--line);padding-left:12px;margin-left:4px;font-size:14px;font-weight:500;letter-spacing:0;color:var(--dim)}
+.langs{gap:2px;border:1px solid var(--line);border-radius:8px;padding:3px}
+.langs a{white-space:nowrap;padding:5px 13px;border-radius:5px;color:var(--dim);font-size:13px;font-weight:650}
+.langs a[aria-current=true]{background:var(--tint);color:var(--blue)}
+.grid{display:grid;grid-template-columns:235px minmax(0,1fr);gap:clamp(32px,6vw,92px);align-items:start;padding-block:46px}
+aside{position:sticky;top:110px;max-height:calc(100vh - 135px);overflow:auto}
+.navtitle{font-size:12px;letter-spacing:.085em;font-weight:650;text-transform:uppercase;color:var(--dim);margin:2px 0 16px 12px}
+aside a{display:block;color:var(--copy);padding:9px 13px;border-radius:7px;line-height:1.45;font-size:14px;margin:2px 0}
+aside a:hover,aside a[aria-current=true]{background:var(--tint);color:var(--blue);text-decoration:none}
+aside a[aria-current=true]{font-weight:600;box-shadow:inset 3px 0 var(--blue)}
+main{min-width:0;max-width:805px;overflow-wrap:anywhere}
+.kicker{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--blue);font-weight:650}
+h1,h2{line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(29px,4vw,43px);letter-spacing:-.04em;margin:10px 0 14px}
+.meta{gap:10px 18px;font-size:14px;color:var(--dim);flex-wrap:wrap}
+.meta span{padding:3px 10px;border-radius:6px;color:var(--copy);background:var(--tag);font-weight:550}
+.intro{padding:0 0 30px}
+section{padding:26px 0 29px;border-top:1px solid var(--line)}
+h2{font-size:clamp(20px,2.1vw,24px);letter-spacing:-.018em;font-weight:670;margin:0 0 18px}
+ul{padding:0 0 0 21px;color:var(--copy);margin:0}
+li{padding-left:5px}
+li+li{margin-top:12px}
+li::marker{color:var(--blue)}
+code{background:var(--tag);border-radius:4px;font: .9em/1.4 ui-monospace,Consolas,monospace;padding:1px 5px}
+footer{padding:20px 0;border-top:1px solid var(--line);font-size:14px;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:850px){
+ .grid{grid-template-columns:minmax(0,1fr);gap:0;padding-block:26px}
+ aside,.brand span{display:none}
+ .bar{min-height:60px}
+ section{padding-block:22px}
+ .intro{padding-bottom:22px}
+ .langs a{padding:5px 10px}
+ li{padding-left:1px}
+ body{font-size:15px}
+}
+@media(max-width:390px){
+ .bar{gap:6px;padding-block:6px}
+ .brand{font-size:16px;gap:5px}
+ .brand svg{display:none}
+ .langs a{padding:5px 7px}
+}
+@media print{header,aside,footer{display:none}.grid{display:block;padding:0}body{font-size:11pt}li{break-inside:avoid}h2{break-after:avoid}.wrap{padding:0}}
+</style>
+<link rel="stylesheet" href="/assets/language.css">
+</head>
+<body id="top">
+<header>
+ <div class="wrap bar">
+  <div class="brand">
+   <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4"/></svg>
+   AmneziaGeo <span data-lang="ru" lang="ru"><a href="https://bor-project.github.io/amneziageo_server/index.ru.html">Документация</a></span><span data-lang="en" lang="en"><a href="https://bor-project.github.io/amneziageo_server/">Documentation</a></span><span data-lang="zh-CN" lang="zh-CN"><a href="https://bor-project.github.io/amneziageo_server/index.zh-CN.html">文档</a></span>
+  </div>
+  <nav class="langs" aria-label="Language / Язык / 语言"><a lang="ru" hreflang="ru" href="?lang=ru" aria-label="Русский">RU</a><a lang="en" hreflang="en" href="?lang=en" aria-label="English">EN</a><a lang="zh-CN" hreflang="zh-CN" href="?lang=zh-CN">简体中文</a></nav>
+ </div>
+</header>
+<div class="wrap grid" data-lang="ru" lang="ru" data-title="AmneziaGeo Server v2.2.2.2 · Изменения">
+    <aside><div class="navtitle">Разделы</div><nav aria-label="Разделы"><a href="#ru-s1">DNS и маршрутизация</a><a href="#ru-s2">VPN и общий UDP-прокси</a><a href="#ru-s3">Статистика трафика и база данных</a><a href="#ru-s4">Подписки и связанные источники обновлений</a></nav></aside>
+    <main>
+     <div class="intro"><div class="kicker">Изменения</div><h1>AmneziaGeo Server</h1><div class="meta"><span>v2.2.2.2</span><time datetime="2026-12-26">26.12.2026</time><a href="https://github.com/bor-project/amneziageo_server/releases/tag/v2.2.2.2">Файлы выпуска ↗</a></div></div>
+     <section id="ru-s1" data-key="s1"><h2>DNS и маршрутизация</h2><ul><li>Исправлено обновление DNS после изменения плана маршрутизации или настроек DNS-сервера. Затронутые имена сразу разрешаются через новый DNS-сервер, даже если список имён не менялся.</li>
+<li>При обновлении пропускаются имена, уже разрешённые для текущего плана. Следующая проверка назначается к сроку, когда потребуется снова разрешить одно из имён.</li>
+<li>Исправлена замена временных сопоставлений Fake DNS. При смене назначения или истечении срока записи прежняя трансляция адреса удаляется перед установкой новой.</li>
+<li>Исправлено обновление заполненного кэша DNS. Замена существующего ответа не вытесняет другую ещё действующую запись.</li>
+<li>Сокращены повторные поиски в базах GeoIP и GeoSite при построении и применении плана маршрутизации. При пересечении разных источников DNS выбор остаётся неопределённым, пока его нельзя сделать однозначно.</li>
+</ul></section><section id="ru-s2" data-key="s2"><h2>VPN и общий UDP-прокси</h2><ul><li>Сопоставления адресов клиентов общего UDP-прокси сохраняются и восстанавливаются при перезапуске. Сервер может сопоставить VPN-клиента за прокси с исходным адресом.</li>
+<li>Порт ретрансляции остаётся зарезервированным, пока его использует активный VPN-интерфейс, даже когда срок соответствующего UDP-сеанса истёк.</li>
+<li>При удалении внутреннего сервиса очищается его действующее состояние ретрансляции. Поиск исходного адреса учитывает и внутренний сервис, и адрес ретрансляции, чтобы общий вход различал клиентов разных интерфейсов.</li>
+<li>Сервер пропускает проверки балансировщиков, если балансировщики не настроены.</li>
+</ul></section><section id="ru-s3" data-key="s3"><h2>Статистика трафика и база данных</h2><ul><li>При подсчёте трафика используются данные клиента на его собственном VPN-интерфейсе. При изменении политики, адреса или интерфейса ограничения проверяются заново.</li>
+<li>Показания счётчиков сохраняются пакетами. Если в пакете несколько показаний для одного клиента и периода, сохраняется последнее.</li>
+<li>Устранено общее ожидание при открытии соединений SQLite, чтобы независимые запросы панели и фоновых задач могли выполняться параллельно.</li>
+<li>Сокращено число повторных чтений базы данных при получении записей доступа, журнала и данных трафика.</li>
+</ul></section><section id="ru-s4" data-key="s4"><h2>Подписки и связанные источники обновлений</h2><ul><li>Когда для подписки нужны только VPN-ссылки, сервер пропускает лишнюю обработку профилей. Для нескольких профилей одной подписки повторно используются уже загруженные настройки.</li>
+<li>При публикации открытой части конфигураций на связанные серверы повторно используются загруженные настройки профилей.</li>
+<li>При синхронизации обновлений после передачи снова проверяются затронутый канал и выпуск. Для проверки необходимости файла не требуется перечитывать выпуски других каналов.</li>
+</ul></section>
+     <footer><a href="https://github.com/bor-project/amneziageo_server">Репозиторий ↗</a><a href="#top">Наверх ↑</a></footer>
+    </main>
+    </div>
+<div class="wrap grid" data-lang="zh-CN" lang="zh-CN" data-title="AmneziaGeo Server v2.2.2.2 · 版本说明">
+    <aside><div class="navtitle">目录</div><nav aria-label="目录"><a href="#zh-CN-s1">DNS 与路由</a><a href="#zh-CN-s2">VPN 与共享 UDP 代理</a><a href="#zh-CN-s3">流量统计与数据库</a><a href="#zh-CN-s4">订阅与关联更新源</a></nav></aside>
+    <main>
+     <div class="intro"><div class="kicker">版本说明</div><h1>AmneziaGeo Server</h1><div class="meta"><span>v2.2.2.2</span><time datetime="2026-12-26">2026-12-26</time><a href="https://github.com/bor-project/amneziageo_server/releases/tag/v2.2.2.2">下载发布文件 ↗</a></div></div>
+     <section id="zh-CN-s1" data-key="s1"><h2>DNS 与路由</h2><ul><li>修复了路由方案或 DNS 解析器设置变更后的刷新。即使域名列表不变，服务器也会立即通过新解析器解析受影响的域名。</li>
+<li>刷新时会跳过已为当前方案完成解析的域名。服务器会在下一次有域名需要重新解析时执行检查。</li>
+<li>修复了临时 Fake DNS 映射的替换。在目标改变或记录过期时，服务器会先移除旧的地址转换，再安装新的映射。</li>
+<li>修复了 DNS 缓存已满时的更新问题。替换现有回答不会挤掉另一条仍然有效的记录。</li>
+<li>减少了构建和应用路由方案时对 GeoIP 和 GeoSite 数据的重复查找。不同 DNS 来源的规则发生重叠时，在能够明确判断前会保持未确定状态。</li>
+</ul></section><section id="zh-CN-s2" data-key="s2"><h2>VPN 与共享 UDP 代理</h2><ul><li>共享 UDP 代理会保存客户端端点映射，并在重启后恢复。服务器可以确认代理后的 VPN 客户端原始地址。</li>
+<li>只要活动的 VPN 接口仍在使用某个中继端口，该端口就会保留，即使对应的 UDP 会话已经过期。</li>
+<li>移除后端时会清理其活动中继状态。查询原始地址时会同时匹配后端和中继端点，使共享监听入口可以区分不同接口的客户端。</li>
+<li>未配置负载均衡器时，服务器会跳过负载均衡检查。</li>
+</ul></section><section id="zh-CN-s3" data-key="s3"><h2>流量统计与数据库</h2><ul><li>流量统计使用客户端所属 VPN 接口上的对等端数据。客户端的策略、地址或接口更改时，会重新检查限制。</li>
+<li>流量读数会批量保存。如果同一批次中包含同一客户端、同一统计周期的多条读数，则保留最后一条。</li>
+<li>移除了打开 SQLite 连接时的共同等待，使面板与后台任务中的独立请求能够并发处理。</li>
+<li>减少了读取访问记录、日志和流量数据时对数据库的重复查询。</li>
+</ul></section><section id="zh-CN-s4" data-key="s4"><h2>订阅与关联更新源</h2><ul><li>订阅只需要 VPN 链接时，会跳过不必要的配置处理。同一订阅中的多个配置会复用已加载的设置。</li>
+<li>向关联服务器发布配置的公开部分时，会复用已加载的配置设置。</li>
+<li>同步更新时，文件传输完成后会重新检查涉及的渠道和版本。判断是否仍需要该文件时，无需重新扫描其他渠道的发布记录。</li>
+</ul></section>
+     <footer><a href="https://github.com/bor-project/amneziageo_server">代码仓库 ↗</a><a href="#top">返回顶部 ↑</a></footer>
+    </main>
+    </div>
+<div class="wrap grid" data-lang="en" lang="en" data-title="AmneziaGeo Server v2.2.2.2 · Release notes">
+    <aside><div class="navtitle">Contents</div><nav aria-label="Contents"><a href="#en-s1">DNS and routing</a><a href="#en-s2">VPN and shared UDP proxy</a><a href="#en-s3">Traffic statistics and database</a><a href="#en-s4">Subscriptions and linked update sources</a></nav></aside>
+    <main>
+     <div class="intro"><div class="kicker">Release notes</div><h1>AmneziaGeo Server</h1><div class="meta"><span>v2.2.2.2</span><time datetime="2026-12-26">2026-12-26</time><a href="https://github.com/bor-project/amneziageo_server/releases/tag/v2.2.2.2">Release assets ↗</a></div></div>
+     <section id="en-s1" data-key="s1"><h2>DNS and routing</h2><ul><li>Fixed DNS refresh after a change to the routing plan or resolver settings. The server immediately starts resolving affected names through the new resolver even when the name list has not changed.</li>
+<li>DNS refreshes skip names already warmed for the current plan. The next refresh is scheduled when another name needs to be resolved.</li>
+<li>Fixed replacement of temporary Fake DNS mappings. When the target changes or its record expires, the old address translation is removed before the new one is installed.</li>
+<li>Fixed DNS cache updates at capacity. Replacing an existing answer no longer evicts a different, still-valid answer.</li>
+<li>Reduced repeated searches in GeoIP and GeoSite data when building and applying routing plans. Overlapping DNS origin rules remain ambiguous until they can be resolved unambiguously.</li>
+</ul></section><section id="en-s2" data-key="s2"><h2>VPN and shared UDP proxy</h2><ul><li>Client endpoint mappings for a shared UDP proxy are saved and restored on restart. The server can match a VPN peer behind the proxy to its original client address.</li>
+<li>A relay port remains reserved while an active VPN interface refers to it, even after the corresponding UDP session has expired.</li>
+<li>Removing a backend releases its active relay state. Address lookups identify the backend as well as the relay endpoint so shared listeners can distinguish clients on different interfaces.</li>
+<li>The server skips load balancer checks when no balancers are configured.</li>
+</ul></section><section id="en-s3" data-key="s3"><h2>Traffic statistics and database</h2><ul><li>Traffic accounting uses the peer on the client&#x27;s own VPN interface. It checks limits again if the client&#x27;s policy, address or interface changes.</li>
+<li>Traffic checkpoints are saved in batches. If a batch contains several readings for the same client and period, the last reading is kept.</li>
+<li>Removed the shared wait on opening SQLite connections so independent panel and background requests can proceed concurrently.</li>
+<li>Reduced repeated database reads when obtaining access records, journal entries and traffic data.</li>
+</ul></section><section id="en-s4" data-key="s4"><h2>Subscriptions and linked update sources</h2><ul><li>Subscription responses that only need VPN links skip unnecessary profile work. When several profiles use the same subscription settings, the server reuses the loaded settings.</li>
+<li>Reused loaded profile settings when publishing public configuration data to linked servers.</li>
+<li>Update synchronization rechecks the affected channel and release after a transfer. It avoids rescanning releases from unrelated channels when deciding whether the same file is still needed.</li>
+</ul></section>
+     <footer><a href="https://github.com/bor-project/amneziageo_server">Repository ↗</a><a href="#top">Back to top ↑</a></footer>
+    </main>
+    </div>
+<script>
+const lang=document.documentElement.lang;
+const page=document.querySelector('.grid[data-lang="'+lang+'"]');
+document.title = page.dataset.title;
+const sections=[...page.querySelectorAll('section')];
+const links=[...page.querySelectorAll('aside a')];
+const langs=[...document.querySelectorAll('.langs a')];
+for(const a of langs){
+  a.setAttribute('aria-current',String(a.lang===lang));
+  a.addEventListener('click',()=>{try{localStorage.setItem('amneziageo-language',a.lang)}catch{}});
+}
+function sync(){
+ const index=sections.reduce((i,sec,j)=>sec.getBoundingClientRect().top<=124?j:i,0);
+ links.forEach((a,i)=>a.setAttribute('aria-current',String(i===index)));
+ const suffix=scrollY>120?'-'+sections[index].dataset.key:'';
+ for(const a of langs) a.href='?lang='+a.lang+(suffix?'#'+a.lang+suffix:'');
+}
+sync();
+window.addEventListener('scroll',sync,{passive:true});
+window.addEventListener('resize',sync);
+</script>
+<script src="/assets/language.js"></script>
+</body>
+</html>

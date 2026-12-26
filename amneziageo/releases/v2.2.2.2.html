@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmneziaGeo Client v2.2.2.2</title>
+<meta name="description" content="AmneziaGeo Client · Release notes · Изменения · 版本说明">
+<link rel="canonical" href="https://bor-project.github.io/amneziageo/releases/v2.2.2.2.html">
+<script>
+(function(){
+  function language(value) {
+    if (/^zh(?:$|-(?:CN|SG|Hans)(?:-|$))/i.test(value)) return "zh-CN";
+    if (/^ru(-|$)/i.test(value)) return "ru";
+    if (/^en(-|$)/i.test(value)) return "en";
+    return "";
+  }
+  const url = new URL(location.href);
+  let pref = language(url.searchParams.get("lang"));
+  if (!pref) {
+    try { pref = language(localStorage.getItem("amneziageo-language")) } catch {}
+  }
+  if (!pref) pref = language(navigator.language) || "en";
+  document.documentElement.lang = pref;
+  document.documentElement.classList.add("localized");
+})();
+</script>
+<style>
+:root{color-scheme:light dark;--paper:#fff;--ink:#17263d;--copy:#32445d;--dim:#536984;--blue:#124fb7;--line:#dce4ef;--tint:#edf4ff;--tag:#f1f5fa;--max:1140px;--gutter:clamp(18px,5vw,68px)}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#101823;--ink:#f2f6fe;--copy:#cdd8ea;--dim:#a2b3c9;--blue:#90c0ff;--line:#2b3c52;--tint:#193455;--tag:#1e2d40}
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:96px}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.localized[lang=en] [data-lang]:not([data-lang=en]),
+.localized[lang=ru] [data-lang]:not([data-lang=ru]),
+.localized[lang=zh-CN] [data-lang]:not([data-lang=zh-CN]){display:none}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{max-width:calc(var(--max) + var(--gutter)*2);padding-inline:var(--gutter);margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.bar,.brand,.langs,.meta,footer{display:flex;align-items:center}
+.bar{min-height:68px;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:730;letter-spacing:-.7px;gap:10px;color:var(--ink)}
+.brand svg{color:var(--blue)}
+.brand span{border-left:1px solid var(--line);padding-left:12px;margin-left:4px;font-size:14px;font-weight:500;letter-spacing:0;color:var(--dim)}
+.langs{gap:2px;border:1px solid var(--line);border-radius:8px;padding:3px}
+.langs a{white-space:nowrap;padding:5px 13px;border-radius:5px;color:var(--dim);font-size:13px;font-weight:650}
+.langs a[aria-current=true]{background:var(--tint);color:var(--blue)}
+.grid{display:grid;grid-template-columns:235px minmax(0,1fr);gap:clamp(32px,6vw,92px);align-items:start;padding-block:46px}
+aside{position:sticky;top:110px;max-height:calc(100vh - 135px);overflow:auto}
+.navtitle{font-size:12px;letter-spacing:.085em;font-weight:650;text-transform:uppercase;color:var(--dim);margin:2px 0 16px 12px}
+aside a{display:block;color:var(--copy);padding:9px 13px;border-radius:7px;line-height:1.45;font-size:14px;margin:2px 0}
+aside a:hover,aside a[aria-current=true]{background:var(--tint);color:var(--blue);text-decoration:none}
+aside a[aria-current=true]{font-weight:600;box-shadow:inset 3px 0 var(--blue)}
+main{min-width:0;max-width:805px;overflow-wrap:anywhere}
+.kicker{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--blue);font-weight:650}
+h1,h2{line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(29px,4vw,43px);letter-spacing:-.04em;margin:10px 0 14px}
+.meta{gap:10px 18px;font-size:14px;color:var(--dim);flex-wrap:wrap}
+.meta span{padding:3px 10px;border-radius:6px;color:var(--copy);background:var(--tag);font-weight:550}
+.intro{padding:0 0 30px}
+section{padding:26px 0 29px;border-top:1px solid var(--line)}
+h2{font-size:clamp(20px,2.1vw,24px);letter-spacing:-.018em;font-weight:670;margin:0 0 18px}
+ul{padding:0 0 0 21px;color:var(--copy);margin:0}
+li{padding-left:5px}
+li+li{margin-top:12px}
+li::marker{color:var(--blue)}
+code{background:var(--tag);border-radius:4px;font: .9em/1.4 ui-monospace,Consolas,monospace;padding:1px 5px}
+footer{padding:20px 0;border-top:1px solid var(--line);font-size:14px;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:850px){
+ .grid{grid-template-columns:minmax(0,1fr);gap:0;padding-block:26px}
+ aside,.brand span{display:none}
+ .bar{min-height:60px}
+ section{padding-block:22px}
+ .intro{padding-bottom:22px}
+ .langs a{padding:5px 10px}
+ li{padding-left:1px}
+ body{font-size:15px}
+}
+@media(max-width:390px){
+ .bar{gap:6px;padding-block:6px}
+ .brand{font-size:16px;gap:5px}
+ .brand svg{display:none}
+ .langs a{padding:5px 7px}
+}
+@media print{header,aside,footer{display:none}.grid{display:block;padding:0}body{font-size:11pt}li{break-inside:avoid}h2{break-after:avoid}.wrap{padding:0}}
+</style>
+<link rel="stylesheet" href="/assets/language.css">
+</head>
+<body id="top">
+<header>
+ <div class="wrap bar">
+  <div class="brand">
+   <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4"/></svg>
+   AmneziaGeo <span data-lang="ru" lang="ru"><a href="https://bor-project.github.io/amneziageo/index.ru.html">Документация</a></span><span data-lang="en" lang="en"><a href="https://bor-project.github.io/amneziageo/">Documentation</a></span><span data-lang="zh-CN" lang="zh-CN"><a href="https://bor-project.github.io/amneziageo/index.zh-CN.html">文档</a></span>
+  </div>
+  <nav class="langs" aria-label="Language / Язык / 语言"><a lang="ru" hreflang="ru" href="?lang=ru" aria-label="Русский">RU</a><a lang="en" hreflang="en" href="?lang=en" aria-label="English">EN</a><a lang="zh-CN" hreflang="zh-CN" href="?lang=zh-CN">简体中文</a></nav>
+ </div>
+</header>
+<div class="wrap grid" data-lang="ru" lang="ru" data-title="AmneziaGeo Client v2.2.2.2 · Изменения">
+    <aside><div class="navtitle">Разделы</div><nav aria-label="Разделы"><a href="#ru-s1">Подключения и прокси</a><a href="#ru-s2">Маршрутизация и защита сети в Windows</a><a href="#ru-s3">Фоновая работа в Windows</a><a href="#ru-s4">Linux</a><a href="#ru-s5">Android</a><a href="#ru-s6">Интерфейс и установка</a></nav></aside>
+    <main>
+     <div class="intro"><div class="kicker">Изменения</div><h1>AmneziaGeo Client</h1><div class="meta"><span>v2.2.2.2</span><time datetime="2026-12-26">26.12.2026</time><a href="https://github.com/bor-project/amneziageo/releases/tag/v2.2.2.2">Файлы выпуска ↗</a></div></div>
+     <section id="ru-s1" data-key="s1"><h2>Подключения и прокси</h2><ul><li>Транспорты WebSocket, HTTP и QUIC работают внутри клиента Windows и Linux. Для них больше не запускаются отдельные вспомогательные процессы.</li>
+<li>Снижена нагрузка на процессор при передаче трафика VPN через прокси. Клиент переиспользует буферы и выполняет меньше операций на каждый пакет.</li>
+<li>В локальный прокси SOCKS5 и HTTP добавлены учётные записи по IP-адресу. Для указанного адреса можно разрешить подключение без пароля или потребовать пароль.</li>
+<li>В настройках локального прокси отображается число подключённых устройств. Счётчик обновляется при подключении и отключении устройств.</li>
+<li>Исправлена обработка временных ошибок приёма соединений локальным прокси. Прокси повторяет попытку, а действующие соединения продолжают работать.</li>
+</ul></section><section id="ru-s2" data-key="s2"><h2>Маршрутизация и защита сети в Windows</h2><ul><li>Исправлена петля маршрутизации, которая могла возникнуть при раздаче VPN. Клиент сообщает об обнаруженной петле или перегрузке шлюза раздачи.</li>
+<li>Добавлены предупреждения о блокировке процесса VPN или сетевого трафика. Если Windows сообщает имя программы, клиент показывает его в предупреждении.</li>
+<li>Шлюз раздачи работает внутри службы VPN и использует общую библиотеку Wintun. Отдельный процесс шлюза и вторая копия библиотеки больше не нужны.</li>
+<li>Адреса локальной сети и локальный DNS остаются вне туннелей для отдельных приложений. Если после смены сети ранее маршрутизированный адрес становится локальным, клиент снимает маршрут приложения.</li>
+<li>Запоздалый DNS-запрос относится к процессу, который его отправил, даже если процесс завершился и Windows повторно использовала его идентификатор.</li>
+<li>Изменение режима нескольких VPN применяется при сохранении.</li>
+<li>Добавлены быстрые повторные попытки при сбое создания адаптера Wintun. Когда Windows предоставляет эти данные, журнал содержит идентификатор адаптера и коды ошибок.</li>
+</ul></section><section id="ru-s3" data-key="s3"><h2>Фоновая работа в Windows</h2><ul><li>При подключении и остановке клиент ждёт событий службы Windows и сетевого адаптера. Во время ожидания сети проверки выполняются реже.</li>
+<li>Свёрнутое приложение приостанавливает работу скрытых окон. Показатели карточек VPN и журнал обновляются, пока соответствующие разделы открыты. Проверки VPN откладываются до открытия окна.</li>
+<li>Изменения настроек локального прокси, точки доступа и ведения журнала применяются при изменении параметров. После смены маршрутизации обновляются правила приложений и удаляются записи с истёкшим сроком действия.</li>
+<li>Сокращены повторный подсчёт записей в списках маршрутизации, чтение таблиц соединений, запись в SQLite и трассировка DNS. DNS-запросы приложений отслеживаются, пока действуют правила по приложениям.</li>
+<li>Обновление подписок и баз GEO, а также проверка версий выполняются по расписанию. Ход загрузки передаётся по мере изменения.</li>
+</ul></section><section id="ru-s4" data-key="s4"><h2>Linux</h2><ul><li>Сокращены фоновые проверки состояния подключения и диагностики. Журнал обновляется при появлении записей, а таблицы сокетов обрабатываются с меньшим числом повторных чтений.</li>
+<li>Исправлена повторная установка обновлений после сбоя. Перед установкой клиент сверяет запрошенную версию с выбранной, чтобы смена предложения не привела к установке другой сборки.</li>
+<li>Обновлены карточки VPN-подключений и значок окна.</li>
+</ul></section><section id="ru-s5" data-key="s5"><h2>Android</h2><ul><li>Сокращено число периодических проверок VPN и обращений к базе данных. Клиент реагирует на изменения и планирует отложенные операции к нужному сроку.</li>
+<li>Снижена нагрузка от проверок VPN, журнала и сканера QR. Камера освобождается, когда экран сканера скрыт.</li>
+<li>Исправлено обновление прямых маршрутов, когда трафик к адресу возобновляется после истечения срока прежнего маршрута.</li>
+<li>Исправлена доставка результатов команд VPN, в том числе переименования активного сеанса. Снижена нагрузка от отрисовки, когда приложение в фоне.</li>
+</ul></section><section id="ru-s6" data-key="s6"><h2>Интерфейс и установка</h2><ul><li>На главном экране отображается установленная версия приложения.</li>
+<li>В Windows после завершения загрузки через значок в области уведомлений клиент предлагает установить обновление.</li>
+<li>В Windows добавлен экран диагностики на случай, если приложение не получило начальное состояние подключения. Подробности можно скопировать для диагностики.</li>
+<li>Консольная утилита Windows входит только в тестовые пакеты. Из пакетов stable и beta для Windows и Linux убрана вспомогательная утилита создания дампов.</li>
+</ul></section>
+     <footer><a href="https://github.com/bor-project/amneziageo">Репозиторий ↗</a><a href="#top">Наверх ↑</a></footer>
+    </main>
+    </div>
+<div class="wrap grid" data-lang="zh-CN" lang="zh-CN" data-title="AmneziaGeo Client v2.2.2.2 · 版本说明">
+    <aside><div class="navtitle">目录</div><nav aria-label="目录"><a href="#zh-CN-s1">连接与代理</a><a href="#zh-CN-s2">Windows 路由与网络保护</a><a href="#zh-CN-s3">Windows 后台活动</a><a href="#zh-CN-s4">Linux</a><a href="#zh-CN-s5">Android</a><a href="#zh-CN-s6">界面与安装</a></nav></aside>
+    <main>
+     <div class="intro"><div class="kicker">版本说明</div><h1>AmneziaGeo Client</h1><div class="meta"><span>v2.2.2.2</span><time datetime="2026-12-26">2026-12-26</time><a href="https://github.com/bor-project/amneziageo/releases/tag/v2.2.2.2">下载发布文件 ↗</a></div></div>
+     <section id="zh-CN-s1" data-key="s1"><h2>连接与代理</h2><ul><li>Windows 和 Linux 客户端直接运行 WebSocket、HTTP 和 QUIC 代理传输，无需启动独立的传输辅助进程。</li>
+<li>降低了通过代理传输 VPN 流量时的 CPU 占用。客户端会复用缓冲区，减少每个数据包的处理工作。</li>
+<li>本地 SOCKS5 和 HTTP 代理新增基于 IP 地址的账号。可以允许指定地址直接连接，也可以要求输入密码。</li>
+<li>本地代理设置现在显示已连接设备的数量。设备连接或断开时，计数会更新。</li>
+<li>修复了本地代理接受新连接时的临时错误。代理会重试，现有客户端连接可继续使用。</li>
+</ul></section><section id="zh-CN-s2" data-key="s2"><h2>Windows 路由与网络保护</h2><ul><li>修复了共享 VPN 连接时可能出现的路由环路。检测到环路或共享网关过载时，客户端会显示提示。</li>
+<li>当 Windows 报告软件阻止 VPN 进程或网络流量时，客户端会发出警告。如果 Windows 提供软件名称，警告中也会显示该名称。</li>
+<li>共享网关现在在 VPN 服务内运行，并使用同一份 Wintun 库，无需单独的网关进程或另一份库文件。</li>
+<li>局域网地址和本地 DNS 会绕过按应用建立的隧道。如果更换网络后某个已路由的地址变为本地地址，客户端会移除对应的应用路由。</li>
+<li>延迟到达的 DNS 查询会归到原始进程，即使该进程已退出、Windows 已将同一进程 ID 分配给其他进程。</li>
+<li>多 VPN 模式的更改在保存后生效。</li>
+<li>新增 Wintun 适配器创建失败后的快速重试。Windows 提供相关信息时，诊断日志会记录适配器标识和系统错误代码。</li>
+</ul></section><section id="zh-CN-s3" data-key="s3"><h2>Windows 后台活动</h2><ul><li>在连接和停止 VPN 时，客户端会等待 Windows 服务及网络适配器的事件。在等待网络可用时，检查频率会逐步降低。</li>
+<li>应用最小化后会暂停隐藏窗口的相关工作。VPN 卡片指标和日志在对应视图打开时更新。VPN 诊断会推迟到窗口打开后再运行。</li>
+<li>本地代理、热点和日志设置在更改后生效。更改路由后，客户端会更新应用规则并清理过期路由。</li>
+<li>减少了路由列表重复计数、连接表扫描、SQLite 写入和 DNS 跟踪。只有应用路由规则生效时，才跟踪应用发出的 DNS 查询。</li>
+<li>订阅刷新、地理数据库更新和版本检查按计划执行。下载进度在发生变化时上报。</li>
+</ul></section><section id="zh-CN-s4" data-key="s4"><h2>Linux</h2><ul><li>减少了连接状态和诊断的后台轮询。日志会等待新记录，套接字表扫描也减少了重复读取。</li>
+<li>改进了更新安装失败后的重试。安装前会核对请求的版本与所选版本，避免更新选项变化后装入其他版本。</li>
+<li>更新了 VPN 连接卡片和桌面窗口图标。</li>
+</ul></section><section id="zh-CN-s5" data-key="s5"><h2>Android</h2><ul><li>减少了定期 VPN 状态检查和数据库读取。客户端会响应状态变化，并在需要时执行延后安排的任务。</li>
+<li>降低了 VPN 探测、日志和二维码扫描的开销。扫描界面隐藏时会释放摄像头。</li>
+<li>修复了原有直连路由过期后，恢复访问该地址时未刷新路由的问题。</li>
+<li>修复了 VPN 命令结果的传递，包括重命名正在使用的会话后的结果。应用在后台时会减少界面渲染。</li>
+</ul></section><section id="zh-CN-s6" data-key="s6"><h2>界面与安装</h2><ul><li>主屏幕现在显示已安装的应用版本。</li>
+<li>Windows 版从系统托盘下载完更新后，会提示安装。</li>
+<li>Windows 版无法读取初始连接状态时会显示诊断界面。可以复制详细信息用于排查。</li>
+<li>Windows 命令行工具仅随测试安装包提供。Windows 和 Linux 的正式版及 Beta 安装包不再包含崩溃转储辅助工具。</li>
+</ul></section>
+     <footer><a href="https://github.com/bor-project/amneziageo">代码仓库 ↗</a><a href="#top">返回顶部 ↑</a></footer>
+    </main>
+    </div>
+<div class="wrap grid" data-lang="en" lang="en" data-title="AmneziaGeo Client v2.2.2.2 · Release notes">
+    <aside><div class="navtitle">Contents</div><nav aria-label="Contents"><a href="#en-s1">Connections and proxies</a><a href="#en-s2">Windows routing and network protection</a><a href="#en-s3">Windows background activity</a><a href="#en-s4">Linux</a><a href="#en-s5">Android</a><a href="#en-s6">Interface and installation</a></nav></aside>
+    <main>
+     <div class="intro"><div class="kicker">Release notes</div><h1>AmneziaGeo Client</h1><div class="meta"><span>v2.2.2.2</span><time datetime="2026-12-26">2026-12-26</time><a href="https://github.com/bor-project/amneziageo/releases/tag/v2.2.2.2">Release assets ↗</a></div></div>
+     <section id="en-s1" data-key="s1"><h2>Connections and proxies</h2><ul><li>WebSocket, HTTP and QUIC proxy transports run inside the client on Windows and Linux. Separate transport helper processes are no longer required on these platforms.</li>
+<li>Reduced CPU usage in the proxy transport data path. Reused buffers and reduced per-packet work when transferring VPN traffic.</li>
+<li>Added IP-based accounts for the local SOCKS5 and HTTP proxy. An account can allow its IP address directly or require a password.</li>
+<li>Added the number of connected devices to the local proxy controls. The count follows devices as they connect and disconnect.</li>
+<li>Fixed transient errors when accepting connections to the local proxy. The listener retries while existing client connections continue to run.</li>
+</ul></section><section id="en-s2" data-key="s2"><h2>Windows routing and network protection</h2><ul><li>Fixed a routing loop that could occur when sharing a VPN connection. The app reports when it detects a loop or excessive load on the sharing gateway.</li>
+<li>Added warnings when Windows reports that software is blocking the VPN process or network traffic. The warning identifies the software when Windows provides its name.</li>
+<li>The sharing gateway runs inside the VPN service and uses the same Wintun library. This removes a separate gateway process and a duplicate copy of the library.</li>
+<li>Local network addresses and local DNS stay outside application-specific tunnels. If a network change makes a previously routed address local, the client removes the application-specific route.</li>
+<li>Delayed DNS queries are attributed to the process that sent them, even if it has exited and Windows has reused its process ID.</li>
+<li>Changes to the multiple VPN mode are applied when saved.</li>
+<li>Added quick retries for Wintun adapter creation failures. The diagnostic log includes the adapter identifier and Windows error codes when they are available.</li>
+</ul></section><section id="en-s3" data-key="s3"><h2>Windows background activity</h2><ul><li>The client waits for Windows service and network adapter events during connection and shutdown. It checks less often when waiting for a network to become available.</li>
+<li>The minimized app pauses work for hidden windows. Live VPN card metrics and journal updates are delivered while the relevant views are open. VPN diagnostics are deferred until the window opens.</li>
+<li>Changes to the local proxy, hotspot and logging settings are applied when those settings change. Routing changes update application rules and release expired route entries.</li>
+<li>Reduced repeated routing-list counts, socket scans, SQLite writes and DNS tracing. The app traces DNS lookups for applications while application rules are active.</li>
+<li>Subscription refreshes, geo database updates and update checks are scheduled for when they are due. Progress is reported as it changes.</li>
+</ul></section><section id="en-s4" data-key="s4"><h2>Linux</h2><ul><li>Reduced background polling for connection state and diagnostics. Journal updates use a wait for changes, and socket-table scans do less repeated work.</li>
+<li>Improved update installation retries. An installation request is checked against the selected version, so it cannot install a different offer after the selection changes.</li>
+<li>Updated the VPN connection cards and the desktop window icon.</li>
+</ul></section><section id="en-s5" data-key="s5"><h2>Android</h2><ul><li>Reduced periodic VPN status checks and database reads. Where possible, the client reacts to changes and schedules work for when it is due.</li>
+<li>Reduced work for VPN probes, logs and the QR scanner. The camera is released when the scanner view is hidden.</li>
+<li>Fixed refresh of direct routes when traffic to a destination resumes after its previous route has expired.</li>
+<li>Fixed the delivery of VPN command results, including the result of renaming an active session. Reduced rendering work when the app is in the background.</li>
+</ul></section><section id="en-s6" data-key="s6"><h2>Interface and installation</h2><ul><li>The home screen displays the installed app version.</li>
+<li>On Windows, the app offers to install a downloaded update when a download started from the system tray finishes.</li>
+<li>Added a diagnostic screen when the Windows app cannot load its initial connection status. The details can be copied for troubleshooting.</li>
+<li>The Windows command-line tool is included only in test packages. Stable and beta packages for Windows and Linux omit the crash dump helper.</li>
+</ul></section>
+     <footer><a href="https://github.com/bor-project/amneziageo">Repository ↗</a><a href="#top">Back to top ↑</a></footer>
+    </main>
+    </div>
+<script>
+const lang=document.documentElement.lang;
+const page=document.querySelector('.grid[data-lang="'+lang+'"]');
+document.title = page.dataset.title;
+const sections=[...page.querySelectorAll('section')];
+const links=[...page.querySelectorAll('aside a')];
+const langs=[...document.querySelectorAll('.langs a')];
+for(const a of langs){
+  a.setAttribute('aria-current',String(a.lang===lang));
+  a.addEventListener('click',()=>{try{localStorage.setItem('amneziageo-language',a.lang)}catch{}});
+}
+function sync(){
+ const index=sections.reduce((i,sec,j)=>sec.getBoundingClientRect().top<=124?j:i,0);
+ links.forEach((a,i)=>a.setAttribute('aria-current',String(i===index)));
+ const suffix=scrollY>120?'-'+sections[index].dataset.key:'';
+ for(const a of langs) a.href='?lang='+a.lang+(suffix?'#'+a.lang+suffix:'');
+}
+sync();
+window.addEventListener('scroll',sync,{passive:true});
+window.addEventListener('resize',sync);
+</script>
+<script src="/assets/language.js"></script>
+</body>
+</html>
